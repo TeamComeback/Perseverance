@@ -1653,7 +1653,7 @@ async function renderHealth() {
   const pre = (D.players.games || []).some(g => g.state === "pre");
   const age = ts => ts ? (Date.now() - new Date(ts)) / 3600e3 : null;
   const src = [["Research (lineups, projections)", D.players.updated, pre ? 4.5 : 30], ["Simulations", sims.updated, pre ? 4.5 : 30], ["DraftKings lines", dk.updated, pre ? 4.5 : 30],
-    ["Best bets", (D.best || {}).updated, pre ? 4.5 : 30], ["Team model", team.updated, 30], ["Model vs market scoreboard", sb.updated, 36], ["Agent run", D.state.updated, 2], ["Odds credits", D.budget.updated, 30]];
+    ["Best bets", (D.best || {}).updated, pre ? 4.5 : 30], ["Team model", team.updated, 30], ["Model vs market scoreboard", sb.updated, 36], ["Agent run", D.state.updated, 2], ["Odds credits", D.budget.updated, 30], ["Backtester (weekly)", btr && btr.updated, 192]];
   const dot = st => `<span class="hdot ${st}"></span>`;
   const rows = src.map(([n, ts, lim]) => { const a = age(ts), st = a == null ? "fail" : a <= lim ? "ok" : a <= lim * 2 ? "warn" : "fail";
     return `<div class="ti"><span>${dot(st)}${esc(n)}</span><b class="${st === "ok" ? "dim" : st === "warn" ? "gold" : "neg"}">${a == null ? "never" : ago(ts)}</b></div>`; }).join("");
@@ -1677,7 +1677,8 @@ function backtestHtml(bt) {
   const row = (name, v) => `<div class="ti"><span><b style="color:var(--text)">${esc(name)}</b> <span class="dim">· ${v.clv_n || 0} lines</span></span><span><b class="${cls(v.toward_model == null ? null : v.toward_model - .5)}">${pc(v.toward_model)}</b> <span class="dim">toward</span> · <b class="${cls(v.clv_avg)}">${sg(v.clv_avg)}</b> <span class="dim">CLV</span></span></div>`;
   const STAT = {pts: "Points", reb: "Rebounds", ast: "Assists", tpm: "Threes", pra: "Pts+Reb+Ast", ra: "Reb+Ast"};
   const pb = Object.entries(b.by_playbook || {}).map(([k, v]) => `<div class="ti"><span>${esc(k.replace(/_/g, " "))} <span class="dim">· ${v.n}</span></span><b class="${cls(v.clv_avg)}">${sg(v.clv_avg)}</b></div>`).join("");
-  return `<h2>Backtester <span class="tag">${ago(bt.updated)}</span></h2><div class="card">
+  const late = bt.updated && (Date.now() - new Date(bt.updated)) / 3600e3 > 192;
+  return `<h2>Backtester <span class="tag">${ago(bt.updated)}</span>${late ? ' <span class="tag neg">overdue</span>' : ""}</h2><div class="card">${late ? '<div class="desc neg" style="margin-bottom:6px">Weekly report is overdue. The timer re-runs it by itself when it is more than 6.5 days old (after 3:23am ET); if this stays red, check the odds credits.</div>' : ""}
     ${(bt.verdict || []).map(v => `<div class="desc" style="margin-bottom:6px;color:var(--text)">${esc(v)}</div>`).join("")}
     <div class="label" style="margin-top:8px">Agent's bets vs the close</div>
     <div class="ti"><span>Settled legs with a closing price</span><b>${b.with_close ?? 0} / ${b.settled_legs ?? 0}</b></div>
