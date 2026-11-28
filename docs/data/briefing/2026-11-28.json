@@ -26,22 +26,22 @@
   "p|4871145|pts|Under": {
    "key": "p|4871145|pts|Under",
    "kind": "prop",
-   "label": "Josh Giddey Under 13.5 points",
+   "label": "Josh Giddey Under 12.5 points",
    "espn_id": "401910048",
    "game": "IND @ CHI",
    "start": "2026-11-29T01:00Z",
    "side": "Under",
-   "point": 13.5,
-   "dec": 1.79,
-   "am": -127,
+   "point": 12.5,
+   "dec": 1.99,
+   "am": -101,
    "conv": 33,
    "tier": "Pass",
-   "p": 0.547,
-   "p_sim": 0.616,
-   "p_mkt": 0.526,
-   "p_kalshi": 0.525,
-   "ev": -0.021,
-   "verdict": "Pass: recent form and simulation agree; the main risk is tonight's spot.",
+   "p": 0.491,
+   "p_sim": 0.545,
+   "p_mkt": 0.473,
+   "p_kalshi": 0.463,
+   "ev": -0.022,
+   "verdict": "Pass: recent form and history agree; the main risk is tonight's spot.",
    "home": "CHI",
    "away": "IND",
    "pid": "4871145",
@@ -56,32 +56,8 @@
    "minutes": 29.5,
    "for": [
     {
-     "tag": "average",
-     "t": "Averaging 11.4 points over his last 10; the line is 13.5.",
-     "rec": [
-      667,
-      591
-     ]
-    },
-    {
-     "tag": "simulation",
-     "t": "Goes under in 62% of 10,000 simulated games (sim average 12.1).",
-     "rec": [
-      1702,
-      1521
-     ]
-    },
-    {
-     "tag": "projection",
-     "t": "Model projects 12.1 points against a line of 13.5.",
-     "rec": [
-      1753,
-      1620
-     ]
-    },
-    {
      "tag": "recent form",
-     "t": "Stayed under 13.5 in 6 of his last 10 (3 of the last 5).",
+     "t": "Stayed under 12.5 in 6 of his last 10 (3 of the last 5).",
      "rec": [
       1513,
       1405
@@ -93,6 +69,22 @@
      "rec": [
       484,
       459
+     ]
+    },
+    {
+     "tag": "blowout",
+     "t": "Blowout risk: 38% of sims end 15+ points apart, when starters sit late.",
+     "rec": [
+      980,
+      952
+     ]
+    },
+    {
+     "tag": "line move",
+     "t": "The line moved his way (13.5 to 12.5): money has been on the under.",
+     "rec": [
+      221,
+      265
      ]
     }
    ],
@@ -115,7 +107,7 @@
     },
     {
      "tag": "minutes",
-     "t": "It misses when he plays long: 35.5 minutes in the games he went over vs 26.9 otherwise. He's projected for 29.5 tonight.",
+     "t": "It misses when he plays long: 33.2 minutes in the games he went over vs 26.7 otherwise. He's projected for 29.5 tonight.",
      "rec": [
       1581,
       1532
@@ -123,7 +115,7 @@
     },
     {
      "tag": "tonight's spot",
-     "t": "At home: 10 of 20 under 13.5 (50% vs 80% lately).",
+     "t": "Without Norman Powell: 18 of 58 under 12.5 (31% vs 70% lately).",
      "rec": [
       908,
       909
@@ -131,10 +123,10 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.828,
-    "floor_am": -121,
-    "line": 13.5,
-    "next": 12.5
+    "floor_dec": 2.037,
+    "floor_am": 104,
+    "line": null,
+    "next": 11.5
    },
    "watch": [
     {
@@ -163,15 +155,15 @@
     }
    ],
    "kill": [
-    "The line reaching 12.5",
-    "The price at 13.5 going past \u2212121",
+    "The line reaching 11.5",
+    "The price at 12.5 going past +104",
     "A change in Jalen Smith (probable): the model re-prices on the next run",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 13.5,
-    "now": 13.5,
-    "kalshi": 0.525
+    "now": 12.5,
+    "kalshi": 0.463
    },
    "started": false,
    "published": {
@@ -203,15 +195,15 @@
    "start": "2026-11-29T01:00Z",
    "side": "Under",
    "point": 8.5,
-   "dec": 1.8,
-   "am": -125,
+   "dec": 1.76,
+   "am": -132,
    "conv": 33,
    "tier": "Pass",
-   "p": 0.543,
+   "p": 0.557,
    "p_sim": 0.546,
-   "p_mkt": 0.522,
+   "p_mkt": 0.536,
    "p_kalshi": null,
-   "ev": -0.022,
+   "ev": -0.02,
    "verdict": "Pass: recent form and tonight's spot agree; the main risk is availability.",
    "home": "MIL",
    "away": "OKC",
@@ -294,8 +286,8 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.842,
-    "floor_am": -119,
+    "floor_dec": 1.795,
+    "floor_am": -126,
     "line": 8.5,
     "next": 7.5
    },
@@ -311,7 +303,7 @@
    ],
    "kill": [
     "The line reaching 7.5",
-    "The price at 8.5 going past \u2212119",
+    "The price at 8.5 going past \u2212126",
     "His minutes projection falling 15% or more"
    ],
    "market": {
@@ -492,8 +484,11 @@
     }
    },
    "first_seen": "2026-11-28T11:45:20Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-11-28T13:31:05Z",
+    "why": "no longer +EV at tonight's line (11.5 at -110)"
+   },
+   "status": "Removed"
   },
   "p|4900671|pts|Under": {
    "key": "p|4900671|pts|Under",
@@ -646,8 +641,11 @@
     }
    },
    "first_seen": "2026-11-28T11:45:20Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-11-28T13:31:05Z",
+    "why": "no longer +EV at tonight's line (18.5 at -119)"
+   },
+   "status": "Removed"
   },
   "p|4395651|pts|Under": {
    "key": "p|4395651|pts|Under",
@@ -665,7 +663,7 @@
    "p": 0.525,
    "p_sim": 0.625,
    "p_mkt": 0.505,
-   "p_kalshi": 0.508,
+   "p_kalshi": 0.539,
    "ev": -0.023,
    "verdict": "Pass: recent form and simulation agree; the main risk is similar players.",
    "home": "CHA",
@@ -781,7 +779,7 @@
    "market": {
     "open": 17.5,
     "now": 17.5,
-    "kalshi": 0.508
+    "kalshi": 0.539
    },
    "started": false,
    "published": {
@@ -803,6 +801,323 @@
    "first_seen": "2026-11-28T11:45:20Z",
    "removed": null,
    "status": "Past play-to"
+  },
+  "p|4871144|pts|Under": {
+   "key": "p|4871144|pts|Under",
+   "kind": "prop",
+   "label": "Alperen Sengun Under 20.5 points",
+   "espn_id": "401910050",
+   "game": "PHI @ HOU",
+   "start": "2026-11-29T01:30Z",
+   "side": "Under",
+   "point": 20.5,
+   "dec": 1.9,
+   "am": -111,
+   "conv": 33,
+   "tier": "Pass",
+   "p": 0.515,
+   "p_sim": 0.599,
+   "p_mkt": 0.496,
+   "p_kalshi": null,
+   "ev": -0.022,
+   "verdict": "Pass: recent form and simulation agree; the main risk is similar players.",
+   "home": "HOU",
+   "away": "PHI",
+   "pid": "4871144",
+   "name": "Alperen Sengun",
+   "team": "HOU",
+   "opp": "PHI",
+   "stat": "pts",
+   "proj": 18.9,
+   "sim": 19.1,
+   "ob_ind": null,
+   "avg10": 21.7,
+   "minutes": 29.2,
+   "for": [
+    {
+     "tag": "simulation",
+     "t": "Goes under in 60% of 10,000 simulated games (sim average 19.1).",
+     "rec": [
+      1702,
+      1521
+     ]
+    },
+    {
+     "tag": "projection",
+     "t": "Model projects 18.9 points against a line of 20.5.",
+     "rec": [
+      1753,
+      1620
+     ]
+    },
+    {
+     "tag": "recent form",
+     "t": "Stayed under 20.5 in 6 of his last 10 (2 of the last 5).",
+     "rec": [
+      1513,
+      1405
+     ]
+    },
+    {
+     "tag": "history",
+     "t": "His history vs PHI: 10.5 points/g in 2 games (-9%).",
+     "rec": [
+      484,
+      459
+     ]
+    },
+    {
+     "tag": "blowout",
+     "t": "Blowout risk (12.5-pt spread).",
+     "rec": [
+      980,
+      952
+     ]
+    }
+   ],
+   "against": [
+    {
+     "tag": "similar players",
+     "t": "Players with his profile: +7% points vs PHI (117 close comps).",
+     "rec": [
+      725,
+      669
+     ]
+    },
+    {
+     "tag": "shot volume",
+     "t": "Depends on shot volume: 16.6 shots in the misses vs 12.8 in the hits.",
+     "rec": [
+      218,
+      221
+     ]
+    },
+    {
+     "tag": "model record",
+     "t": "The market has out-predicted the model on points this season, so lean on the price here.",
+     "rec": [
+      406,
+      430
+     ]
+    }
+   ],
+   "play_to": {
+    "floor_dec": 1.942,
+    "floor_am": -106,
+    "line": null,
+    "next": 19.5
+   },
+   "watch": [
+    {
+     "pid": "3059318",
+     "name": "Joel Embiid",
+     "team": "PHI",
+     "status": "Out",
+     "self": false,
+     "min": 31.1
+    },
+    {
+     "pid": "1966",
+     "name": "LeBron James",
+     "team": "PHI",
+     "status": "Out",
+     "self": false,
+     "min": 31.1
+    },
+    {
+     "pid": "3912848",
+     "name": "Dean Wade",
+     "team": "PHI",
+     "status": "Out",
+     "self": false,
+     "min": 28.3
+    }
+   ],
+   "kill": [
+    "The line reaching 19.5",
+    "The price at 20.5 going past \u2212106",
+    "His minutes projection falling 15% or more"
+   ],
+   "market": {
+    "open": 20.5,
+    "now": 20.5,
+    "kalshi": null
+   },
+   "started": false,
+   "published": {
+    "at": "2026-11-28T13:31:05Z",
+    "edition": "update",
+    "point": 20.5,
+    "dec": 1.9,
+    "am": -111,
+    "conv": 33,
+    "tier": "Pass",
+    "p": 0.515,
+    "play_to": {
+     "floor_dec": 1.942,
+     "floor_am": -106,
+     "line": null,
+     "next": 19.5
+    }
+   },
+   "first_seen": "2026-11-28T13:31:05Z",
+   "removed": null,
+   "status": "Past play-to"
+  },
+  "p|4433249|pts|Under": {
+   "key": "p|4433249|pts|Under",
+   "kind": "prop",
+   "label": "Moussa Diabate Under 10.5 points",
+   "espn_id": "401910047",
+   "game": "BKN @ CHA",
+   "start": "2026-11-28T23:00Z",
+   "side": "Under",
+   "point": 10.5,
+   "dec": 1.88,
+   "am": -114,
+   "conv": 33,
+   "tier": "Pass",
+   "p": 0.52,
+   "p_sim": 0.532,
+   "p_mkt": 0.5,
+   "p_kalshi": 0.522,
+   "ev": -0.023,
+   "verdict": "Pass: recent form and blowout agree; the main risk is tonight's spot.",
+   "home": "CHA",
+   "away": "BKN",
+   "pid": "4433249",
+   "name": "Moussa Diabate",
+   "team": "CHA",
+   "opp": "BKN",
+   "stat": "pts",
+   "proj": 10.4,
+   "sim": 10.4,
+   "ob_ind": null,
+   "avg10": 10.3,
+   "minutes": 32.8,
+   "for": [
+    {
+     "tag": "Vegas",
+     "t": "Vegas team total -7 vs model.",
+     "rec": [
+      226,
+      209
+     ]
+    },
+    {
+     "tag": "recent form",
+     "t": "Stayed under 10.5 in 7 of his last 10 (2 of the last 5).",
+     "rec": [
+      1513,
+      1405
+     ]
+    },
+    {
+     "tag": "blowout",
+     "t": "Blowout risk: 40% of sims end 15+ points apart, when starters sit late.",
+     "rec": [
+      980,
+      952
+     ]
+    }
+   ],
+   "against": [
+    {
+     "tag": "matchup",
+     "t": "BKN gives power forwards +6% points vs their norm (#4 softest of 30).",
+     "rec": [
+      1161,
+      1104
+     ]
+    },
+    {
+     "tag": "minutes",
+     "t": "It misses when he plays long: 32.6 minutes in the games he went over vs 28.5 otherwise. He's projected for 32.8 tonight.",
+     "rec": [
+      1581,
+      1532
+     ]
+    },
+    {
+     "tag": "history",
+     "t": "His history vs BKN: 11.4 points/g in 5 games (+11%).",
+     "rec": [
+      452,
+      443
+     ]
+    },
+    {
+     "tag": "tonight's spot",
+     "t": "Against BKN: 4 of 9 under 10.5 (44% vs 75% lately).",
+     "rec": [
+      908,
+      909
+     ]
+    }
+   ],
+   "play_to": {
+    "floor_dec": 1.923,
+    "floor_am": -108,
+    "line": null,
+    "next": 9.5
+   },
+   "watch": [
+    {
+     "pid": "3135045",
+     "name": "Grayson Allen",
+     "team": "CHA",
+     "status": "Questionable",
+     "self": false,
+     "min": 28.2
+    },
+    {
+     "pid": "3032979",
+     "name": "Dennis Schroder",
+     "team": "CHA",
+     "status": "Out",
+     "self": false,
+     "min": 27.2
+    },
+    {
+     "pid": "5061575",
+     "name": "Kon Knueppel",
+     "team": "CHA",
+     "status": "Out",
+     "self": false,
+     "min": 23.6
+    }
+   ],
+   "kill": [
+    "The line reaching 9.5",
+    "The price at 10.5 going past \u2212108",
+    "A change in Grayson Allen (questionable): the model re-prices on the next run",
+    "His minutes projection falling 15% or more"
+   ],
+   "market": {
+    "open": 10.5,
+    "now": 10.5,
+    "kalshi": 0.522
+   },
+   "started": false,
+   "published": {
+    "at": "2026-11-28T13:31:05Z",
+    "edition": "update",
+    "point": 10.5,
+    "dec": 1.88,
+    "am": -114,
+    "conv": 33,
+    "tier": "Pass",
+    "p": 0.52,
+    "play_to": {
+     "floor_dec": 1.923,
+     "floor_am": -108,
+     "line": null,
+     "next": 9.5
+    }
+   },
+   "first_seen": "2026-11-28T13:31:05Z",
+   "removed": null,
+   "status": "Past play-to"
   }
  },
  "leans": {
@@ -815,19 +1130,19 @@
    "start": "2026-11-28T22:00Z",
    "side": "home",
    "point": 3.5,
-   "dec": 1.91,
-   "am": -110,
-   "conv": 28,
+   "dec": 1.95,
+   "am": -105,
+   "conv": 29,
    "tier": "Pass",
-   "p": 0.504,
+   "p": 0.494,
    "p_sim": 0.551,
-   "p_mkt": 0.499,
+   "p_mkt": 0.488,
    "p_kalshi": null,
-   "ev": -0.037,
+   "ev": -0.036,
    "verdict": "Pass: simulation and team model agree; the main risk is model record.",
    "home": "WSH",
    "away": "ORL",
-   "why": "Sim: ORL by 1.2 on average (ORL 111.3, WSH 110.1) \u00b7 WSH +3.5 covers in 55% of sims vs 50% DraftKings",
+   "why": "Sim: ORL by 1.2 on average (ORL 111.3, WSH 110.1) \u00b7 WSH +3.5 covers in 55% of sims vs 49% DraftKings",
    "for": [
     {
      "tag": "simulation",
@@ -854,8 +1169,8 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.984,
-    "floor_am": -102,
+    "floor_dec": 2.024,
+    "floor_am": 102,
     "line": null,
     "next": 2.5
    },
@@ -871,7 +1186,7 @@
    ],
    "kill": [
     "The line reaching 2.5",
-    "The price at 3.5 going past \u2212102",
+    "The price at 3.5 going past +102",
     "A change in Anthony Black (questionable): the model re-prices on the next run"
    ],
    "market": {
@@ -1019,8 +1334,11 @@
     }
    },
    "first_seen": "2026-11-28T11:45:20Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-11-28T13:31:05Z",
+    "why": "confidence fell 27 \u2192 25"
+   },
+   "status": "Removed"
   },
   "g|401910047|spread|away": {
    "key": "g|401910047|spread|away",
@@ -1134,25 +1452,25 @@
   "g|401910048|spread|away": {
    "key": "g|401910048|spread|away",
    "kind": "spread",
-   "label": "IND +2.5 (IND @ CHI)",
+   "label": "IND +3.5 (IND @ CHI)",
    "espn_id": "401910048",
    "game": "IND @ CHI",
    "start": "2026-11-29T01:00Z",
    "side": "away",
-   "point": 2.5,
-   "dec": 1.95,
-   "am": -105,
+   "point": 3.5,
+   "dec": 1.85,
+   "am": -118,
    "conv": 26,
    "tier": "Pass",
-   "p": 0.49,
-   "p_sim": 0.509,
-   "p_mkt": 0.488,
+   "p": 0.516,
+   "p_sim": 0.534,
+   "p_mkt": 0.514,
    "p_kalshi": null,
-   "ev": -0.044,
+   "ev": -0.045,
    "verdict": "Pass: who's out carries it; the main risk is schedule.",
    "home": "CHI",
    "away": "IND",
-   "why": "Sim: CHI by 1.6 on average (IND 116.3, CHI 117.9) \u00b7 IND +2.5 covers in 51% of sims vs 49% DraftKings",
+   "why": "Sim: CHI by 1.6 on average (IND 116.3, CHI 117.9) \u00b7 IND +3.5 covers in 53% of sims vs 51% DraftKings",
    "for": [
     {
      "tag": "who's out",
@@ -1161,6 +1479,14 @@
     }
    ],
    "against": [
+    {
+     "tag": "line move",
+     "t": "The line has moved against this side since it opened (-2.5 to -3.5).",
+     "rec": [
+      223,
+      185
+     ]
+    },
     {
      "tag": "model record",
      "t": "Game lines are the hardest market to beat: in the backtest our team ratings went 658-671 against DraftKings' spreads. Treat this as a lean.",
@@ -1176,10 +1502,10 @@
     }
    ],
    "play_to": {
-    "floor_dec": 2.041,
-    "floor_am": 104,
+    "floor_dec": 1.938,
+    "floor_am": -107,
     "line": null,
-    "next": 1.5
+    "next": 2.5
    },
    "watch": [
     {
@@ -1208,13 +1534,13 @@
     }
    ],
    "kill": [
-    "The line reaching 1.5",
-    "The price at 2.5 going past +104",
+    "The line reaching 2.5",
+    "The price at 3.5 going past \u2212107",
     "A change in Jalen Smith (probable): the model re-prices on the next run"
    ],
    "market": {
     "open": null,
-    "now": 2.5,
+    "now": 3.5,
     "kalshi": null
    },
    "started": false,
@@ -1236,7 +1562,7 @@
    },
    "first_seen": "2026-11-28T11:45:20Z",
    "removed": null,
-   "status": "Past play-to"
+   "status": "Holding"
   },
   "g|401910049|spread|home": {
    "key": "g|401910049|spread|home",
@@ -1327,9 +1653,197 @@
    "first_seen": "2026-11-28T11:45:20Z",
    "removed": null,
    "status": "Past play-to"
+  },
+  "g|401910050|total|Under": {
+   "key": "g|401910050|total|Under",
+   "kind": "total",
+   "label": "PHI @ HOU Under 219.5",
+   "espn_id": "401910050",
+   "game": "PHI @ HOU",
+   "start": "2026-11-29T01:30Z",
+   "side": "Under",
+   "point": 219.5,
+   "dec": 1.95,
+   "am": -105,
+   "conv": 27,
+   "tier": "Pass",
+   "p": 0.491,
+   "p_sim": 0.516,
+   "p_mkt": 0.488,
+   "p_kalshi": null,
+   "ev": -0.043,
+   "verdict": "Pass: line move carries it; the main risk is team model.",
+   "home": "HOU",
+   "away": "PHI",
+   "why": "Sim total 219.0 (after a learned +0.8 correction) vs 219.5 \u00b7 under in 52% of sims vs 49% DraftKings",
+   "for": [
+    {
+     "tag": "line move",
+     "t": "The line has moved this way since it opened (220.5 to 219.5): you're with the money, at a worse number.",
+     "rec": [
+      221,
+      265
+     ]
+    }
+   ],
+   "against": [
+    {
+     "tag": "model record",
+     "t": "Game lines are the hardest market to beat: in the backtest our team ratings went 644-685 against DraftKings' totals. Treat this as a lean.",
+     "rec": [
+      406,
+      430
+     ]
+    },
+    {
+     "tag": "team model",
+     "t": "Team ratings project 230.1 points, 10.6 the wrong side of 219.5.",
+     "rec": null
+    }
+   ],
+   "play_to": {
+    "floor_dec": 2.037,
+    "floor_am": 104,
+    "line": null,
+    "next": 218.5
+   },
+   "watch": [
+    {
+     "pid": "3059318",
+     "name": "Joel Embiid",
+     "team": "PHI",
+     "status": "Out",
+     "self": false,
+     "min": 31.1
+    },
+    {
+     "pid": "1966",
+     "name": "LeBron James",
+     "team": "PHI",
+     "status": "Out",
+     "self": false,
+     "min": 31.1
+    },
+    {
+     "pid": "3912848",
+     "name": "Dean Wade",
+     "team": "PHI",
+     "status": "Out",
+     "self": false,
+     "min": 28.3
+    },
+    {
+     "pid": "3917376",
+     "name": "Jaylen Brown",
+     "team": "PHI",
+     "status": "Out",
+     "self": false,
+     "min": 27.5
+    }
+   ],
+   "kill": [
+    "The line reaching 218.5",
+    "The price at 219.5 going past +104"
+   ],
+   "market": {
+    "open": null,
+    "now": 219.5,
+    "kalshi": null
+   },
+   "started": false,
+   "published": {
+    "at": "2026-11-28T13:31:05Z",
+    "edition": "update",
+    "point": 219.5,
+    "dec": 1.95,
+    "am": -105,
+    "conv": 27,
+    "tier": "Pass",
+    "p": 0.491,
+    "play_to": {
+     "floor_dec": 2.037,
+     "floor_am": 104,
+     "line": null,
+     "next": 218.5
+    }
+   },
+   "first_seen": "2026-11-28T13:31:05Z",
+   "removed": null,
+   "status": "Past play-to"
   }
  },
- "changes": [],
+ "changes": [
+  {
+   "at": "2026-11-28T13:31:05Z",
+   "key": "p|2991350|pts|Under",
+   "kind": "line",
+   "text": "Alex Caruso: line 8.5 at \u2212125 \u2192 8.5 at \u2212132",
+   "alert": false
+  },
+  {
+   "at": "2026-11-28T13:31:05Z",
+   "key": "p|4871144|pts|Under",
+   "kind": "added",
+   "text": "Added: Alperen Sengun Under 20.5 points at \u2212111, conviction 33",
+   "alert": true
+  },
+  {
+   "at": "2026-11-28T13:31:05Z",
+   "key": "p|4871145|pts|Under",
+   "kind": "line",
+   "text": "Josh Giddey: line 13.5 at \u2212127 \u2192 12.5 at \u2212101",
+   "alert": false
+  },
+  {
+   "at": "2026-11-28T13:31:05Z",
+   "key": "p|4433249|pts|Under",
+   "kind": "added",
+   "text": "Added: Moussa Diabate Under 10.5 points at \u2212114, conviction 33",
+   "alert": true
+  },
+  {
+   "at": "2026-11-28T13:31:05Z",
+   "key": "p|4432165|pts|Under",
+   "kind": "removed",
+   "text": "Removed: Jalen Suggs Under 11.5 points \u2014 no longer +EV at tonight's line (11.5 at -110)",
+   "alert": true
+  },
+  {
+   "at": "2026-11-28T13:31:05Z",
+   "key": "p|4900671|pts|Under",
+   "kind": "removed",
+   "text": "Removed: Ajay Mitchell Under 18.5 points \u2014 no longer +EV at tonight's line (18.5 at -119)",
+   "alert": true
+  },
+  {
+   "at": "2026-11-28T13:31:05Z",
+   "key": "g|401910046|spread|home",
+   "kind": "line",
+   "text": "WSH +3.5 (ORL @ WSH): line 3.5 at \u2212110 \u2192 3.5 at \u2212105",
+   "alert": false
+  },
+  {
+   "at": "2026-11-28T13:31:05Z",
+   "key": "g|401910050|total|Under",
+   "kind": "added",
+   "text": "Added: PHI @ HOU Under 219.5 at \u2212105, conviction 27",
+   "alert": false
+  },
+  {
+   "at": "2026-11-28T13:31:05Z",
+   "key": "g|401910048|spread|away",
+   "kind": "line",
+   "text": "IND +3.5 (IND @ CHI): line 2.5 at \u2212105 \u2192 3.5 at \u2212118",
+   "alert": false
+  },
+  {
+   "at": "2026-11-28T13:31:05Z",
+   "key": "g|401910050|spread|home",
+   "kind": "removed",
+   "text": "Removed: HOU -12.5 (PHI @ HOU) \u2014 confidence fell 27 \u2192 25",
+   "alert": false
+  }
+ ],
  "narratives": [
   {
    "edition": "morning",
@@ -1355,7 +1869,7 @@
   }
  ],
  "overrides": [],
- "alerts": 1,
+ "alerts": 5,
  "slate": {
   "games": 5,
   "to_tip": 5,
@@ -1377,7 +1891,7 @@
     "status": "Probable"
    }
   ],
-  "picks": 5
+  "picks": 7
  },
  "leans_record": {
   "w": 25,
@@ -1386,5 +1900,5 @@
   "since": "2026-11-11"
  },
  "patterns_n": 5776,
- "updated": "2026-11-28T13:15:27Z"
+ "updated": "2026-11-28T13:31:05Z"
 }
