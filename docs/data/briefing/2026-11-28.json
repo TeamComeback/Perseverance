@@ -368,9 +368,9 @@
    "conv": 33,
    "tier": "Pass",
    "p": 0.531,
-   "p_sim": 0.689,
+   "p_sim": 0.571,
    "p_mkt": 0.512,
-   "p_kalshi": 0.501,
+   "p_kalshi": 0.508,
    "ev": -0.022,
    "verdict": "Pass: recent form and simulation agree; the main risk is matchup.",
    "home": "WSH",
@@ -381,14 +381,14 @@
    "opp": "WSH",
    "stat": "pts",
    "proj": 9.6,
-   "sim": 9.3,
+   "sim": 10.7,
    "ob_ind": 8.5,
    "avg10": 8.4,
-   "minutes": 27.5,
+   "minutes": 31.3,
    "for": [
     {
      "tag": "simulation",
-     "t": "Goes under in 69% of 10,000 simulated games (sim average 9.3).",
+     "t": "Goes under in 57% of 10,000 simulated games (sim average 10.7).",
      "rec": [
       1899,
       1703
@@ -396,7 +396,7 @@
     },
     {
      "tag": "projection",
-     "t": "Model projects 9.6 points against a line of 11.5.",
+     "t": "Model projects 10.9 points against a line of 11.5.",
      "rec": [
       1943,
       1792
@@ -480,21 +480,21 @@
      "pid": "4712849",
      "name": "Anthony Black",
      "team": "ORL",
-     "status": "Questionable",
+     "status": "Out",
      "self": false,
-     "min": 32.6
+     "min": 33.7
     }
    ],
    "kill": [
     "The line reaching 10.5",
     "The price at 11.5 going past \u2212113",
-    "A change in Anthony Davis (questionable), Anthony Black (questionable): the model re-prices on the next run",
+    "A change in Anthony Davis (questionable): the model re-prices on the next run",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 11.5,
     "now": 11.5,
-    "kalshi": 0.501
+    "kalshi": 0.508
    },
    "started": false,
    "published": {
@@ -692,8 +692,11 @@
     }
    },
    "first_seen": "2026-11-28T11:45:20Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-11-28T20:33:54Z",
+    "why": "no longer +EV at tonight's line (18.5 at -119)"
+   },
+   "status": "Removed"
   },
   "p|4395651|pts|Under": {
    "key": "p|4395651|pts|Under",
@@ -1356,7 +1359,7 @@
    "p": 0.545,
    "p_sim": 0.528,
    "p_mkt": 0.522,
-   "p_kalshi": 0.515,
+   "p_kalshi": 0.528,
    "ev": -0.02,
    "verdict": "Pass: recent form and cushion agree; the main risk is matchup.",
    "home": "HOU",
@@ -1504,7 +1507,7 @@
    "market": {
     "open": 15.5,
     "now": 17.5,
-    "kalshi": 0.515
+    "kalshi": 0.528
    },
    "started": false,
    "published": {
@@ -2954,6 +2957,169 @@
     "why": "no longer +EV at tonight's line (13.5 at +101)"
    },
    "status": "Removed"
+  },
+  "p|4277905|pts|Under": {
+   "key": "p|4277905|pts|Under",
+   "kind": "prop",
+   "label": "Trae Young Under 16.5 points",
+   "espn_id": "401910046",
+   "game": "ORL @ WSH",
+   "start": "2026-11-28T22:00Z",
+   "side": "Under",
+   "point": 16.5,
+   "dec": 1.95,
+   "am": -105,
+   "conv": 33,
+   "tier": "Pass",
+   "p": 0.501,
+   "p_sim": 0.465,
+   "p_mkt": 0.483,
+   "p_kalshi": 0.532,
+   "ev": -0.022,
+   "verdict": "Pass: recent form and second market agree; the main risk is simulation.",
+   "home": "WSH",
+   "away": "ORL",
+   "pid": "4277905",
+   "name": "Trae Young",
+   "team": "WSH",
+   "opp": "ORL",
+   "stat": "pts",
+   "proj": 16,
+   "sim": 17.2,
+   "ob_ind": 17.5,
+   "avg10": 14.4,
+   "minutes": 32.0,
+   "for": [
+    {
+     "tag": "second market",
+     "t": "Kalshi likes it more: 53% there vs 48% at DraftKings. When the two have split by 4+ points, the result went Kalshi's way 656 of 1182 times.",
+     "rec": [
+      218,
+      175
+     ]
+    },
+    {
+     "tag": "average",
+     "t": "Averaging 14.4 points over his last 10; the line is 16.5.",
+     "rec": [
+      751,
+      680
+     ]
+    },
+    {
+     "tag": "Vegas",
+     "t": "Vegas team total -4 vs model.",
+     "rec": [
+      278,
+      256
+     ]
+    },
+    {
+     "tag": "recent form",
+     "t": "Stayed under 16.5 in 7 of his last 10 (4 of the last 5).",
+     "rec": [
+      1708,
+      1578
+     ]
+    },
+    {
+     "tag": "blowout",
+     "t": "Blowout risk: 38% of sims end 15+ points apart, when starters sit late.",
+     "rec": [
+      1109,
+      1051
+     ]
+    }
+   ],
+   "against": [
+    {
+     "tag": "similar players",
+     "t": "Players with his profile: +7% points vs ORL (90 close comps).",
+     "rec": [
+      793,
+      725
+     ]
+    },
+    {
+     "tag": "minutes",
+     "t": "It misses when he plays long: 35.9 minutes in the games he went over vs 31.6 otherwise. He's projected for 32 tonight.",
+     "rec": [
+      1788,
+      1730
+     ]
+    },
+    {
+     "tag": "model record",
+     "t": "The market has out-predicted the model on points this season, so lean on the price here.",
+     "rec": [
+      550,
+      569
+     ]
+    },
+    {
+     "tag": "simulation",
+     "t": "The simulation disagrees: only 47% of 10,000 games go under.",
+     "rec": [
+      658,
+      779
+     ]
+    }
+   ],
+   "play_to": {
+    "floor_dec": 1.996,
+    "floor_am": -100,
+    "line": null,
+    "next": 15.5
+   },
+   "watch": [
+    {
+     "pid": "6583",
+     "name": "Anthony Davis",
+     "team": "WSH",
+     "status": "Questionable",
+     "self": false,
+     "min": 34.1
+    },
+    {
+     "pid": "4712849",
+     "name": "Anthony Black",
+     "team": "ORL",
+     "status": "Out",
+     "self": false,
+     "min": 33.7
+    }
+   ],
+   "kill": [
+    "The line reaching 15.5",
+    "The price at 16.5 going past \u2212100",
+    "A change in Anthony Davis (questionable): the model re-prices on the next run",
+    "His minutes projection falling 15% or more"
+   ],
+   "market": {
+    "open": 14.5,
+    "now": 16.5,
+    "kalshi": 0.532
+   },
+   "started": false,
+   "published": {
+    "at": "2026-11-28T20:33:54Z",
+    "edition": "update",
+    "point": 16.5,
+    "dec": 1.95,
+    "am": -105,
+    "conv": 33,
+    "tier": "Pass",
+    "p": 0.501,
+    "play_to": {
+     "floor_dec": 1.996,
+     "floor_am": -100,
+     "line": null,
+     "next": 15.5
+    }
+   },
+   "first_seen": "2026-11-28T20:33:54Z",
+   "removed": null,
+   "status": "Past play-to"
   }
  },
  "leans": {
@@ -3048,8 +3214,11 @@
     }
    },
    "first_seen": "2026-11-28T11:45:20Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-11-28T20:33:54Z",
+    "why": "confidence fell 29 \u2192 28"
+   },
+   "status": "Removed"
   },
   "g|401910050|spread|home": {
    "key": "g|401910050|spread|home",
@@ -4133,29 +4302,29 @@
   "g|401910046|total|Over": {
    "key": "g|401910046|total|Over",
    "kind": "total",
-   "label": "ORL @ WSH Over 218.5",
+   "label": "ORL @ WSH Over 216.5",
    "espn_id": "401910046",
    "game": "ORL @ WSH",
    "start": "2026-11-28T22:00Z",
    "side": "Over",
-   "point": 218.5,
-   "dec": 1.89,
-   "am": -112,
-   "conv": 28,
+   "point": 216.5,
+   "dec": 1.88,
+   "am": -114,
+   "conv": 30,
    "tier": "Pass",
-   "p": 0.51,
-   "p_sim": 0.561,
-   "p_mkt": 0.504,
+   "p": 0.515,
+   "p_sim": 0.593,
+   "p_mkt": 0.507,
    "p_kalshi": null,
-   "ev": -0.037,
-   "verdict": "Pass: simulation and team model agree; the main risk is model record.",
+   "ev": -0.031,
+   "verdict": "Pass: simulation and team model agree; the main risk is line move.",
    "home": "WSH",
    "away": "ORL",
-   "why": "Sim total 221.8 vs 218.5 \u00b7 over in 56% of sims vs 50% DraftKings",
+   "why": "Sim total 221.3 vs 216.5 \u00b7 over in 59% of sims vs 51% DraftKings",
    "for": [
     {
      "tag": "simulation",
-     "t": "Goes over in 56% of 10,000 simulated games.",
+     "t": "Goes over in 59% of 10,000 simulated games.",
      "rec": [
       1899,
       1703
@@ -4163,11 +4332,19 @@
     },
     {
      "tag": "team model",
-     "t": "Team ratings project 223.6 points, 5.1 on your side of 218.5.",
+     "t": "Team ratings project 223.6 points, 7.1 on your side of 216.5.",
      "rec": null
     }
    ],
    "against": [
+    {
+     "tag": "line move",
+     "t": "The line has moved against this side since it opened (218.5 to 216.5).",
+     "rec": [
+      238,
+      207
+     ]
+    },
     {
      "tag": "model record",
      "t": "Game lines are the hardest market to beat: in the backtest our team ratings went 650-690 against DraftKings' totals. Treat this as a lean.",
@@ -4178,29 +4355,37 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.961,
-    "floor_am": -104,
+    "floor_dec": 1.942,
+    "floor_am": -106,
     "line": null,
-    "next": 219.5
+    "next": 217.5
    },
    "watch": [
+    {
+     "pid": "6583",
+     "name": "Anthony Davis",
+     "team": "WSH",
+     "status": "Questionable",
+     "self": false,
+     "min": 34.1
+    },
     {
      "pid": "4712849",
      "name": "Anthony Black",
      "team": "ORL",
-     "status": "Questionable",
+     "status": "Out",
      "self": false,
-     "min": 32.6
+     "min": 33.7
     }
    ],
    "kill": [
-    "The line reaching 219.5",
-    "The price at 218.5 going past \u2212104",
-    "A change in Anthony Black (questionable): the model re-prices on the next run"
+    "The line reaching 217.5",
+    "The price at 216.5 going past \u2212106",
+    "A change in Anthony Davis (questionable): the model re-prices on the next run"
    ],
    "market": {
     "open": null,
-    "now": 218.5,
+    "now": 216.5,
     "kalshi": null
    },
    "started": false,
@@ -4221,48 +4406,50 @@
     }
    },
    "first_seen": "2026-11-28T17:37:32Z",
-   "removed": {
-    "at": "2026-11-28T18:31:06Z",
-    "why": "line moved 219.5 \u2192 220.5"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "New"
   },
   "g|401910049|total|Over": {
    "key": "g|401910049|total|Over",
    "kind": "total",
-   "label": "OKC @ MIL Over 223.5",
+   "label": "OKC @ MIL Over 222.5",
    "espn_id": "401910049",
    "game": "OKC @ MIL",
    "start": "2026-11-29T01:00Z",
    "side": "Over",
-   "point": 223.5,
-   "dec": 1.92,
-   "am": -109,
+   "point": 222.5,
+   "dec": 1.88,
+   "am": -114,
    "conv": 31,
    "tier": "Pass",
-   "p": 0.506,
-   "p_sim": 0.592,
-   "p_mkt": 0.496,
+   "p": 0.517,
+   "p_sim": 0.613,
+   "p_mkt": 0.507,
    "p_kalshi": null,
-   "ev": -0.029,
-   "verdict": "Pass: simulation carries it; the main risk is line move.",
+   "ev": -0.028,
+   "verdict": "Pass: simulation and team model agree; the main risk is line move.",
    "home": "MIL",
    "away": "OKC",
-   "why": "Sim total 228.3 vs 223.5 \u00b7 over in 59% of sims vs 50% DraftKings",
+   "why": "Sim total 228.3 vs 222.5 \u00b7 over in 61% of sims vs 51% DraftKings",
    "for": [
     {
      "tag": "simulation",
-     "t": "Goes over in 59% of 10,000 simulated games.",
+     "t": "Goes over in 61% of 10,000 simulated games.",
      "rec": [
       1899,
       1703
      ]
+    },
+    {
+     "tag": "team model",
+     "t": "Team ratings project 225.2 points, 2.7 on your side of 222.5.",
+     "rec": null
     }
    ],
    "against": [
     {
      "tag": "line move",
-     "t": "The line has moved against this side since it opened (228.5 to 223.5).",
+     "t": "The line has moved against this side since it opened (228.5 to 222.5).",
      "rec": [
       238,
       207
@@ -4286,10 +4473,10 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.976,
-    "floor_am": -102,
+    "floor_dec": 1.934,
+    "floor_am": -107,
     "line": null,
-    "next": 224.5
+    "next": 223.5
    },
    "watch": [
     {
@@ -4326,12 +4513,12 @@
     }
    ],
    "kill": [
-    "The line reaching 224.5",
-    "The price at 223.5 going past \u2212102"
+    "The line reaching 223.5",
+    "The price at 222.5 going past \u2212107"
    ],
    "market": {
     "open": null,
-    "now": 223.5,
+    "now": 222.5,
     "kalshi": null
    },
    "started": false,
@@ -4353,7 +4540,7 @@
    },
    "first_seen": "2026-11-28T20:17:10Z",
    "removed": null,
-   "status": "Past play-to"
+   "status": "New"
   }
  },
  "changes": [
@@ -5273,6 +5460,62 @@
    "kind": "removed",
    "text": "Removed: MIL +12.5 (OKC @ MIL) \u2014 other plays ranked higher",
    "alert": false
+  },
+  {
+   "at": "2026-11-28T20:33:54Z",
+   "key": "p|4432165|pts|Under",
+   "kind": "injury",
+   "text": "Anthony Black questionable \u2192 out (Jalen Suggs Under 11.5 points re-priced: 11.5 at \u2212119, conviction 33)",
+   "alert": false
+  },
+  {
+   "at": "2026-11-28T20:33:54Z",
+   "key": "p|4277905|pts|Under",
+   "kind": "added",
+   "text": "Added: Trae Young Under 16.5 points at \u2212105, conviction 33",
+   "alert": true
+  },
+  {
+   "at": "2026-11-28T20:33:54Z",
+   "key": "p|4900671|pts|Under",
+   "kind": "removed",
+   "text": "Removed: Ajay Mitchell Under 18.5 points \u2014 no longer +EV at tonight's line (18.5 at -119)",
+   "alert": true
+  },
+  {
+   "at": "2026-11-28T20:33:54Z",
+   "key": "g|401910049|total|Over",
+   "kind": "line",
+   "text": "OKC @ MIL Over 222.5: line 223.5 at \u2212109 \u2192 222.5 at \u2212114",
+   "alert": false
+  },
+  {
+   "at": "2026-11-28T20:33:54Z",
+   "key": "g|401910046|total|Over",
+   "kind": "back",
+   "text": "Back on the board: ORL @ WSH Over 216.5 at \u2212114",
+   "alert": false
+  },
+  {
+   "at": "2026-11-28T20:33:54Z",
+   "key": "g|401910046|total|Over",
+   "kind": "line",
+   "text": "ORL @ WSH Over 216.5: line 218.5 at \u2212112 \u2192 216.5 at \u2212114",
+   "alert": false
+  },
+  {
+   "at": "2026-11-28T20:33:54Z",
+   "key": "g|401910046|total|Over",
+   "kind": "injury",
+   "text": "Anthony Black questionable \u2192 out (ORL @ WSH Over 216.5 re-priced: 216.5 at \u2212114, conviction 30)",
+   "alert": false
+  },
+  {
+   "at": "2026-11-28T20:33:54Z",
+   "key": "g|401910046|spread|home",
+   "kind": "removed",
+   "text": "Removed: WSH +3.5 (ORL @ WSH) \u2014 confidence fell 29 \u2192 28",
+   "alert": false
   }
  ],
  "narratives": [
@@ -5351,11 +5594,6 @@
     "status": "Questionable"
    },
    {
-    "name": "Anthony Black",
-    "team": "ORL",
-    "status": "Questionable"
-   },
-   {
     "name": "Josh Giddey",
     "team": "CHI",
     "status": "Questionable"
@@ -5371,7 +5609,7 @@
     "status": "Probable"
    }
   ],
-  "picks": 18
+  "picks": 19
  },
  "leans_record": {
   "w": 25,
@@ -5380,5 +5618,5 @@
   "since": "2026-11-11"
  },
  "patterns_n": 6571,
- "updated": "2026-11-28T20:17:10Z"
+ "updated": "2026-11-28T20:33:54Z"
 }
