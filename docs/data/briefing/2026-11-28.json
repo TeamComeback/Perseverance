@@ -370,7 +370,7 @@
    "p": 0.531,
    "p_sim": 0.689,
    "p_mkt": 0.512,
-   "p_kalshi": 0.491,
+   "p_kalshi": 0.501,
    "ev": -0.022,
    "verdict": "Pass: recent form and simulation agree; the main risk is matchup.",
    "home": "WSH",
@@ -469,6 +469,14 @@
    },
    "watch": [
     {
+     "pid": "6583",
+     "name": "Anthony Davis",
+     "team": "WSH",
+     "status": "Questionable",
+     "self": false,
+     "min": 34.1
+    },
+    {
      "pid": "4712849",
      "name": "Anthony Black",
      "team": "ORL",
@@ -480,13 +488,13 @@
    "kill": [
     "The line reaching 10.5",
     "The price at 11.5 going past \u2212113",
-    "A change in Anthony Black (questionable): the model re-prices on the next run",
+    "A change in Anthony Davis (questionable), Anthony Black (questionable): the model re-prices on the next run",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 11.5,
     "now": 11.5,
-    "kalshi": 0.491
+    "kalshi": 0.501
    },
    "started": false,
    "published": {
@@ -518,15 +526,15 @@
    "start": "2026-11-29T01:00Z",
    "side": "Under",
    "point": 18.5,
-   "dec": 1.88,
-   "am": -114,
-   "conv": 33,
+   "dec": 1.8,
+   "am": -125,
+   "conv": 34,
    "tier": "Pass",
-   "p": 0.521,
-   "p_sim": 0.515,
-   "p_mkt": 0.501,
-   "p_kalshi": 0.527,
-   "ev": -0.021,
+   "p": 0.545,
+   "p_sim": 0.536,
+   "p_mkt": 0.524,
+   "p_kalshi": 0.53,
+   "ev": -0.019,
    "verdict": "Pass: recent form and cushion agree; the main risk is similar players.",
    "home": "MIL",
    "away": "OKC",
@@ -535,9 +543,9 @@
    "team": "OKC",
    "opp": "MIL",
    "stat": "pts",
-   "proj": 18.1,
-   "sim": 18.3,
-   "ob_ind": 17.5,
+   "proj": 17.9,
+   "sim": 18.1,
+   "ob_ind": 18.5,
    "avg10": 17.3,
    "minutes": 29.0,
    "for": [
@@ -545,40 +553,40 @@
      "tag": "recent form",
      "t": "Stayed under 18.5 in 7 of his last 10 (4 of the last 5).",
      "rec": [
-      1513,
-      1405
-     ]
-    },
-    {
-     "tag": "cushion",
-     "t": "Room to spare: he stayed under even 16.5 in 6 of his last 10.",
-     "rec": [
-      399,
-      378
+      1708,
+      1578
      ]
     },
     {
      "tag": "blowout",
      "t": "Blowout risk (11.5-pt spread).",
      "rec": [
-      980,
-      952
+      1109,
+      1051
+     ]
+    },
+    {
+     "tag": "cushion",
+     "t": "Room to spare: he stayed under even 16.5 in 6 of his last 10.",
+     "rec": [
+      453,
+      432
      ]
     },
     {
      "tag": "vs his lines",
      "t": "Has gone under his posted line in 7 of 9 tracked games.",
      "rec": [
-      266,
-      274
+      302,
+      313
      ]
     },
     {
      "tag": "role tonight",
      "t": "Minutes down tonight: -1.2 min blowout risk.",
      "rec": [
-      249,
-      269
+      290,
+      324
      ]
     }
    ],
@@ -587,42 +595,66 @@
      "tag": "similar players",
      "t": "Players with his profile: +7% points vs MIL (120 close comps).",
      "rec": [
-      725,
-      669
+      793,
+      725
      ]
     },
     {
      "tag": "matchup",
      "t": "Mara out: points +6% tonight. With him off the floor (680 possessions) his usage goes 22% \u2192 27%; 60% of his recent games were next to Mara.",
      "rec": [
-      1161,
-      1104
+      1282,
+      1236
      ]
     },
     {
      "tag": "minutes",
      "t": "It misses when he plays long: 30.2 minutes in the games he went over vs 27 otherwise. He's projected for 29 tonight.",
      "rec": [
-      1581,
-      1532
+      1788,
+      1730
      ]
     },
     {
      "tag": "context",
      "t": "Moderate matchup.",
      "rec": [
-      103,
-      112
+      119,
+      127
      ]
     }
    ],
    "play_to": {
-    "floor_dec": 1.919,
-    "floor_am": -109,
-    "line": null,
+    "floor_dec": 1.835,
+    "floor_am": -120,
+    "line": 18.5,
     "next": 17.5
    },
    "watch": [
+    {
+     "pid": "4395725",
+     "name": "Tyler Herro",
+     "team": "MIL",
+     "status": "Out",
+     "self": false,
+     "min": 34.5
+    },
+    {
+     "pid": "3134907",
+     "name": "Kyle Kuzma",
+     "team": "MIL",
+     "status": "Out",
+     "self": false,
+     "min": 30.2
+    },
+    {
+     "pid": "4432848",
+     "name": "Jaime Jaquez Jr.",
+     "team": "MIL",
+     "status": "Out",
+     "self": false,
+     "min": 29.8
+    },
     {
      "pid": "5174983",
      "name": "Aday Mara",
@@ -634,13 +666,13 @@
    ],
    "kill": [
     "The line reaching 17.5",
-    "The price at 18.5 going past \u2212109",
+    "The price at 18.5 going past \u2212120",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 18.5,
     "now": 18.5,
-    "kalshi": 0.527
+    "kalshi": 0.53
    },
    "started": false,
    "published": {
@@ -660,11 +692,8 @@
     }
    },
    "first_seen": "2026-11-28T11:45:20Z",
-   "removed": {
-    "at": "2026-11-28T15:01:19Z",
-    "why": "no longer +EV at tonight's line (18.5 at -119)"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "Past play-to"
   },
   "p|4395651|pts|Under": {
    "key": "p|4395651|pts|Under",
@@ -852,7 +881,7 @@
    "stat": "pts",
    "proj": 18.8,
    "sim": 18.3,
-   "ob_ind": 20.5,
+   "ob_ind": 19.5,
    "avg10": 21.7,
    "minutes": 29.3,
    "for": [
@@ -1327,7 +1356,7 @@
    "p": 0.545,
    "p_sim": 0.528,
    "p_mkt": 0.522,
-   "p_kalshi": 0.519,
+   "p_kalshi": 0.515,
    "ev": -0.02,
    "verdict": "Pass: recent form and cushion agree; the main risk is matchup.",
    "home": "HOU",
@@ -1339,7 +1368,7 @@
    "stat": "pts",
    "proj": 16.9,
    "sim": 17.2,
-   "ob_ind": 18.5,
+   "ob_ind": 17.5,
    "avg10": 14,
    "minutes": 39.1,
    "for": [
@@ -1475,7 +1504,7 @@
    "market": {
     "open": 15.5,
     "now": 17.5,
-    "kalshi": 0.519
+    "kalshi": 0.515
    },
    "started": false,
    "published": {
@@ -1660,9 +1689,9 @@
    "conv": 33,
    "tier": "Pass",
    "p": 0.494,
-   "p_sim": 0.607,
+   "p_sim": 0.592,
    "p_mkt": 0.476,
-   "p_kalshi": 0.476,
+   "p_kalshi": 0.477,
    "ev": -0.022,
    "verdict": "Pass: recent form and simulation agree; the main risk is similar players.",
    "home": "CHI",
@@ -1674,13 +1703,13 @@
    "stat": "pts",
    "proj": 14.6,
    "sim": 14.2,
-   "ob_ind": 16.5,
+   "ob_ind": 14.5,
    "avg10": 15.2,
    "minutes": 29.7,
    "for": [
     {
      "tag": "simulation",
-     "t": "Goes under in 61% of 10,000 simulated games (sim average 14.2).",
+     "t": "Goes under in 59% of 10,000 simulated games (sim average 14.2).",
      "rec": [
       1899,
       1703
@@ -1704,7 +1733,7 @@
     },
     {
      "tag": "blowout",
-     "t": "Blowout risk: 38% of sims end 15+ points apart, when starters sit late.",
+     "t": "Blowout risk: 39% of sims end 15+ points apart, when starters sit late.",
      "rec": [
       1109,
       1051
@@ -1786,7 +1815,7 @@
    "market": {
     "open": 15.5,
     "now": 15.5,
-    "kalshi": 0.476
+    "kalshi": 0.477
    },
    "started": false,
    "published": {
@@ -2920,8 +2949,11 @@
     }
    },
    "first_seen": "2026-11-28T19:32:55Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-11-28T20:17:10Z",
+    "why": "no longer +EV at tonight's line (13.5 at +101)"
+   },
+   "status": "Removed"
   }
  },
  "leans": {
@@ -2972,6 +3004,14 @@
    },
    "watch": [
     {
+     "pid": "6583",
+     "name": "Anthony Davis",
+     "team": "WSH",
+     "status": "Questionable",
+     "self": false,
+     "min": 34.1
+    },
+    {
      "pid": "4712849",
      "name": "Anthony Black",
      "team": "ORL",
@@ -2983,7 +3023,7 @@
    "kill": [
     "The line reaching 2.5",
     "The price at 3.5 going past +104",
-    "A change in Anthony Black (questionable): the model re-prices on the next run"
+    "A change in Anthony Davis (questionable), Anthony Black (questionable): the model re-prices on the next run"
    ],
    "market": {
     "open": null,
@@ -3493,8 +3533,11 @@
     }
    },
    "first_seen": "2026-11-28T11:45:20Z",
-   "removed": null,
-   "status": "Holding"
+   "removed": {
+    "at": "2026-11-28T20:17:10Z",
+    "why": "other plays ranked higher"
+   },
+   "status": "Removed"
   },
   "g|401910050|total|Under": {
    "key": "g|401910050|total|Under",
@@ -3844,19 +3887,19 @@
    "am": -111,
    "conv": 29,
    "tier": "Pass",
-   "p": 0.507,
-   "p_sim": 0.572,
+   "p": 0.509,
+   "p_sim": 0.586,
    "p_mkt": 0.5,
    "p_kalshi": null,
-   "ev": -0.036,
+   "ev": -0.034,
    "verdict": "Pass: simulation and team model agree; the main risk is who's out.",
    "home": "CHI",
    "away": "IND",
-   "why": "Sim: CHI by 1.9 on average (IND 115.9, CHI 117.8) \u00b7 CHI +1.5 covers in 57% of sims vs 50% DraftKings",
+   "why": "Sim: CHI by 2.1 on average (IND 115.5, CHI 117.6) \u00b7 CHI +1.5 covers in 59% of sims vs 50% DraftKings",
    "for": [
     {
      "tag": "simulation",
-     "t": "Covers in 57% of 10,000 simulated games.",
+     "t": "Covers in 59% of 10,000 simulated games.",
      "rec": [
       1899,
       1703
@@ -3902,8 +3945,8 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.972,
-    "floor_am": -103,
+    "floor_dec": 1.965,
+    "floor_am": -104,
     "line": null,
     "next": 0.5
    },
@@ -3951,7 +3994,7 @@
    ],
    "kill": [
     "The line reaching 0.5",
-    "The price at 1.5 going past \u2212103",
+    "The price at 1.5 going past \u2212104",
     "A change in Josh Giddey (questionable), Jalen Smith (probable): the model re-prices on the next run"
    ],
    "market": {
@@ -4183,6 +4226,134 @@
     "why": "line moved 219.5 \u2192 220.5"
    },
    "status": "Removed"
+  },
+  "g|401910049|total|Over": {
+   "key": "g|401910049|total|Over",
+   "kind": "total",
+   "label": "OKC @ MIL Over 223.5",
+   "espn_id": "401910049",
+   "game": "OKC @ MIL",
+   "start": "2026-11-29T01:00Z",
+   "side": "Over",
+   "point": 223.5,
+   "dec": 1.92,
+   "am": -109,
+   "conv": 31,
+   "tier": "Pass",
+   "p": 0.506,
+   "p_sim": 0.592,
+   "p_mkt": 0.496,
+   "p_kalshi": null,
+   "ev": -0.029,
+   "verdict": "Pass: simulation carries it; the main risk is line move.",
+   "home": "MIL",
+   "away": "OKC",
+   "why": "Sim total 228.3 vs 223.5 \u00b7 over in 59% of sims vs 50% DraftKings",
+   "for": [
+    {
+     "tag": "simulation",
+     "t": "Goes over in 59% of 10,000 simulated games.",
+     "rec": [
+      1899,
+      1703
+     ]
+    }
+   ],
+   "against": [
+    {
+     "tag": "line move",
+     "t": "The line has moved against this side since it opened (228.5 to 223.5).",
+     "rec": [
+      238,
+      207
+     ]
+    },
+    {
+     "tag": "blowout",
+     "t": "46% of sims are blowouts, and benches slow the scoring late.",
+     "rec": [
+      654,
+      574
+     ]
+    },
+    {
+     "tag": "model record",
+     "t": "Game lines are the hardest market to beat: in the backtest our team ratings went 650-690 against DraftKings' totals. Treat this as a lean.",
+     "rec": [
+      550,
+      569
+     ]
+    }
+   ],
+   "play_to": {
+    "floor_dec": 1.976,
+    "floor_am": -102,
+    "line": null,
+    "next": 224.5
+   },
+   "watch": [
+    {
+     "pid": "4395725",
+     "name": "Tyler Herro",
+     "team": "MIL",
+     "status": "Out",
+     "self": false,
+     "min": 34.5
+    },
+    {
+     "pid": "3134907",
+     "name": "Kyle Kuzma",
+     "team": "MIL",
+     "status": "Out",
+     "self": false,
+     "min": 30.2
+    },
+    {
+     "pid": "4432848",
+     "name": "Jaime Jaquez Jr.",
+     "team": "MIL",
+     "status": "Out",
+     "self": false,
+     "min": 29.8
+    },
+    {
+     "pid": "5174983",
+     "name": "Aday Mara",
+     "team": "OKC",
+     "status": "Out",
+     "self": false,
+     "min": 26.7
+    }
+   ],
+   "kill": [
+    "The line reaching 224.5",
+    "The price at 223.5 going past \u2212102"
+   ],
+   "market": {
+    "open": null,
+    "now": 223.5,
+    "kalshi": null
+   },
+   "started": false,
+   "published": {
+    "at": "2026-11-28T20:17:10Z",
+    "edition": "update",
+    "point": 223.5,
+    "dec": 1.92,
+    "am": -109,
+    "conv": 31,
+    "tier": "Pass",
+    "p": 0.506,
+    "play_to": {
+     "floor_dec": 1.976,
+     "floor_am": -102,
+     "line": null,
+     "next": 224.5
+    }
+   },
+   "first_seen": "2026-11-28T20:17:10Z",
+   "removed": null,
+   "status": "Past play-to"
   }
  },
  "changes": [
@@ -5046,6 +5217,62 @@
    "kind": "injury",
    "text": "Jaime Jaquez Jr. ruled out (MIL +12.5 (OKC @ MIL) re-priced: 12.5 at \u2212115, conviction 26)",
    "alert": false
+  },
+  {
+   "at": "2026-11-28T20:17:10Z",
+   "key": "p|4900671|pts|Under",
+   "kind": "back",
+   "text": "Back on the board: Ajay Mitchell Under 18.5 points at \u2212125",
+   "alert": false
+  },
+  {
+   "at": "2026-11-28T20:17:10Z",
+   "key": "p|4900671|pts|Under",
+   "kind": "line",
+   "text": "Ajay Mitchell: line 18.5 at \u2212114 \u2192 18.5 at \u2212125",
+   "alert": false
+  },
+  {
+   "at": "2026-11-28T20:17:10Z",
+   "key": "p|4900671|pts|Under",
+   "kind": "injury",
+   "text": "Tyler Herro ruled out (Ajay Mitchell Under 18.5 points re-priced: 18.5 at \u2212125, conviction 34)",
+   "alert": false
+  },
+  {
+   "at": "2026-11-28T20:17:10Z",
+   "key": "p|4900671|pts|Under",
+   "kind": "injury",
+   "text": "Kyle Kuzma ruled out (Ajay Mitchell Under 18.5 points re-priced: 18.5 at \u2212125, conviction 34)",
+   "alert": false
+  },
+  {
+   "at": "2026-11-28T20:17:10Z",
+   "key": "p|4900671|pts|Under",
+   "kind": "injury",
+   "text": "Jaime Jaquez Jr. ruled out (Ajay Mitchell Under 18.5 points re-priced: 18.5 at \u2212125, conviction 34)",
+   "alert": false
+  },
+  {
+   "at": "2026-11-28T20:17:10Z",
+   "key": "p|4017837|pts|Under",
+   "kind": "removed",
+   "text": "Removed: Ivica Zubac Under 13.5 points \u2014 no longer +EV at tonight's line (13.5 at +101)",
+   "alert": true
+  },
+  {
+   "at": "2026-11-28T20:17:10Z",
+   "key": "g|401910049|total|Over",
+   "kind": "added",
+   "text": "Added: OKC @ MIL Over 223.5 at \u2212109, conviction 31",
+   "alert": false
+  },
+  {
+   "at": "2026-11-28T20:17:10Z",
+   "key": "g|401910049|spread|home",
+   "kind": "removed",
+   "text": "Removed: MIL +12.5 (OKC @ MIL) \u2014 other plays ranked higher",
+   "alert": false
   }
  ],
  "narratives": [
@@ -5119,6 +5346,11 @@
     "status": "Day-To-Day"
    },
    {
+    "name": "Anthony Davis",
+    "team": "WSH",
+    "status": "Questionable"
+   },
+   {
     "name": "Anthony Black",
     "team": "ORL",
     "status": "Questionable"
@@ -5148,5 +5380,5 @@
   "since": "2026-11-11"
  },
  "patterns_n": 6571,
- "updated": "2026-11-28T20:00:46Z"
+ "updated": "2026-11-28T20:17:10Z"
 }
