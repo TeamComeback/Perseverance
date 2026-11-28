@@ -1,36 +1,17 @@
 {
  "holds": [
   {
-   "player": "De'Aaron Fox",
-   "stat": "pts",
-   "game": "LAL @ SA",
+   "game": "IND @ CHI",
    "kind": "news",
-   "reason": "Newsroom has Fox questionable (shin) after missing time, so the 65%-vs-52% under edge rests on a minutes guess the model can't know, and the Newsroom found no reason the model is right."
+   "reason": "The CHI +1.5 spread (sim CHI by 2.8, 60% vs 50% DraftKings) leans on a Bulls lineup that may lose Josh Giddey, whom the Newsroom flags as questionable with a sore right ankle and 'potentially on the wrong side of questionable' (NBC Sports); hold the game's sides until his status is known."
   },
   {
-   "game": "PHI @ IND",
-   "kind": "news",
-   "reason": "The over 228.5 leans on a sim total of 236.8 while Embiid is questionable (illness, missed the last two games) and the model's gap list projects him at 36.5 minutes and 45.3 PRA, so the 8-point gap is likely the model assuming he plays full minutes."
-  },
-  {
-   "game": "DAL @ PHX",
-   "kind": "news",
-   "reason": "The over 224.5 (sim 230.1) ignores that Kyrie Irving is questionable on a knee-management tag, and Flagg's PRA sits in model_gaps (model 34.2 vs market 39.5), a sign the model is not pricing Dallas lineup news."
-  },
-  {
-   "player": "Collin Murray-Boyles",
-   "stat": "pts",
-   "game": "BKN @ TOR",
-   "kind": "correlated",
-   "reason": "Third bet on a low-Toronto-scoring script (with Allen Graves under 9.5 and BKN +9.5), and the weakest one: under in 53% of sims vs 53% at DraftKings, zero price edge."
-  },
-  {
-   "bet_id": "8801d46d",
-   "kind": "other",
-   "reason": "KooKoo vs HPK h2h at 2.00 is not an NBA market (commence 2026-11-27T16:30Z) and is still listed open more than nine hours after start, so it looks like a mis-matched event or a settlement miss and should be checked rather than counted."
+   "game": "OKC @ MIL",
+   "kind": "thin_edge",
+   "reason": "The Over 222.5 edge is all model opinion (sim total 228.3, over in 61% vs 51% DraftKings) at -114 with EV -2.8%; no stale book behind it, and MIL's Brayden Burries shows up twice in model_gaps (ra and pra), a sign the sim's MIL minutes (38.7 for Burries) may be off."
   }
  ],
- "notes": "Every Best Bet is Pass tier with negative EV, so holds mark the ones with a concrete reason. No Best Bets prop overlaps model_gaps. Brunson ast O6.5 (683053eb) is not held: Newsroom has Brunson, Towns and Hart cleared with Anunoby out, and the game is already live. MEM @ MIN over 219.5 not held but watch: Edwards out, Ball and Edey questionable. Backtest context: model-side CLV is -4.0% on average and the agent's bets -1.9%, so model-only leans like these totals have not been beating the close.",
- "updated": "2026-11-28T02:19:11Z",
+ "notes": "All ten Best Bets are Pass tier with negative EV, so nothing on the NBA board should be bet tonight anyway. ORL @ WSH and BKN @ CHA have tipped, so their props and totals are moot (Grayson Allen concussion note no longer actionable). None of the Best Bets props is in model_gaps (the gaps are Maxey PHI and Burries MIL, none on the board). Of the seven open agent bets, five have already started (KooKoo, JMU/Coastal, Harvard/Fordham, Union/Revs, UNLV/UTRGV); Zwolle-AZ and Deportivo-Barcelona draw are non-NBA longshots outside the brief's news coverage, so no hold. Backtest context: prop model CLV is -3.9% across all edge buckets, so model-driven edges deserve skepticism.",
+ "updated": "2026-11-28T23:18:59Z",
  "by": "skeptic"
 }
