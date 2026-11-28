@@ -55,3 +55,16 @@ def test_owner_reset_ends_run_as_loss():
     _bet(book, "arb", 5.0, "open")
     r = bk.check_race(book, "T", force="ended")
     assert r["result"] == "ended" and r["loss"] and book["run"] == 2 and book["cash"] == 100.0
+
+
+def test_backtest_due_catches_up_a_missed_weekly_run():
+    from datetime import datetime, timedelta, timezone
+    from agent import run, store
+    now = datetime(2026, 11, 28, 15, 0, tzinfo=timezone.utc)
+    iso = lambda h: store.iso(now - timedelta(hours=h))
+    assert run.backtest_due({"updated": iso(264)}, now, 10.0)                     # 11 days old: due
+    assert not run.backtest_due({"updated": iso(100)}, now, 10.0)                 # 4 days old: not due
+    assert not run.backtest_due({"updated": iso(264)}, now, 2.0)                  # before 3:23am ET: wait
+    assert not run.backtest_due({"updated": iso(264), "tried": iso(2)}, now, 10.0)  # just tried: no hammering the allotment
+    assert run.backtest_due({"updated": iso(264), "tried": iso(8)}, now, 10.0)    # tried long ago: try again
+    assert run.backtest_due({}, now, 10.0)                                        # never ran: due

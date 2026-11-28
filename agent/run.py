@@ -603,6 +603,38 @@ def backtest_run():
     save_all(state, manual, budget)
 
 
+BACKTEST_EVERY_H = 156     # the Backtester is weekly: 6.5 days old counts as due, so Sunday-to-Sunday never looks "too fresh"
+BACKTEST_RETRY_H = 6       # after an attempt, wait this long before trying again (a failed run can't burn the allotment)
+BACKTEST_AFTER_ET = 3.4    # not before the Sunday 3:23am ET slot
+
+
+def backtest_due(rep, now, hour_et):
+    """Catch-up for the weekly Backtester (Nov 28 2026). GitHub's own schedule dropped the Sunday slot and the
+    outside timer never ran this job, so the report went 11 days stale. Due when the report is older than
+    BACKTEST_EVERY_H, it is past 3:23am ET, and there was no attempt in the last BACKTEST_RETRY_H hours."""
+    if hour_et < BACKTEST_AFTER_ET:
+        return False
+    rep = rep or {}
+    for key, hrs in (("tried", BACKTEST_RETRY_H), ("updated", BACKTEST_EVERY_H)):
+        ts = rep.get(key)
+        if ts and (now - store.parse(ts)).total_seconds() < hrs * 3600:
+            return False
+    return True
+
+
+def backtest_catchup(now, hour_et):
+    """Called every 15 minutes by the timer: runs the Backtester when its report is overdue (its own credit allotment)."""
+    from . import backtest
+    rep = store.load(backtest.FILE, {}) or {}
+    if not backtest_due(rep, now, hour_et):
+        return False
+    rep["tried"] = store.iso(now)
+    store.save(backtest.FILE, rep)
+    print(f"[auto] backtest overdue (last report {rep.get('updated') or 'never'}): running it now")
+    backtest_run()
+    return True
+
+
 def nightly():
     budget = Budget()                       # no scan allowance: only essential grading
     client = OddsClient(budget)
@@ -919,6 +951,10 @@ def auto_run():
     from . import research
     now = store.now()
     hour = now.astimezone(nd_et()).hour + now.astimezone(nd_et()).minute / 60
+    try:
+        backtest_catchup(now, hour)
+    except Exception as e:
+        print(f"[auto] backtest catch-up failed: {e}")
     try:
         games = research.slate_all(research.et_today())
     except Exception as e:

@@ -145,6 +145,11 @@ catch (e) { bad("city map: " + ((e.stderr || "") + (e.stdout || "")).trim().repl
         const r = await p.evaluate(async () => { D.calib = await get("calibration.json", null); const h = calibHtml(); return {has: !!D.calib && /Calibration shadow/.test(h), mk: (h.match(/<tr><td class="t">(Spread|Total|Moneyline)/g) || []).length, shadowOnly: /Shadow only/.test(h)}; });
         r.has && r.mk >= 1 && r.shadowOnly ? ok(`calibration card renders (${r.mk} markets, marked shadow only)`) : bad("calibration card: " + JSON.stringify(r));
       } catch (e) { bad("calibration card: " + e.message); }
+      console.log("5h. backtester overdue flag");
+      try {
+        const r = await p.evaluate(() => ({old: backtestHtml({updated: new Date(Date.now() - 264 * 3600e3).toISOString(), verdict: []}), fresh: backtestHtml({updated: new Date().toISOString(), verdict: []})}));
+        /overdue/.test(r.old) && !/overdue/.test(r.fresh) ? ok("backtester shows overdue after 8 days, not when fresh") : bad("backtester overdue flag: " + JSON.stringify({old: /overdue/.test(r.old), fresh: /overdue/.test(r.fresh)}));
+      } catch (e) { bad("backtester overdue: " + e.message); }
       // simulation box on the player card: shown with avg, typical range, over/under at the card's line; moves with the line; shown for every player with a saved sim
       console.log("5c. simulation box on the player card");
       try {
