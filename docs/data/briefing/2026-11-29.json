@@ -39,7 +39,7 @@
    "p": 0.08,
    "p_sim": 0.14,
    "p_mkt": 0.083,
-   "p_kalshi": 0.05,
+   "p_kalshi": 0.04,
    "ev": -0.075,
    "verdict": "Pass: similar players and matchup agree; the main risk is simulation.",
    "home": "CLE",
@@ -51,7 +51,7 @@
    "stat": "tpm",
    "proj": 0.1,
    "sim": 0.2,
-   "ob_ind": null,
+   "ob_ind": 0.5,
    "avg10": 0.1,
    "minutes": 29.3,
    "for": [
@@ -114,11 +114,11 @@
      ]
     },
     {
-     "tag": "projection",
-     "t": "Model projects 0.1 threes against a line of 0.5.",
+     "tag": "second market",
+     "t": "Kalshi likes it less: 4% there vs 8% at DraftKings. When the two have split by 4+ points, the result went Kalshi's way 656 of 1182 times.",
      "rec": [
-      320,
-      405
+      73,
+      100
      ]
     }
    ],
@@ -146,7 +146,7 @@
    "market": {
     "open": 0.5,
     "now": 0.5,
-    "kalshi": 0.05
+    "kalshi": 0.04
    },
    "started": false,
    "published": {
@@ -178,15 +178,15 @@
    "start": "2026-11-29T23:00Z",
    "side": "Under",
    "point": 10.5,
-   "dec": 1.97,
-   "am": -103,
-   "conv": 34,
+   "dec": 1.98,
+   "am": -102,
+   "conv": 35,
    "tier": "Pass",
-   "p": 0.498,
+   "p": 0.497,
    "p_sim": 0.517,
-   "p_mkt": 0.477,
-   "p_kalshi": null,
-   "ev": -0.019,
+   "p_mkt": 0.476,
+   "p_kalshi": 0.477,
+   "ev": -0.017,
    "verdict": "Pass: recent form and history agree; the main risk is tonight's spot.",
    "home": "DET",
    "away": "ORL",
@@ -197,7 +197,7 @@
    "stat": "pts",
    "proj": 9.8,
    "sim": 10.4,
-   "ob_ind": null,
+   "ob_ind": 10.5,
    "avg10": 11.6,
    "minutes": 28.7,
    "for": [
@@ -277,7 +277,7 @@
     }
    ],
    "play_to": {
-    "floor_dec": 2.008,
+    "floor_dec": 2.012,
     "floor_am": 101,
     "line": null,
     "next": 9.5
@@ -317,7 +317,7 @@
    "market": {
     "open": 10.5,
     "now": 10.5,
-    "kalshi": null
+    "kalshi": 0.477
    },
    "started": false,
    "published": {
@@ -774,22 +774,22 @@
   "p|4869342|pts|Under": {
    "key": "p|4869342|pts|Under",
    "kind": "prop",
-   "label": "Dyson Daniels Under 10.5 points",
+   "label": "Dyson Daniels Under 9.5 points",
    "espn_id": "401910056",
    "game": "ATL @ NY",
    "start": "2026-11-29T23:00Z",
    "side": "Under",
-   "point": 10.5,
-   "dec": 1.74,
-   "am": -135,
+   "point": 9.5,
+   "dec": 2.07,
+   "am": 107,
    "conv": 35,
    "tier": "Pass",
-   "p": 0.567,
-   "p_sim": 0.627,
-   "p_mkt": 0.542,
-   "p_kalshi": 0.565,
-   "ev": -0.014,
-   "verdict": "Pass: recent form and simulation agree; the main risk is thin margin.",
+   "p": 0.474,
+   "p_sim": 0.522,
+   "p_mkt": 0.455,
+   "p_kalshi": 0.475,
+   "ev": -0.018,
+   "verdict": "Pass: recent form and similar players agree; the main risk is thin margin.",
    "home": "NY",
    "away": "ATL",
    "pid": "4869342",
@@ -799,21 +799,13 @@
    "stat": "pts",
    "proj": 9.1,
    "sim": 9.3,
-   "ob_ind": null,
+   "ob_ind": 9.5,
    "avg10": 8.6,
    "minutes": 34.8,
    "for": [
     {
-     "tag": "simulation",
-     "t": "Goes under in 63% of 10,000 simulated games (sim average 9.3).",
-     "rec": [
-      1899,
-      1703
-     ]
-    },
-    {
      "tag": "recent form",
-     "t": "Stayed under 10.5 in 8 of his last 10 (4 of the last 5).",
+     "t": "Stayed under 9.5 in 6 of his last 10 (3 of the last 5).",
      "rec": [
       1708,
       1578
@@ -836,6 +828,14 @@
      ]
     },
     {
+     "tag": "matchup",
+     "t": "NY gives point guards -5% points vs their norm (#3 toughest of 30).",
+     "rec": [
+      1271,
+      1222
+     ]
+    },
+    {
      "tag": "similar players",
      "t": "Players with his profile: -11% points vs NY (32 close comps).",
      "rec": [
@@ -846,14 +846,6 @@
    ],
    "against": [
     {
-     "tag": "line move",
-     "t": "The line moved against it (9.5 to 10.5), though you now get a higher number than the opener's would have been.",
-     "rec": [
-      238,
-      207
-     ]
-    },
-    {
      "tag": "matchup",
      "t": "McCollum out: points +5% tonight. With him off the floor (2,525 possessions) his usage goes 13% \u2192 16%; 77% of his recent games were next to McCollum.",
      "rec": [
@@ -863,7 +855,7 @@
     },
     {
      "tag": "thin margin",
-     "t": "Thin margin: 5 of his last 10 finished within 2 of this number, so it often comes down to one play.",
+     "t": "Thin margin: 6 of his last 10 finished within 2 of this number, so it often comes down to one play.",
      "rec": [
       775,
       756
@@ -879,10 +871,10 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.764,
-    "floor_am": -131,
-    "line": 10.5,
-    "next": 9.5
+    "floor_dec": 2.11,
+    "floor_am": 111,
+    "line": null,
+    "next": 8.5
    },
    "watch": [
     {
@@ -911,15 +903,15 @@
     }
    ],
    "kill": [
-    "The line reaching 9.5",
-    "The price at 10.5 going past \u2212131",
+    "The line reaching 8.5",
+    "The price at 9.5 going past +111",
     "A change in Josh Hart (questionable), OG Anunoby (questionable): the model re-prices on the next run",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 9.5,
-    "now": 10.5,
-    "kalshi": 0.565
+    "now": 9.5,
+    "kalshi": 0.475
    },
    "started": false,
    "published": {
@@ -1094,8 +1086,11 @@
     }
    },
    "first_seen": "2026-11-29T13:31:42Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-11-29T14:16:37Z",
+    "why": "no longer +EV at tonight's line (9.5 at -103)"
+   },
+   "status": "Removed"
   },
   "p|4709138|pts|Under": {
    "key": "p|4709138|pts|Under",
@@ -1113,7 +1108,7 @@
    "p": 0.545,
    "p_sim": 0.519,
    "p_mkt": 0.524,
-   "p_kalshi": null,
+   "p_kalshi": 0.533,
    "ev": -0.019,
    "verdict": "Pass: recent form and blowout agree; the main risk is tonight's spot.",
    "home": "GS",
@@ -1125,7 +1120,7 @@
    "stat": "pts",
    "proj": 15.9,
    "sim": 16.3,
-   "ob_ind": null,
+   "ob_ind": 17.5,
    "avg10": 15.7,
    "minutes": 32.4,
    "for": [
@@ -1212,7 +1207,7 @@
    "market": {
     "open": 15.5,
     "now": 16.5,
-    "kalshi": null
+    "kalshi": 0.533
    },
    "started": false,
    "published": {
@@ -1232,6 +1227,177 @@
     }
    },
    "first_seen": "2026-11-29T13:31:42Z",
+   "removed": null,
+   "status": "Past play-to"
+  },
+  "p|4395702|pts|Under": {
+   "key": "p|4395702|pts|Under",
+   "kind": "prop",
+   "label": "Isaiah Joe Under 15.5 points",
+   "espn_id": "401910055",
+   "game": "ORL @ DET",
+   "start": "2026-11-29T23:00Z",
+   "side": "Under",
+   "point": 15.5,
+   "dec": 1.93,
+   "am": -108,
+   "conv": 34,
+   "tier": "Pass",
+   "p": 0.508,
+   "p_sim": 0.619,
+   "p_mkt": 0.488,
+   "p_kalshi": 0.484,
+   "ev": -0.019,
+   "verdict": "Pass: recent form and simulation agree; the main risk is tonight's spot.",
+   "home": "DET",
+   "away": "ORL",
+   "pid": "4395702",
+   "name": "Isaiah Joe",
+   "team": "DET",
+   "opp": "ORL",
+   "stat": "pts",
+   "proj": 13.5,
+   "sim": 14,
+   "ob_ind": 14.5,
+   "avg10": 10.7,
+   "minutes": 23.5,
+   "for": [
+    {
+     "tag": "simulation",
+     "t": "Goes under in 62% of 10,000 simulated games (sim average 14).",
+     "rec": [
+      1899,
+      1703
+     ]
+    },
+    {
+     "tag": "projection",
+     "t": "Model projects 13.5 points against a line of 15.5.",
+     "rec": [
+      1943,
+      1792
+     ]
+    },
+    {
+     "tag": "recent form",
+     "t": "Stayed under 15.5 in 7 of his last 10 (2 of the last 5).",
+     "rec": [
+      1708,
+      1578
+     ]
+    },
+    {
+     "tag": "cushion",
+     "t": "Room to spare: he stayed under even 13.5 in 7 of his last 10.",
+     "rec": [
+      453,
+      432
+     ]
+    },
+    {
+     "tag": "matchup",
+     "t": "ORL gives shooting guards -5% points vs their norm (#8 toughest of 30).",
+     "rec": [
+      1271,
+      1222
+     ]
+    }
+   ],
+   "against": [
+    {
+     "tag": "usage",
+     "t": "+80% without Cunningham.",
+     "rec": [
+      178,
+      144
+     ]
+    },
+    {
+     "tag": "vs his lines",
+     "t": "Has gone under his posted line in only 0 of 3 tracked games.",
+     "rec": [
+      170,
+      149
+     ]
+    },
+    {
+     "tag": "minutes",
+     "t": "It misses when he plays long: 27.7 minutes in the games he went over vs 12.8 otherwise. He's projected for 23.5 tonight.",
+     "rec": [
+      1788,
+      1730
+     ]
+    },
+    {
+     "tag": "tonight's spot",
+     "t": "Against ORL: 3 of 5 under 15.5 (60% vs 85% lately).",
+     "rec": [
+      1024,
+      1029
+     ]
+    }
+   ],
+   "play_to": {
+    "floor_dec": 1.969,
+    "floor_am": -103,
+    "line": null,
+    "next": 14.5
+   },
+   "watch": [
+    {
+     "pid": "4432166",
+     "name": "Cade Cunningham",
+     "team": "DET",
+     "status": "Out",
+     "self": false,
+     "min": 36.2
+    },
+    {
+     "pid": "4712849",
+     "name": "Anthony Black",
+     "team": "ORL",
+     "status": "Day-To-Day",
+     "self": false,
+     "min": 31.6
+    },
+    {
+     "pid": "3157465",
+     "name": "Duncan Robinson",
+     "team": "DET",
+     "status": "Doubtful",
+     "self": false,
+     "min": 29.6
+    }
+   ],
+   "kill": [
+    "The line reaching 14.5",
+    "The price at 15.5 going past \u2212103",
+    "A change in Anthony Black (day-to-day), Duncan Robinson (doubtful): the model re-prices on the next run",
+    "His minutes projection falling 15% or more"
+   ],
+   "market": {
+    "open": 15.5,
+    "now": 15.5,
+    "kalshi": 0.484
+   },
+   "started": false,
+   "published": {
+    "at": "2026-11-29T14:16:37Z",
+    "edition": "update",
+    "point": 15.5,
+    "dec": 1.93,
+    "am": -108,
+    "conv": 34,
+    "tier": "Pass",
+    "p": 0.508,
+    "play_to": {
+     "floor_dec": 1.969,
+     "floor_am": -103,
+     "line": null,
+     "next": 14.5
+    }
+   },
+   "first_seen": "2026-11-29T14:16:37Z",
    "removed": null,
    "status": "Past play-to"
   }
@@ -1933,6 +2099,34 @@
    "kind": "removed",
    "text": "Removed: LAL @ MEM Over 228.5 \u2014 line moved 228.5 \u2192 229.5",
    "alert": false
+  },
+  {
+   "at": "2026-11-29T14:16:37Z",
+   "key": "p|4277847|pts|Under",
+   "kind": "line",
+   "text": "Wendell Carter Jr.: line 10.5 at \u2212103 \u2192 10.5 at \u2212102",
+   "alert": false
+  },
+  {
+   "at": "2026-11-29T14:16:37Z",
+   "key": "p|4869342|pts|Under",
+   "kind": "line",
+   "text": "Dyson Daniels: line 10.5 at \u2212135 \u2192 9.5 at +107",
+   "alert": false
+  },
+  {
+   "at": "2026-11-29T14:16:37Z",
+   "key": "p|4395702|pts|Under",
+   "kind": "added",
+   "text": "Added: Isaiah Joe Under 15.5 points at \u2212108, conviction 34",
+   "alert": true
+  },
+  {
+   "at": "2026-11-29T14:16:37Z",
+   "key": "p|3978|pts|Under",
+   "kind": "removed",
+   "text": "Removed: DeMar DeRozan Under 9.5 points \u2014 no longer +EV at tonight's line (9.5 at -103)",
+   "alert": true
   }
  ],
  "narratives": [
@@ -2007,7 +2201,7 @@
     "status": "Doubtful"
    }
   ],
-  "picks": 8
+  "picks": 9
  },
  "leans_record": {
   "w": 28,
@@ -2016,5 +2210,5 @@
   "since": "2026-11-11"
  },
  "patterns_n": 6571,
- "updated": "2026-11-29T14:00:49Z"
+ "updated": "2026-11-29T14:16:37Z"
 }
