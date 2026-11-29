@@ -129,5 +129,16 @@
    }
   ],
   "summary": "The record is 107 bets, 35-70-2, -$170.16 (-27.5% ROI) with equity at $85.83; overall CLV is +0.33% on 88 closes, while the Backtester's leg view is -1.9% on 54. Every game-side playbook is still under 30 bets (arb 20 at +$2.03 and +3.4% CLV on 18, longshot 9 at -$45 but +5.4% CLV, value_fav 6 at +1.0%, value_dog 12 paused at -1.1%, matchup_over 12 at +$24.75 but -0.9% CLV), so they stay put. Props show no CLV gradient by edge (10%+ -3.8%, under 3% -4.1%) and the anchor governs them, so prop_min_edge and prop_model_weight stay put and kelly_mult sits at its 0.05 floor."
+ },
+ {
+  "at": "2026-11-29T10:13:34Z",
+  "proposals": [
+   {
+    "param": "prop_max_bets",
+    "value": 3,
+    "why": "Twelfth night, same direction: matchup_under is still the only playbook past 30 bets (48 bets, -$106.65 on $240, clv_sum -0.796 over 41 closes = -1.94% average, about 56% of the total -$190.16 loss) and stays paused, and the anchor lets the model move prop prices in no stat (model log-loss above market everywhere, e.g. pra 0.7684 vs 0.6930; only reb on watch at w 0.15, +0.0006 gain), so trimming prop volume from 4 to 3 per run is a cheap backstop if the pause lifts."
+   }
+  ],
+  "summary": "The record is 111 bets, 35-74-2, -$190.16 (-29.8% ROI) with equity down to $65.83; overall CLV is +0.16% on 107 closes and the Backtester's leg view is +0.0% on 99, so the agent is roughly matching the close while losing on results. Every game-side playbook is still under 30 bets (arb 20 at +$2.03 and +3.3% CLV, longshot 12 at -$60 with no wins but +5.4% CLV on 9, value_fav 7, value_dog 12 paused, matchup_over 12 at +$24.75 but -1.6% CLV), so they stay put despite tonight's run of losing longshot dogs. Props show no CLV gradient by edge (10%+ -4.0%, under 3% -3.8%) and the anchor governs them, so prop_min_edge and prop_model_weight stay put and kelly_mult sits at its 0.05 floor."
  }
 ]
