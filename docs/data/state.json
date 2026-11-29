@@ -24271,13 +24271,16 @@
       "price": 7.5,
       "book": "draftkings",
       "fair_p": 0.1418,
-      "close_p": null,
+      "close_p": 0.1259,
       "result": null,
       "shop": {
        "median": 7.0,
        "gain": 0.0714,
        "n": 4
-      }
+      },
+      "close_at": "2026-11-29T09:55:36Z",
+      "close_mins": 4,
+      "close_src": "historical"
      }
     ],
     "dec": 7.5,
@@ -24941,11 +24944,6 @@
   }
  },
  "journal": [
-  {
-   "ts": "2026-11-23T03:00:31Z",
-   "kind": "adapt",
-   "text": "Three scans in a row with nothing worth betting. Easing the minimum edge to 7.50% so I get enough bets to learn from."
-  },
   {
    "ts": "2026-11-23T03:43:44Z",
    "kind": "research",
@@ -26440,6 +26438,11 @@
    "ts": "2026-11-29T17:00:49Z",
    "kind": "research",
    "text": "Research refresh for Sun Nov 29: 10 games, 219 players projected, lineups for 10 games."
+  },
+  {
+   "ts": "2026-11-29T17:03:19Z",
+   "kind": "research",
+   "text": "Backtester (1126 credits): Agent's bets: 103 of 111 settled legs have a closing price; average CLV +0.1% (beating the close). Prop model side, 2812 lines: CLV -3.9% on average, positive on 8%; the market moved toward the model 57% of the time it moved (1505 lines). Above 50% means the model sees moves before the market makes them. Best stat by CLV: tpm (-2.8%, 278 lines); worst: pra (-4.6%)."
   }
  ],
  "learned_ids": [
@@ -26556,7 +26559,7 @@
   "3df59004"
  ],
  "strategist": null,
- "updated": "2026-11-29T17:01:48Z",
+ "updated": "2026-11-29T17:03:19Z",
  "stats": {
   "bets": 111,
   "won": 35,
@@ -26567,8 +26570,8 @@
   "staked": 638.54,
   "profit": -190.16,
   "roi": -0.2978,
-  "clv": 0.0016,
-  "clv_n": 107,
+  "clv": 0.001,
+  "clv_n": 108,
   "clv_no_close": 8,
   "close_mins_median": 4,
   "open": 5,
@@ -26611,7 +26614,7 @@
     "staked": 30.0,
     "profit": -30.0,
     "roi": -1.0,
-    "clv": 0.0466,
+    "clv": 0.0363,
     "open": 4,
     "paused": false
    },
@@ -26661,7 +26664,7 @@
     "staked": 60.0,
     "profit": -60.0,
     "roi": -1.0,
-    "clv": 0.0407,
+    "clv": 0.0347,
     "open": 4,
     "paused": false
    },
