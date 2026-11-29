@@ -23877,14 +23877,18 @@
       "book": "betrivers",
       "fair_p": 0.1843,
       "close_p": 0.1739,
-      "result": null,
+      "result": "loss",
       "shop": {
        "median": 5.175,
        "gain": 0.1111,
        "n": 6
       },
       "close_at": "2026-11-29T06:00:30Z",
-      "close_mins": 584
+      "close_mins": 584,
+      "final": {
+       "home": 1.0,
+       "away": 1.0
+      }
      }
     ],
     "dec": 5.75,
@@ -23894,10 +23898,10 @@
     "note": "6.0% edge vs 6-book consensus",
     "group": null,
     "issue": null,
-    "status": "open",
-    "payout": null,
-    "profit": null,
-    "settled": null,
+    "status": "lost",
+    "payout": 0.0,
+    "profit": -5.0,
+    "settled": "2026-11-29T19:30:36Z",
     "shadow": {
      "newsroom": {
       "hold": false,
@@ -23907,7 +23911,31 @@
       "hold": false,
       "final": true
      }
-    }
+    },
+    "review": {
+     "headline": "LOST: FC Zwolle tied by 0",
+     "final": "AZ Alkmaar 1 \u2013 FC Zwolle 1",
+     "legs": [
+      {
+       "outcome": "FC Zwolle",
+       "result": "loss",
+       "headline": "FC Zwolle tied by 0",
+       "final": "AZ Alkmaar 1 \u2013 FC Zwolle 1",
+       "why": [
+        "FC Zwolle tied by 0.",
+        "We priced it at 18% to hit vs 17% needed to break even at 5.75x (+5.9% expected edge).",
+        "Closing consensus 17% vs 17% implied by our price: the market moved against us before the game."
+       ],
+       "tags": [
+        "lost-closing-line"
+       ]
+      }
+     ],
+     "tags": [
+      "lost-closing-line"
+     ]
+    },
+    "recap_tried": 1
    },
    {
     "id": "20a5009e",
@@ -23929,14 +23957,18 @@
       "book": "kalshi",
       "fair_p": 0.1325,
       "close_p": 0.1281,
-      "result": null,
+      "result": "loss",
       "shop": {
        "median": 7.375,
        "gain": 0.064,
        "n": 8
       },
       "close_at": "2026-11-29T07:00:31Z",
-      "close_mins": 494
+      "close_mins": 494,
+      "final": {
+       "home": 1.0,
+       "away": 5.0
+      }
      }
     ],
     "dec": 7.847,
@@ -23946,10 +23978,10 @@
     "note": "3.9% edge vs 8-book consensus",
     "group": null,
     "issue": null,
-    "status": "open",
-    "payout": null,
-    "profit": null,
-    "settled": null,
+    "status": "lost",
+    "payout": 0.0,
+    "profit": -5.0,
+    "settled": "2026-11-29T19:30:36Z",
     "shadow": {
      "newsroom": {
       "hold": false,
@@ -23959,7 +23991,35 @@
       "hold": false,
       "final": true
      }
-    }
+    },
+    "review": {
+     "headline": "LOST: No draw",
+     "final": "Barcelona 5 \u2013 Deportivo La Coru\u00f1a 1",
+     "legs": [
+      {
+       "outcome": "Draw",
+       "result": "loss",
+       "headline": "No draw",
+       "final": "Barcelona 5 \u2013 Deportivo La Coru\u00f1a 1",
+       "why": [
+        "Match had a winner.",
+        "We priced it at 13% to hit vs 13% needed to break even at 7.847x (+3.9% expected edge).",
+        "Closing consensus 13% vs 13% implied by our price: we beat the closing line."
+       ],
+       "tags": [
+        "near-miss",
+        "blowout",
+        "beat-closing-line"
+       ]
+      }
+     ],
+     "tags": [
+      "beat-closing-line",
+      "blowout",
+      "near-miss"
+     ]
+    },
+    "recap_tried": 1
    },
    {
     "id": "3df59004",
@@ -24489,21 +24549,21 @@
    "bench_noted": true
   },
   "longshot": {
-   "bets": 12,
-   "staked": 60.0,
-   "profit": -60.0,
-   "clv_n": 12,
-   "clv_sum": 0.5904151000000003,
+   "bets": 14,
+   "staked": 70.0,
+   "profit": -70.0,
+   "clv_n": 14,
+   "clv_sum": 0.5955408000000003,
    "tags": {
     "lost-closing-line": {
-     "n": 2,
-     "won": 0,
-     "lost": 2
-    },
-    "near-miss": {
      "n": 3,
      "won": 0,
      "lost": 3
+    },
+    "near-miss": {
+     "n": 4,
+     "won": 0,
+     "lost": 4
     },
     "underdog-lost": {
      "n": 11,
@@ -24511,14 +24571,14 @@
      "lost": 11
     },
     "beat-closing-line": {
-     "n": 9,
+     "n": 10,
      "won": 0,
-     "lost": 9
+     "lost": 10
     },
     "blowout": {
-     "n": 4,
+     "n": 5,
      "won": 0,
-     "lost": 4
+     "lost": 5
     }
    },
    "clv_gate": false
@@ -24761,7 +24821,10 @@
    "last_scanned": "2026-11-28T23:45:26Z"
   },
   "soccer_spain_la_liga": {
-   "last_scanned": "2026-11-29T07:00:31Z"
+   "last_scanned": "2026-11-29T07:00:31Z",
+   "bets": 1.0,
+   "staked": 5.0,
+   "profit": -5.0
   },
   "icehockey_ahl": {
    "last_scanned": "2026-11-29T05:00:29Z"
@@ -24785,7 +24848,10 @@
    "profit": -19.42
   },
   "soccer_netherlands_eredivisie": {
-   "last_scanned": "2026-11-29T06:00:29Z"
+   "last_scanned": "2026-11-29T06:00:29Z",
+   "bets": 1.0,
+   "staked": 5.0,
+   "profit": -5.0
   },
   "handball_germany_bundesliga": {
    "last_scanned": "2026-11-29T07:18:07Z"
@@ -24948,21 +25014,6 @@
   }
  },
  "journal": [
-  {
-   "ts": "2026-11-23T07:45:22Z",
-   "kind": "adapt",
-   "text": "Three scans in a row with nothing worth betting. Easing the minimum edge to 6.75% so I get enough bets to learn from."
-  },
-  {
-   "ts": "2026-11-23T09:16:31Z",
-   "kind": "research",
-   "text": "Research refresh for Mon Nov 23: 10 games, 248 players projected, lineups for 10 games."
-  },
-  {
-   "ts": "2026-11-23T09:44:17Z",
-   "kind": "research",
-   "text": "Research refresh for Mon Nov 23: 10 games, 248 players projected, lineups for 10 games."
-  },
   {
    "ts": "2026-11-23T13:45:37Z",
    "kind": "research",
@@ -26447,6 +26498,21 @@
    "ts": "2026-11-29T19:00:48Z",
    "kind": "research",
    "text": "Research refresh for Sun Nov 29: 10 games, 219 players projected, lineups for 10 games."
+  },
+  {
+   "ts": "2026-11-29T19:30:36Z",
+   "kind": "result",
+   "text": "LOST -$5.00: FC Zwolle @ +475 (BetRivers) \u2014 LOST: FC Zwolle tied by 0 [lost-closing-line]"
+  },
+  {
+   "ts": "2026-11-29T19:30:36Z",
+   "kind": "result",
+   "text": "LOST -$5.00: Draw @ +685 (Kalshi) \u2014 LOST: No draw [beat-closing-line, blowout, near-miss]"
+  },
+  {
+   "ts": "2026-11-29T19:30:46Z",
+   "kind": "props",
+   "text": "NBA matchups: 10 games, strongest spots: Aaron Wiggins ast -14% vs NY; Luguentz Dort ra -14% vs NY; James Harden ast +15% vs MIA. No credits to price props this run (allowance 0). "
   }
  ],
  "learned_ids": [
@@ -26560,26 +26626,28 @@
   "0eaf3ae5",
   "02ee9776",
   "0f42ee08",
-  "3df59004"
+  "3df59004",
+  "21d4701e",
+  "20a5009e"
  ],
  "strategist": null,
- "updated": "2026-11-29T19:15:23Z",
+ "updated": "2026-11-29T19:31:49Z",
  "stats": {
-  "bets": 111,
+  "bets": 113,
   "won": 35,
-  "lost": 74,
+  "lost": 76,
   "shop_n": 55,
   "shop_avg": 0.0731,
   "push": 2,
-  "staked": 638.54,
-  "profit": -190.16,
-  "roi": -0.2978,
+  "staked": 648.54,
+  "profit": -200.16,
+  "roi": -0.3086,
   "clv": 0.001,
   "clv_n": 108,
   "clv_no_close": 8,
   "close_mins_median": 4,
-  "open": 5,
-  "equity": 65.83
+  "open": 3,
+  "equity": 55.83
  },
  "weights": {
   "value_fav": 0.676,
@@ -26611,15 +26679,15 @@
     "paused": false
    },
    "longshot": {
-    "bets": 6,
+    "bets": 8,
     "won": 0,
-    "lost": 6,
+    "lost": 8,
     "push": 0,
-    "staked": 30.0,
-    "profit": -30.0,
+    "staked": 40.0,
+    "profit": -40.0,
     "roi": -1.0,
     "clv": 0.0363,
-    "open": 4,
+    "open": 2,
     "paused": false
    },
    "matchup_over": {
@@ -26661,15 +26729,15 @@
     "paused": false
    },
    "longshot": {
-    "bets": 12,
+    "bets": 14,
     "won": 0,
-    "lost": 12,
+    "lost": 14,
     "push": 0,
-    "staked": 60.0,
-    "profit": -60.0,
+    "staked": 70.0,
+    "profit": -70.0,
     "roi": -1.0,
     "clv": 0.0347,
-    "open": 4,
+    "open": 2,
     "paused": false
    },
    "matchup_over": {
