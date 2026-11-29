@@ -24385,14 +24385,18 @@
       "book": "kalshi",
       "fair_p": 0.1824,
       "close_p": 0.1827,
-      "result": null,
+      "result": "loss",
       "shop": {
        "median": 5.25,
        "gain": 0.0585,
        "n": 10
       },
       "close_at": "2026-11-29T07:00:31Z",
-      "close_mins": 659
+      "close_mins": 659,
+      "final": {
+       "home": 19.0,
+       "away": 9.0
+      }
      }
     ],
     "dec": 5.557,
@@ -24402,10 +24406,10 @@
     "note": "1.4% edge vs 10-book consensus",
     "group": null,
     "issue": null,
-    "status": "open",
-    "payout": null,
-    "profit": null,
-    "settled": null,
+    "status": "lost",
+    "payout": 0.0,
+    "profit": -5.0,
+    "settled": "2026-11-29T22:01:31Z",
     "shadow": {
      "skeptic": {
       "hold": true,
@@ -24417,6 +24421,74 @@
       "hold": false,
       "final": true
      }
+    },
+    "review": {
+     "headline": "LOST: New Orleans Saints lost by 10",
+     "final": "New Orleans Saints 9 \u2013 Cincinnati Bengals 19",
+     "legs": [
+      {
+       "outcome": "New Orleans Saints",
+       "result": "loss",
+       "headline": "New Orleans Saints lost by 10",
+       "final": "New Orleans Saints 9 \u2013 Cincinnati Bengals 19",
+       "why": [
+        "New Orleans Saints lost by 10.",
+        "We priced it at 18% to hit vs 18% needed to break even at 5.557x (+1.4% expected edge).",
+        "Closing consensus 18% vs 18% implied by our price: we beat the closing line."
+       ],
+       "tags": [
+        "underdog-lost",
+        "beat-closing-line"
+       ]
+      }
+     ],
+     "tags": [
+      "beat-closing-line",
+      "underdog-lost"
+     ],
+     "recaps": [
+      {
+       "kind": "generic",
+       "final": "NO 9 \u2013 CIN 19",
+       "periods": {
+        "away": [
+         "0",
+         "0",
+         "3",
+         "6"
+        ],
+        "home": [
+         "6",
+         "3",
+         "3",
+         "7"
+        ]
+       },
+       "scoring": [
+        "P1 9:04: Joe Burrow 5 Yd Rush (Evan McPherson PAT Failed) (NO 0-6 CIN)",
+        "P2 1:01: Evan McPherson 54 Yd Field Goal (NO 0-9 CIN)",
+        "P3 7:57: Charlie Smyth 22 Yd Field Goal (NO 3-9 CIN)",
+        "P3 0:31: Evan McPherson 31 Yd Field Goal (NO 3-12 CIN)",
+        "P4 7:58: Colbie Young 1 Yd pass from Joe Burrow (Evan McPherson Kick) (NO 3-19 CIN)",
+        "P4 0:45: Devaughn Vele 4 Yd pass from Tyler Shough (Two-Point Pass Conversion Failed) (NO 9-19 CIN)"
+       ],
+       "leaders": [
+        "CIN Passing Yards: Joe Burrow 11/19, 141 YDS, 1 TD",
+        "CIN Rushing Yards: Samaje Perine 14 CAR, 64 YDS",
+        "CIN Receiving Yards: Andrei Iosivas 2 REC, 51 YDS",
+        "NO Passing Yards: Tyler Shough 20/38, 238 YDS, 1 TD, 1 INT",
+        "NO Rushing Yards: Travis Etienne Jr. 15 CAR, 47 YDS",
+        "NO Receiving Yards: Chris Olave 7 REC, 129 YDS"
+       ],
+       "story": [
+        "By period: P1 0-6, P2 0-3, P3 3-3, P4 6-7 (NO-CIN).",
+        "6 scores, 0 lead changes.",
+        "Go-ahead score that held: P1 9:04 \u2014 Joe Burrow 5 Yd Rush (Evan McPherson PAT Failed)"
+       ],
+       "espn_id": "401873087",
+       "link": "https://www.espn.com/nfl/game/_/gameId/401873087"
+      }
+     ]
     }
    }
   ],
@@ -24549,11 +24621,11 @@
    "bench_noted": true
   },
   "longshot": {
-   "bets": 14,
-   "staked": 70.0,
-   "profit": -70.0,
-   "clv_n": 14,
-   "clv_sum": 0.5955408000000003,
+   "bets": 15,
+   "staked": 75.0,
+   "profit": -75.0,
+   "clv_n": 15,
+   "clv_sum": 0.6108047000000004,
    "tags": {
     "lost-closing-line": {
      "n": 3,
@@ -24566,14 +24638,14 @@
      "lost": 4
     },
     "underdog-lost": {
+     "n": 12,
+     "won": 0,
+     "lost": 12
+    },
+    "beat-closing-line": {
      "n": 11,
      "won": 0,
      "lost": 11
-    },
-    "beat-closing-line": {
-     "n": 10,
-     "won": 0,
-     "lost": 10
     },
     "blowout": {
      "n": 5,
@@ -24767,7 +24839,10 @@
    "profit": -8.98
   },
   "americanfootball_nfl": {
-   "last_scanned": "2026-11-29T07:00:30Z"
+   "last_scanned": "2026-11-29T07:00:30Z",
+   "bets": 1.0,
+   "staked": 5.0,
+   "profit": -5.0
   },
   "baseball_mlb": {
    "last_scanned": "2026-10-28T20:12:46Z"
@@ -25014,21 +25089,6 @@
   }
  },
  "journal": [
-  {
-   "ts": "2026-11-23T16:15:39Z",
-   "kind": "research",
-   "text": "Research refresh for Mon Nov 23: 10 games, 244 players projected, lineups for 10 games."
-  },
-  {
-   "ts": "2026-11-23T16:45:38Z",
-   "kind": "research",
-   "text": "Research refresh for Mon Nov 23: 10 games, 244 players projected, lineups for 10 games."
-  },
-  {
-   "ts": "2026-11-23T17:15:44Z",
-   "kind": "research",
-   "text": "Research refresh for Mon Nov 23: 10 games, 244 players projected, lineups for 10 games."
-  },
   {
    "ts": "2026-11-23T17:45:33Z",
    "kind": "research",
@@ -26513,6 +26573,21 @@
    "ts": "2026-11-29T21:27:45Z",
    "kind": "research",
    "text": "Research refresh for Sun Nov 29: 10 games, 228 players projected, lineups for 10 games."
+  },
+  {
+   "ts": "2026-11-29T22:00:45Z",
+   "kind": "research",
+   "text": "Research refresh for Sun Nov 29: 10 games, 228 players projected, lineups for 10 games."
+  },
+  {
+   "ts": "2026-11-29T22:01:31Z",
+   "kind": "result",
+   "text": "LOST -$5.00: New Orleans Saints @ +456 (Kalshi) \u2014 LOST: New Orleans Saints lost by 10 [beat-closing-line, underdog-lost]"
+  },
+  {
+   "ts": "2026-11-29T22:01:39Z",
+   "kind": "props",
+   "text": "NBA matchups: 6 games, strongest spots: Aaron Wiggins ast -14% vs NY; Luguentz Dort ra -14% vs NY; Karl-Anthony Towns ra +13% vs ATL. No credits to price props this run (allowance 0). "
   }
  ],
  "learned_ids": [
@@ -26628,26 +26703,27 @@
   "0f42ee08",
   "3df59004",
   "21d4701e",
-  "20a5009e"
+  "20a5009e",
+  "db3bbc0d"
  ],
  "strategist": null,
- "updated": "2026-11-29T21:45:39Z",
+ "updated": "2026-11-29T22:02:13Z",
  "stats": {
-  "bets": 113,
+  "bets": 114,
   "won": 35,
-  "lost": 76,
+  "lost": 77,
   "shop_n": 55,
   "shop_avg": 0.0731,
   "push": 2,
-  "staked": 648.54,
-  "profit": -200.16,
-  "roi": -0.3086,
+  "staked": 653.54,
+  "profit": -205.16,
+  "roi": -0.3139,
   "clv": 0.001,
   "clv_n": 108,
   "clv_no_close": 8,
   "close_mins_median": 4,
-  "open": 3,
-  "equity": 55.83
+  "open": 2,
+  "equity": 50.83
  },
  "weights": {
   "value_fav": 0.676,
@@ -26679,15 +26755,15 @@
     "paused": false
    },
    "longshot": {
-    "bets": 8,
+    "bets": 9,
     "won": 0,
-    "lost": 8,
+    "lost": 9,
     "push": 0,
-    "staked": 40.0,
-    "profit": -40.0,
+    "staked": 45.0,
+    "profit": -45.0,
     "roi": -1.0,
     "clv": 0.0363,
-    "open": 2,
+    "open": 1,
     "paused": false
    },
    "matchup_over": {
@@ -26729,15 +26805,15 @@
     "paused": false
    },
    "longshot": {
-    "bets": 14,
+    "bets": 15,
     "won": 0,
-    "lost": 14,
+    "lost": 15,
     "push": 0,
-    "staked": 70.0,
-    "profit": -70.0,
+    "staked": 75.0,
+    "profit": -75.0,
     "roi": -1.0,
     "clv": 0.0347,
-    "open": 2,
+    "open": 1,
     "paused": false
    },
    "matchup_over": {
