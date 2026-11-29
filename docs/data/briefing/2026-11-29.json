@@ -32,15 +32,15 @@
    "start": "2026-11-29T20:30Z",
    "side": "Over",
    "point": 0.5,
-   "dec": 12.8,
-   "am": 1180,
+   "dec": 12,
+   "am": 1100,
    "conv": 36,
    "tier": "Pass",
-   "p": 0.072,
-   "p_sim": 0.138,
-   "p_mkt": 0.075,
-   "p_kalshi": 0.04,
-   "ev": -0.077,
+   "p": 0.077,
+   "p_sim": 0.137,
+   "p_mkt": 0.081,
+   "p_kalshi": 0.025,
+   "ev": -0.073,
    "verdict": "Pass: similar players and matchup agree; the main risk is simulation.",
    "home": "CLE",
    "away": "MIA",
@@ -53,7 +53,7 @@
    "sim": 0.2,
    "ob_ind": 0.5,
    "avg10": 0.1,
-   "minutes": 29.9,
+   "minutes": 29.3,
    "for": [
     {
      "tag": "role",
@@ -114,17 +114,17 @@
      ]
     },
     {
-     "tag": "projection",
-     "t": "Model projects 0.1 threes against a line of 0.5.",
+     "tag": "second market",
+     "t": "Kalshi likes it less: 3% there vs 8% at DraftKings. When the two have split by 4+ points, the result went Kalshi's way 679 of 1219 times.",
      "rec": [
-      351,
-      440
+      75,
+      103
      ]
     }
    ],
    "play_to": {
-    "floor_dec": 13.889,
-    "floor_am": 1289,
+    "floor_dec": 12.987,
+    "floor_am": 1199,
     "line": null,
     "next": 1.5
    },
@@ -140,13 +140,13 @@
    ],
    "kill": [
     "The line reaching 1.5",
-    "The price at 0.5 going past +1289",
+    "The price at 0.5 going past +1199",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 0.5,
     "now": 0.5,
-    "kalshi": 0.04
+    "kalshi": 0.025
    },
    "started": false,
    "published": {
@@ -167,7 +167,7 @@
    },
    "first_seen": "2026-11-29T11:45:24Z",
    "removed": null,
-   "status": "Holding"
+   "status": "Past play-to"
   },
   "p|4277847|pts|Under": {
    "key": "p|4277847|pts|Under",
@@ -468,7 +468,7 @@
    "p": 0.546,
    "p_sim": 0.591,
    "p_mkt": 0.524,
-   "p_kalshi": 0.539,
+   "p_kalshi": 0.54,
    "ev": -0.017,
    "verdict": "Pass: matchup and recent form agree; the main risk is minutes.",
    "home": "NY",
@@ -600,7 +600,7 @@
    "market": {
     "open": 18.5,
     "now": 20.5,
-    "kalshi": 0.539
+    "kalshi": 0.54
    },
    "started": false,
    "published": {
@@ -1705,7 +1705,7 @@
    "p": 0.537,
    "p_sim": 0.522,
    "p_mkt": 0.515,
-   "p_kalshi": 0.524,
+   "p_kalshi": 0.53,
    "ev": -0.018,
    "verdict": "Pass: history and matchup strength agree; the main risk is minutes.",
    "home": "DET",
@@ -1837,7 +1837,7 @@
    "market": {
     "open": 10.5,
     "now": 11.5,
-    "kalshi": 0.524
+    "kalshi": 0.53
    },
    "started": false,
    "published": {
@@ -4447,6 +4447,13 @@
    "kind": "removed",
    "text": "Removed: Will Richard Under 6.5 points \u2014 no longer +EV at tonight's line (6.5 at -116)",
    "alert": true
+  },
+  {
+   "at": "2026-11-29T20:31:26Z",
+   "key": "p|4066328|tpm|Over",
+   "kind": "line",
+   "text": "Jarrett Allen: line 0.5 at +1180 \u2192 0.5 at +1100 \u2014 past the play-to line; don't add at this number",
+   "alert": true
   }
  ],
  "narratives": [
@@ -4555,5 +4562,5 @@
   "since": "2026-11-11"
  },
  "patterns_n": 6874,
- "updated": "2026-11-29T20:15:29Z"
+ "updated": "2026-11-29T20:31:26Z"
 }
