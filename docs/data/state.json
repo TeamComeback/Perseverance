@@ -23963,14 +23963,18 @@
       "book": "betrivers",
       "fair_p": 0.1848,
       "close_p": 0.1827,
-      "result": null,
+      "result": "loss",
       "shop": {
        "median": 5.0,
        "gain": 0.12,
        "n": 9
       },
       "close_at": "2026-11-28T07:00:35Z",
-      "close_mins": 869
+      "close_mins": 869,
+      "final": {
+       "home": 1.0,
+       "away": 0.0
+      }
      }
     ],
     "dec": 5.6,
@@ -23980,10 +23984,10 @@
     "note": "3.5% edge vs 9-book consensus",
     "group": null,
     "issue": null,
-    "status": "open",
-    "payout": null,
-    "profit": null,
-    "settled": null,
+    "status": "lost",
+    "payout": 0.0,
+    "profit": -5.0,
+    "settled": "2026-11-29T01:11:23Z",
     "shadow": {
      "newsroom": {
       "hold": false,
@@ -23993,6 +23997,63 @@
       "hold": false,
       "final": true
      }
+    },
+    "review": {
+     "headline": "LOST: New England Revolution lost by 1",
+     "final": "New England Revolution 0 \u2013 Philadelphia Union 1",
+     "legs": [
+      {
+       "outcome": "New England Revolution",
+       "result": "loss",
+       "headline": "New England Revolution lost by 1",
+       "final": "New England Revolution 0 \u2013 Philadelphia Union 1",
+       "why": [
+        "New England Revolution lost by 1.",
+        "We priced it at 18% to hit vs 18% needed to break even at 5.6x (+3.5% expected edge).",
+        "Closing consensus 18% vs 18% implied by our price: we beat the closing line."
+       ],
+       "tags": [
+        "underdog-lost",
+        "near-miss",
+        "beat-closing-line"
+       ]
+      }
+     ],
+     "tags": [
+      "beat-closing-line",
+      "near-miss",
+      "underdog-lost"
+     ],
+     "recaps": [
+      {
+       "kind": "generic",
+       "final": "NE 0 \u2013 PHI 1",
+       "periods": {
+        "away": [
+         "0",
+         "0"
+        ],
+        "home": [
+         "0",
+         "1"
+        ]
+       },
+       "scoring": [],
+       "leaders": [
+        "PHI Total Shots: Milan Iloski 7",
+        "PHI Accurate Passes: Kai Wagner 35",
+        "PHI Defensive Interventions: Nathan Harriel 12",
+        "NE Total Shots: Matt Polster 3",
+        "NE Accurate Passes: Joshua Wynder 70",
+        "NE Defensive Interventions: Joshua Wynder 15"
+       ],
+       "story": [
+        "By period: P1 0-0, P2 0-1 (NE-PHI)."
+       ],
+       "espn_id": "401933723",
+       "link": "https://www.espn.com/soccer/match/_/gameId/401933723"
+      }
+     ]
     }
    },
    {
@@ -24303,11 +24364,11 @@
    "bench_noted": true
   },
   "longshot": {
-   "bets": 11,
-   "staked": 55.0,
-   "profit": -55.0,
-   "clv_n": 11,
-   "clv_sum": 0.5672951000000003,
+   "bets": 12,
+   "staked": 60.0,
+   "profit": -60.0,
+   "clv_n": 12,
+   "clv_sum": 0.5904151000000003,
    "tags": {
     "lost-closing-line": {
      "n": 2,
@@ -24315,19 +24376,19 @@
      "lost": 2
     },
     "near-miss": {
-     "n": 2,
+     "n": 3,
      "won": 0,
-     "lost": 2
+     "lost": 3
     },
     "underdog-lost": {
-     "n": 10,
+     "n": 11,
      "won": 0,
-     "lost": 10
+     "lost": 11
     },
     "beat-closing-line": {
-     "n": 8,
+     "n": 9,
      "won": 0,
-     "lost": 8
+     "lost": 9
     },
     "blowout": {
      "n": 4,
@@ -24549,9 +24610,9 @@
   },
   "soccer_usa_mls": {
    "last_scanned": "2026-11-29T00:00:34Z",
-   "bets": 2.0,
-   "staked": 10.0,
-   "profit": -10.0
+   "bets": 3.0,
+   "staked": 15.0,
+   "profit": -15.0
   },
   "soccer_mexico_ligamx": {
    "last_scanned": "2026-11-28T06:15:20Z",
@@ -24762,16 +24823,6 @@
   }
  },
  "journal": [
-  {
-   "ts": "2026-11-22T22:00:46Z",
-   "kind": "research",
-   "text": "Research refresh for Sun Nov 22: 7 games, 177 players projected, lineups for 7 games."
-  },
-  {
-   "ts": "2026-11-22T22:01:34Z",
-   "kind": "focus",
-   "text": "Skipped 61 assists lines, 100 pts+reb+ast lines, 75 reb+ast lines, 12 threes lines: on the graded record the market alone beats the model in those stats, so the agent only bets stats still being measured."
-  },
   {
    "ts": "2026-11-22T22:01:34Z",
    "kind": "props",
@@ -26261,6 +26312,16 @@
    "ts": "2026-11-29T00:30:42Z",
    "kind": "props",
    "text": "NBA matchups: 3 games, strongest spots: Andrew Nembhard ast +13% vs CHI; Kentavious Caldwell-Pope ra -11% vs HOU; Nic Claxton ra +12% vs IND. Bought prop odds for PHI@HOU (ra, pra, ast, team totals), IND@CHI (ast, ra, pra, team totals), OKC@MIL (pra, ra, ast, tpm, team totals) (15 credits). Nothing cleared the bar."
+  },
+  {
+   "ts": "2026-11-29T01:11:23Z",
+   "kind": "result",
+   "text": "LOST -$5.00: New England Revolution @ +460 (BetRivers) \u2014 LOST: New England Revolution lost by 1 [beat-closing-line, near-miss, underdog-lost]"
+  },
+  {
+   "ts": "2026-11-29T01:11:26Z",
+   "kind": "scan",
+   "text": "No scan this run (allowance 0 credits, 9576 left this cycle)."
   }
  ],
  "learned_ids": [
@@ -26373,26 +26434,27 @@
   "683053eb",
   "0eaf3ae5",
   "02ee9776",
-  "0f42ee08"
+  "0f42ee08",
+  "3df59004"
  ],
  "strategist": null,
- "updated": "2026-11-29T01:00:31Z",
+ "updated": "2026-11-29T01:11:26Z",
  "stats": {
-  "bets": 110,
+  "bets": 111,
   "won": 35,
-  "lost": 73,
+  "lost": 74,
   "shop_n": 53,
   "shop_avg": 0.0734,
   "push": 2,
-  "staked": 633.54,
-  "profit": -185.16,
-  "roi": -0.2923,
+  "staked": 638.54,
+  "profit": -190.16,
+  "roi": -0.2978,
   "clv": 0.0017,
   "clv_n": 106,
   "clv_no_close": 8,
   "close_mins_median": 4,
-  "open": 4,
-  "equity": 70.83
+  "open": 3,
+  "equity": 65.83
  },
  "weights": {
   "value_fav": 0.676,
@@ -26424,15 +26486,15 @@
     "paused": false
    },
    "longshot": {
-    "bets": 5,
+    "bets": 6,
     "won": 0,
-    "lost": 5,
+    "lost": 6,
     "push": 0,
-    "staked": 25.0,
-    "profit": -25.0,
+    "staked": 30.0,
+    "profit": -30.0,
     "roi": -1.0,
     "clv": 0.0542,
-    "open": 3,
+    "open": 2,
     "paused": false
    },
    "matchup_over": {
@@ -26474,15 +26536,15 @@
     "paused": false
    },
    "longshot": {
-    "bets": 11,
+    "bets": 12,
     "won": 0,
-    "lost": 11,
+    "lost": 12,
     "push": 0,
-    "staked": 55.0,
-    "profit": -55.0,
+    "staked": 60.0,
+    "profit": -60.0,
     "roi": -1.0,
     "clv": 0.0447,
-    "open": 3,
+    "open": 2,
     "paused": false
    },
    "matchup_over": {
