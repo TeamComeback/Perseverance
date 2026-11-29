@@ -620,8 +620,11 @@
     }
    },
    "first_seen": "2026-11-29T11:45:24Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-11-29T21:28:19Z",
+    "why": "no longer +EV at tonight's line (20.5 at -118)"
+   },
+   "status": "Removed"
   },
   "p|4395630|pts|Under": {
    "key": "p|4395630|pts|Under",
@@ -780,13 +783,13 @@
    "start": "2026-11-29T23:00Z",
    "side": "Under",
    "point": 9.5,
-   "dec": 2.03,
-   "am": 103,
+   "dec": 1.99,
+   "am": -101,
    "conv": 35,
    "tier": "Pass",
-   "p": 0.484,
-   "p_sim": 0.511,
-   "p_mkt": 0.464,
+   "p": 0.494,
+   "p_sim": 0.501,
+   "p_mkt": 0.473,
    "p_kalshi": 0.485,
    "ev": -0.018,
    "verdict": "Pass: recent form and similar players agree; the main risk is thin margin.",
@@ -798,7 +801,7 @@
    "opp": "NY",
    "stat": "pts",
    "proj": 9.1,
-   "sim": 9.4,
+   "sim": 9.6,
    "ob_ind": 9.5,
    "avg10": 8.6,
    "minutes": 34.8,
@@ -871,20 +874,12 @@
     }
    ],
    "play_to": {
-    "floor_dec": 2.066,
-    "floor_am": 107,
+    "floor_dec": 2.024,
+    "floor_am": 102,
     "line": null,
     "next": 8.5
    },
    "watch": [
-    {
-     "pid": "3934719",
-     "name": "OG Anunoby",
-     "team": "NY",
-     "status": "Ques",
-     "self": false,
-     "min": 37.3
-    },
     {
      "pid": "3062679",
      "name": "Josh Hart",
@@ -904,8 +899,7 @@
    ],
    "kill": [
     "The line reaching 8.5",
-    "The price at 9.5 going past +107",
-    "A change in OG Anunoby (ques): the model re-prices on the next run",
+    "The price at 9.5 going past +102",
     "His minutes projection falling 15% or more"
    ],
    "market": {
@@ -1564,7 +1558,7 @@
    "p": 0.569,
    "p_sim": 0.667,
    "p_mkt": 0.545,
-   "p_kalshi": 0.519,
+   "p_kalshi": 0.537,
    "ev": -0.016,
    "verdict": "Pass: recent form and simulation agree; the main risk is tonight's spot.",
    "home": "GS",
@@ -1663,7 +1657,7 @@
    "market": {
     "open": 5.5,
     "now": 5.5,
-    "kalshi": 0.519
+    "kalshi": 0.537
    },
    "started": false,
    "published": {
@@ -2752,7 +2746,7 @@
     "now": 7.5,
     "kalshi": null
    },
-   "started": false,
+   "started": true,
    "published": {
     "at": "2026-11-29T21:02:39Z",
     "edition": "update",
@@ -2771,62 +2765,120 @@
    },
    "first_seen": "2026-11-29T21:02:39Z",
    "removed": null,
-   "status": "Past play-to"
-  }
- },
- "leans": {
-  "g|401910059|spread|away": {
-   "key": "g|401910059|spread|away",
-   "kind": "spread",
-   "label": "LAC +2.5 (LAC @ GS)",
+   "status": "Started"
+  },
+  "p|4066436|pts|Under": {
+   "key": "p|4066436|pts|Under",
+   "kind": "prop",
+   "label": "De'Anthony Melton Under 12.5 points",
    "espn_id": "401910059",
    "game": "LAC @ GS",
    "start": "2026-11-30T01:30Z",
-   "side": "away",
-   "point": 2.5,
-   "dec": 1.94,
-   "am": -106,
-   "conv": 29,
+   "side": "Under",
+   "point": 12.5,
+   "dec": 1.84,
+   "am": -119,
+   "conv": 34,
    "tier": "Pass",
-   "p": 0.497,
-   "p_sim": 0.551,
-   "p_mkt": 0.491,
-   "p_kalshi": null,
-   "ev": -0.036,
-   "verdict": "Pass: simulation carries it; the main risk is team model.",
+   "p": 0.534,
+   "p_sim": 0.612,
+   "p_mkt": 0.512,
+   "p_kalshi": 0.53,
+   "ev": -0.018,
+   "verdict": "Pass: recent form and simulation agree; the main risk is similar players.",
    "home": "GS",
    "away": "LAC",
-   "why": "Sim: dead even on average (LAC 107.8, GS 107.9) \u00b7 LAC +2.5 covers in 55% of sims vs 49% DraftKings",
+   "pid": "4066436",
+   "name": "De'Anthony Melton",
+   "team": "GS",
+   "opp": "LAC",
+   "stat": "pts",
+   "proj": 11,
+   "sim": 11.2,
+   "ob_ind": 11.5,
+   "avg10": 9.9,
+   "minutes": 24.8,
    "for": [
     {
      "tag": "simulation",
-     "t": "Covers in 55% of 10,000 simulated games.",
+     "t": "Goes under in 61% of 10,000 simulated games (sim average 11.2).",
      "rec": [
       1973,
       1752
+     ]
+    },
+    {
+     "tag": "average",
+     "t": "Averaging 9.9 points over his last 10; the line is 12.5.",
+     "rec": [
+      789,
+      713
+     ]
+    },
+    {
+     "tag": "projection",
+     "t": "Model projects 11 points against a line of 12.5.",
+     "rec": [
+      2020,
+      1838
+     ]
+    },
+    {
+     "tag": "recent form",
+     "t": "Stayed under 12.5 in 7 of his last 10 (3 of the last 5).",
+     "rec": [
+      1788,
+      1644
+     ]
+    },
+    {
+     "tag": "cushion",
+     "t": "Room to spare: he stayed under even 10.5 in 6 of his last 10.",
+     "rec": [
+      484,
+      450
      ]
     }
    ],
    "against": [
     {
+     "tag": "usage",
+     "t": "+24% without Curry.",
+     "rec": [
+      188,
+      149
+     ]
+    },
+    {
+     "tag": "similar players",
+     "t": "Players with his profile: +5% points vs LAC (115 close comps).",
+     "rec": [
+      837,
+      762
+     ]
+    },
+    {
+     "tag": "minutes",
+     "t": "It misses when he plays long: 26 minutes in the games he went over vs 21.1 otherwise. He's projected for 24.8 tonight.",
+     "rec": [
+      1866,
+      1795
+     ]
+    },
+    {
      "tag": "model record",
-     "t": "Game lines are the hardest market to beat: in the backtest our team ratings went 663-682 against DraftKings' spreads. Treat this as a lean.",
+     "t": "The market has out-predicted the model on points this season, so lean on the price here.",
      "rec": [
       597,
       609
      ]
-    },
-    {
-     "tag": "team model",
-     "t": "Team ratings with tonight's lineups make it GS by 4.0, 1.5 worse than this number.",
-     "rec": null
     }
    ],
    "play_to": {
-    "floor_dec": 2.012,
-    "floor_am": 101,
+    "floor_dec": 1.873,
+    "floor_am": -115,
     "line": null,
-    "next": 1.5
+    "next": 11.5
    },
    "watch": [
     {
@@ -2839,12 +2891,111 @@
     }
    ],
    "kill": [
-    "The line reaching 1.5",
-    "The price at 2.5 going past +101"
+    "The line reaching 11.5",
+    "The price at 12.5 going past \u2212115",
+    "His minutes projection falling 15% or more"
+   ],
+   "market": {
+    "open": 12.5,
+    "now": 12.5,
+    "kalshi": 0.53
+   },
+   "started": false,
+   "published": {
+    "at": "2026-11-29T21:28:19Z",
+    "edition": "update",
+    "point": 12.5,
+    "dec": 1.84,
+    "am": -119,
+    "conv": 34,
+    "tier": "Pass",
+    "p": 0.534,
+    "play_to": {
+     "floor_dec": 1.873,
+     "floor_am": -115,
+     "line": null,
+     "next": 11.5
+    }
+   },
+   "first_seen": "2026-11-29T21:28:19Z",
+   "removed": null,
+   "status": "Past play-to"
+  }
+ },
+ "leans": {
+  "g|401910059|spread|away": {
+   "key": "g|401910059|spread|away",
+   "kind": "spread",
+   "label": "LAC +3.5 (LAC @ GS)",
+   "espn_id": "401910059",
+   "game": "LAC @ GS",
+   "start": "2026-11-30T01:30Z",
+   "side": "away",
+   "point": 3.5,
+   "dec": 1.83,
+   "am": -120,
+   "conv": 28,
+   "tier": "Pass",
+   "p": 0.527,
+   "p_sim": 0.578,
+   "p_mkt": 0.521,
+   "p_kalshi": null,
+   "ev": -0.036,
+   "verdict": "Pass: simulation carries it; the main risk is line move.",
+   "home": "GS",
+   "away": "LAC",
+   "why": "Sim: dead even on average (LAC 107.8, GS 107.9) \u00b7 LAC +3.5 covers in 58% of sims vs 52% DraftKings",
+   "for": [
+    {
+     "tag": "simulation",
+     "t": "Covers in 58% of 10,000 simulated games.",
+     "rec": [
+      1973,
+      1752
+     ]
+    }
+   ],
+   "against": [
+    {
+     "tag": "line move",
+     "t": "The line has moved against this side since it opened (-2.5 to -3.5).",
+     "rec": [
+      246,
+      211
+     ]
+    },
+    {
+     "tag": "model record",
+     "t": "Game lines are the hardest market to beat: in the backtest our team ratings went 663-682 against DraftKings' spreads. Treat this as a lean.",
+     "rec": [
+      597,
+      609
+     ]
+    }
+   ],
+   "play_to": {
+    "floor_dec": 1.898,
+    "floor_am": -111,
+    "line": null,
+    "next": 2.5
+   },
+   "watch": [
+    {
+     "pid": "3975",
+     "name": "Stephen Curry",
+     "team": "GS",
+     "status": "Out",
+     "self": false,
+     "min": 22.5
+    }
+   ],
+   "kill": [
+    "The line reaching 2.5",
+    "The price at 3.5 going past \u2212111"
    ],
    "market": {
     "open": null,
-    "now": 2.5,
+    "now": 3.5,
     "kalshi": null
    },
    "started": false,
@@ -2866,7 +3017,7 @@
    },
    "first_seen": "2026-11-29T11:45:24Z",
    "removed": null,
-   "status": "Past play-to"
+   "status": "Holding"
   },
   "g|401910056|spread|home": {
    "key": "g|401910056|spread|home",
@@ -2877,23 +3028,23 @@
    "start": "2026-11-29T23:00Z",
    "side": "home",
    "point": -5.5,
-   "dec": 1.97,
-   "am": -103,
-   "conv": 32,
+   "dec": 1.86,
+   "am": -116,
+   "conv": 29,
    "tier": "Pass",
-   "p": 0.495,
-   "p_sim": 0.589,
-   "p_mkt": 0.484,
+   "p": 0.519,
+   "p_sim": 0.599,
+   "p_mkt": 0.51,
    "p_kalshi": null,
-   "ev": -0.025,
+   "ev": -0.034,
    "verdict": "Pass: simulation carries it; the main risk is who's out.",
    "home": "NY",
    "away": "ATL",
-   "why": "Sim: NY by 9.0 on average (ATL 104.9, NY 113.9) \u00b7 NY -5.5 covers in 59% of sims vs 48% DraftKings",
+   "why": "Sim: NY by 9.4 on average (ATL 104.9, NY 114.3) \u00b7 NY -5.5 covers in 60% of sims vs 51% DraftKings",
    "for": [
     {
      "tag": "simulation",
-     "t": "Covers in 59% of 10,000 simulated games.",
+     "t": "Covers in 60% of 10,000 simulated games.",
      "rec": [
       1973,
       1752
@@ -2924,20 +3075,12 @@
     }
    ],
    "play_to": {
-    "floor_dec": 2.02,
-    "floor_am": 102,
+    "floor_dec": 1.927,
+    "floor_am": -108,
     "line": null,
     "next": -6.5
    },
    "watch": [
-    {
-     "pid": "3934719",
-     "name": "OG Anunoby",
-     "team": "NY",
-     "status": "Ques",
-     "self": false,
-     "min": 37.3
-    },
     {
      "pid": "3062679",
      "name": "Josh Hart",
@@ -2957,8 +3100,7 @@
    ],
    "kill": [
     "The line reaching -6.5",
-    "The price at -5.5 going past +102",
-    "A change in OG Anunoby (ques): the model re-prices on the next run"
+    "The price at -5.5 going past \u2212108"
    ],
    "market": {
     "open": null,
@@ -2984,38 +3126,43 @@
    },
    "first_seen": "2026-11-29T11:45:24Z",
    "removed": null,
-   "status": "Upgraded"
+   "status": "Past play-to"
   },
   "g|401910058|spread|away": {
    "key": "g|401910058|spread|away",
    "kind": "spread",
-   "label": "NO +10.5 (NO @ POR)",
+   "label": "NO +11.5 (NO @ POR)",
    "espn_id": "401910058",
    "game": "NO @ POR",
    "start": "2026-11-29T23:00Z",
    "side": "away",
-   "point": 10.5,
+   "point": 11.5,
    "dec": 1.9,
    "am": -111,
-   "conv": 28,
+   "conv": 29,
    "tier": "Pass",
-   "p": 0.506,
-   "p_sim": 0.56,
+   "p": 0.509,
+   "p_sim": 0.586,
    "p_mkt": 0.5,
    "p_kalshi": null,
-   "ev": -0.039,
-   "verdict": "Pass: simulation and who's out agree; the main risk is line move.",
+   "ev": -0.034,
+   "verdict": "Pass: simulation and team model agree; the main risk is line move.",
    "home": "POR",
    "away": "NO",
-   "why": "Sim: POR by 7.9 on average (NO 111.1, POR 119.0) \u00b7 NO +10.5 covers in 56% of sims vs 50% DraftKings",
+   "why": "Sim: POR by 7.9 on average (NO 111.1, POR 119.0) \u00b7 NO +11.5 covers in 59% of sims vs 50% DraftKings",
    "for": [
     {
      "tag": "simulation",
-     "t": "Covers in 56% of 10,000 simulated games.",
+     "t": "Covers in 59% of 10,000 simulated games.",
      "rec": [
       1973,
       1752
      ]
+    },
+    {
+     "tag": "team model",
+     "t": "Team ratings with tonight's lineups make it POR by 9.1, 2.4 better than this number.",
+     "rec": null
     },
     {
      "tag": "who's out",
@@ -3026,7 +3173,7 @@
    "against": [
     {
      "tag": "line move",
-     "t": "The line has moved against this side since it opened (-9.5 to -10.5).",
+     "t": "The line has moved against this side since it opened (-9.5 to -11.5).",
      "rec": [
       246,
       211
@@ -3042,10 +3189,10 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.976,
-    "floor_am": -102,
+    "floor_dec": 1.965,
+    "floor_am": -104,
     "line": null,
-    "next": 9.5
+    "next": 10.5
    },
    "watch": [
     {
@@ -3074,13 +3221,13 @@
     }
    ],
    "kill": [
-    "The line reaching 9.5",
-    "The price at 10.5 going past \u2212102",
+    "The line reaching 10.5",
+    "The price at 11.5 going past \u2212104",
     "A change in Zion Williamson (questionable): the model re-prices on the next run"
    ],
    "market": {
     "open": null,
-    "now": 10.5,
+    "now": 11.5,
     "kalshi": null
    },
    "started": false,
@@ -3102,7 +3249,7 @@
    },
    "first_seen": "2026-11-29T11:45:24Z",
    "removed": null,
-   "status": "Past play-to"
+   "status": "Holding"
   },
   "g|401910051|total|Over": {
    "key": "g|401910051|total|Over",
@@ -3936,7 +4083,7 @@
     "now": -4.5,
     "kalshi": null
    },
-   "started": false,
+   "started": true,
    "published": {
     "at": "2026-11-29T20:46:50Z",
     "edition": "update",
@@ -3955,7 +4102,7 @@
    },
    "first_seen": "2026-11-29T20:46:50Z",
    "removed": null,
-   "status": "Past play-to"
+   "status": "Started"
   },
   "g|401910052|total|Under": {
    "key": "g|401910052|total|Under",
@@ -4963,6 +5110,48 @@
    "kind": "removed",
    "text": "Removed: BOS @ SA Under 215.5 \u2014 confidence fell 28 \u2192 27",
    "alert": false
+  },
+  {
+   "at": "2026-11-29T21:28:19Z",
+   "key": "p|4869342|pts|Under",
+   "kind": "line",
+   "text": "Dyson Daniels: line 9.5 at +103 \u2192 9.5 at \u2212101",
+   "alert": false
+  },
+  {
+   "at": "2026-11-29T21:28:19Z",
+   "key": "p|4066436|pts|Under",
+   "kind": "added",
+   "text": "Added: De'Anthony Melton Under 12.5 points at \u2212119, conviction 34",
+   "alert": true
+  },
+  {
+   "at": "2026-11-29T21:28:19Z",
+   "key": "p|4701230|pts|Under",
+   "kind": "removed",
+   "text": "Removed: Jalen Johnson Under 20.5 points \u2014 no longer +EV at tonight's line (20.5 at -118)",
+   "alert": true
+  },
+  {
+   "at": "2026-11-29T21:28:19Z",
+   "key": "g|401910058|spread|away",
+   "kind": "line",
+   "text": "NO +11.5 (NO @ POR): line 10.5 at \u2212111 \u2192 11.5 at \u2212111",
+   "alert": false
+  },
+  {
+   "at": "2026-11-29T21:28:19Z",
+   "key": "g|401910056|spread|home",
+   "kind": "line",
+   "text": "NY -5.5 (ATL @ NY): line -5.5 at \u2212103 \u2192 -5.5 at \u2212116 \u2014 past the play-to line; don't add at this number",
+   "alert": false
+  },
+  {
+   "at": "2026-11-29T21:28:19Z",
+   "key": "g|401910059|spread|away",
+   "kind": "line",
+   "text": "LAC +3.5 (LAC @ GS): line 2.5 at \u2212106 \u2192 3.5 at \u2212120",
+   "alert": false
   }
  ],
  "narratives": [
@@ -5023,14 +5212,9 @@
  "alerts": 6,
  "slate": {
   "games": 10,
-  "to_tip": 9,
+  "to_tip": 7,
   "first": "2026-11-29T20:30Z",
   "questionable": [
-   {
-    "name": "OG Anunoby",
-    "team": "NY",
-    "status": "Ques"
-   },
    {
     "name": "Rudy Gobert",
     "team": "MIN",
@@ -5057,7 +5241,7 @@
     "status": "Questionable"
    }
   ],
-  "picks": 18
+  "picks": 19
  },
  "leans_record": {
   "w": 28,
@@ -5066,5 +5250,5 @@
   "since": "2026-11-11"
  },
  "patterns_n": 6874,
- "updated": "2026-11-29T21:15:28Z"
+ "updated": "2026-11-29T21:28:19Z"
 }
