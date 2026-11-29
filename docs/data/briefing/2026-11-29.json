@@ -39,7 +39,7 @@
    "p": 0.076,
    "p_sim": 0.14,
    "p_mkt": 0.079,
-   "p_kalshi": 0.055,
+   "p_kalshi": 0.05,
    "ev": -0.072,
    "verdict": "Pass: similar players and matchup agree; the main risk is simulation.",
    "home": "CLE",
@@ -146,7 +146,7 @@
    "market": {
     "open": 0.5,
     "now": 0.5,
-    "kalshi": 0.055
+    "kalshi": 0.05
    },
    "started": false,
    "published": {
@@ -178,13 +178,13 @@
    "start": "2026-11-29T23:00Z",
    "side": "Under",
    "point": 10.5,
-   "dec": 1.89,
-   "am": -112,
+   "dec": 1.86,
+   "am": -116,
    "conv": 35,
    "tier": "Pass",
-   "p": 0.521,
+   "p": 0.529,
    "p_sim": 0.517,
-   "p_mkt": 0.499,
+   "p_mkt": 0.507,
    "p_kalshi": 0.501,
    "ev": -0.016,
    "verdict": "Pass: recent form and history agree; the main risk is tonight's spot.",
@@ -277,8 +277,8 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.919,
-    "floor_am": -109,
+    "floor_dec": 1.89,
+    "floor_am": -112,
     "line": null,
     "next": 9.5
    },
@@ -310,7 +310,7 @@
    ],
    "kill": [
     "The line reaching 9.5",
-    "The price at 10.5 going past \u2212109",
+    "The price at 10.5 going past \u2212112",
     "A change in Anthony Black (day-to-day), Duncan Robinson (doubtful): the model re-prices on the next run",
     "His minutes projection falling 15% or more"
    ],
@@ -443,8 +443,11 @@
     }
    },
    "first_seen": "2026-11-29T11:45:24Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-11-29T17:02:15Z",
+    "why": "no longer +EV at tonight's line (8.5 at -112)"
+   },
+   "status": "Removed"
   },
   "p|4701230|pts|Under": {
    "key": "p|4701230|pts|Under",
@@ -1682,6 +1685,177 @@
     "why": "no longer +EV at tonight's line (5.5 at -116)"
    },
    "status": "Removed"
+  },
+  "p|4684742|pts|Under": {
+   "key": "p|4684742|pts|Under",
+   "kind": "prop",
+   "label": "Ausar Thompson Under 11.5 points",
+   "espn_id": "401910055",
+   "game": "ORL @ DET",
+   "start": "2026-11-29T23:00Z",
+   "side": "Under",
+   "point": 11.5,
+   "dec": 1.8,
+   "am": -125,
+   "conv": 34,
+   "tier": "Pass",
+   "p": 0.545,
+   "p_sim": 0.522,
+   "p_mkt": 0.524,
+   "p_kalshi": 0.51,
+   "ev": -0.018,
+   "verdict": "Pass: history and matchup strength agree; the main risk is minutes.",
+   "home": "DET",
+   "away": "ORL",
+   "pid": "4684742",
+   "name": "Ausar Thompson",
+   "team": "DET",
+   "opp": "ORL",
+   "stat": "pts",
+   "proj": 10.7,
+   "sim": 11.1,
+   "ob_ind": 11.5,
+   "avg10": 11.5,
+   "minutes": 31.3,
+   "for": [
+    {
+     "tag": "projection",
+     "t": "Model projects 10.7 points against a line of 11.5.",
+     "rec": [
+      2020,
+      1838
+     ]
+    },
+    {
+     "tag": "history",
+     "t": "His history vs ORL: 8.6 points/g in 12 games (-12%).",
+     "rec": [
+      591,
+      554
+     ]
+    },
+    {
+     "tag": "matchup strength",
+     "t": "Matchup strength 4 of 5, and the matchup points under.",
+     "rec": [
+      329,
+      310
+     ]
+    },
+    {
+     "tag": "matchup",
+     "t": "ORL gives shooting guards -5% points vs their norm (#8 toughest of 30).",
+     "rec": [
+      1338,
+      1277
+     ]
+    },
+    {
+     "tag": "similar players",
+     "t": "Players with his profile: -5% points vs ORL (81 close comps).",
+     "rec": [
+      769,
+      760
+     ]
+    }
+   ],
+   "against": [
+    {
+     "tag": "line move",
+     "t": "The line moved against it (10.5 to 11.5), though you now get a higher number than the opener's would have been.",
+     "rec": [
+      246,
+      211
+     ]
+    },
+    {
+     "tag": "minutes",
+     "t": "It misses when he plays long: 32.5 minutes in the games he went over vs 26.6 otherwise. He's projected for 31.3 tonight.",
+     "rec": [
+      1866,
+      1795
+     ]
+    },
+    {
+     "tag": "shot volume",
+     "t": "Depends on shot volume: 11 shots in the misses vs 6.9 in the hits.",
+     "rec": [
+      248,
+      250
+     ]
+    },
+    {
+     "tag": "model record",
+     "t": "The market has out-predicted the model on points this season, so lean on the price here.",
+     "rec": [
+      597,
+      609
+     ]
+    }
+   ],
+   "play_to": {
+    "floor_dec": 1.835,
+    "floor_am": -120,
+    "line": 11.5,
+    "next": 10.5
+   },
+   "watch": [
+    {
+     "pid": "4432166",
+     "name": "Cade Cunningham",
+     "team": "DET",
+     "status": "Out",
+     "self": false,
+     "min": 36.2
+    },
+    {
+     "pid": "4712849",
+     "name": "Anthony Black",
+     "team": "ORL",
+     "status": "Day-To-Day",
+     "self": false,
+     "min": 31.6
+    },
+    {
+     "pid": "3157465",
+     "name": "Duncan Robinson",
+     "team": "DET",
+     "status": "Doubtful",
+     "self": false,
+     "min": 29.6
+    }
+   ],
+   "kill": [
+    "The line reaching 10.5",
+    "The price at 11.5 going past \u2212120",
+    "A change in Anthony Black (day-to-day), Duncan Robinson (doubtful): the model re-prices on the next run",
+    "His minutes projection falling 15% or more"
+   ],
+   "market": {
+    "open": 10.5,
+    "now": 11.5,
+    "kalshi": 0.51
+   },
+   "started": false,
+   "published": {
+    "at": "2026-11-29T17:02:15Z",
+    "edition": "update",
+    "point": 11.5,
+    "dec": 1.8,
+    "am": -125,
+    "conv": 34,
+    "tier": "Pass",
+    "p": 0.545,
+    "play_to": {
+     "floor_dec": 1.835,
+     "floor_am": -120,
+     "line": 11.5,
+     "next": 10.5
+    }
+   },
+   "first_seen": "2026-11-29T17:02:15Z",
+   "removed": null,
+   "status": "Past play-to"
   }
  },
  "leans": {
@@ -2104,19 +2278,19 @@
    "start": "2026-11-29T21:00Z",
    "side": "Over",
    "point": 214.5,
-   "dec": 1.88,
-   "am": -114,
-   "conv": 27,
+   "dec": 1.91,
+   "am": -110,
+   "conv": 28,
    "tier": "Pass",
-   "p": 0.511,
+   "p": 0.504,
    "p_sim": 0.547,
-   "p_mkt": 0.507,
+   "p_mkt": 0.499,
    "p_kalshi": null,
-   "ev": -0.04,
+   "ev": -0.038,
    "verdict": "Pass: line move carries it; the main risk is model record.",
    "home": "SA",
    "away": "BOS",
-   "why": "Sim total 217.0 vs 214.5 \u00b7 over in 55% of sims vs 51% DraftKings",
+   "why": "Sim total 217.0 vs 214.5 \u00b7 over in 55% of sims vs 50% DraftKings",
    "for": [
     {
      "tag": "line move",
@@ -2138,15 +2312,15 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.957,
-    "floor_am": -104,
+    "floor_dec": 1.984,
+    "floor_am": -102,
     "line": null,
     "next": 215.5
    },
    "watch": [],
    "kill": [
     "The line reaching 215.5",
-    "The price at 214.5 going past \u2212104"
+    "The price at 214.5 going past \u2212102"
    ],
    "market": {
     "open": null,
@@ -2416,44 +2590,36 @@
   "g|401910053|total|Over": {
    "key": "g|401910053|total|Over",
    "kind": "total",
-   "label": "PHX @ UTAH Over 220.5",
+   "label": "PHX @ UTAH Over 221.5",
    "espn_id": "401910053",
    "game": "PHX @ UTAH",
    "start": "2026-11-29T22:00Z",
    "side": "Over",
-   "point": 220.5,
-   "dec": 1.86,
-   "am": -116,
+   "point": 221.5,
+   "dec": 1.95,
+   "am": -105,
    "conv": 28,
    "tier": "Pass",
-   "p": 0.517,
-   "p_sim": 0.565,
-   "p_mkt": 0.512,
+   "p": 0.493,
+   "p_sim": 0.54,
+   "p_mkt": 0.488,
    "p_kalshi": null,
    "ev": -0.038,
-   "verdict": "Pass: simulation and team model agree; the main risk is line move.",
+   "verdict": "Pass: team model carries it; the main risk is line move.",
    "home": "UTAH",
    "away": "PHX",
-   "why": "Sim total 223.9 vs 220.5 \u00b7 over in 57% of sims vs 51% DraftKings",
+   "why": "Sim total 223.9 vs 221.5 \u00b7 over in 54% of sims vs 49% DraftKings",
    "for": [
     {
-     "tag": "simulation",
-     "t": "Goes over in 57% of 10,000 simulated games.",
-     "rec": [
-      1973,
-      1752
-     ]
-    },
-    {
      "tag": "team model",
-     "t": "Team ratings project 225.9 points, 5.4 on your side of 220.5.",
+     "t": "Team ratings project 225.9 points, 4.4 on your side of 221.5.",
      "rec": null
     }
    ],
    "against": [
     {
      "tag": "line move",
-     "t": "The line has moved against this side since it opened (224.5 to 220.5).",
+     "t": "The line has moved against this side since it opened (224.5 to 221.5).",
      "rec": [
       246,
       211
@@ -2469,10 +2635,10 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.934,
-    "floor_am": -107,
+    "floor_dec": 2.028,
+    "floor_am": 103,
     "line": null,
-    "next": 221.5
+    "next": 222.5
    },
    "watch": [
     {
@@ -2501,13 +2667,13 @@
     }
    ],
    "kill": [
-    "The line reaching 221.5",
-    "The price at 220.5 going past \u2212107",
+    "The line reaching 222.5",
+    "The price at 221.5 going past +103",
     "A change in Svi Mykhailiuk (questionable), Mo Bamba (questionable): the model re-prices on the next run"
    ],
    "market": {
     "open": null,
-    "now": 220.5,
+    "now": 221.5,
     "kalshi": null
    },
    "started": false,
@@ -2529,41 +2695,49 @@
    },
    "first_seen": "2026-11-29T16:01:47Z",
    "removed": null,
-   "status": "New"
+   "status": "Past play-to"
   },
   "g|401910055|total|Over": {
    "key": "g|401910055|total|Over",
    "kind": "total",
-   "label": "ORL @ DET Over 205.5",
+   "label": "ORL @ DET Over 204.5",
    "espn_id": "401910055",
    "game": "ORL @ DET",
    "start": "2026-11-29T23:00Z",
    "side": "Over",
-   "point": 205.5,
-   "dec": 1.88,
-   "am": -114,
-   "conv": 27,
+   "point": 204.5,
+   "dec": 1.86,
+   "am": -116,
+   "conv": 28,
    "tier": "Pass",
-   "p": 0.51,
-   "p_sim": 0.545,
-   "p_mkt": 0.507,
+   "p": 0.517,
+   "p_sim": 0.569,
+   "p_mkt": 0.512,
    "p_kalshi": null,
-   "ev": -0.041,
-   "verdict": "Pass: team model carries it; the main risk is line move.",
+   "ev": -0.037,
+   "verdict": "Pass: simulation and team model agree; the main risk is line move.",
    "home": "DET",
    "away": "ORL",
-   "why": "Sim total 208.2 vs 205.5 \u00b7 over in 54% of sims vs 51% DraftKings",
+   "why": "Sim total 208.2 vs 204.5 \u00b7 over in 57% of sims vs 51% DraftKings",
    "for": [
     {
+     "tag": "simulation",
+     "t": "Goes over in 57% of 10,000 simulated games.",
+     "rec": [
+      1973,
+      1752
+     ]
+    },
+    {
      "tag": "team model",
-     "t": "Team ratings project 217.5 points, 12.0 on your side of 205.5.",
+     "t": "Team ratings project 217.5 points, 13.0 on your side of 204.5.",
      "rec": null
     }
    ],
    "against": [
     {
      "tag": "line move",
-     "t": "The line has moved against this side since it opened (208.5 to 205.5).",
+     "t": "The line has moved against this side since it opened (208.5 to 204.5).",
      "rec": [
       246,
       211
@@ -2579,10 +2753,10 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.961,
-    "floor_am": -104,
+    "floor_dec": 1.934,
+    "floor_am": -107,
     "line": null,
-    "next": 206.5
+    "next": 205.5
    },
    "watch": [
     {
@@ -2611,13 +2785,13 @@
     }
    ],
    "kill": [
-    "The line reaching 206.5",
-    "The price at 205.5 going past \u2212104",
+    "The line reaching 205.5",
+    "The price at 204.5 going past \u2212107",
     "A change in Anthony Black (day-to-day), Duncan Robinson (doubtful): the model re-prices on the next run"
    ],
    "market": {
     "open": null,
-    "now": 205.5,
+    "now": 204.5,
     "kalshi": null
    },
    "started": false,
@@ -2639,7 +2813,7 @@
    },
    "first_seen": "2026-11-29T16:31:46Z",
    "removed": null,
-   "status": "Past play-to"
+   "status": "New"
   }
  },
  "changes": [
@@ -3034,6 +3208,48 @@
    "kind": "removed",
    "text": "Removed: NY -5.5 (ATL @ NY) \u2014 confidence fell 28 \u2192 26",
    "alert": false
+  },
+  {
+   "at": "2026-11-29T17:02:15Z",
+   "key": "p|4277847|pts|Under",
+   "kind": "line",
+   "text": "Wendell Carter Jr.: line 10.5 at \u2212112 \u2192 10.5 at \u2212116",
+   "alert": false
+  },
+  {
+   "at": "2026-11-29T17:02:15Z",
+   "key": "p|4684742|pts|Under",
+   "kind": "added",
+   "text": "Added: Ausar Thompson Under 11.5 points at \u2212125, conviction 34",
+   "alert": true
+  },
+  {
+   "at": "2026-11-29T17:02:15Z",
+   "key": "p|3059319|pts|Under",
+   "kind": "removed",
+   "text": "Removed: Andrew Wiggins Under 8.5 points \u2014 no longer +EV at tonight's line (8.5 at -112)",
+   "alert": true
+  },
+  {
+   "at": "2026-11-29T17:02:15Z",
+   "key": "g|401910055|total|Over",
+   "kind": "line",
+   "text": "ORL @ DET Over 204.5: line 205.5 at \u2212114 \u2192 204.5 at \u2212116",
+   "alert": false
+  },
+  {
+   "at": "2026-11-29T17:02:15Z",
+   "key": "g|401910053|total|Over",
+   "kind": "line",
+   "text": "PHX @ UTAH Over 221.5: line 220.5 at \u2212116 \u2192 221.5 at \u2212105 \u2014 past the play-to line; don't add at this number",
+   "alert": false
+  },
+  {
+   "at": "2026-11-29T17:02:15Z",
+   "key": "g|401910052|total|Over",
+   "kind": "line",
+   "text": "BOS @ SA Over 214.5: line 214.5 at \u2212114 \u2192 214.5 at \u2212110",
+   "alert": false
   }
  ],
  "narratives": [
@@ -3108,7 +3324,7 @@
     "status": "Doubtful"
    }
   ],
-  "picks": 11
+  "picks": 12
  },
  "leans_record": {
   "w": 28,
@@ -3117,5 +3333,5 @@
   "since": "2026-11-11"
  },
  "patterns_n": 6874,
- "updated": "2026-11-29T16:45:30Z"
+ "updated": "2026-11-29T17:02:15Z"
 }
