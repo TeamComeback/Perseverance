@@ -466,9 +466,9 @@
    "conv": 35,
    "tier": "Pass",
    "p": 0.546,
-   "p_sim": 0.596,
+   "p_sim": 0.63,
    "p_mkt": 0.524,
-   "p_kalshi": 0.543,
+   "p_kalshi": 0.551,
    "ev": -0.017,
    "verdict": "Pass: matchup and recent form agree; the main risk is minutes.",
    "home": "NY",
@@ -479,14 +479,14 @@
    "opp": "NY",
    "stat": "pts",
    "proj": 18,
-   "sim": 19,
+   "sim": 18.4,
    "ob_ind": 18.5,
    "avg10": 19.4,
    "minutes": 33.9,
    "for": [
     {
      "tag": "simulation",
-     "t": "Goes under in 60% of 10,000 simulated games (sim average 19).",
+     "t": "Goes under in 63% of 10,000 simulated games (sim average 18.4).",
      "rec": [
       1973,
       1752
@@ -567,14 +567,6 @@
    },
    "watch": [
     {
-     "pid": "3934719",
-     "name": "OG Anunoby",
-     "team": "NY",
-     "status": "Ques",
-     "self": false,
-     "min": 37.3
-    },
-    {
      "pid": "3062679",
      "name": "Josh Hart",
      "team": "NY",
@@ -594,13 +586,12 @@
    "kill": [
     "The line reaching 19.5",
     "The price at 20.5 going past \u2212120",
-    "A change in OG Anunoby (ques): the model re-prices on the next run",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 18.5,
     "now": 20.5,
-    "kalshi": 0.543
+    "kalshi": 0.551
    },
    "started": false,
    "published": {
@@ -620,11 +611,8 @@
     }
    },
    "first_seen": "2026-11-29T11:45:24Z",
-   "removed": {
-    "at": "2026-11-29T21:28:19Z",
-    "why": "no longer +EV at tonight's line (20.5 at -118)"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "Past play-to"
   },
   "p|4395630|pts|Under": {
    "key": "p|4395630|pts|Under",
@@ -3075,8 +3063,11 @@
     }
    },
    "first_seen": "2026-11-29T22:02:13Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-11-29T22:15:59Z",
+    "why": "no longer +EV at tonight's line (12.5 at -127)"
+   },
+   "status": "Removed"
   }
  },
  "leans": {
@@ -3288,44 +3279,49 @@
   "g|401910058|spread|away": {
    "key": "g|401910058|spread|away",
    "kind": "spread",
-   "label": "NO +12.5 (NO @ POR)",
+   "label": "NO +13.5 (NO @ POR)",
    "espn_id": "401910058",
    "game": "NO @ POR",
    "start": "2026-11-29T23:00Z",
    "side": "away",
-   "point": 12.5,
-   "dec": 1.86,
-   "am": -116,
-   "conv": 28,
+   "point": 13.5,
+   "dec": 1.87,
+   "am": -115,
+   "conv": 31,
    "tier": "Pass",
-   "p": 0.518,
-   "p_sim": 0.578,
-   "p_mkt": 0.512,
+   "p": 0.519,
+   "p_sim": 0.613,
+   "p_mkt": 0.509,
    "p_kalshi": null,
-   "ev": -0.036,
-   "verdict": "Pass: simulation and who's out agree; the main risk is who's out.",
+   "ev": -0.028,
+   "verdict": "Pass: simulation and team model agree; the main risk is who's out.",
    "home": "POR",
    "away": "NO",
-   "why": "Sim: POR by 8.8 on average (NO 110.7, POR 119.5) \u00b7 NO +12.5 covers in 58% of sims vs 51% DraftKings",
+   "why": "Sim: POR by 8.5 on average (NO 110.4, POR 118.9) \u00b7 NO +13.5 covers in 61% of sims vs 51% DraftKings",
    "for": [
     {
      "tag": "simulation",
-     "t": "Covers in 58% of 10,000 simulated games.",
+     "t": "Covers in 61% of 10,000 simulated games.",
      "rec": [
       1973,
       1752
      ]
     },
     {
+     "tag": "team model",
+     "t": "Team ratings with tonight's lineups make it POR by 10.6, 2.9 better than this number.",
+     "rec": null
+    },
+    {
      "tag": "who's out",
-     "t": "POR without Damian Lillard: worth about 2.2 points.",
+     "t": "POR without Damian Lillard, Robert Williams III: worth about 3.0 points.",
      "rec": null
     }
    ],
    "against": [
     {
      "tag": "line move",
-     "t": "The line has moved against this side since it opened (-9.5 to -12.5).",
+     "t": "The line has moved against this side since it opened (-9.5 to -13.5).",
      "rec": [
       246,
       211
@@ -3346,10 +3342,10 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.931,
-    "floor_am": -107,
+    "floor_dec": 1.927,
+    "floor_am": -108,
     "line": null,
-    "next": 11.5
+    "next": 12.5
    },
    "watch": [
     {
@@ -3378,12 +3374,12 @@
     }
    ],
    "kill": [
-    "The line reaching 11.5",
-    "The price at 12.5 going past \u2212107"
+    "The line reaching 12.5",
+    "The price at 13.5 going past \u2212108"
    ],
    "market": {
     "open": null,
-    "now": 12.5,
+    "now": 13.5,
     "kalshi": null
    },
    "started": false,
@@ -3912,7 +3908,7 @@
     "now": 221.5,
     "kalshi": null
    },
-   "started": false,
+   "started": true,
    "published": {
     "at": "2026-11-29T16:01:47Z",
     "edition": "update",
@@ -3931,7 +3927,7 @@
    },
    "first_seen": "2026-11-29T16:01:47Z",
    "removed": null,
-   "status": "Past play-to"
+   "status": "Started"
   },
   "g|401910055|total|Over": {
    "key": "g|401910055|total|Over",
@@ -5343,6 +5339,27 @@
    "kind": "injury",
    "text": "Zion Williamson questionable \u2192 out (NO +12.5 (NO @ POR) re-priced: 12.5 at \u2212116, conviction 28)",
    "alert": false
+  },
+  {
+   "at": "2026-11-29T22:15:59Z",
+   "key": "p|4701230|pts|Under",
+   "kind": "back",
+   "text": "Back on the board: Jalen Johnson Under 20.5 points at \u2212125",
+   "alert": false
+  },
+  {
+   "at": "2026-11-29T22:15:59Z",
+   "key": "p|4684272|pts|Under",
+   "kind": "removed",
+   "text": "Removed: Ja'Kobe Walter Under 12.5 points \u2014 no longer +EV at tonight's line (12.5 at -127)",
+   "alert": true
+  },
+  {
+   "at": "2026-11-29T22:15:59Z",
+   "key": "g|401910058|spread|away",
+   "kind": "line",
+   "text": "NO +13.5 (NO @ POR): line 12.5 at \u2212116 \u2192 13.5 at \u2212115",
+   "alert": false
   }
  ],
  "narratives": [
@@ -5403,7 +5420,7 @@
  "alerts": 6,
  "slate": {
   "games": 10,
-  "to_tip": 7,
+  "to_tip": 6,
   "first": "2026-11-29T20:30Z",
   "questionable": [
    {
@@ -5421,5 +5438,5 @@
   "since": "2026-11-11"
  },
  "patterns_n": 6874,
- "updated": "2026-11-29T22:07:21Z"
+ "updated": "2026-11-29T22:15:59Z"
 }
