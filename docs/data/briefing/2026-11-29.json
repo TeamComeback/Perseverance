@@ -352,13 +352,13 @@
    "start": "2026-11-29T20:30Z",
    "side": "Under",
    "point": 8.5,
-   "dec": 1.94,
-   "am": -106,
-   "conv": 34,
+   "dec": 1.97,
+   "am": -103,
+   "conv": 35,
    "tier": "Pass",
-   "p": 0.506,
+   "p": 0.498,
    "p_sim": 0.535,
-   "p_mkt": 0.485,
+   "p_mkt": 0.479,
    "p_kalshi": 0.468,
    "ev": -0.018,
    "verdict": "Pass: recent form carries it; the main risk is tonight's spot.",
@@ -403,8 +403,8 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.976,
-    "floor_am": -102,
+    "floor_dec": 2.008,
+    "floor_am": 101,
     "line": null,
     "next": 7.5
    },
@@ -420,7 +420,7 @@
    ],
    "kill": [
     "The line reaching 7.5",
-    "The price at 8.5 going past \u2212102",
+    "The price at 8.5 going past +101",
     "His minutes projection falling 15% or more"
    ],
    "market": {
@@ -446,11 +446,8 @@
     }
    },
    "first_seen": "2026-11-29T11:45:24Z",
-   "removed": {
-    "at": "2026-11-29T18:01:26Z",
-    "why": "no longer +EV at tonight's line (8.5 at -112)"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "Past play-to"
   },
   "p|4701230|pts|Under": {
    "key": "p|4701230|pts|Under",
@@ -790,7 +787,7 @@
    "p": 0.494,
    "p_sim": 0.531,
    "p_mkt": 0.473,
-   "p_kalshi": 0.485,
+   "p_kalshi": 0.49,
    "ev": -0.018,
    "verdict": "Pass: recent form and similar players agree; the main risk is thin margin.",
    "home": "NY",
@@ -914,7 +911,7 @@
    "market": {
     "open": 9.5,
     "now": 9.5,
-    "kalshi": 0.485
+    "kalshi": 0.49
    },
    "started": false,
    "published": {
@@ -1708,7 +1705,7 @@
    "p": 0.547,
    "p_sim": 0.522,
    "p_mkt": 0.524,
-   "p_kalshi": 0.522,
+   "p_kalshi": 0.524,
    "ev": -0.016,
    "verdict": "Pass: history and matchup strength agree; the main risk is minutes.",
    "home": "DET",
@@ -1840,7 +1837,7 @@
    "market": {
     "open": 10.5,
     "now": 11.5,
-    "kalshi": 0.522
+    "kalshi": 0.524
    },
    "started": false,
    "published": {
@@ -1989,8 +1986,11 @@
     }
    },
    "first_seen": "2026-11-29T18:01:26Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-11-29T18:31:33Z",
+    "why": "no longer +EV at tonight's line (10.5 at -106)"
+   },
+   "status": "Removed"
   },
   "p|4897262|pts|Under": {
    "key": "p|4897262|pts|Under",
@@ -2143,6 +2143,180 @@
     }
    },
    "first_seen": "2026-11-29T18:01:26Z",
+   "removed": {
+    "at": "2026-11-29T18:31:33Z",
+    "why": "no longer +EV at tonight's line (6.5 at -116)"
+   },
+   "status": "Removed"
+  },
+  "p|5149077|pts|Under": {
+   "key": "p|5149077|pts|Under",
+   "kind": "prop",
+   "label": "Kingston Flemings Under 8.5 points",
+   "espn_id": "401910056",
+   "game": "ATL @ NY",
+   "start": "2026-11-29T23:00Z",
+   "side": "Under",
+   "point": 8.5,
+   "dec": 1.89,
+   "am": -112,
+   "conv": 34,
+   "tier": "Pass",
+   "p": 0.52,
+   "p_sim": 0.658,
+   "p_mkt": 0.499,
+   "p_kalshi": null,
+   "ev": -0.018,
+   "verdict": "Pass: simulation and matchup strength agree; the main risk is recent form.",
+   "home": "NY",
+   "away": "ATL",
+   "pid": "5149077",
+   "name": "Kingston Flemings",
+   "team": "ATL",
+   "opp": "NY",
+   "stat": "pts",
+   "proj": 7,
+   "sim": 7,
+   "ob_ind": 6.5,
+   "avg10": 9.2,
+   "minutes": 23.6,
+   "for": [
+    {
+     "tag": "simulation",
+     "t": "Goes under in 66% of 10,000 simulated games (sim average 7).",
+     "rec": [
+      1973,
+      1752
+     ]
+    },
+    {
+     "tag": "projection",
+     "t": "Model projects 7 points against a line of 8.5.",
+     "rec": [
+      2020,
+      1838
+     ]
+    },
+    {
+     "tag": "matchup strength",
+     "t": "Matchup strength 4 of 5, and the matchup points under.",
+     "rec": [
+      329,
+      310
+     ]
+    },
+    {
+     "tag": "matchup",
+     "t": "NY gives point guards -5% points vs their norm (#3 toughest of 30).",
+     "rec": [
+      1338,
+      1277
+     ]
+    },
+    {
+     "tag": "similar players",
+     "t": "Players with his profile: -5% points vs NY (66 close comps).",
+     "rec": [
+      769,
+      760
+     ]
+    }
+   ],
+   "against": [
+    {
+     "tag": "minutes",
+     "t": "It misses when he plays long: 25.8 minutes in the games he went over vs 19.4 otherwise. He's projected for 23.6 tonight.",
+     "rec": [
+      1866,
+      1795
+     ]
+    },
+    {
+     "tag": "shot volume",
+     "t": "Depends on shot volume: 9.3 shots in the misses vs 3.9 in the hits.",
+     "rec": [
+      248,
+      250
+     ]
+    },
+    {
+     "tag": "model record",
+     "t": "The market has out-predicted the model on points this season, so lean on the price here.",
+     "rec": [
+      597,
+      609
+     ]
+    },
+    {
+     "tag": "recent form",
+     "t": "Only 4 of his last 10 went under 8.5 (3 of the last 5).",
+     "rec": [
+      877,
+      920
+     ]
+    }
+   ],
+   "play_to": {
+    "floor_dec": 1.923,
+    "floor_am": -108,
+    "line": null,
+    "next": 7.5
+   },
+   "watch": [
+    {
+     "pid": "3934719",
+     "name": "OG Anunoby",
+     "team": "NY",
+     "status": "Questionable",
+     "self": false,
+     "min": 35.8
+    },
+    {
+     "pid": "3062679",
+     "name": "Josh Hart",
+     "team": "NY",
+     "status": "Questionable",
+     "self": false,
+     "min": 33.3
+    },
+    {
+     "pid": "2490149",
+     "name": "CJ McCollum",
+     "team": "ATL",
+     "status": "Out",
+     "self": false,
+     "min": 27.4
+    }
+   ],
+   "kill": [
+    "The line reaching 7.5",
+    "The price at 8.5 going past \u2212108",
+    "A change in OG Anunoby (questionable), Josh Hart (questionable): the model re-prices on the next run",
+    "His minutes projection falling 15% or more"
+   ],
+   "market": {
+    "open": 8.5,
+    "now": 8.5,
+    "kalshi": null
+   },
+   "started": false,
+   "published": {
+    "at": "2026-11-29T18:31:33Z",
+    "edition": "update",
+    "point": 8.5,
+    "dec": 1.89,
+    "am": -112,
+    "conv": 34,
+    "tier": "Pass",
+    "p": 0.52,
+    "play_to": {
+     "floor_dec": 1.923,
+     "floor_am": -108,
+     "line": null,
+     "next": 7.5
+    }
+   },
+   "first_seen": "2026-11-29T18:31:33Z",
    "removed": null,
    "status": "Past play-to"
   }
@@ -2159,13 +2333,13 @@
    "point": 2.5,
    "dec": 1.99,
    "am": -101,
-   "conv": 29,
+   "conv": 30,
    "tier": "Pass",
-   "p": 0.485,
+   "p": 0.486,
    "p_sim": 0.537,
-   "p_mkt": 0.479,
+   "p_mkt": 0.48,
    "p_kalshi": null,
-   "ev": -0.035,
+   "ev": -0.033,
    "verdict": "Pass: the price is the case; the main risk is team model.",
    "home": "GS",
    "away": "LAC",
@@ -2187,7 +2361,7 @@
     }
    ],
    "play_to": {
-    "floor_dec": 2.062,
+    "floor_dec": 2.058,
     "floor_am": 106,
     "line": null,
     "next": 1.5
@@ -2882,36 +3056,44 @@
   "g|401910053|total|Over": {
    "key": "g|401910053|total|Over",
    "kind": "total",
-   "label": "PHX @ UTAH Over 221.5",
+   "label": "PHX @ UTAH Over 220.5",
    "espn_id": "401910053",
    "game": "PHX @ UTAH",
    "start": "2026-11-29T22:00Z",
    "side": "Over",
-   "point": 221.5,
-   "dec": 1.95,
-   "am": -105,
+   "point": 220.5,
+   "dec": 1.88,
+   "am": -114,
    "conv": 28,
    "tier": "Pass",
-   "p": 0.493,
-   "p_sim": 0.54,
-   "p_mkt": 0.488,
+   "p": 0.512,
+   "p_sim": 0.565,
+   "p_mkt": 0.507,
    "p_kalshi": null,
-   "ev": -0.038,
-   "verdict": "Pass: team model carries it; the main risk is line move.",
+   "ev": -0.037,
+   "verdict": "Pass: simulation and team model agree; the main risk is line move.",
    "home": "UTAH",
    "away": "PHX",
-   "why": "Sim total 223.9 vs 221.5 \u00b7 over in 54% of sims vs 49% DraftKings",
+   "why": "Sim total 223.9 vs 220.5 \u00b7 over in 57% of sims vs 51% DraftKings",
    "for": [
     {
+     "tag": "simulation",
+     "t": "Goes over in 57% of 10,000 simulated games.",
+     "rec": [
+      1973,
+      1752
+     ]
+    },
+    {
      "tag": "team model",
-     "t": "Team ratings project 225.9 points, 4.4 on your side of 221.5.",
+     "t": "Team ratings project 225.9 points, 5.4 on your side of 220.5.",
      "rec": null
     }
    ],
    "against": [
     {
      "tag": "line move",
-     "t": "The line has moved against this side since it opened (224.5 to 221.5).",
+     "t": "The line has moved against this side since it opened (224.5 to 220.5).",
      "rec": [
       246,
       211
@@ -2927,10 +3109,10 @@
     }
    ],
    "play_to": {
-    "floor_dec": 2.028,
-    "floor_am": 103,
+    "floor_dec": 1.953,
+    "floor_am": -105,
     "line": null,
-    "next": 222.5
+    "next": 221.5
    },
    "watch": [
     {
@@ -2959,13 +3141,13 @@
     }
    ],
    "kill": [
-    "The line reaching 222.5",
-    "The price at 221.5 going past +103",
+    "The line reaching 221.5",
+    "The price at 220.5 going past \u2212105",
     "A change in Svi Mykhailiuk (questionable), Mo Bamba (questionable): the model re-prices on the next run"
    ],
    "market": {
     "open": null,
-    "now": 221.5,
+    "now": 220.5,
     "kalshi": null
    },
    "started": false,
@@ -2987,7 +3169,7 @@
    },
    "first_seen": "2026-11-29T16:01:47Z",
    "removed": null,
-   "status": "Past play-to"
+   "status": "New"
   },
   "g|401910055|total|Over": {
    "key": "g|401910055|total|Over",
@@ -3766,6 +3948,48 @@
    "kind": "injury",
    "text": "Duncan Robinson doubtful \u2192 out (ORL @ DET Over 204.5 re-priced: 204.5 at \u2212116, conviction 28)",
    "alert": false
+  },
+  {
+   "at": "2026-11-29T18:31:33Z",
+   "key": "p|3059319|pts|Under",
+   "kind": "back",
+   "text": "Back on the board: Andrew Wiggins Under 8.5 points at \u2212103",
+   "alert": false
+  },
+  {
+   "at": "2026-11-29T18:31:33Z",
+   "key": "p|3059319|pts|Under",
+   "kind": "line",
+   "text": "Andrew Wiggins: line 8.5 at \u2212106 \u2192 8.5 at \u2212103",
+   "alert": false
+  },
+  {
+   "at": "2026-11-29T18:31:33Z",
+   "key": "p|5149077|pts|Under",
+   "kind": "added",
+   "text": "Added: Kingston Flemings Under 8.5 points at \u2212112, conviction 34",
+   "alert": true
+  },
+  {
+   "at": "2026-11-29T18:31:33Z",
+   "key": "p|4397424|pts|Under",
+   "kind": "removed",
+   "text": "Removed: Neemias Queta Under 11.5 points \u2014 no longer +EV at tonight's line (10.5 at -106)",
+   "alert": true
+  },
+  {
+   "at": "2026-11-29T18:31:33Z",
+   "key": "p|4897262|pts|Under",
+   "kind": "removed",
+   "text": "Removed: Will Richard Under 6.5 points \u2014 no longer +EV at tonight's line (6.5 at -116)",
+   "alert": true
+  },
+  {
+   "at": "2026-11-29T18:31:33Z",
+   "key": "g|401910053|total|Over",
+   "kind": "line",
+   "text": "PHX @ UTAH Over 220.5: line 221.5 at \u2212105 \u2192 220.5 at \u2212114",
+   "alert": false
   }
  ],
  "narratives": [
@@ -3840,7 +4064,7 @@
     "status": "Questionable"
    }
   ],
-  "picks": 14
+  "picks": 15
  },
  "leans_record": {
   "w": 28,
@@ -3849,5 +4073,5 @@
   "since": "2026-11-11"
  },
  "patterns_n": 6874,
- "updated": "2026-11-29T18:15:26Z"
+ "updated": "2026-11-29T18:31:33Z"
 }
