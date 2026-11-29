@@ -32,15 +32,15 @@
    "start": "2026-11-29T20:30Z",
    "side": "Over",
    "point": 0.5,
-   "dec": 12.2,
-   "am": 1120,
+   "dec": 11.6,
+   "am": 1060,
    "conv": 36,
    "tier": "Pass",
-   "p": 0.076,
+   "p": 0.08,
    "p_sim": 0.14,
-   "p_mkt": 0.079,
+   "p_mkt": 0.083,
    "p_kalshi": 0.04,
-   "ev": -0.072,
+   "ev": -0.076,
    "verdict": "Pass: similar players and matchup agree; the main risk is simulation.",
    "home": "CLE",
    "away": "MIA",
@@ -114,17 +114,17 @@
      ]
     },
     {
-     "tag": "projection",
-     "t": "Model projects 0.1 threes against a line of 0.5.",
+     "tag": "second market",
+     "t": "Kalshi likes it less: 4% there vs 8% at DraftKings. When the two have split by 4+ points, the result went Kalshi's way 679 of 1219 times.",
      "rec": [
-      351,
-      440
+      75,
+      103
      ]
     }
    ],
    "play_to": {
-    "floor_dec": 13.158,
-    "floor_am": 1216,
+    "floor_dec": 12.5,
+    "floor_am": 1150,
     "line": null,
     "next": 1.5
    },
@@ -140,7 +140,7 @@
    ],
    "kill": [
     "The line reaching 1.5",
-    "The price at 0.5 going past +1216",
+    "The price at 0.5 going past +1150",
     "His minutes projection falling 15% or more"
    ],
    "market": {
@@ -337,8 +337,11 @@
     }
    },
    "first_seen": "2026-11-29T11:45:24Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-11-29T18:01:26Z",
+    "why": "no longer +EV at tonight's line (10.5 at -110)"
+   },
+   "status": "Removed"
   },
   "p|3059319|pts|Under": {
    "key": "p|3059319|pts|Under",
@@ -443,8 +446,11 @@
     }
    },
    "first_seen": "2026-11-29T11:45:24Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-11-29T18:01:26Z",
+    "why": "no longer +EV at tonight's line (8.5 at -112)"
+   },
+   "status": "Removed"
   },
   "p|4701230|pts|Under": {
    "key": "p|4701230|pts|Under",
@@ -785,7 +791,7 @@
    "p_sim": 0.531,
    "p_mkt": 0.473,
    "p_kalshi": 0.485,
-   "ev": -0.017,
+   "ev": -0.018,
    "verdict": "Pass: recent form and similar players agree; the main risk is thin margin.",
    "home": "NY",
    "away": "ATL",
@@ -1697,13 +1703,13 @@
    "point": 11.5,
    "dec": 1.8,
    "am": -125,
-   "conv": 34,
+   "conv": 35,
    "tier": "Pass",
-   "p": 0.545,
+   "p": 0.547,
    "p_sim": 0.522,
    "p_mkt": 0.524,
-   "p_kalshi": 0.525,
-   "ev": -0.018,
+   "p_kalshi": 0.522,
+   "ev": -0.016,
    "verdict": "Pass: history and matchup strength agree; the main risk is minutes.",
    "home": "DET",
    "away": "ORL",
@@ -1794,8 +1800,8 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.835,
-    "floor_am": -120,
+    "floor_dec": 1.828,
+    "floor_am": -121,
     "line": 11.5,
     "next": 10.5
    },
@@ -1812,7 +1818,7 @@
      "pid": "4712849",
      "name": "Anthony Black",
      "team": "ORL",
-     "status": "Day-To-Day",
+     "status": "Questionable",
      "self": false,
      "min": 31.6
     },
@@ -1820,21 +1826,21 @@
      "pid": "3157465",
      "name": "Duncan Robinson",
      "team": "DET",
-     "status": "Doubtful",
+     "status": "Out",
      "self": false,
      "min": 29.6
     }
    ],
    "kill": [
     "The line reaching 10.5",
-    "The price at 11.5 going past \u2212120",
-    "A change in Anthony Black (day-to-day), Duncan Robinson (doubtful): the model re-prices on the next run",
+    "The price at 11.5 going past \u2212121",
+    "A change in Anthony Black (questionable): the model re-prices on the next run",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 10.5,
     "now": 11.5,
-    "kalshi": 0.525
+    "kalshi": 0.522
    },
    "started": false,
    "published": {
@@ -1856,53 +1862,92 @@
    "first_seen": "2026-11-29T17:02:15Z",
    "removed": null,
    "status": "Past play-to"
-  }
- },
- "leans": {
-  "g|401910059|spread|away": {
-   "key": "g|401910059|spread|away",
-   "kind": "spread",
-   "label": "LAC +3.5 (LAC @ GS)",
-   "espn_id": "401910059",
-   "game": "LAC @ GS",
-   "start": "2026-11-30T01:30Z",
-   "side": "away",
-   "point": 3.5,
-   "dec": 1.84,
-   "am": -119,
-   "conv": 28,
+  },
+  "p|4397424|pts|Under": {
+   "key": "p|4397424|pts|Under",
+   "kind": "prop",
+   "label": "Neemias Queta Under 11.5 points",
+   "espn_id": "401910052",
+   "game": "BOS @ SA",
+   "start": "2026-11-29T21:00Z",
+   "side": "Under",
+   "point": 11.5,
+   "dec": 1.79,
+   "am": -127,
+   "conv": 34,
    "tier": "Pass",
-   "p": 0.524,
-   "p_sim": 0.563,
-   "p_mkt": 0.52,
-   "p_kalshi": null,
-   "ev": -0.036,
-   "verdict": "Pass: simulation carries it; the main risk is line move.",
-   "home": "GS",
-   "away": "LAC",
-   "why": "Sim: GS by 0.7 on average (LAC 107.4, GS 108.0) \u00b7 LAC +3.5 covers in 56% of sims vs 52% DraftKings",
+   "p": 0.549,
+   "p_sim": 0.514,
+   "p_mkt": 0.526,
+   "p_kalshi": 0.576,
+   "ev": -0.016,
+   "verdict": "Pass: recent form and second market agree; the main risk is model record.",
+   "home": "SA",
+   "away": "BOS",
+   "pid": "4397424",
+   "name": "Neemias Queta",
+   "team": "BOS",
+   "opp": "SA",
+   "stat": "pts",
+   "proj": 11.3,
+   "sim": 11.4,
+   "ob_ind": 11.5,
+   "avg10": 11,
+   "minutes": 27.2,
    "for": [
     {
-     "tag": "simulation",
-     "t": "Covers in 56% of 10,000 simulated games.",
+     "tag": "second market",
+     "t": "Kalshi likes it more: 58% there vs 53% at DraftKings. When the two have split by 4+ points, the result went Kalshi's way 679 of 1219 times.",
      "rec": [
-      1973,
-      1752
+      224,
+      180
+     ]
+    },
+    {
+     "tag": "Vegas",
+     "t": "Vegas team total -3 vs model.",
+     "rec": [
+      299,
+      274
+     ]
+    },
+    {
+     "tag": "recent form",
+     "t": "Stayed under 11.5 in 6 of his last 10 (2 of the last 5).",
+     "rec": [
+      1788,
+      1644
+     ]
+    },
+    {
+     "tag": "blowout",
+     "t": "Blowout risk: 39% of sims end 15+ points apart, when starters sit late.",
+     "rec": [
+      1178,
+      1116
      ]
     }
    ],
    "against": [
     {
      "tag": "line move",
-     "t": "The line has moved against this side since it opened (-2.5 to -3.5).",
+     "t": "The line moved against it (10.5 to 11.5), though you now get a higher number than the opener's would have been.",
      "rec": [
       246,
       211
      ]
     },
     {
+     "tag": "shot volume",
+     "t": "Depends on shot volume: 9.1 shots in the misses vs 5.1 in the hits.",
+     "rec": [
+      248,
+      250
+     ]
+    },
+    {
      "tag": "model record",
-     "t": "Game lines are the hardest market to beat: in the backtest our team ratings went 661-679 against DraftKings' spreads. Treat this as a lean.",
+     "t": "The market has out-predicted the model on points this season, so lean on the price here.",
      "rec": [
       597,
       609
@@ -1910,10 +1955,155 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.908,
-    "floor_am": -110,
+    "floor_dec": 1.821,
+    "floor_am": -122,
+    "line": 11.5,
+    "next": 10.5
+   },
+   "watch": [],
+   "kill": [
+    "The line reaching 10.5",
+    "The price at 11.5 going past \u2212122",
+    "His minutes projection falling 15% or more"
+   ],
+   "market": {
+    "open": 10.5,
+    "now": 11.5,
+    "kalshi": 0.576
+   },
+   "started": false,
+   "published": {
+    "at": "2026-11-29T18:01:26Z",
+    "edition": "update",
+    "point": 11.5,
+    "dec": 1.79,
+    "am": -127,
+    "conv": 34,
+    "tier": "Pass",
+    "p": 0.549,
+    "play_to": {
+     "floor_dec": 1.821,
+     "floor_am": -122,
+     "line": 11.5,
+     "next": 10.5
+    }
+   },
+   "first_seen": "2026-11-29T18:01:26Z",
+   "removed": null,
+   "status": "Past play-to"
+  },
+  "p|4897262|pts|Under": {
+   "key": "p|4897262|pts|Under",
+   "kind": "prop",
+   "label": "Will Richard Under 6.5 points",
+   "espn_id": "401910059",
+   "game": "LAC @ GS",
+   "start": "2026-11-30T01:30Z",
+   "side": "Under",
+   "point": 6.5,
+   "dec": 1.84,
+   "am": -119,
+   "conv": 34,
+   "tier": "Pass",
+   "p": 0.534,
+   "p_sim": 0.572,
+   "p_mkt": 0.512,
+   "p_kalshi": 0.504,
+   "ev": -0.017,
+   "verdict": "Pass: history and matchup strength agree; the main risk is recent form.",
+   "home": "GS",
+   "away": "LAC",
+   "pid": "4897262",
+   "name": "Will Richard",
+   "team": "GS",
+   "opp": "LAC",
+   "stat": "pts",
+   "proj": 5.9,
+   "sim": 6,
+   "ob_ind": 5.5,
+   "avg10": 8.4,
+   "minutes": 20.8,
+   "for": [
+    {
+     "tag": "simulation",
+     "t": "Goes under in 57% of 10,000 simulated games (sim average 6).",
+     "rec": [
+      1973,
+      1752
+     ]
+    },
+    {
+     "tag": "history",
+     "t": "His history vs LAC: 2.0 points/g in 4 games (-13%).",
+     "rec": [
+      591,
+      554
+     ]
+    },
+    {
+     "tag": "matchup strength",
+     "t": "Matchup strength 5 of 5, and the matchup points under.",
+     "rec": [
+      329,
+      310
+     ]
+    },
+    {
+     "tag": "matchup",
+     "t": "Home split -6%.",
+     "rec": [
+      1338,
+      1277
+     ]
+    },
+    {
+     "tag": "similar players",
+     "t": "Players with his profile: -8% points vs LAC (190 close comps).",
+     "rec": [
+      769,
+      760
+     ]
+    }
+   ],
+   "against": [
+    {
+     "tag": "usage",
+     "t": "+34% without Curry.",
+     "rec": [
+      188,
+      149
+     ]
+    },
+    {
+     "tag": "minutes",
+     "t": "It misses when he plays long: 24.1 minutes in the games he went over vs 15.3 otherwise. He's projected for 20.8 tonight.",
+     "rec": [
+      1866,
+      1795
+     ]
+    },
+    {
+     "tag": "average",
+     "t": "Averaging 8.4 points over his last 10; the line is 6.5.",
+     "rec": [
+      282,
+      282
+     ]
+    },
+    {
+     "tag": "recent form",
+     "t": "Only 4 of his last 10 went under 6.5 (3 of the last 5).",
+     "rec": [
+      877,
+      920
+     ]
+    }
+   ],
+   "play_to": {
+    "floor_dec": 1.873,
+    "floor_am": -115,
     "line": null,
-    "next": 2.5
+    "next": 5.5
    },
    "watch": [
     {
@@ -1926,12 +2116,99 @@
     }
    ],
    "kill": [
-    "The line reaching 2.5",
-    "The price at 3.5 going past \u2212110"
+    "The line reaching 5.5",
+    "The price at 6.5 going past \u2212115",
+    "His minutes projection falling 15% or more"
+   ],
+   "market": {
+    "open": 6.5,
+    "now": 6.5,
+    "kalshi": 0.504
+   },
+   "started": false,
+   "published": {
+    "at": "2026-11-29T18:01:26Z",
+    "edition": "update",
+    "point": 6.5,
+    "dec": 1.84,
+    "am": -119,
+    "conv": 34,
+    "tier": "Pass",
+    "p": 0.534,
+    "play_to": {
+     "floor_dec": 1.873,
+     "floor_am": -115,
+     "line": null,
+     "next": 5.5
+    }
+   },
+   "first_seen": "2026-11-29T18:01:26Z",
+   "removed": null,
+   "status": "Past play-to"
+  }
+ },
+ "leans": {
+  "g|401910059|spread|away": {
+   "key": "g|401910059|spread|away",
+   "kind": "spread",
+   "label": "LAC +2.5 (LAC @ GS)",
+   "espn_id": "401910059",
+   "game": "LAC @ GS",
+   "start": "2026-11-30T01:30Z",
+   "side": "away",
+   "point": 2.5,
+   "dec": 1.99,
+   "am": -101,
+   "conv": 29,
+   "tier": "Pass",
+   "p": 0.485,
+   "p_sim": 0.537,
+   "p_mkt": 0.479,
+   "p_kalshi": null,
+   "ev": -0.035,
+   "verdict": "Pass: the price is the case; the main risk is team model.",
+   "home": "GS",
+   "away": "LAC",
+   "why": "Sim: GS by 0.7 on average (LAC 107.4, GS 108.0) \u00b7 LAC +2.5 covers in 54% of sims vs 48% DraftKings",
+   "for": [],
+   "against": [
+    {
+     "tag": "model record",
+     "t": "Game lines are the hardest market to beat: in the backtest our team ratings went 663-682 against DraftKings' spreads. Treat this as a lean.",
+     "rec": [
+      597,
+      609
+     ]
+    },
+    {
+     "tag": "team model",
+     "t": "Team ratings with tonight's lineups make it GS by 4.2, 1.7 worse than this number.",
+     "rec": null
+    }
+   ],
+   "play_to": {
+    "floor_dec": 2.062,
+    "floor_am": 106,
+    "line": null,
+    "next": 1.5
+   },
+   "watch": [
+    {
+     "pid": "3975",
+     "name": "Stephen Curry",
+     "team": "GS",
+     "status": "Out",
+     "self": false,
+     "min": 22.5
+    }
+   ],
+   "kill": [
+    "The line reaching 1.5",
+    "The price at 2.5 going past +106"
    ],
    "market": {
     "open": null,
-    "now": 3.5,
+    "now": 2.5,
     "kalshi": null
    },
    "started": false,
@@ -1953,7 +2230,7 @@
    },
    "first_seen": "2026-11-29T11:45:24Z",
    "removed": null,
-   "status": "Holding"
+   "status": "Past play-to"
   },
   "g|401910056|spread|home": {
    "key": "g|401910056|spread|home",
@@ -2319,7 +2596,7 @@
    "against": [
     {
      "tag": "model record",
-     "t": "Game lines are the hardest market to beat: in the backtest our team ratings went 650-690 against DraftKings' totals. Treat this as a lean.",
+     "t": "Game lines are the hardest market to beat: in the backtest our team ratings went 653-692 against DraftKings' totals. Treat this as a lean.",
      "rec": [
       597,
       609
@@ -2642,7 +2919,7 @@
     },
     {
      "tag": "model record",
-     "t": "Game lines are the hardest market to beat: in the backtest our team ratings went 650-690 against DraftKings' totals. Treat this as a lean.",
+     "t": "Game lines are the hardest market to beat: in the backtest our team ratings went 653-692 against DraftKings' totals. Treat this as a lean.",
      "rec": [
       597,
       609
@@ -2760,7 +3037,7 @@
     },
     {
      "tag": "model record",
-     "t": "Game lines are the hardest market to beat: in the backtest our team ratings went 650-690 against DraftKings' totals. Treat this as a lean.",
+     "t": "Game lines are the hardest market to beat: in the backtest our team ratings went 653-692 against DraftKings' totals. Treat this as a lean.",
      "rec": [
       597,
       609
@@ -2786,7 +3063,7 @@
      "pid": "4712849",
      "name": "Anthony Black",
      "team": "ORL",
-     "status": "Day-To-Day",
+     "status": "Questionable",
      "self": false,
      "min": 31.6
     },
@@ -2794,7 +3071,7 @@
      "pid": "3157465",
      "name": "Duncan Robinson",
      "team": "DET",
-     "status": "Doubtful",
+     "status": "Out",
      "self": false,
      "min": 29.6
     }
@@ -2802,7 +3079,7 @@
    "kill": [
     "The line reaching 205.5",
     "The price at 204.5 going past \u2212107",
-    "A change in Anthony Black (day-to-day), Duncan Robinson (doubtful): the model re-prices on the next run"
+    "A change in Anthony Black (questionable): the model re-prices on the next run"
    ],
    "market": {
     "open": null,
@@ -2865,7 +3142,7 @@
    "against": [
     {
      "tag": "model record",
-     "t": "Game lines are the hardest market to beat: in the backtest our team ratings went 650-690 against DraftKings' totals. Treat this as a lean.",
+     "t": "Game lines are the hardest market to beat: in the backtest our team ratings went 653-692 against DraftKings' totals. Treat this as a lean.",
      "rec": [
       597,
       609
@@ -3419,6 +3696,76 @@
    "kind": "removed",
    "text": "Removed: NO +10.5 (NO @ POR) \u2014 other plays ranked higher",
    "alert": false
+  },
+  {
+   "at": "2026-11-29T18:01:26Z",
+   "key": "p|4066328|tpm|Over",
+   "kind": "line",
+   "text": "Jarrett Allen: line 0.5 at +1120 \u2192 0.5 at +1060",
+   "alert": false
+  },
+  {
+   "at": "2026-11-29T18:01:26Z",
+   "key": "p|4684742|pts|Under",
+   "kind": "injury",
+   "text": "Anthony Black day-to-day \u2192 questionable (Ausar Thompson Under 11.5 points re-priced: 11.5 at \u2212125, conviction 35)",
+   "alert": false
+  },
+  {
+   "at": "2026-11-29T18:01:26Z",
+   "key": "p|4684742|pts|Under",
+   "kind": "injury",
+   "text": "Duncan Robinson doubtful \u2192 out (Ausar Thompson Under 11.5 points re-priced: 11.5 at \u2212125, conviction 35)",
+   "alert": false
+  },
+  {
+   "at": "2026-11-29T18:01:26Z",
+   "key": "p|4397424|pts|Under",
+   "kind": "added",
+   "text": "Added: Neemias Queta Under 11.5 points at \u2212127, conviction 34",
+   "alert": true
+  },
+  {
+   "at": "2026-11-29T18:01:26Z",
+   "key": "p|4897262|pts|Under",
+   "kind": "added",
+   "text": "Added: Will Richard Under 6.5 points at \u2212119, conviction 34",
+   "alert": true
+  },
+  {
+   "at": "2026-11-29T18:01:26Z",
+   "key": "p|4277847|pts|Under",
+   "kind": "removed",
+   "text": "Removed: Wendell Carter Jr. Under 10.5 points \u2014 no longer +EV at tonight's line (10.5 at -110)",
+   "alert": true
+  },
+  {
+   "at": "2026-11-29T18:01:26Z",
+   "key": "p|3059319|pts|Under",
+   "kind": "removed",
+   "text": "Removed: Andrew Wiggins Under 8.5 points \u2014 no longer +EV at tonight's line (8.5 at -112)",
+   "alert": true
+  },
+  {
+   "at": "2026-11-29T18:01:26Z",
+   "key": "g|401910059|spread|away",
+   "kind": "line",
+   "text": "LAC +2.5 (LAC @ GS): line 3.5 at \u2212119 \u2192 2.5 at \u2212101 \u2014 past the play-to line; don't add at this number",
+   "alert": false
+  },
+  {
+   "at": "2026-11-29T18:01:26Z",
+   "key": "g|401910055|total|Over",
+   "kind": "injury",
+   "text": "Anthony Black day-to-day \u2192 questionable (ORL @ DET Over 204.5 re-priced: 204.5 at \u2212116, conviction 28)",
+   "alert": false
+  },
+  {
+   "at": "2026-11-29T18:01:26Z",
+   "key": "g|401910055|total|Over",
+   "kind": "injury",
+   "text": "Duncan Robinson doubtful \u2192 out (ORL @ DET Over 204.5 re-priced: 204.5 at \u2212116, conviction 28)",
+   "alert": false
   }
  ],
  "narratives": [
@@ -3475,7 +3822,7 @@
    {
     "name": "Anthony Black",
     "team": "ORL",
-    "status": "Day-To-Day"
+    "status": "Questionable"
    },
    {
     "name": "Ja'Kobe Walter",
@@ -3488,12 +3835,12 @@
     "status": "Questionable"
    },
    {
-    "name": "Duncan Robinson",
-    "team": "DET",
-    "status": "Doubtful"
+    "name": "Svi Mykhailiuk",
+    "team": "UTAH",
+    "status": "Questionable"
    }
   ],
-  "picks": 12
+  "picks": 14
  },
  "leans_record": {
   "w": 28,
@@ -3502,5 +3849,5 @@
   "since": "2026-11-11"
  },
  "patterns_n": 6874,
- "updated": "2026-11-29T17:49:25Z"
+ "updated": "2026-11-29T18:01:26Z"
 }
