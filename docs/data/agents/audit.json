@@ -1,77 +1,77 @@
 {
- "summary": "No, the model is not beating the closing line: placed bets average -0.73% CLV on 66 closes (Backtester's Nov 17 cut: -1.9% on 54), and the prop model side is worse at -4.0% on 539 lines, beating the close only 7.6% of the time. The record is 86 bets, 27-57-2, -$145.49 on $491.32 staked (-29.6% ROI) with equity at $46.35, and per the Strategist nearly all of the loss is matchup_under (46 bets, -$96.65, -2.96% CLV on 28 closes), now paused. The Strategist's week of calls pointed the right way: since it first asked to trim prop volume on Nov 18 (34 bets, -$46.65), matchup_under lost another $50 over 12 more bets, and the model's log-loss still trails the market in every stat. Both shadow agents' held bets lost every time (Newsroom 0-1, Skeptic 0-4, $25 saved combined), a good early sign but far short of the ~150 graded calls needed (25 each). Most important: keep matchup_under and value_dog paused and lower prop volume and prop model weight until the prop side's CLV turns positive.",
+ "summary": "Only barely: placed bets average +0.1% CLV on 103 of 111 settled legs (positive on 42.7%), up from -0.73% last week, which is matching the close rather than beating it, and the prop model side is still -3.9% CLV on 2,812 lines, beating the close only 7.5% of the time. The record is 111 bets, 35-74-2, -$190.16 on $638.54 staked (-29.8% ROI) with equity at $65.83, so the week added 25 bets and lost $44.67, of which only $10 came from the paused matchup_under (46 to 48 bets). Spending is the new risk: 8,239 of 20,000 credits remain with the cycle ending Dec 17, the week used about 6,989 (Scout +1,847, Prop Pricer +1,023, Backtester +2,622), and at that pace the plan runs dry around Dec 6-7. Both shadow agents' held bets did worse than the rest (Newsroom 1-1 at -4.9% CLV vs +2.6%; Skeptic 0-6 at -0.5% CLV vs +2.7%), a good sign at 50 graded calls each but well short of ~150. Most important: cut credit burn now, starting with a smaller Sunday backtest and fewer prop-pricing slots, so the system does not go dark before Dec 17.",
  "recommendations": [
+  {
+   "agent": "Backtester",
+   "action": "tune",
+   "why": "Its run used 2,622 credits this week (3,587 total, up from 965 last week) against 8,239 left for the cycle, so another two Sunday runs at that size would eat most of what remains; cap it well below the 5,000 limit."
+  },
   {
    "agent": "Prop Pricer",
    "action": "tune",
-   "why": "571 priced props average -4.0% CLV (positive on only 7.6%), hit 50.3%, with no CLV gradient across edge buckets (10%+ at -3.8% vs under 3% at -4.1%), so the Strategist's lower model weight and 3-bet cap are warranted even though moves go toward the model 57% of the time."
-  },
-  {
-   "agent": "Closer",
-   "action": "tune",
-   "why": "Only 64 of 86 settled legs (22 missing) have a closing price, leaving about a quarter of the record ungraded on CLV."
+   "why": "1,023 credits this week (1,876 this cycle) for prop prices that average -3.9% CLV on 2,812 lines, positive on 7.5%, with no edge gradient (10%+ at -3.9% vs under 3% at -3.8%), so fewer slots cost little information."
   },
   {
    "agent": "Scout",
+   "action": "tune",
+   "why": "Largest steady spender at 3,616 credits this cycle (+1,847 this week, ~264 a day), and its game-side playbooks average only about +0.1% CLV, so slowing non-NBA hourly scans would help the budget reach Dec 17."
+  },
+  {
+   "agent": "Closer",
    "action": "keep",
-   "why": "Largest spender at 1,769 credits this cycle (vs 853 for props) with 15,228 of 20,000 left before Dec 17, which is affordable, but its game-side playbooks are all under 30 bets so its value is not yet proven."
+   "why": "Closing-price coverage rose to 103 of 111 settled legs (from 64 of 86 last week) on 1 credit this cycle, fixing last week's gap."
   },
   {
    "agent": "Shopper",
    "action": "keep",
-   "why": "Best-of-ten-books pricing averages +5.6% over the typical book on 28 legs, the one clearly positive number on the team."
-  },
-  {
-   "agent": "Backtester",
-   "action": "keep",
-   "why": "965 credits for its Nov 17 run (well under the 5,000 cap) produced the CLV-by-playbook and prop-edge numbers every other call here relies on."
+   "why": "Best-of-ten-books pricing averages +7.3% over the typical book on 55 legs, still the clearest positive number on the team."
   },
   {
    "agent": "Newsroom",
    "action": "keep",
-   "why": "25 graded calls, would have held 1 bet that lost (saved $5.00) while the rest went 7-17, far short of the ~150 calls needed to promote."
+   "why": "50 graded calls; its 2 held bets went 1-1 (-$0.95, -4.85% CLV) while the other 48 averaged +2.61% CLV, pointing the right way but a third of the ~150 calls needed."
   },
   {
    "agent": "Skeptic",
    "action": "keep",
-   "why": "25 graded calls, would have held 4 bets that all lost (0-4, saved $20.00) while the rest went 7-14, promising but far short of ~150 calls."
+   "why": "50 graded calls; its 6 held bets went 0-6 (would have saved $30.00, -0.54% CLV) versus +2.71% CLV on the other 44, the best shadow record so far but short of ~150 calls."
   },
   {
    "agent": "Strategist",
    "action": "keep",
-   "why": "Five straight nights asking to cut prop_max_bets from 4 to 3 while matchup_under went from 34 bets/-$46.65 to 46 bets/-$96.65, and its prop_model_weight cuts tracked log-loss trailing the market in every stat, so its direction was right."
+   "why": "Twelve straight nights asking to trim prop_max_bets from 4 to 3 while prop CLV stayed near -3.9% and model log-loss stayed above market (pra 0.7684 vs 0.6930), so the direction held up, though with matchup_under paused the change is now only a backstop."
   },
   {
    "agent": "matchup_under",
    "action": "bench",
-   "why": "46 bets, -$96.65 on $230 staked with -2.96% average CLV on 28 closes; keep it paused."
+   "why": "48 bets, -$106.65 on $240 staked with -1.94% average CLV on 41 closes, still about 56% of the total loss; keep it paused."
   },
   {
    "agent": "value_dog",
    "action": "bench",
-   "why": "11 closes averaging -3.3% CLV, the worst game-side playbook; keep it paused."
+   "why": "12 bets with -1.06% average CLV on 12 closes (improved from -3.3% last week but still negative); keep it paused."
   },
   {
    "agent": "longshot",
    "action": "keep",
-   "why": "5 closes averaging +4.3% CLV, the best playbook by CLV but too small a sample to scale."
+   "why": "12 bets at -$60 with no wins per the Strategist, but +4.92% average CLV on 12 closes, the best by CLV, so the losses look like long-odds variance at a small sample."
   },
   {
    "agent": "arb",
    "action": "keep",
-   "why": "2 closes averaging +1.2% CLV, small but positive."
+   "why": "20 bets at +$2.03 per the Strategist with +3.29% average CLV on 20 closes, small but positive on both measures."
   },
   {
    "agent": "matchup_over",
    "action": "keep",
-   "why": "7 closes averaging -0.4% CLV, close to flat on a small sample."
+   "why": "12 bets at +$24.75 per the Strategist but -1.61% average CLV on 11 closes, so the profit is not backed by the close; watch rather than scale."
   },
   {
    "agent": "value_fav",
    "action": "keep",
-   "why": "Only 1 close (-3.0% CLV), nothing to judge yet."
+   "why": "7 closes averaging -0.42% CLV, near flat and too few to judge."
   }
  ],
- "updated": "2026-11-22T17:24:57Z",
+ "updated": "2026-11-29T17:25:45Z",
  "by": "auditor"
 }
