@@ -559,3 +559,26 @@ run (to lock the day's paper picks).
 - **Honest limits:** with 23 days of history nothing should pass yet. About 8% of no-edge test worlds still flagged
   something, and a planted 5-point edge was caught in 3 of 6 worlds of 60 days. A "Ready" rule has shown an edge on one
   trial month, nothing more.
+
+## Patterns (Nov 30): its own agent for named game and prop trends (`patterns/`, page `docs/patterns.html`)
+A separate agent next to `agent/`. It finds, follows, tracks, studies, dissects and assembles **named trends**
+("rested team against a back-to-back", "cleared this 3PM line in 8 of his last 10") for game sides, game totals, 3PM
+and R+A, and only surfaces high-conviction ones. Zero Odds API credits: it reads the files Perseverance already saves
+(box scores with the DraftKings game line, the daily prop files, Kalshi, lineups). Never places or changes a bet.
+
+    python -m patterns daily          # light run: live records, today's matches, page data (workflow: ~noon ET)
+    python -m patterns weekly         # same full re-test, labelled the weekly review (workflow: Sundays)
+    python -m patterns brief          # what the research task needs: feature language, what is already tried, intake caps
+    python -m patterns lead FILE.json # register outside "leads" (capped 5/day, 15/week), each starts its own clock
+
+* **Five desks**: Scout (finds, plus outside leads), Tracker (registration date; only games AFTER it count as live),
+  Analyst (hit rate shrunk toward the market price, Benjamini-Hochberg across every trend tried, split stability),
+  Dissector (mechanism tag, why it can hit / why it may not), Closer (matches today's slate, checks context, stacks
+  agreeing trends, flags conflicts).
+* **Conviction 0-100**: shrunk edge 30, live record 25, mechanism 8, stability 10, market has not moved 15, context 7,
+  agrees with the model/Kalshi 5. **Confident** = 70+, 25+ live bets, a surviving correction, a mechanism, positive live
+  edge. **Consider** = 50+, nominal p under 0.15, 10+ positive live bets. Everything else is Building/Watching/Retired.
+* **Files** (all in `docs/data/patterns/`): `patterns.json` (the page), `state.json` (registration dates, paper picks),
+  `leads.json`, `top.json` (the best cards, for the briefing).
+* **Honest limits**: game lines are saved without juice (priced flat at -110); the ESPN line matches the DraftKings
+  closing line on most games; prop history starts Nov 5. A few weeks of fresh games is a small sample.

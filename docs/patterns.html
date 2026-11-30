@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E0A0F">
+<title>Patterns · Perseverance</title>
+<style>
+:root{--bg:#0E0A0F;--panel:#171119;--panel2:#1E1620;--panel3:#271C2A;--line:#2F2232;--text:#F0E8EE;--dim:#A394A1;--dim2:#7C6E7B;
+  --win:#3ddc97;--loss:#ff5d73;--gold:#E8B04A;--sky:#7EC8E3;--you:#D8587D;--mono:ui-monospace,'JetBrains Mono',monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{padding:max(12px,env(safe-area-inset-top)) 12px 40px;background:radial-gradient(900px 380px at 50% -140px,#8E1B3C22,transparent 70%),var(--bg)}
+.wrap{max-width:820px;margin:0 auto}
+a{color:var(--you)}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 10px}
+h1{font-size:16px;letter-spacing:.18em;margin:0;font-weight:700}
+.tag{font-size:11px;color:var(--dim);border:1px solid var(--line);padding:3px 8px;border-radius:99px;white-space:nowrap}
+h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:20px 2px 8px;font-weight:600}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px;margin-top:10px}
+.pos{color:var(--win)}.neg{color:var(--loss)}.gold{color:var(--gold)}.dim{color:var(--dim)}.sky{color:var(--sky)}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.strip{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.strip div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center}
+.strip b{display:block;font-size:20px}.strip span{font-size:10px;color:var(--dim);letter-spacing:.06em;text-transform:uppercase}
+.badge{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:1px solid;border-radius:6px;padding:1px 6px;white-space:nowrap}
+.b-Confident{color:var(--win);border-color:var(--win)}.b-Consider{color:var(--gold);border-color:var(--gold)}
+.b-Building,.b-Watching,.b-Pass{color:var(--dim);border-color:var(--line)}.b-Retired{color:var(--loss);border-color:var(--loss)}
+.hd{display:flex;gap:8px;align-items:flex-start}.hd .t{flex:1;font-weight:600}
+.sub{font-size:12px;color:var(--dim);margin-top:3px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.grid div{background:var(--panel2);border-radius:9px;padding:6px 7px}
+.grid span{display:block;font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:.05em}.grid b{font-size:14px}
+@media(max-width:480px){.grid{grid-template-columns:repeat(2,1fr)}.strip b{font-size:17px}}
+details.t{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-top:8px}
+details.t>summary{list-style:none;cursor:pointer;padding:10px 12px}details.t>summary::-webkit-details-marker{display:none}
+details.t .body{padding:0 12px 12px;font-size:13px}
+.parts{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}.parts i{font-style:normal;font-size:11px;background:var(--panel3);border-radius:6px;padding:2px 6px;color:var(--dim)}
+.parts i b{color:var(--text)}
+svg.sp{width:92px;height:26px;flex:none}
+.bar{height:6px;background:var(--panel3);border-radius:4px;overflow:hidden;margin-top:6px}.bar span{display:block;height:100%;background:var(--gold)}
+.empty{color:var(--dim);font-size:13px;padding:6px 2px}
+table{border-collapse:collapse;width:100%;font-size:12.5px}td,th{padding:4px 6px;text-align:left;border-bottom:1px solid var(--line)}th{color:var(--dim);font-weight:600}
+.note{font-size:12.5px;color:var(--dim);line-height:1.5}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div><h1>PATTERNS</h1><div class="sub" id="upd">Loading…</div></div><a class="tag" href="index.html">← Perseverance</a></header>
+<div id="app"><div class="empty">Loading Patterns…</div></div>
+</div>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pc = (v, d = 1) => v == null ? "–" : (v * 100).toFixed(d) + "%";
+const sg = (v, d = 1) => v == null ? "–" : (v >= 0 ? "+" : "") + (v * 100).toFixed(d) + "%";
+const cls = v => v == null ? "" : v > 0 ? "pos" : v < 0 ? "neg" : "";
+const MKT = {side: "Game side", total: "Game total", tpm: "3PM", ra: "R+A", pts: "Points", ast: "Assists", reb: "Rebounds"};
+function spark(cum) {
+  if (!cum || cum.length < 2) return "";
+  const v = cum.map(c => c[1]), lo = Math.min(0, ...v), hi = Math.max(0, ...v), W = 92, H = 26, rg = (hi - lo) || 1;
+  const pts = v.map((y, i) => (i / (v.length - 1) * W).toFixed(1) + "," + (H - 2 - (y - lo) / rg * (H - 4)).toFixed(1)).join(" ");
+  const z = (H - 2 - (0 - lo) / rg * (H - 4)).toFixed(1);
+  return `<svg class="sp" viewBox="0 0 ${W} ${H}"><line x1="0" x2="${W}" y1="${z}" y2="${z}" stroke="#2F2232"/><polyline points="${pts}" fill="none" stroke="${v[v.length-1] >= 0 ? "#3ddc97" : "#ff5d73"}" stroke-width="1.6"/></svg>`;
+}
+function parts(p) {
+  const names = {edge: "edge", live: "live", mech: "reason", stability: "stable", market: "market", context: "context", agree: "agrees"};
+  return `<div class="parts">${Object.entries(p || {}).map(([k, v]) => `<i>${names[k] || k} <b>${v}</b></i>`).join("")}</div>`;
+}
+function card(c) {
+  const pl = c.player ? "" : "";
+  return `<div class="card"><div class="hd"><span class="badge b-${c.tier}">${c.tier}</span><div class="t">${esc(c.text)}<div class="sub">${esc(c.label)} · ${esc(MKT[c.mkt] || c.mkt)}${c.game ? " · " + esc(c.game) : ""}</div></div>
+    <div class="num" style="font-size:22px;font-weight:700">${Math.round(c.score)}</div></div>
+    <div class="grid"><div><span>Old bets</span><b>${c.n}</b></div><div><span>Hit</span><b>${pc(c.hit, 0)}</b></div><div><span>ROI</span><b class="${cls(c.roi)}">${sg(c.roi)}</b></div><div><span>Live bets</span><b>${c.live_n}</b></div></div>
+    ${parts(c.parts)}
+    <div class="note" style="margin-top:8px"><b class="pos">Why it can hit:</b> ${esc(c.why)}<br><b class="neg">Why it may not:</b> ${esc(c.risk)}${c.out ? "<br><b class='neg'>RotoWire lists him unlikely to play.</b>" : ""}${c.stale ? "<br><span class='gold'>Game already started: line is stale.</span>" : ""}</div></div>`;
+}
+function trend(t) {
+  if (!t.tested) return `<details class="t"><summary><div class="hd"><span class="badge b-Watching">Watching</span><div class="t">${esc(t.label)}<div class="sub">${esc(MKT[t.mkt])} · ${t.n} bets so far (needs ${D.params.min_n} to be tested) · registered ${esc(t.registered)}</div></div></div></summary>
+    <div class="body"><span class="dim">Rule: ${esc(t.when.join(" and "))}. ${esc(t.bet === "team" ? "Back the team." : "Bet the " + t.bet + ".")}</span></div></details>`;
+  const L = t.live || {n: 0};
+  const sp = Object.entries(t.splits || {}).map(([k, v]) => `<tr><td>${esc(k)}</td><td class="num">${v.n}</td><td class="num">${pc(v.hit, 0)}</td><td class="num ${cls(v.roi)}">${sg(v.roi, 0)}</td></tr>`).join("");
+  return `<details class="t"><summary><div class="hd"><span class="badge b-${t.status}">${t.lean ? "Leaning" : t.status}</span>
+      <div class="t">${esc(t.label)}<div class="sub">${esc(MKT[t.mkt])} · ${t.n} bets · hit ${pc(t.hit, 1)} (break-even ${pc(t.breakeven, 1)}) · <span class="${cls(t.roi)}">ROI ${sg(t.roi)}</span> · live ${L.n}/${D.params.live_n}</div></div>
+      ${spark(t.cum)}<div class="num" style="font-size:18px;font-weight:700">${t.score == null ? "–" : Math.round(t.score)}</div></div></summary>
+    <div class="body"><div class="grid"><div><span>Edge (shrunk)</span><b class="${cls(t.edge)}">${sg(t.edge)}</b></div><div><span>Beats price (z)</span><b>${t.z.toFixed(1)}</b></div>
+      <div><span>p-value</span><b>${t.p.toFixed(2)}</b></div><div><span>Passes correction</span><b class="${t.bh ? "pos" : ""}">${t.bh ? "yes" : "no"}</b></div></div>
+      ${L.n ? `<div class="sub" style="margin-top:8px">Live (games after ${esc(t.registered)}): ${L.n} bets · hit ${pc(L.hit, 0)} · <span class="${cls(L.roi)}">ROI ${sg(L.roi)}</span></div>` : `<div class="sub" style="margin-top:8px">No live bets yet: the clock started ${esc(t.registered)}.</div>`}
+      ${parts(t.parts)}
+      ${sp ? `<table style="margin-top:8px"><tr><th>Split</th><th>Bets</th><th>Hit</th><th>ROI</th></tr>${sp}</table>` : ""}
+      <div class="note" style="margin-top:8px">Rule: ${esc(t.when.join(" and "))} · priced at ${esc(t.price)}.<br><b class="pos">Why it can hit:</b> ${esc(t.why)}<br><b class="neg">Why it may not:</b> ${esc(t.risk)}${t.source ? "<br>Lead from: " + esc(t.source) : ""}</div></div></details>`;
+}
+let D;
+async function main() {
+  let r;
+  try { r = await fetch("data/patterns/patterns.json?" + Date.now()); D = await r.json(); } catch (e) { D = null; }
+  if (!D) { $("#app").innerHTML = '<div class="card"><div class="empty">The first Patterns run builds this page. It reads files Perseverance already saves, so it spends no Odds API credits.</div></div>'; $("#upd").textContent = "No run yet"; return; }
+  $("#upd").textContent = `Updated ${D.updated.replace("T", " ").slice(0, 16)}Z · ${D.mode} run for ${D.day}`;
+  const c = D.counts, T = D.today, cards = (T.cards || []).filter(x => x.tier !== "Pass");
+  const lean = (T.cards || []).filter(x => x.tier === "Pass" && x.lean);
+  const dm = D.data.markets, gl = D.data.game_lines;
+  let h = `<div class="strip"><div><b class="pos">${c.Confident}</b><span>Confident</span></div><div><b class="gold">${c.Consider}</b><span>Consider</span></div>
+    <div><b>${c.Building}</b><span>Building</span></div><div><b>${c.Watching}</b><span>Watching</span></div><div><b class="neg">${c.Retired}</b><span>Retired</span></div></div>`;
+  h += `<h2>Today's high-conviction trends</h2>`;
+  h += cards.length ? cards.map(card).join("") : `<div class="card"><div class="empty"><b>Nothing clears the bar today, and that is the system working.</b> A trend only shows here when it beats the market's price, survives the correction for everything tested, has a reason behind it, and keeps winning on games played <i>after</i> it was registered. Trends started ${esc(D.start)}; each needs ${D.params.live_n} live bets to reach Confident.</div></div>`;
+  if (T.stacks && T.stacks.length) h += `<h2>Stacks and conflicts</h2>` + T.stacks.map(s => `<div class="card"><b class="${s.kind === "conflict" ? "neg" : "pos"}">${s.kind === "conflict" ? "Conflict" : "Stack"}</b> · ${esc(s.game)}<div class="sub">${s.cards.map(esc).join(" · ")}</div><div class="note">${esc(s.note)}</div></div>`).join("");
+  if (lean.length) {
+    const byT = {};
+    lean.forEach(x => (byT[x.trend] = byT[x.trend] || []).push(x));
+    h += `<h2>Leaning, not proven (no plays)</h2><div class="card"><div class="note">These trends look positive in the old games (nominal p under ${D.params.consider ? "0.15" : ""}) but have no fresh-game proof. They do not make picks. ${lean.length} matches today:</div>` +
+      Object.values(byT).map(a => `<div class="sub" style="margin-top:6px"><b>${esc(a[0].label)}</b> (${a[0].n} bets, hit ${pc(a[0].hit, 0)}): ${a.slice(0, 6).map(x => esc(x.text)).join(" · ")}${a.length > 6 ? " …" : ""}</div>`).join("") + `</div>`;
+  }
+  const L = D.ledger, picksN = (L.Confident.picks + L.Consider.picks);
+  h += `<h2>Paper picks (1 unit, locked at first sight)</h2><div class="card">${picksN ? ["Confident", "Consider"].map(k => `<div class="hd"><span class="badge b-${k}">${k}</span><div class="t">${L[k].wins}-${L[k].losses} · <span class="${cls(L[k].units)} num">${L[k].units >= 0 ? "+" : ""}${L[k].units}u</span><div class="sub">${L[k].picks} picks, ${L[k].graded} graded</div></div></div>`).join("") : '<div class="empty">No picks yet. Picks are only locked from Confident or Consider matches, and nothing here ever touches a real bet.</div>'}</div>`;
+  const order = ["Confident", "Consider", "Building", "Watching", "Retired"];
+  h += `<h2>Every trend followed (${D.trends.length})</h2>`;
+  order.forEach(s => { const a = D.trends.filter(t => t.status === s); if (a.length) h += `<div class="sub" style="margin:12px 2px 2px"><b>${s}</b> · ${a.length}</div>` + a.map(trend).join(""); });
+  h += `<h2>What the data stands on</h2><div class="card"><table><tr><th>Market</th><th>Graded</th><th>Days</th><th>From</th></tr>
+    ${Object.entries(dm).map(([m, v]) => `<tr><td>${esc(MKT[m])}</td><td class="num">${v.graded}</td><td class="num">${v.days}</td><td class="num">${esc(v.first)}</td></tr>`).join("")}</table>
+    <div class="note" style="margin-top:8px">Game sides and totals use ${gl.games_with_lines} games with a saved DraftKings line (${esc(gl.first)} to ${esc(gl.last)}), priced flat at -110 because those lines are saved without juice. Props use Perseverance's own daily prop files, so the prop record is short and grows every day. Box scores go back to ${esc(D.data.box_scores.first)}.</div></div>`;
+  h += `<h2>What the market does with no trend</h2><div class="card"><table><tr><th>Bet</th><th>Bets</th><th>Hit</th><th>ROI</th></tr>
+    ${Object.entries(D.baselines).map(([k, v]) => `<tr><td>${esc(k)}</td><td class="num">${v.n}</td><td class="num">${pc(v.hit, 1)}</td><td class="num ${cls(v.roi)}">${sg(v.roi)}</td></tr>`).join("")}</table>
+    <div class="note" style="margin-top:8px">A trend has to beat these, not zero. Break-even at -110 is 52.4%.</div></div>`;
+  h += `<h2>Outside leads</h2><div class="card"><div class="note">${D.leads.registered} registered (caps: ${D.params.intake_day} a day, ${D.params.intake_week} a week, so intake cannot inflate the number of tests). A published record never counts: every lead starts its own clock the day it is added.</div>${(D.leads.recent || []).map(l => `<div class="sub" style="margin-top:6px"><b>${esc(l.label)}</b> · ${esc(l.source || "owner")} · ${esc(l.added)}</div>`).join("")}</div>`;
+  h += `<h2>How conviction is scored</h2><div class="card"><div class="note">0-100: shrunk edge over break-even 30 · live record (games after registration) 25 · has a reason 8 · stable across splits 10 · market has not already moved 15 · context check 7 · agrees with Perseverance/Kalshi 5. <b>Confident</b> needs 70+, ${D.params.live_n}+ live bets, a surviving correction (false-discovery rate ${pc(D.params.fdr_q, 0)} across all ${D.trends.filter(t => t.tested).length} tested trends) and a positive live edge. <b>Consider</b> needs 50+, a nominal p under 0.15 and 10+ positive live bets. Everything is paper only.</div></div>`;
+  $("#app").innerHTML = h;
+}
+main();
+</script>
+</body>
+</html>

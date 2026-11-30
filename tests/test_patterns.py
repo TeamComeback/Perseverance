@@ -1,0 +1,189 @@
+"""Patterns (Nov 30 2026): the data layer, the safeguards, and the conviction gates.
+    python -m pytest tests/test_patterns.py -q"""
+import json, os, random, sys
+from datetime import date, timedelta
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from patterns import closer, data as D, engine as E, leads as LD, registry as R, run as RUN, stats as S
+
+
+def days(n, start="2026-01-01"):
+    d = date.fromisoformat(start)
+    return [(d + timedelta(days=i)).isoformat() for i in range(n)]
+
+
+def make_games(n_days=40, seed=1, line=True):
+    """A tiny league: four teams, two games a day, results at random, with a saved line."""
+    rnd = random.Random(seed)
+    games, eid = [], 0
+    teams = ["AAA", "BBB", "CCC", "DDD"]
+    for day in days(n_days):
+        order = teams[:]
+        rnd.shuffle(order)
+        for a, b in ((order[0], order[1]), (order[2], order[3])):
+            eid += 1
+            hs, as_ = rnd.randint(95, 125), rnd.randint(95, 125)
+            g = {"d": day, "st": 2, "eid": str(eid), "teams": {a: {"home": True, "score": float(hs)}, b: {"home": False, "score": float(as_)}},
+                 "players": [[f"{a}p{i}", f"{a} P{i}", a, "G", 30.0, 10.0, 4.0, 3.0, 2.0, 5.0, 8.0, 2.0, 1.0, 1] for i in range(3)] +
+                            [[f"{b}p{i}", f"{b} P{i}", b, "G", 30.0, 10.0, 4.0, 3.0, 2.0, 5.0, 8.0, 2.0, 1.0, 1] for i in range(3)]}
+            if line:
+                g["line"] = {"spread": rnd.choice([-6.5, -3.5, 2.5, 5.5]), "total": 220.5}
+            games.append(g)
+    return games
+
+
+# ---------------------------------------------------------------- data layer
+def test_no_lookahead_features_ignore_the_game_itself_and_the_future():
+    G = make_games()
+    H1 = D.History(G)
+    day = G[-1]["d"]
+    a = list(G[-1]["teams"])[0]
+    f1 = H1.team_context(a, day)
+    for g in G:                                   # change the target day's scores and everything after
+        if g["d"] >= day:
+            for t in g["teams"].values():
+                t["score"] = 999.0
+    H2 = D.History(G)
+    assert H2.team_context(a, day) == f1
+
+
+def test_settlement_cover_push_and_total_direction():
+    G = make_games(n_days=12, line=False)
+    for g in G:                                   # fixed lines and scores on the last game
+        pass
+    last = G[-1]
+    teams = list(last["teams"])
+    home = next(t for t in teams if last["teams"][t]["home"])
+    away = next(t for t in teams if t != home)
+    last["teams"][home]["score"], last["teams"][away]["score"] = 110.0, 100.0
+    for g in G:
+        g["line"] = {"spread": -10.0, "total": 220.5}          # home -10: a 10-point win is a push for the home side
+    H = D.History(G)
+    sides, totals = D.build_game_rows(H, dk_dir=D.config.DATA / "nope")
+    hs = [r for r in sides if r["key"] == f"{last['d']} {home}"][0]
+    as_ = [r for r in sides if r["key"] == f"{last['d']} {away}"][0]
+    assert hs["result"] is None and as_["result"] is None       # exact push: no bet either way
+    tot = [r for r in totals if r["key"].startswith(last["d"]) and r["key"].endswith(f"{away}@{home}")][0]
+    assert tot["result"] == 0                                   # 210 < 220.5: under
+
+
+# ---------------------------------------------------------------- the maths
+def test_shrinkage_pulls_small_samples_to_the_market():
+    assert S.shrink(8, 10, 0.5) < 0.60          # 8-2 reads as 56%, not 80%
+    assert abs(S.shrink(800, 1000, 0.5) - 0.7885) < 0.01
+
+
+def test_fair_coin_has_no_excess_and_bh_rejects_noise():
+    rnd = random.Random(3)
+    bets = [{"day": f"d{i % 30:02d}", "win": int(rnd.random() < 0.5), "odds": 2.0, "pf": 0.5, "home": None, "fav": None} for i in range(2000)]
+    st = S.judge(bets, "d00")
+    assert abs(st["excess"]) < 0.08 and st["p"] > 0.01
+    ps = [("a", 0.04), ("b", 0.5), ("c", 0.9)]
+    assert S.bh(ps, 0.10) == set()          # 0.04 with three tests does not survive at q=10%: 0.04 > 0.10 * 1/3
+
+
+# ---------------------------------------------------------------- the engine
+def synth_rows(seed, n_days=60, per_day=12, p_win=0.5, feat_p=0.4):
+    """Side rows whose 'rest_adv' feature fires on feat_p of rows; fires-rows cover with probability p_win."""
+    rnd = random.Random(seed)
+    rows = []
+    for day in days(n_days, "2026-01-01"):
+        for i in range(per_day):
+            fire = rnd.random() < feat_p
+            rows.append({"day": day, "home": 1, "fav": 0, "rest_adv": 2 if fire else 0, "opp_rest": 1 if fire else 3,
+                         "result": int(rnd.random() < (p_win if fire else 0.5)), "key": f"{day} {i}"})
+    return rows
+
+
+TREND = {"id": "side:test", "mkt": "side", "bet": "team", "when": [["rest_adv", "ge", 2], ["opp_rest", "eq", 1]],
+         "label": "test", "mech": "fatigue", "fam": "t"}
+
+
+def test_null_world_produces_no_confident_trend():
+    for seed in range(5):
+        res = E.evaluate([TREND], {"side": synth_rows(seed, p_win=0.5)}, {"side:test": "2026-01-01"})
+        assert res["side:test"]["tier"] != "Confident"
+
+
+def test_planted_edge_is_found_and_needs_live_games_to_be_confident():
+    rows = synth_rows(11, n_days=120, per_day=12, p_win=0.66)
+    early = E.evaluate([TREND], {"side": rows}, {"side:test": "2026-01-10"})["side:test"]     # registered early: 100+ live days
+    assert early["bh"] and early["tier"] == "Confident" and early["live"]["n"] >= E.LIVE_N
+    late = E.evaluate([TREND], {"side": rows}, {"side:test": "2026-12-31"})["side:test"]      # registered after the data: no live games
+    assert late["bh"] and late["live"]["n"] == 0 and late["tier"] == "Pass"                   # history alone is never enough
+
+
+def test_won_old_lost_fresh_is_retired():
+    rnd = random.Random(5)
+    rows = []
+    for k, day in enumerate(days(120)):
+        for i in range(12):
+            fire = rnd.random() < 0.4
+            p = (0.68 if k < 60 else 0.30) if fire else 0.5
+            rows.append({"day": day, "home": 1, "fav": 0, "rest_adv": 2 if fire else 0, "opp_rest": 1 if fire else 3, "result": int(rnd.random() < p)})
+    st = E.evaluate([TREND], {"side": rows}, {"side:test": days(120)[59]})["side:test"]
+    assert st["live"]["excess"] < 0 and st["status"] in ("Retired", "Building") and st["tier"] != "Confident"
+    assert E.retired(st) or st["edge"] < 0.05
+
+
+def test_consider_needs_fresh_positive_games():
+    rows = synth_rows(11, n_days=120, per_day=12, p_win=0.66)
+    st = E.evaluate([TREND], {"side": rows}, {"side:test": "2026-12-31"})["side:test"]
+    assert st["tier"] == "Pass"
+
+
+def test_push_and_missing_results_are_not_counted():
+    rows = synth_rows(2, n_days=20)
+    for r in rows[:50]:
+        r["result"] = None
+    n_ok = len(E.collect(TREND, rows))
+    assert n_ok == len(E.collect(TREND, [r for r in rows if r["result"] is not None]))
+
+
+def test_prop_pricing_uses_the_no_vig_probability():
+    row = {"day": "2026-01-02", "actual": 3.0, "dnp": False, "home": 1,
+           "F": {"open": {"hit10": 0.9, "_L": [2.5, 1.7, 2.1]}}}
+    t = {"id": "tpm:t", "mkt": "tpm", "bet": "over", "when": [["hit10", "ge", 0.8]], "label": "", "mech": "form", "fam": "t"}
+    b = E.collect(t, [row])[0]
+    assert b["win"] == 1 and abs(b["pf"] - S.nv(1.7, 2.1)) < 1e-9 and b["odds"] == 1.7
+    row["actual"] = 2.5
+    assert E.collect(t, [row]) == []        # on the line: a push, no bet
+
+
+# ---------------------------------------------------------------- leads
+def test_leads_are_validated_capped_and_registered_fresh(tmp_path, monkeypatch):
+    monkeypatch.setattr(LD, "DIR", tmp_path)
+    good = {"id": "g1", "mkt": "total", "bet": "under", "when": [["ou_avg", "ge", 0.7]], "mech": "regression", "label": "x", "source": "test"}
+    bad = {"id": "b1", "mkt": "total", "bet": "under", "when": [["not_a_feature", "ge", 1]]}
+    ok, no = LD.add([good, bad], today="2026-12-01")
+    assert ok == ["total:lead:g1"] and no[0][0] == "total:lead:b1"
+    assert LD.add([good], today="2026-12-01")[0] == []                       # duplicate
+    many = [dict(good, id=f"m{i}") for i in range(10)]
+    ok, no = LD.add(many, today="2026-12-02")
+    assert len(ok) == LD.MAX_PER_DAY and "daily intake cap" in no[0][1]
+    assert any(t["id"] == "total:lead:g1" for t in LD.all_trends())
+
+
+def test_registry_is_valid_and_thresholds_are_fixed():
+    seen = set()
+    for t in R.seed():
+        ok, why = R.validate(t)
+        assert ok, (t["id"], why)
+        assert t["id"] not in seen and t["mech"] in R.MECH
+        seen.add(t["id"])
+    assert len(seen) >= 50
+
+
+# ---------------------------------------------------------------- picks, stacks
+def test_pick_grading_totals_and_sides():
+    G = make_games(n_days=3, line=False)
+    g = G[-1]
+    ab = list(g["teams"])
+    home = next(t for t in ab if g["teams"][t]["home"])
+    away = next(t for t in ab if t != home)
+    g["teams"][home]["score"], g["teams"][away]["score"] = 112.0, 100.0
+    H = D.History(G)
+    picks = [{"day": g["d"], "mkt": "total", "bet": "over", "game": f"{away}@{home}", "line": 210.5, "price": 1.909, "result": None},
+             {"day": g["d"], "mkt": "side", "bet": "team", "team": away, "game": f"{away}@{home}", "line": 7.5, "price": 1.909, "result": None},
+             {"day": g["d"], "mkt": "side", "bet": "team", "team": home, "game": f"{away}@{home}", "line": -12.0, "price": 1.909, "result": None}]
+    RUN.grade_picks(picks, H)
+    assert [p["result"] for p in picks] == ["win", "loss", "push"]      # 212 > 210.5; away +7.5 still loses by 4.5; home -12 on a 12-point win pushes

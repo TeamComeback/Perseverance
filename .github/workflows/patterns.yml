@@ -1,0 +1,55 @@
+name: Patterns
+# Patterns is its own agent (python -m patterns). It reads files Perseverance already saves and spends no Odds API credits.
+# Daily (light): update live records with last night's results, match today's slate, write the Patterns page data.
+# Weekly (deep): the same full re-test, labelled as the weekly review (retire dead trends, re-check stability).
+on:
+  schedule:
+    - cron: "5 17 * * *"     # ~noon ET in winter: after the nightly grading and the 9:40am research refresh, before the 2pm props run
+    - cron: "35 15 * * 0"    # Sundays ~10:35am ET: weekly review
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "daily or weekly"
+        default: daily
+        type: choice
+        options: [daily, weekly]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: perseverance-data      # shares the Perseverance group so two runs never write the data folder at once
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run Patterns
+        run: |
+          MODE="${{ github.event.inputs.mode }}"
+          if [ -z "$MODE" ]; then
+            case "${{ github.event.schedule }}" in
+              "35 15 * * 0") MODE=weekly ;;
+              *) MODE=daily ;;
+            esac
+          fi
+          python -m patterns "$MODE"
+      - name: Save
+        run: |
+          git config user.name "perseverance-bot"
+          git config user.email "perseverance-bot@users.noreply.github.com"
+          git add docs/data/patterns
+          git diff --cached --quiet || git commit -m "patterns: $(date -u +%FT%RZ)"
+          for i in 1 2 3 4; do
+            if git pull --rebase -q -X theirs && git push -q; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 4))
+          done
+          echo "could not push after 4 tries"; exit 1
