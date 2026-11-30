@@ -447,8 +447,11 @@
     }
    },
    "first_seen": "2026-11-30T11:45:27Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-11-30T23:46:58Z",
+    "why": "no longer +EV at tonight's line (32.5 at -122)"
+   },
+   "status": "Removed"
   },
   "p|5101761|pts|Under": {
    "key": "p|5101761|pts|Under",
@@ -1095,7 +1098,7 @@
    "p": 0.544,
    "p_sim": 0.574,
    "p_mkt": 0.524,
-   "p_kalshi": 0.537,
+   "p_kalshi": 0.528,
    "ev": -0.02,
    "verdict": "Pass: simulation and history agree; the main risk is minutes.",
    "home": "DAL",
@@ -1227,7 +1230,7 @@
    "market": {
     "open": 11.5,
     "now": 12.5,
-    "kalshi": 0.537
+    "kalshi": 0.528
    },
    "started": false,
    "published": {
@@ -3549,7 +3552,7 @@
    "p": 0.546,
    "p_sim": 0.498,
    "p_mkt": 0.526,
-   "p_kalshi": 0.503,
+   "p_kalshi": 0.51,
    "ev": -0.022,
    "verdict": "Pass: recent form and cushion agree; the main risk is similar players.",
    "home": "SAC",
@@ -3688,7 +3691,7 @@
    "market": {
     "open": 8.5,
     "now": 10.5,
-    "kalshi": 0.503
+    "kalshi": 0.51
    },
    "started": false,
    "published": {
@@ -3708,6 +3711,135 @@
     }
    },
    "first_seen": "2026-11-30T23:19:56Z",
+   "removed": null,
+   "status": "Past play-to"
+  },
+  "p|3202|pts|Under": {
+   "key": "p|3202|pts|Under",
+   "kind": "prop",
+   "label": "Kevin Durant Under 20.5 points",
+   "espn_id": "401910064",
+   "game": "LAL @ HOU",
+   "start": "2026-12-01T00:30Z",
+   "side": "Under",
+   "point": 20.5,
+   "dec": 1.8,
+   "am": -125,
+   "conv": 33,
+   "tier": "Pass",
+   "p": 0.544,
+   "p_sim": 0.586,
+   "p_mkt": 0.524,
+   "p_kalshi": 0.491,
+   "ev": -0.021,
+   "verdict": "Pass: simulation and projection agree; the main risk is recent form.",
+   "home": "HOU",
+   "away": "LAL",
+   "pid": "3202",
+   "name": "Kevin Durant",
+   "team": "HOU",
+   "opp": "LAL",
+   "stat": "pts",
+   "proj": 18.6,
+   "sim": 19.2,
+   "ob_ind": 19.5,
+   "avg10": 21.7,
+   "minutes": 29.5,
+   "for": [
+    {
+     "tag": "simulation",
+     "t": "Goes under in 59% of 10,000 simulated games (sim average 19.2).",
+     "rec": [
+      2127,
+      1889
+     ]
+    },
+    {
+     "tag": "projection",
+     "t": "Model projects 18.6 points against a line of 20.5.",
+     "rec": [
+      2159,
+      1965
+     ]
+    },
+    {
+     "tag": "blowout",
+     "t": "Blowout risk: 38% of sims end 15+ points apart, when starters sit late.",
+     "rec": [
+      1300,
+      1246
+     ]
+    }
+   ],
+   "against": [
+    {
+     "tag": "thin margin",
+     "t": "Thin margin: 5 of his last 10 finished within 2 of this number, so it often comes down to one play.",
+     "rec": [
+      901,
+      863
+     ]
+    },
+    {
+     "tag": "shot volume",
+     "t": "Depends on shot volume: 15.1 shots in the misses vs 11 in the hits.",
+     "rec": [
+      267,
+      270
+     ]
+    },
+    {
+     "tag": "model record",
+     "t": "The market has out-predicted the model on points this season, so lean on the price here.",
+     "rec": [
+      716,
+      735
+     ]
+    },
+    {
+     "tag": "recent form",
+     "t": "Only 4 of his last 10 went under 20.5 (3 of the last 5).",
+     "rec": [
+      975,
+      1026
+     ]
+    }
+   ],
+   "play_to": {
+    "floor_dec": 1.838,
+    "floor_am": -119,
+    "line": 20.5,
+    "next": 19.5
+   },
+   "watch": [],
+   "kill": [
+    "The line reaching 19.5",
+    "The price at 20.5 going past \u2212119",
+    "His minutes projection falling 15% or more"
+   ],
+   "market": {
+    "open": 20.5,
+    "now": 20.5,
+    "kalshi": 0.491
+   },
+   "started": false,
+   "published": {
+    "at": "2026-11-30T23:46:58Z",
+    "edition": "update",
+    "point": 20.5,
+    "dec": 1.8,
+    "am": -125,
+    "conv": 33,
+    "tier": "Pass",
+    "p": 0.544,
+    "play_to": {
+     "floor_dec": 1.838,
+     "floor_am": -119,
+     "line": 20.5,
+     "next": 19.5
+    }
+   },
+   "first_seen": "2026-11-30T23:46:58Z",
    "removed": null,
    "status": "Past play-to"
   }
@@ -4063,19 +4195,19 @@
    "start": "2026-12-01T00:00Z",
    "side": "Over",
    "point": 213.5,
-   "dec": 1.93,
-   "am": -108,
-   "conv": 29,
+   "dec": 1.89,
+   "am": -112,
+   "conv": 28,
    "tier": "Pass",
-   "p": 0.5,
+   "p": 0.509,
    "p_sim": 0.557,
-   "p_mkt": 0.493,
+   "p_mkt": 0.504,
    "p_kalshi": null,
-   "ev": -0.035,
+   "ev": -0.037,
    "verdict": "Pass: simulation and team model agree; the main risk is line move.",
    "home": "CHA",
    "away": "WSH",
-   "why": "Sim total 216.6 vs 213.5 \u00b7 over in 56% of sims vs 49% DraftKings",
+   "why": "Sim total 216.6 vs 213.5 \u00b7 over in 56% of sims vs 50% DraftKings",
    "for": [
     {
      "tag": "simulation",
@@ -4110,8 +4242,8 @@
     }
    ],
    "play_to": {
-    "floor_dec": 2.0,
-    "floor_am": 100,
+    "floor_dec": 1.965,
+    "floor_am": -104,
     "line": null,
     "next": 214.5
    },
@@ -4135,7 +4267,7 @@
    ],
    "kill": [
     "The line reaching 214.5",
-    "The price at 213.5 going past +100"
+    "The price at 213.5 going past \u2212104"
    ],
    "market": {
     "open": null,
@@ -4532,21 +4664,21 @@
    "point": 4.5,
    "dec": 1.89,
    "am": -112,
-   "conv": 32,
+   "conv": 28,
    "tier": "Pass",
-   "p": 0.516,
-   "p_sim": 0.621,
+   "p": 0.509,
+   "p_sim": 0.557,
    "p_mkt": 0.504,
    "p_kalshi": null,
-   "ev": -0.025,
+   "ev": -0.037,
    "verdict": "Pass: simulation and who's out agree; the main risk is team model.",
    "home": "DET",
    "away": "DEN",
-   "why": "Sim: dead even on average (DEN 108.4, DET 107.9) \u00b7 DEN +4.5 covers in 62% of sims vs 50% DraftKings",
+   "why": "Sim: DET by 1.6 on average (DEN 108.3, DET 109.9) \u00b7 DEN +4.5 covers in 56% of sims vs 50% DraftKings",
    "for": [
     {
      "tag": "simulation",
-     "t": "Covers in 62% of 10,000 simulated games.",
+     "t": "Covers in 56% of 10,000 simulated games.",
      "rec": [
       2127,
       1889
@@ -4554,7 +4686,7 @@
     },
     {
      "tag": "who's out",
-     "t": "DET without Cade Cunningham: worth about 1.9 points.",
+     "t": "DET without Cade Cunningham, Paul Reed, Kevin Huerter: worth about 3.8 points.",
      "rec": null
     }
    ],
@@ -4577,7 +4709,7 @@
     },
     {
      "tag": "team model",
-     "t": "Team ratings with tonight's lineups make it DET by 8.7, 4.2 worse than this number.",
+     "t": "Team ratings with tonight's lineups make it DET by 6.6, 2.1 worse than this number.",
      "rec": null
     },
     {
@@ -4587,8 +4719,8 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.938,
-    "floor_am": -107,
+    "floor_dec": 1.965,
+    "floor_am": -104,
     "line": null,
     "next": 3.5
    },
@@ -4610,6 +4742,14 @@
      "min": 36.2
     },
     {
+     "pid": "3157465",
+     "name": "Duncan Robinson",
+     "team": "DET",
+     "status": "Ques",
+     "self": false,
+     "min": 33.0
+    },
+    {
      "pid": "4431767",
      "name": "Christian Braun",
      "team": "DEN",
@@ -4618,26 +4758,18 @@
      "min": 32.0
     },
     {
-     "pid": "3064290",
-     "name": "Aaron Gordon",
-     "team": "DEN",
-     "status": "Out",
-     "self": false,
-     "min": 29.2
-    },
-    {
      "pid": "4066372",
      "name": "Kevin Huerter",
      "team": "DET",
-     "status": "Questionable",
+     "status": "Out",
      "self": false,
-     "min": 28.5
+     "min": 29.7
     }
    ],
    "kill": [
     "The line reaching 3.5",
-    "The price at 4.5 going past \u2212107",
-    "A change in Kevin Huerter (questionable): the model re-prices on the next run"
+    "The price at 4.5 going past \u2212104",
+    "A change in Duncan Robinson (ques): the model re-prices on the next run"
    ],
    "market": {
     "open": null,
@@ -6520,6 +6652,34 @@
    "kind": "override",
    "text": "Writer flags DEN +4.5 (DEN @ DET): The NBA's 6:30pm ET official injury report lists DeMar DeRozan (low back spasms) out for Denver alongside Murray, Braun and Gordon; the brief's re-price names only the latter three.",
    "alert": false
+  },
+  {
+   "at": "2026-11-30T23:46:58Z",
+   "key": "p|3202|pts|Under",
+   "kind": "added",
+   "text": "Added: Kevin Durant Under 20.5 points at \u2212125, conviction 33",
+   "alert": true
+  },
+  {
+   "at": "2026-11-30T23:46:58Z",
+   "key": "p|3945274|pts|Under",
+   "kind": "removed",
+   "text": "Removed: Luka Doncic Under 32.5 points \u2014 no longer +EV at tonight's line (32.5 at -122)",
+   "alert": true
+  },
+  {
+   "at": "2026-11-30T23:46:58Z",
+   "key": "g|401910061|total|Over",
+   "kind": "line",
+   "text": "WSH @ CHA Over 213.5: line 213.5 at \u2212108 \u2192 213.5 at \u2212112",
+   "alert": false
+  },
+  {
+   "at": "2026-11-30T23:46:58Z",
+   "key": "g|401910062|spread|away",
+   "kind": "injury",
+   "text": "Kevin Huerter questionable \u2192 out (DEN +4.5 (DEN @ DET) re-priced: 4.5 at \u2212112, conviction 28)",
+   "alert": false
   }
  ],
  "narratives": [
@@ -6638,18 +6798,13 @@
   "first": "2026-12-01T00:00Z",
   "questionable": [
    {
-    "name": "Jaime Jaquez Jr.",
-    "team": "MIL",
-    "status": "Questionable"
-   },
-   {
-    "name": "Kevin Huerter",
-    "team": "DET",
-    "status": "Questionable"
-   },
-   {
     "name": "Duncan Robinson",
     "team": "DET",
+    "status": "Ques"
+   },
+   {
+    "name": "Jaime Jaquez Jr.",
+    "team": "MIL",
     "status": "Questionable"
    },
    {
@@ -6658,7 +6813,7 @@
     "status": "Questionable"
    }
   ],
-  "picks": 24
+  "picks": 25
  },
  "leans_record": {
   "w": 31,
@@ -6667,7 +6822,7 @@
   "since": "2026-11-11"
  },
  "patterns_n": 7515,
- "updated": "2026-11-30T23:35:30Z",
+ "updated": "2026-11-30T23:46:58Z",
  "patterns_agent": {
   "day": "2026-11-30",
   "updated": "2026-11-30T17:31:31Z",
