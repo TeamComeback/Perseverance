@@ -4,6 +4,7 @@ name: Patterns
 # Weekly (deep): the same full re-test, labelled as the weekly review (retire dead trends, re-check stability).
 on:
   schedule:
+    - cron: "35 11 * * *"    # ~6:35am ET in winter: before the 6:57am briefing, so the morning edition can use today's matches
     - cron: "5 17 * * *"     # ~noon ET in winter: after the nightly grading and the 9:40am research refresh, before the 2pm props run
     - cron: "35 15 * * 0"    # Sundays ~10:35am ET: weekly review
   workflow_dispatch:

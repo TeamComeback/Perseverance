@@ -625,6 +625,10 @@ details.sec>summary .meta{color:var(--dim2)}
 .mvl{margin-top:4px;max-height:150px;overflow:auto}
 .bankrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
 /* Edge Lab (Model > Edge Lab) */
+#v-patterns .card{margin-bottom:10px}#v-patterns .row2{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:4px 0;border-top:1px solid var(--line)}#v-patterns .row2 span:first-child{color:var(--dim)}
+.elb.neg{background:var(--loss-d);color:var(--loss)}.ptw{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}.ptw div{background:var(--panel2);border-radius:9px;padding:6px 7px}.ptw span{display:block;font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:.05em}.ptw b{font-size:14px;font-family:var(--mono)}
+.ptp{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}.ptp i{font-style:normal;font-size:11px;background:var(--panel3);border-radius:6px;padding:2px 6px;color:var(--dim)}.ptp i b{color:var(--text)}
+@media(max-width:480px){.ptw{grid-template-columns:repeat(2,1fr)}}
 #v-edge .card{margin-bottom:10px}
 #v-edge .row2{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:4px 0;border-top:1px solid var(--line)}#v-edge .row2 span:first-child{color:var(--dim)}
 .elf{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.elc{background:var(--panel2);border-radius:10px;padding:8px 2px;text-align:center}.elc b{display:block;font-size:20px;font-family:var(--mono)}.elc span{font-size:10px;color:var(--dim);letter-spacing:.04em}
@@ -649,7 +653,7 @@ details.sec>summary .meta{color:var(--dim2)}
   <section class="view" id="v-games"></section>
   <section class="view" id="v-sim"></section>
   <section class="view" id="v-bets"></section>
-  <section class="view" id="v-model"><div class="seg mseg" id="mSeg"></div><div class="mview" id="v-health"></div><div class="mview" id="v-book"></div><div class="mview" id="v-trends"></div><div class="mview" id="v-agent"></div><div class="mview" id="v-edge"></div></section>
+  <section class="view" id="v-model"><div class="seg mseg" id="mSeg"></div><div class="mview" id="v-health"></div><div class="mview" id="v-book"></div><div class="mview" id="v-trends"></div><div class="mview" id="v-agent"></div><div class="mview" id="v-edge"></div><div class="mview" id="v-patterns"></div></section>
   <p class="note">Paper money only. A good paper run is not a reason to bet real money: small samples lie.</p>
 </div>
 
@@ -1560,10 +1564,10 @@ document.addEventListener("click", e => { const g = e.target.closest && e.target
 // ===================================================== Model tab: health, trends, agent
 function renderModel() {
   const sub = store.get("msub", "health");
-  $("mSeg").innerHTML = [["health", "Health"], ["book", "Our book"], ["trends", "Trends"], ["edge", "Edge Lab"], ["agent", "Agent"]].map(([k, l]) => `<button data-m="${k}" class="${k === sub ? "on" : ""}">${l}</button>`).join("");
+  $("mSeg").innerHTML = [["health", "Health"], ["book", "Our book"], ["trends", "Trends"], ["edge", "Edge Lab"], ["patterns", "Patterns"], ["agent", "Agent"]].map(([k, l]) => `<button data-m="${k}" class="${k === sub ? "on" : ""}">${l}</button>`).join("");
   $("mSeg").querySelectorAll("button").forEach(b => b.onclick = () => { store.set("msub", b.dataset.m); renderModel(); });
   document.querySelectorAll("#v-model .mview").forEach(el => el.style.display = el.id === "v-" + sub ? "" : "none");
-  ({health: renderHealth, book: renderBook, trends: renderTrends, agent: renderAgent, edge: renderEdge})[sub]();
+  ({health: renderHealth, book: renderBook, trends: renderTrends, agent: renderAgent, edge: renderEdge, patterns: renderPatterns})[sub]();
 }
 // ---------- Our Book: the lines we post ourselves, frozen at 9am, noon, 3pm, 6pm and each tip, graded nightly ----------
 const OB_ORDER = ["9am", "noon", "3pm", "6pm", "tip"], OB_LBL = {"9am": "9 AM", noon: "Noon", "3pm": "3 PM", "6pm": "6 PM", tip: "Tip"};
@@ -1846,6 +1850,11 @@ function briefHtml() {
     ${leans.length ? `<div class="k2"><span>Leans · game lines</span><span>${f.leans_record ? `${f.leans_record.w}-${f.leans_record.l} since Nov 11` : ""}</span></div>
       ${leans.map(c => `<div class="lrow"><span>${esc(c.label)} ${bAm(c.dec)}</span><span>${esc(c.status)}</span></div>`).join("")}
       ${N && N.leans_note ? `<p class="why">${esc(N.leans_note)}</p>` : ""}` : ""}
+    ${(() => { const P = f.patterns_agent; if (!P) return ""; const c = P.counts || {};
+      return `<div class="k2"><span>Patterns · named trends</span><span>${c.Confident || 0} Confident · ${c.Consider || 0} Consider</span></div>
+      ${(P.cards || []).length ? P.cards.map(x => `<div class="lrow"><span>${esc(x.text)}</span><span>${esc(x.tier)} ${Math.round(x.score)}</span></div>`).join("") : '<div class="empty">No trend clears the bar today.</div>'}
+      ${N && N.patterns_note ? `<p class="why">${esc(N.patterns_note)}</p>` : ""}
+      <div class="why"><a href="#" onclick="store.set('msub','patterns');go('model');return false">Open Patterns in Model →</a></div>`; })()}
     <div class="k2"><span>Props</span><span>${picks.filter(c => !c.removed).length} active</span></div>
     ${picks.length ? picks.map(card).join("") : `<div class="empty">No props clear the bar ${f.slate && f.slate.games ? "this morning" : "today: no games"}.</div>`}
     ${T ? `<div class="k2"><span>The report's record</span><span>graded at the published line</span></div><div class="rec">
@@ -3826,10 +3835,69 @@ async function renderEdge() {
   el.innerHTML = head + funnel + base + lead + picks + prog + dead + how;
 }
 
+
+// ===================================================== PATTERNS: named game + prop trends (its own agent: python -m patterns)
+// patterns/ reads files this agent already saves (no Odds API credits), tests named trends against the market and writes
+// docs/data/patterns/patterns.json. Nothing here ever places or changes a bet. The full page is docs/patterns.html.
+const PT_MKT = {side: "Game side", total: "Game total", tpm: "3PM", ra: "R+A", pts: "Points", ast: "Assists", reb: "Rebounds"};
+const PT_CLS = {Confident: "pos", Consider: "gold", Building: "", Watching: "", Retired: "neg", Pass: ""};
+const ptParts = p => `<div class="ptp">${Object.entries(p || {}).map(([k, v]) => `<i>${({edge: "edge", live: "live", mech: "reason", stability: "stable", market: "market", context: "context", agree: "agrees"})[k] || k} <b>${v}</b></i>`).join("")}</div>`;
+function ptCard(c) {
+  return `<div class="elr"><div class="elh"><span class="elb ${PT_CLS[c.tier]}">${esc(c.tier)}</span><span class="elt">${esc(c.text)}<div class="eld">${esc(c.label)} · ${esc(PT_MKT[c.mkt] || c.mkt)}${c.game ? " · " + esc(c.game) : ""}</div></span><b class="num" style="margin-left:auto;font-size:18px">${Math.round(c.score)}</b></div>
+    <div class="ptw"><div><span>Old bets</span><b>${c.n}</b></div><div><span>Hit</span><b>${pl(c.hit, 0)}</b></div><div><span>ROI</span><b class="${c.roi > 0 ? "pos" : "neg"}">${elPct(c.roi, 1)}</b></div><div><span>Live bets</span><b>${c.live_n}</b></div></div>
+    ${ptParts(c.parts)}<div class="eld"><b class="pos">Why it can hit:</b> ${esc(c.why)}<br><b class="neg">Why it may not:</b> ${esc(c.risk)}${c.out ? "<br><b class='neg'>RotoWire lists him unlikely to play.</b>" : ""}${c.stale ? "<br><span class='gold'>Game already started: line is stale.</span>" : ""}</div></div>`;
+}
+function ptTrend(t) {
+  const [sn, sc] = [t.lean ? "Leaning" : t.status, t.lean ? "mars" : PT_CLS[t.status]];
+  if (!t.tested) return `<div class="elr"><div class="elh"><span class="elb">Watching</span><span class="elt">${esc(t.label)}<div class="eld">${esc(PT_MKT[t.mkt])} · ${t.n} bets so far (needs ${PTD.params.min_n} to be tested)</div></span></div></div>`;
+  const L = t.live || {n: 0};
+  return `<div class="elr${t.status === "Retired" ? " dead" : ""}"><div class="elh"><span class="elb ${sc}">${sn}</span><span class="elt">${esc(t.label)}<div class="eld">${esc(PT_MKT[t.mkt])} · ${esc(t.when.join(" and "))}</div></span></div>
+    <div class="els"><div class="elg"><span>Bets</span><b>${t.n}</b></div><div class="elg"><span>Hit</span><b>${pl(t.hit, 0)}</b></div>
+      <div class="elg"><span>ROI</span><b class="${t.roi > 0 ? "pos" : "neg"}">${elPct(t.roi, 1)}</b></div><div class="elg"><span>Live</span><b>${L.n}/${PTD.params.live_n}</b></div>
+      <div class="elg"><span>Beats price (z)</span><b class="${t.bh ? "pos" : ""}">${t.z.toFixed(1)}</b></div>${elSpark(t.cum)}</div>
+    <div class="eld">Score <b>${t.score == null ? "–" : Math.round(t.score)}</b> · ${esc(t.why)}${L.n ? ` · live ${pl(L.hit, 0)} hit, ${elPct(L.roi, 0)} ROI` : ""}</div></div>`;
+}
+let PTD = null;
+async function renderPatterns() {
+  const el = $("v-patterns");
+  el.innerHTML = '<div class="empty">Loading Patterns…</div>';
+  const P = await get("patterns/patterns.json", null);
+  PTD = P;
+  if (!P) { el.innerHTML = '<div class="card"><div class="lbl" style="margin-top:0">Patterns · named game and prop trends</div><div class="empty">The first Patterns run builds this page. It reads files the agent already saves, so it buys nothing from the Odds API.</div></div>'; return; }
+  const c = P.counts, T = P.today, cards = (T.cards || []).filter(x => x.tier !== "Pass"), lean = (T.cards || []).filter(x => x.tier === "Pass" && x.lean);
+  const dm = P.data.markets, gl = P.data.game_lines, L = P.ledger;
+  const head = `<div class="card"><div class="lbl" style="margin-top:0">Patterns · named game and prop trends</div>
+    <div class="elf"><div class="elc ${c.Confident ? "pos" : ""}"><b>${c.Confident}</b><span>Confident</span></div><div class="elc ${c.Consider ? "gold" : ""}"><b>${c.Consider}</b><span>Consider</span></div><div class="elc"><b>${c.Building}</b><span>Building</span></div><div class="elc"><b>${c.Watching}</b><span>Watching</span></div><div class="elc ${c.Retired ? "mars" : ""}"><b>${c.Retired}</b><span>Retired</span></div></div>
+    <div class="row2"><span>Updated</span><span><b>${esc(P.updated.replace("T", " ").slice(5, 16))}Z</b> · ${esc(P.mode)} run</span></div>
+    <div class="row2"><span>Standing on</span><span><b>${gl.games_with_lines.toLocaleString()}</b> games with lines · <b>${dm.tpm.graded.toLocaleString()}</b> 3PM + <b>${dm.ra.graded.toLocaleString()}</b> R+A lines</span></div>
+    <div class="row2"><span>Odds API credits used</span><span><b>0</b> (reads saved files)</span></div>
+    <div class="desc" style="margin-top:6px">Named trends in game sides, totals, 3PM and R+A, each written down with its reason before it was tested. A trend only counts as Confident after it beats the market's price, survives the correction for every trend tried, and keeps winning on games played <i>after</i> it was registered (${P.params.live_n}+ bets). Paper only. <a href="patterns.html">Open the full page →</a></div></div>`;
+  const today = sec("pt-today", "Today's high-conviction trends", cards.length ? cards.length + " matches" : "none today",
+    cards.length ? cards.map(ptCard).join("") : `<div class="empty"><b>Nothing clears the bar today, and that is the system working.</b> Trends started ${esc(P.start.slice(5))}; each needs ${P.params.live_n} live bets to reach Confident.</div>`, cards.length > 0);
+  const byT = {}; lean.forEach(x => (byT[x.trend] = byT[x.trend] || []).push(x));
+  const leanH = Object.keys(byT).length ? sec("pt-lean", "Leaning, not proven", lean.length + " matches (no plays)",
+    `<div class="desc" style="margin-bottom:6px">Positive on the old games but no fresh-game proof yet. These never make picks.</div>` +
+    Object.values(byT).map(a => `<div class="eld" style="margin-top:6px"><b>${esc(a[0].label)}</b> (${a[0].n} bets, ${pl(a[0].hit, 0)} hit): ${a.slice(0, 5).map(x => esc(x.text)).join(" · ")}${a.length > 5 ? " …" : ""}</div>`).join(""), false) : "";
+  const stacks = (T.stacks || []).length ? sec("pt-stack", "Stacks and conflicts", T.stacks.length + "", T.stacks.map(s => `<div class="eld" style="margin-top:6px"><b class="${s.kind === "conflict" ? "neg" : "pos"}">${s.kind === "conflict" ? "Conflict" : "Stack"}</b> · ${esc(s.game)}: ${s.cards.map(esc).join(" · ")}<br>${esc(s.note)}</div>`).join(""), true) : "";
+  const n = L.Confident.picks + L.Consider.picks;
+  const picks = sec("pt-picks", "Paper picks", n ? `${L.Confident.wins + L.Consider.wins}-${L.Confident.losses + L.Consider.losses}` : "none yet",
+    `<div class="desc" style="margin-bottom:6px">One unit each, fake money, locked the first time a Confident or Consider match shows up and graded the next run. Nothing here touches your bets.</div>` +
+    (n ? ["Confident", "Consider"].map(k => `<div class="row2"><span>${k}</span><span><b>${L[k].wins}-${L[k].losses}</b> · <b class="${L[k].units >= 0 ? "pos" : "neg"}">${L[k].units >= 0 ? "+" : ""}${L[k].units}u</b> · ${L[k].picks} picks</span></div>`).join("") : '<div class="empty">No picks yet.</div>'), n > 0);
+  const order = ["Confident", "Consider", "Building", "Watching", "Retired"];
+  const list = sec("pt-all", "Every trend followed", P.trends.length + "",
+    order.map(s => { const a = P.trends.filter(t => t.status === s); return a.length ? `<div class="eld" style="margin:10px 0 2px"><b>${s}</b> · ${a.length}</div>` + (s === "Building" ? a.slice(0, 14).map(ptTrend).join("") + (a.length > 14 ? `<div class="eld">…and ${a.length - 14} more on the full page</div>` : "") : a.map(ptTrend).join("")) : ""; }).join(""), false);
+  const B = P.baselines || {};
+  const base = sec("pt-base", "The market with no trend", "", `<div class="scroll"><table class="tbl"><tr><th>Bet every…</th><th>Bets</th><th>Hit</th><th>ROI</th></tr>${Object.entries(B).map(([k, v]) => `<tr><td class="t">${esc(k)}</td><td>${v.n}</td><td>${pl(v.hit, 1)}</td><td class="${v.roi > 0 ? "pos" : "neg"}">${elPct(v.roi, 1)}</td></tr>`).join("")}</table></div>
+    <div class="desc" style="margin-top:6px">The bar a trend has to clear. Break-even at -110 is 52.4%. Game lines are saved without juice, so sides and totals are priced flat at -110.</div>`, false);
+  const leads = sec("pt-leads", "Outside leads", P.leads.registered + " registered", `<div class="desc">Ideas from published trends, added by the scheduled research task (capped at ${P.params.intake_day} a day, ${P.params.intake_week} a week so intake cannot inflate the number of tests). A published record never counts: every lead starts its own clock the day it is added.</div>` +
+    (P.leads.recent || []).map(l => `<div class="eld" style="margin-top:6px"><b>${esc(l.label)}</b> · ${esc(l.source || "owner")} · ${esc(l.added)}</div>`).join(""), false);
+  el.innerHTML = head + today + stacks + leanH + picks + list + base + leads;
+}
+
 // ===================================================== navigation + boot
 const RENDER = {today: renderToday, props: renderProps, bets: renderBets, model: renderModel};
 function go(v) {
-  if (["trends", "agent", "health", "book", "edge"].includes(v)) { store.set("msub", v); v = "model"; }
+  if (["trends", "agent", "health", "book", "edge", "patterns"].includes(v)) { store.set("msub", v); v = "model"; }
   if (!RENDER[v]) v = "today";
   document.querySelectorAll(".view").forEach(el => el.classList.toggle("on", el.id === "v-" + v));
   document.querySelectorAll("nav.tabs button").forEach(b => b.classList.toggle("on", b.dataset.v === v || (v === "sim" && b.dataset.v === "games")));

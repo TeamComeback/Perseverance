@@ -453,6 +453,7 @@ def build(d, f, edition=None, log=print):
         alerts.insert(0, (f"brief-morning-{d}", txt))
     f["slate"] = _slate(pj, f["picks"]) if pj.get("games") or first else f.get("slate")
     f["leans_record"] = _leans_record(best)
+    f["patterns_agent"] = patterns_agent(d)
     f["patterns_n"] = pat.get("n")
     f["updated"] = now
     if alerts and f.get("editions"):
@@ -603,6 +604,17 @@ def unverified(text, allowed):
     return sorted(set(bad))
 
 
+def patterns_agent(d):
+    """The Patterns agent's playable trends for day d (docs/data/patterns/top.json), or None when it has not run today.
+    Facts only: the writer may mention them, and every number in them is allowed in the written edition."""
+    top = store.load("patterns/top.json", None)
+    if not top or top.get("day") != d:
+        return None
+    return {"day": d, "updated": top.get("updated"), "counts": top.get("counts") or {},
+            "cards": [{k: c.get(k) for k in ("text", "tier", "mkt", "label", "score", "n", "hit", "live_n", "mech")} for c in (top.get("cards") or [])[:6]],
+            "stacks": [{"game": x.get("game"), "kind": x.get("kind")} for x in (top.get("stacks") or [])[:4]]}
+
+
 def brief(d=None):
     """The facts as plain text, for the writer."""
     d = d or today()
@@ -643,6 +655,17 @@ def brief(d=None):
             L.append("Watch: " + ", ".join(f"{w['name']} ({w['team']}, {w['status']})" for w in c["watch"]))
         if c.get("removed"):
             L.append(f"Removed {c['removed']['at']}: {c['removed']['why']}")
+    pa = f.get("patterns_agent")
+    if pa:
+        c = pa.get("counts") or {}
+        L += ["", "## Patterns agent (named game and prop trends; paper only, never a best bet by itself)",
+              f"Trends followed: {c.get('Confident', 0)} Confident, {c.get('Consider', 0)} Consider, {c.get('Building', 0)} building, {c.get('Watching', 0)} watching, {c.get('Retired', 0)} retired."]
+        for x in pa.get("cards") or []:
+            L.append(f"- {x['tier']} (score {round(x['score'])}): {x['text']} · {x['label']} · {x['n']} old bets, {round((x.get('hit') or 0) * 100)}% hit, {x.get('live_n', 0)} live bets")
+        if not pa.get("cards"):
+            L.append("- No trend clears the bar today (that is expected early: a trend needs 25 live bets, a surviving correction and a reason to be Confident).")
+        for x in pa.get("stacks") or []:
+            L.append(f"- {x['kind']} in {x['game']}")
     if f["changes"]:
         L += ["", "## Changes today (oldest first)"] + [f"- {x['at']} {x['text']}" for x in f["changes"]]
     y = (date.fromisoformat(d) - timedelta(days=1)).isoformat()
@@ -671,6 +694,8 @@ def narrate(path, log=print):
             return False, f"missing {k}"
     if len(n["headline"]) > 140 or len(n["briefing"]) > 1400:
         return False, "headline max 140 characters, briefing max 1,400"
+    if len(n.get("patterns_note") or "") > 500:
+        return False, "patterns_note max 500 characters"
     cards = n.get("cards") or {}
     keys = set(f["picks"]) | set(f["leans"])
     bad_keys = [k for k in cards if k not in keys]
@@ -686,7 +711,7 @@ def narrate(path, log=print):
     _numbers_in({k: v for k, v in f.items() if k not in ("narratives",)}, allowed)
     _numbers_in(store.load(TRACK, {}) or {}, allowed)
     _numbers_in([fl.get("reason", "") for fl in flags if fl.get("source")], allowed)    # numbers quoted from a cited source
-    texts = [n["headline"], n["briefing"], *cards.values(), n.get("leans_note") or ""]
+    texts = [n["headline"], n["briefing"], *cards.values(), n.get("leans_note") or "", n.get("patterns_note") or ""]
     bad = sorted({x for t in texts for x in unverified(t, allowed)})
     if bad:
         return False, "these numbers are not in the facts: " + ", ".join(bad) + ". Use only numbers from `python -m agent.briefing brief`."
@@ -694,7 +719,7 @@ def narrate(path, log=print):
     if flags and any(not fl.get("source") for fl in flags):
         return False, "every flag needs a source (a URL for the news it rests on)"
     entry = {"edition": ed, "at": _now(), "author": "claude", "headline": n["headline"].strip(), "briefing": n["briefing"].strip(),
-             "cards": cards, "leans_note": n.get("leans_note"), "sources": srcs, "changes_at_write": len(f["changes"])}
+             "cards": cards, "leans_note": n.get("leans_note"), "patterns_note": n.get("patterns_note"), "sources": srcs, "changes_at_write": len(f["changes"])}
     f["narratives"].append(entry)
     for fl in flags:
         f["overrides"].append({"at": entry["at"], "edition": ed, **{k: fl.get(k) for k in ("key", "action", "reason", "source")}})

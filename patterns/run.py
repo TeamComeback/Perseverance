@@ -163,7 +163,7 @@ def run(mode="daily", day=None, log=print):
     _save("patterns.json", doc, compact=True)
     _save("state.json", state)
     top = [c for c in cards if c["tier"] in PICK_TIERS][:8]
-    _save("top.json", {"day": day, "updated": doc["updated"], "cards": top, "stacks": stacks,
+    _save("top.json", {"day": day, "updated": doc["updated"], "counts": counts, "cards": top, "stacks": stacks,
                        "note": "Patterns: only trends past the correction, with 25+ live bets and a mechanism, are Confident."})
     log(f"[patterns] {mode} {day}: {len(trends)} trends ({counts}), {len(cards)} matches today, "
         f"{sum(1 for c in cards if c['tier'] == 'Confident')} Confident / {sum(1 for c in cards if c['tier'] == 'Consider')} Consider")

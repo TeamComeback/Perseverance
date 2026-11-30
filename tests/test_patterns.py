@@ -187,3 +187,19 @@ def test_pick_grading_totals_and_sides():
              {"day": g["d"], "mkt": "side", "bet": "team", "team": home, "game": f"{away}@{home}", "line": -12.0, "price": 1.909, "result": None}]
     RUN.grade_picks(picks, H)
     assert [p["result"] for p in picks] == ["win", "loss", "push"]      # 212 > 210.5; away +7.5 still loses by 4.5; home -12 on a 12-point win pushes
+
+
+# ---------------------------------------------------------------- briefing hook
+def test_briefing_gets_patterns_facts_only_for_today_and_allows_their_numbers(monkeypatch):
+    from agent import briefing as B
+    top = {"day": "2026-12-02", "updated": "2026-12-02T17:00:00Z", "counts": {"Confident": 1, "Consider": 0, "Building": 50, "Watching": 3, "Retired": 0},
+           "cards": [{"text": "Under 225.5 OKC@BKN", "tier": "Confident", "mkt": "total", "label": "x", "score": 72.4, "n": 120, "hit": 0.5917, "live_n": 31, "mech": "pace", "extra": 1}],
+           "stacks": [{"game": "OKC@BKN", "kind": "stack", "cards": ["a"]}]}
+    monkeypatch.setattr(B.store, "load", lambda name, default=None: top if name == "patterns/top.json" else default)
+    assert B.patterns_agent("2026-12-01") is None                  # yesterday's file is never presented as today's
+    pa = B.patterns_agent("2026-12-02")
+    assert pa["cards"][0]["score"] == 72.4 and "extra" not in pa["cards"][0]
+    allowed = set()
+    B._numbers_in({"patterns_agent": pa}, allowed)
+    assert B.unverified("One Confident trend, score 72, hit 59% over 120 old bets and 31 live.", allowed) == []
+    assert B.unverified("It hits 80% of the time.", allowed) == ["80"]      # a number that is not in the facts is rejected

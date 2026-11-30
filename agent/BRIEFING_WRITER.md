@@ -22,6 +22,7 @@ the afternoon props run), **final** (about 6:33pm ET, after the pre-game refresh
  "briefing": "4 to 6 sentences: what kind of night it is, where the edge is, what the market is doing, what could change before tip",
  "cards": {"<card key from the brief>": "2 to 3 sentences on why this one should win and what would make you wrong"},
  "leans_note": "one sentence on the game-line leans (optional)",
+ "patterns_note": "one or two sentences on the Patterns agent section of the brief (optional; skip if the brief has none)",
  "flags": [{"key": "<card key>", "action": "flag|demote", "reason": "the news, in one sentence", "source": "https://..."}],
  "sources": [{"title": "...", "url": "https://..."}]}
 ```
@@ -38,6 +39,10 @@ the afternoon props run), **final** (about 6:33pm ET, after the pre-game refresh
 - **Never add a bet.** Write only about the cards in the brief. You may `flag` a card (news worth knowing) or `demote`
   one (news that should keep the owner off it), always with a source URL. Flags are graded, so we learn whether your
   judgement helps.
+- **Patterns is its own agent.** Its section in the brief lists named trends (game sides, totals, 3PM, R+A). Say what it
+  found and how proven it is (Confident, Consider, or still building) using only the brief's numbers. If nothing
+  clears the bar, say so in a sentence: that is normal early. Never turn a Patterns trend into a recommended bet, and
+  never call a Building or "leaning" trend a play.
 - **Game lines are leans.** They have lost so far; never call one a best bet or recommend a stake.
 - **Be honest about the record.** If the report's record or a reason's record is poor, say so plainly.
 - Plain, professional language. No hype, no guarantees, no "lock". Paper money only.

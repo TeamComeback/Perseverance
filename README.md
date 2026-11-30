@@ -566,7 +566,7 @@ A separate agent next to `agent/`. It finds, follows, tracks, studies, dissects 
 and R+A, and only surfaces high-conviction ones. Zero Odds API credits: it reads the files Perseverance already saves
 (box scores with the DraftKings game line, the daily prop files, Kalshi, lineups). Never places or changes a bet.
 
-    python -m patterns daily          # light run: live records, today's matches, page data (workflow: ~noon ET)
+    python -m patterns daily          # light run: live records, today's matches, page data (workflow: ~6:35am ET so the 7am briefing has it, and ~noon ET)
     python -m patterns weekly         # same full re-test, labelled the weekly review (workflow: Sundays)
     python -m patterns brief          # what the research task needs: feature language, what is already tried, intake caps
     python -m patterns lead FILE.json # register outside "leads" (capped 5/day, 15/week), each starts its own clock
@@ -582,3 +582,7 @@ and R+A, and only surfaces high-conviction ones. Zero Odds API credits: it reads
   `leads.json`, `top.json` (the best cards, for the briefing).
 * **Honest limits**: game lines are saved without juice (priced flat at -110); the ESPN line matches the DraftKings
   closing line on most games; prop history starts Nov 5. A few weeks of fresh games is a small sample.
+* **In the app**: Model > Patterns (the same data as `docs/patterns.html`), and the Daily Briefing carries a Patterns
+  section (facts from `docs/data/patterns/top.json`; the writer may add a `patterns_note`, numbers checked like the rest).
+* **Outside trends**: a scheduled Claude task reads published trend pages and registers leads with
+  `python -m patterns lead FILE.json` (runbook: `patterns/RESEARCH_TASK.md`).
