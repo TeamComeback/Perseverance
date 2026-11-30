@@ -327,11 +327,11 @@
    "conv": 34,
    "tier": "Pass",
    "p": 0.521,
-   "p_sim": 0.475,
+   "p_sim": 0.527,
    "p_mkt": 0.5,
    "p_kalshi": 0.509,
    "ev": -0.02,
-   "verdict": "Pass: recent form and matchup agree; the main risk is simulation.",
+   "verdict": "Pass: recent form and matchup agree; the main risk is matchup.",
    "home": "HOU",
    "away": "LAL",
    "pid": "3945274",
@@ -340,7 +340,7 @@
    "opp": "HOU",
    "stat": "pts",
    "proj": 32.2,
-   "sim": 33.1,
+   "sim": 32,
    "ob_ind": 33.5,
    "avg10": 34.7,
    "minutes": 35.4,
@@ -363,7 +363,7 @@
     },
     {
      "tag": "blowout",
-     "t": "Blowout risk: 38% of sims end 15+ points apart, when starters sit late.",
+     "t": "Blowout risk: 39% of sims end 15+ points apart, when starters sit late.",
      "rec": [
       1300,
       1246
@@ -409,14 +409,6 @@
      "rec": [
       716,
       735
-     ]
-    },
-    {
-     "tag": "simulation",
-     "t": "The simulation disagrees: only 47% of 10,000 games go under.",
-     "rec": [
-      806,
-      930
      ]
     }
    ],
@@ -467,15 +459,15 @@
    "start": "2026-12-01T00:30Z",
    "side": "Under",
    "point": 13.5,
-   "dec": 1.84,
-   "am": -119,
+   "dec": 1.79,
+   "am": -127,
    "conv": 34,
    "tier": "Pass",
-   "p": 0.533,
+   "p": 0.549,
    "p_sim": 0.523,
-   "p_mkt": 0.512,
-   "p_kalshi": 0.53,
-   "ev": -0.019,
+   "p_mkt": 0.526,
+   "p_kalshi": 0.536,
+   "ev": -0.018,
    "verdict": "Pass: similar players carries it; the main risk is recent form.",
    "home": "BKN",
    "away": "OKC",
@@ -494,8 +486,8 @@
      "tag": "similar players",
      "t": "Players with his profile: -5% points vs OKC (156 close comps).",
      "rec": [
-      769,
-      760
+      844,
+      844
      ]
     }
    ],
@@ -504,39 +496,39 @@
      "tag": "Vegas",
      "t": "Vegas team total +4 vs model.",
      "rec": [
-      197,
-      188
+      219,
+      203
      ]
     },
     {
      "tag": "minutes",
      "t": "It misses when he plays long: 25.4 minutes in the games he went over vs 22.1 otherwise. He's projected for 25.8 tonight.",
      "rec": [
-      1866,
-      1795
+      2044,
+      1935
      ]
     },
     {
      "tag": "model record",
      "t": "The market has out-predicted the model on points this season, so lean on the price here.",
      "rec": [
-      597,
-      609
+      716,
+      735
      ]
     },
     {
      "tag": "recent form",
      "t": "Only 4 of his last 10 went under 13.5 (2 of the last 5).",
      "rec": [
-      877,
-      920
+      975,
+      1026
      ]
     }
    ],
    "play_to": {
-    "floor_dec": 1.876,
-    "floor_am": -114,
-    "line": null,
+    "floor_dec": 1.821,
+    "floor_am": -122,
+    "line": 13.5,
     "next": 12.5
    },
    "watch": [
@@ -551,13 +543,13 @@
    ],
    "kill": [
     "The line reaching 12.5",
-    "The price at 13.5 going past \u2212114",
+    "The price at 13.5 going past \u2212122",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 12.5,
     "now": 13.5,
-    "kalshi": 0.53
+    "kalshi": 0.536
    },
    "started": false,
    "published": {
@@ -577,31 +569,28 @@
     }
    },
    "first_seen": "2026-11-30T11:45:27Z",
-   "removed": {
-    "at": "2026-11-30T15:01:24Z",
-    "why": "no longer +EV at tonight's line (13.5 at -116)"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "Past play-to"
   },
   "p|4395702|pts|Under": {
    "key": "p|4395702|pts|Under",
    "kind": "prop",
-   "label": "Isaiah Joe Under 15.5 points",
+   "label": "Isaiah Joe Under 16.5 points",
    "espn_id": "401910062",
    "game": "DEN @ DET",
    "start": "2026-12-01T00:00Z",
    "side": "Under",
-   "point": 15.5,
-   "dec": 1.88,
-   "am": -114,
-   "conv": 34,
+   "point": 16.5,
+   "dec": 1.8,
+   "am": -125,
+   "conv": 33,
    "tier": "Pass",
-   "p": 0.523,
-   "p_sim": 0.513,
-   "p_mkt": 0.501,
-   "p_kalshi": 0.503,
-   "ev": -0.017,
-   "verdict": "Pass: recent form and cushion agree; the main risk is tonight's spot.",
+   "p": 0.544,
+   "p_sim": 0.68,
+   "p_mkt": 0.522,
+   "p_kalshi": 0.54,
+   "ev": -0.02,
+   "verdict": "Pass: simulation and recent form agree; the main risk is tonight's spot.",
    "home": "DET",
    "away": "DEN",
    "pid": "4395702",
@@ -609,23 +598,39 @@
    "team": "DET",
    "opp": "DEN",
    "stat": "pts",
-   "proj": 15.2,
-   "sim": 15.5,
+   "proj": 13.8,
+   "sim": 13.9,
    "ob_ind": 16.5,
    "avg10": 13,
-   "minutes": 25.8,
+   "minutes": 23.5,
    "for": [
     {
+     "tag": "simulation",
+     "t": "Goes under in 68% of 10,000 simulated games (sim average 13.9).",
+     "rec": [
+      2127,
+      1889
+     ]
+    },
+    {
      "tag": "average",
-     "t": "Averaging 13 points over his last 10; the line is 15.5.",
+     "t": "Averaging 13 points over his last 10; the line is 16.5.",
      "rec": [
       856,
       771
      ]
     },
     {
+     "tag": "projection",
+     "t": "Model projects 13.8 points against a line of 16.5.",
+     "rec": [
+      2159,
+      1965
+     ]
+    },
+    {
      "tag": "recent form",
-     "t": "Stayed under 15.5 in 6 of his last 10 (1 of the last 5).",
+     "t": "Stayed under 16.5 in 6 of his last 10 (1 of the last 5).",
      "rec": [
       1936,
       1778
@@ -633,18 +638,10 @@
     },
     {
      "tag": "cushion",
-     "t": "Room to spare: he stayed under even 13.5 in 6 of his last 10.",
+     "t": "Room to spare: he stayed under even 14.5 in 6 of his last 10.",
      "rec": [
       519,
       480
-     ]
-    },
-    {
-     "tag": "Vegas",
-     "t": "Vegas team total -9 vs model.",
-     "rec": [
-      339,
-      336
      ]
     }
    ],
@@ -659,7 +656,7 @@
     },
     {
      "tag": "minutes",
-     "t": "It misses when he plays long: 29 minutes in the games he went over vs 12.4 otherwise. He's projected for 25.8 tonight.",
+     "t": "It misses when he plays long: 29 minutes in the games he went over vs 12.4 otherwise. He's projected for 23.5 tonight.",
      "rec": [
       2044,
       1935
@@ -675,7 +672,7 @@
     },
     {
      "tag": "tonight's spot",
-     "t": "Without Cade Cunningham: 1 of 4 under 15.5 (25% vs 80% lately).",
+     "t": "Without Cade Cunningham: 1 of 4 under 16.5 (25% vs 80% lately).",
      "rec": [
       1157,
       1179
@@ -683,10 +680,10 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.912,
-    "floor_am": -110,
-    "line": null,
-    "next": 14.5
+    "floor_dec": 1.838,
+    "floor_am": -119,
+    "line": 16.5,
+    "next": 15.5
    },
    "watch": [
     {
@@ -698,23 +695,48 @@
      "min": 36.2
     },
     {
-     "pid": "3157465",
-     "name": "Duncan Robinson",
-     "team": "DET",
-     "status": "Out",
+     "pid": "3936299",
+     "name": "Jamal Murray",
+     "team": "DEN",
+     "status": "Questionable",
      "self": false,
-     "min": 29.6
+     "min": 35.6
+    },
+    {
+     "pid": "4431767",
+     "name": "Christian Braun",
+     "team": "DEN",
+     "status": "Questionable",
+     "self": false,
+     "min": 32.3
+    },
+    {
+     "pid": "3064290",
+     "name": "Aaron Gordon",
+     "team": "DEN",
+     "status": "Questionable",
+     "self": false,
+     "min": 29.9
+    },
+    {
+     "pid": "4066372",
+     "name": "Kevin Huerter",
+     "team": "DET",
+     "status": "Questionable",
+     "self": false,
+     "min": 28.7
     }
    ],
    "kill": [
-    "The line reaching 14.5",
-    "The price at 15.5 going past \u2212110",
+    "The line reaching 15.5",
+    "The price at 16.5 going past \u2212119",
+    "A change in Jamal Murray (questionable), Christian Braun (questionable), Aaron Gordon (questionable): the model re-prices on the next run",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 15.5,
-    "now": 15.5,
-    "kalshi": 0.503
+    "now": 16.5,
+    "kalshi": 0.54
    },
    "started": false,
    "published": {
@@ -734,11 +756,8 @@
     }
    },
    "first_seen": "2026-11-30T11:45:27Z",
-   "removed": {
-    "at": "2026-11-30T16:31:23Z",
-    "why": "no longer +EV at tonight's line (15.5 at -103)"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "Holding"
   },
   "p|4592691|pts|Under": {
    "key": "p|4592691|pts|Under",
@@ -754,9 +773,9 @@
    "conv": 34,
    "tier": "Pass",
    "p": 0.528,
-   "p_sim": 0.547,
+   "p_sim": 0.554,
    "p_mkt": 0.505,
-   "p_kalshi": 0.505,
+   "p_kalshi": 0.513,
    "ev": -0.019,
    "verdict": "Pass: recent form and tonight's spot agree; the main risk is minutes.",
    "home": "HOU",
@@ -767,17 +786,17 @@
    "opp": "HOU",
    "stat": "pts",
    "proj": 6.1,
-   "sim": 6.2,
+   "sim": 6.1,
    "ob_ind": 6.5,
    "avg10": 6.5,
    "minutes": 28.4,
    "for": [
     {
-     "tag": "projection",
-     "t": "Model projects 6.1 points against a line of 6.5.",
+     "tag": "simulation",
+     "t": "Goes under in 55% of 10,000 simulated games (sim average 6.1).",
      "rec": [
-      2159,
-      1965
+      2127,
+      1889
      ]
     },
     {
@@ -846,7 +865,7 @@
    "market": {
     "open": 6.5,
     "now": 6.5,
-    "kalshi": 0.505
+    "kalshi": 0.513
    },
    "started": false,
    "published": {
@@ -885,7 +904,7 @@
    "p": 0.533,
    "p_sim": 0.692,
    "p_mkt": 0.512,
-   "p_kalshi": 0.563,
+   "p_kalshi": 0.568,
    "ev": -0.019,
    "verdict": "Pass: simulation and second market agree; the main risk is model record.",
    "home": "MIL",
@@ -903,7 +922,7 @@
    "for": [
     {
      "tag": "second market",
-     "t": "Kalshi likes it more: 56% there vs 51% at DraftKings. When the two have split by 4+ points, the result went Kalshi's way 720 of 1302 times.",
+     "t": "Kalshi likes it more: 57% there vs 51% at DraftKings. When the two have split by 4+ points, the result went Kalshi's way 720 of 1302 times.",
      "rec": [
       250,
       206
@@ -992,7 +1011,7 @@
    "market": {
     "open": 12.5,
     "now": 13.5,
-    "kalshi": 0.563
+    "kalshi": 0.568
    },
    "started": false,
    "published": {
@@ -1539,8 +1558,11 @@
     }
    },
    "first_seen": "2026-11-30T16:01:29Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-11-30T19:01:17Z",
+    "why": "no longer +EV at tonight's line (16.5 at -127)"
+   },
+   "status": "Removed"
   },
   "p|4432639|pts|Under": {
    "key": "p|4432639|pts|Under",
@@ -2592,8 +2614,11 @@
     }
    },
    "first_seen": "2026-11-30T18:16:21Z",
-   "removed": null,
-   "status": "New"
+   "removed": {
+    "at": "2026-11-30T19:01:17Z",
+    "why": "no longer +EV at tonight's line (11.5 at -108)"
+   },
+   "status": "Removed"
   }
  },
  "leans": {
@@ -2608,21 +2633,21 @@
    "point": 7.5,
    "dec": 1.86,
    "am": -116,
-   "conv": 28,
+   "conv": 27,
    "tier": "Pass",
-   "p": 0.518,
-   "p_sim": 0.584,
+   "p": 0.517,
+   "p_sim": 0.571,
    "p_mkt": 0.51,
    "p_kalshi": null,
-   "ev": -0.037,
+   "ev": -0.039,
    "verdict": "Pass: simulation and team model agree; the main risk is schedule.",
    "home": "HOU",
    "away": "LAL",
-   "why": "Sim: HOU by 4.0 on average (LAL 109.4, HOU 113.4) \u00b7 LAL +7.5 covers in 58% of sims vs 51% DraftKings",
+   "why": "Sim: HOU by 4.6 on average (LAL 109.4, HOU 114.0) \u00b7 LAL +7.5 covers in 57% of sims vs 51% DraftKings",
    "for": [
     {
      "tag": "simulation",
-     "t": "Covers in 58% of 10,000 simulated games.",
+     "t": "Covers in 57% of 10,000 simulated games.",
      "rec": [
       2127,
       1889
@@ -2650,7 +2675,7 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.931,
+    "floor_dec": 1.934,
     "floor_am": -107,
     "line": null,
     "next": 6.5
@@ -4044,6 +4069,48 @@
    "kind": "removed",
    "text": "Removed: DEN @ DET Under 220.5 \u2014 other plays ranked higher",
    "alert": false
+  },
+  {
+   "at": "2026-11-30T19:01:17Z",
+   "key": "p|5101761|pts|Under",
+   "kind": "back",
+   "text": "Back on the board: Mikel Brown Jr. Under 13.5 points at \u2212127",
+   "alert": false
+  },
+  {
+   "at": "2026-11-30T19:01:17Z",
+   "key": "p|5101761|pts|Under",
+   "kind": "line",
+   "text": "Mikel Brown Jr.: line 13.5 at \u2212119 \u2192 13.5 at \u2212127",
+   "alert": false
+  },
+  {
+   "at": "2026-11-30T19:01:17Z",
+   "key": "p|4395702|pts|Under",
+   "kind": "back",
+   "text": "Back on the board: Isaiah Joe Under 16.5 points at \u2212125",
+   "alert": false
+  },
+  {
+   "at": "2026-11-30T19:01:17Z",
+   "key": "p|4395702|pts|Under",
+   "kind": "line",
+   "text": "Isaiah Joe: line 15.5 at \u2212114 \u2192 16.5 at \u2212125",
+   "alert": false
+  },
+  {
+   "at": "2026-11-30T19:01:17Z",
+   "key": "p|5107199|pts|Under",
+   "kind": "removed",
+   "text": "Removed: Daniss Jenkins Under 16.5 points \u2014 no longer +EV at tonight's line (16.5 at -127)",
+   "alert": true
+  },
+  {
+   "at": "2026-11-30T19:01:17Z",
+   "key": "p|3138196|pts|Under",
+   "kind": "removed",
+   "text": "Removed: Cameron Johnson Under 11.5 points \u2014 no longer +EV at tonight's line (11.5 at -108)",
+   "alert": true
   }
  ],
  "narratives": [
@@ -4134,7 +4201,7 @@
   "since": "2026-11-11"
  },
  "patterns_n": 7515,
- "updated": "2026-11-30T18:46:20Z",
+ "updated": "2026-11-30T19:01:17Z",
  "patterns_agent": {
   "day": "2026-11-30",
   "updated": "2026-11-30T17:31:31Z",
