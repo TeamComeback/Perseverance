@@ -307,8 +307,11 @@
     }
    },
    "first_seen": "2026-11-30T11:45:27Z",
-   "removed": null,
-   "status": "Holding"
+   "removed": {
+    "at": "2026-11-30T18:16:21Z",
+    "why": "no longer +EV at tonight's line (9.5 at -127)"
+   },
+   "status": "Removed"
   },
   "p|3945274|pts|Under": {
    "key": "p|3945274|pts|Under",
@@ -326,7 +329,7 @@
    "p": 0.521,
    "p_sim": 0.475,
    "p_mkt": 0.5,
-   "p_kalshi": 0.512,
+   "p_kalshi": 0.509,
    "ev": -0.02,
    "verdict": "Pass: recent form and matchup agree; the main risk is simulation.",
    "home": "HOU",
@@ -432,7 +435,7 @@
    "market": {
     "open": 35.5,
     "now": 32.5,
-    "kalshi": 0.512
+    "kalshi": 0.509
    },
    "started": false,
    "published": {
@@ -882,7 +885,7 @@
    "p": 0.533,
    "p_sim": 0.692,
    "p_mkt": 0.512,
-   "p_kalshi": 0.555,
+   "p_kalshi": 0.563,
    "ev": -0.019,
    "verdict": "Pass: simulation and second market agree; the main risk is model record.",
    "home": "MIL",
@@ -989,7 +992,7 @@
    "market": {
     "open": 12.5,
     "now": 13.5,
-    "kalshi": 0.555
+    "kalshi": 0.563
    },
    "started": false,
    "published": {
@@ -1361,16 +1364,16 @@
    "start": "2026-12-01T00:00Z",
    "side": "Under",
    "point": 16.5,
-   "dec": 1.79,
-   "am": -127,
+   "dec": 1.78,
+   "am": -128,
    "conv": 34,
    "tier": "Pass",
-   "p": 0.548,
-   "p_sim": 0.521,
-   "p_mkt": 0.525,
-   "p_kalshi": 0.536,
-   "ev": -0.019,
-   "verdict": "Pass: recent form and projection agree; the main risk is matchup.",
+   "p": 0.552,
+   "p_sim": 0.618,
+   "p_mkt": 0.529,
+   "p_kalshi": 0.525,
+   "ev": -0.018,
+   "verdict": "Pass: recent form and simulation agree; the main risk is matchup.",
    "home": "DET",
    "away": "DEN",
    "pid": "5107199",
@@ -1378,15 +1381,23 @@
    "team": "DET",
    "opp": "DEN",
    "stat": "pts",
-   "proj": 15.3,
-   "sim": 16.3,
+   "proj": 14.7,
+   "sim": 14.9,
    "ob_ind": 16.5,
    "avg10": 15.7,
-   "minutes": 34.0,
+   "minutes": 33.7,
    "for": [
     {
+     "tag": "simulation",
+     "t": "Goes under in 62% of 10,000 simulated games (sim average 14.9).",
+     "rec": [
+      2127,
+      1889
+     ]
+    },
+    {
      "tag": "projection",
-     "t": "Model projects 15.3 points against a line of 16.5.",
+     "t": "Model projects 14.7 points against a line of 16.5.",
      "rec": [
       2159,
       1965
@@ -1410,18 +1421,10 @@
     },
     {
      "tag": "blowout",
-     "t": "Blowout risk: 36% of sims end 15+ points apart, when starters sit late.",
+     "t": "Blowout risk: 37% of sims end 15+ points apart, when starters sit late.",
      "rec": [
       1300,
       1246
-     ]
-    },
-    {
-     "tag": "trend",
-     "t": "Trending the right way: 5 of his last 5, better than his last 10.",
-     "rec": [
-      183,
-      184
      ]
     }
    ],
@@ -1436,7 +1439,7 @@
     },
     {
      "tag": "minutes",
-     "t": "It misses when he plays long: 36.6 minutes in the games he went over vs 27.8 otherwise. He's projected for 34 tonight.",
+     "t": "It misses when he plays long: 36.6 minutes in the games he went over vs 27.8 otherwise. He's projected for 33.7 tonight.",
      "rec": [
       2044,
       1935
@@ -1460,8 +1463,8 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.825,
-    "floor_am": -121,
+    "floor_dec": 1.812,
+    "floor_am": -123,
     "line": 16.5,
     "next": 15.5
    },
@@ -1475,23 +1478,48 @@
      "min": 36.2
     },
     {
-     "pid": "3157465",
-     "name": "Duncan Robinson",
+     "pid": "3936299",
+     "name": "Jamal Murray",
+     "team": "DEN",
+     "status": "Questionable",
+     "self": false,
+     "min": 35.6
+    },
+    {
+     "pid": "4431767",
+     "name": "Christian Braun",
+     "team": "DEN",
+     "status": "Questionable",
+     "self": false,
+     "min": 32.3
+    },
+    {
+     "pid": "3064290",
+     "name": "Aaron Gordon",
+     "team": "DEN",
+     "status": "Questionable",
+     "self": false,
+     "min": 29.9
+    },
+    {
+     "pid": "4066372",
+     "name": "Kevin Huerter",
      "team": "DET",
-     "status": "Out",
+     "status": "Questionable",
      "self": false,
      "min": 29.6
     }
    ],
    "kill": [
     "The line reaching 15.5",
-    "The price at 16.5 going past \u2212121",
+    "The price at 16.5 going past \u2212123",
+    "A change in Jamal Murray (questionable), Christian Braun (questionable), Aaron Gordon (questionable): the model re-prices on the next run",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 16.5,
     "now": 16.5,
-    "kalshi": 0.536
+    "kalshi": 0.525
    },
    "started": false,
    "published": {
@@ -1511,11 +1539,8 @@
     }
    },
    "first_seen": "2026-11-30T16:01:29Z",
-   "removed": {
-    "at": "2026-11-30T17:01:25Z",
-    "why": "no longer +EV at tonight's line (16.5 at -127)"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "Past play-to"
   },
   "p|4432639|pts|Under": {
    "key": "p|4432639|pts|Under",
@@ -2377,6 +2402,196 @@
     }
    },
    "first_seen": "2026-11-30T18:01:19Z",
+   "removed": {
+    "at": "2026-11-30T18:16:21Z",
+    "why": "no longer +EV at tonight's line (24.5 at -115)"
+   },
+   "status": "Removed"
+  },
+  "p|3138196|pts|Under": {
+   "key": "p|3138196|pts|Under",
+   "kind": "prop",
+   "label": "Cameron Johnson Under 11.5 points",
+   "espn_id": "401910062",
+   "game": "DEN @ DET",
+   "start": "2026-12-01T00:00Z",
+   "side": "Under",
+   "point": 11.5,
+   "dec": 1.84,
+   "am": -119,
+   "conv": 34,
+   "tier": "Pass",
+   "p": 0.534,
+   "p_sim": 0.598,
+   "p_mkt": 0.512,
+   "p_kalshi": 0.499,
+   "ev": -0.017,
+   "verdict": "Pass: matchup strength and simulation agree; the main risk is recent form.",
+   "home": "DET",
+   "away": "DEN",
+   "pid": "3138196",
+   "name": "Cameron Johnson",
+   "team": "DEN",
+   "opp": "DET",
+   "stat": "pts",
+   "proj": 10.8,
+   "sim": 10.5,
+   "ob_ind": 13.5,
+   "avg10": 13.6,
+   "minutes": 27.0,
+   "for": [
+    {
+     "tag": "simulation",
+     "t": "Goes under in 60% of 10,000 simulated games (sim average 10.5).",
+     "rec": [
+      2127,
+      1889
+     ]
+    },
+    {
+     "tag": "projection",
+     "t": "Model projects 10.8 points against a line of 11.5.",
+     "rec": [
+      2159,
+      1965
+     ]
+    },
+    {
+     "tag": "matchup",
+     "t": "DET gives small forwards -6% points vs their norm (#2 toughest of 30).",
+     "rec": [
+      1475,
+      1394
+     ]
+    },
+    {
+     "tag": "matchup strength",
+     "t": "Matchup strength 4 of 5, and the matchup points under.",
+     "rec": [
+      366,
+      350
+     ]
+    },
+    {
+     "tag": "similar players",
+     "t": "Players with his profile: -6% points vs DET (161 close comps).",
+     "rec": [
+      844,
+      844
+     ]
+    }
+   ],
+   "against": [
+    {
+     "tag": "minutes",
+     "t": "It misses when he plays long: 31.5 minutes in the games he went over vs 25.9 otherwise. He's projected for 27 tonight.",
+     "rec": [
+      2044,
+      1935
+     ]
+    },
+    {
+     "tag": "model record",
+     "t": "The market has out-predicted the model on points this season, so lean on the price here.",
+     "rec": [
+      716,
+      735
+     ]
+    },
+    {
+     "tag": "average",
+     "t": "Averaging 13.6 points over his last 10; the line is 11.5.",
+     "rec": [
+      308,
+      321
+     ]
+    },
+    {
+     "tag": "recent form",
+     "t": "Only 4 of his last 10 went under 11.5 (1 of the last 5).",
+     "rec": [
+      975,
+      1026
+     ]
+    }
+   ],
+   "play_to": {
+    "floor_dec": 1.873,
+    "floor_am": -115,
+    "line": null,
+    "next": 10.5
+   },
+   "watch": [
+    {
+     "pid": "4432166",
+     "name": "Cade Cunningham",
+     "team": "DET",
+     "status": "Out",
+     "self": false,
+     "min": 36.2
+    },
+    {
+     "pid": "3936299",
+     "name": "Jamal Murray",
+     "team": "DEN",
+     "status": "Questionable",
+     "self": false,
+     "min": 35.6
+    },
+    {
+     "pid": "4431767",
+     "name": "Christian Braun",
+     "team": "DEN",
+     "status": "Questionable",
+     "self": false,
+     "min": 32.3
+    },
+    {
+     "pid": "3064290",
+     "name": "Aaron Gordon",
+     "team": "DEN",
+     "status": "Questionable",
+     "self": false,
+     "min": 29.9
+    },
+    {
+     "pid": "4066372",
+     "name": "Kevin Huerter",
+     "team": "DET",
+     "status": "Questionable",
+     "self": false,
+     "min": 29.6
+    }
+   ],
+   "kill": [
+    "The line reaching 10.5",
+    "The price at 11.5 going past \u2212115",
+    "A change in Jamal Murray (questionable), Christian Braun (questionable), Aaron Gordon (questionable): the model re-prices on the next run",
+    "His minutes projection falling 15% or more"
+   ],
+   "market": {
+    "open": 11.5,
+    "now": 11.5,
+    "kalshi": 0.499
+   },
+   "started": false,
+   "published": {
+    "at": "2026-11-30T18:16:21Z",
+    "edition": "update",
+    "point": 11.5,
+    "dec": 1.84,
+    "am": -119,
+    "conv": 34,
+    "tier": "Pass",
+    "p": 0.534,
+    "play_to": {
+     "floor_dec": 1.873,
+     "floor_am": -115,
+     "line": null,
+     "next": 10.5
+    }
+   },
+   "first_seen": "2026-11-30T18:16:21Z",
    "removed": null,
    "status": "Past play-to"
   }
@@ -2482,21 +2697,21 @@
    "point": 220.5,
    "dec": 1.87,
    "am": -115,
-   "conv": 30,
+   "conv": 28,
    "tier": "Pass",
-   "p": 0.519,
-   "p_sim": 0.606,
+   "p": 0.515,
+   "p_sim": 0.571,
    "p_mkt": 0.509,
    "p_kalshi": null,
-   "ev": -0.03,
+   "ev": -0.036,
    "verdict": "Pass: simulation carries it; the main risk is team model.",
    "home": "DET",
    "away": "DEN",
-   "why": "Sim total 216.8 vs 220.5 \u00b7 under in 61% of sims vs 51% DraftKings",
+   "why": "Sim total 217.9 vs 220.5 \u00b7 under in 57% of sims vs 51% DraftKings",
    "for": [
     {
      "tag": "simulation",
-     "t": "Goes under in 61% of 10,000 simulated games.",
+     "t": "Goes under in 57% of 10,000 simulated games.",
      "rec": [
       2127,
       1889
@@ -2527,8 +2742,8 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.927,
-    "floor_am": -108,
+    "floor_dec": 1.942,
+    "floor_am": -106,
     "line": null,
     "next": 219.5
    },
@@ -2542,17 +2757,42 @@
      "min": 36.2
     },
     {
-     "pid": "3157465",
-     "name": "Duncan Robinson",
+     "pid": "3936299",
+     "name": "Jamal Murray",
+     "team": "DEN",
+     "status": "Questionable",
+     "self": false,
+     "min": 35.6
+    },
+    {
+     "pid": "4431767",
+     "name": "Christian Braun",
+     "team": "DEN",
+     "status": "Questionable",
+     "self": false,
+     "min": 32.3
+    },
+    {
+     "pid": "3064290",
+     "name": "Aaron Gordon",
+     "team": "DEN",
+     "status": "Questionable",
+     "self": false,
+     "min": 29.9
+    },
+    {
+     "pid": "4066372",
+     "name": "Kevin Huerter",
      "team": "DET",
-     "status": "Out",
+     "status": "Questionable",
      "self": false,
      "min": 29.6
     }
    ],
    "kill": [
     "The line reaching 219.5",
-    "The price at 220.5 going past \u2212108"
+    "The price at 220.5 going past \u2212106",
+    "A change in Jamal Murray (questionable), Christian Braun (questionable), Aaron Gordon (questionable): the model re-prices on the next run"
    ],
    "market": {
     "open": null,
@@ -3686,6 +3926,41 @@
    "kind": "removed",
    "text": "Removed: AJ Dybantsa Under 17.5 points \u2014 no longer +EV at tonight's line (16.5 at -104)",
    "alert": true
+  },
+  {
+   "at": "2026-11-30T18:16:21Z",
+   "key": "p|3138196|pts|Under",
+   "kind": "added",
+   "text": "Added: Cameron Johnson Under 11.5 points at \u2212119, conviction 34",
+   "alert": true
+  },
+  {
+   "at": "2026-11-30T18:16:21Z",
+   "key": "p|5107199|pts|Under",
+   "kind": "back",
+   "text": "Back on the board: Daniss Jenkins Under 16.5 points at \u2212128",
+   "alert": false
+  },
+  {
+   "at": "2026-11-30T18:16:21Z",
+   "key": "p|5107199|pts|Under",
+   "kind": "line",
+   "text": "Daniss Jenkins: line 16.5 at \u2212127 \u2192 16.5 at \u2212128",
+   "alert": false
+  },
+  {
+   "at": "2026-11-30T18:16:21Z",
+   "key": "p|3978|pts|Under",
+   "kind": "removed",
+   "text": "Removed: DeMar DeRozan Under 9.5 points \u2014 no longer +EV at tonight's line (9.5 at -127)",
+   "alert": true
+  },
+  {
+   "at": "2026-11-30T18:16:21Z",
+   "key": "p|3112335|pts|Under",
+   "kind": "removed",
+   "text": "Removed: Nikola Jokic Under 24.5 points \u2014 no longer +EV at tonight's line (24.5 at -115)",
+   "alert": true
   }
  ],
  "narratives": [
@@ -3732,17 +4007,47 @@
   "first": "2026-12-01T00:00Z",
   "questionable": [
    {
+    "name": "Jamal Murray",
+    "team": "DEN",
+    "status": "Questionable"
+   },
+   {
     "name": "Zion Williamson",
     "team": "NO",
     "status": "Day-To-Day"
    },
    {
+    "name": "Christian Braun",
+    "team": "DEN",
+    "status": "Questionable"
+   },
+   {
     "name": "Zach LaVine",
     "team": "SAC",
     "status": "Day-To-Day"
+   },
+   {
+    "name": "Aaron Gordon",
+    "team": "DEN",
+    "status": "Questionable"
+   },
+   {
+    "name": "Kevin Huerter",
+    "team": "DET",
+    "status": "Questionable"
+   },
+   {
+    "name": "Duncan Robinson",
+    "team": "DET",
+    "status": "Questionable"
+   },
+   {
+    "name": "Paul Reed",
+    "team": "DET",
+    "status": "Questionable"
    }
   ],
-  "picks": 16
+  "picks": 17
  },
  "leans_record": {
   "w": 31,
@@ -3751,7 +4056,7 @@
   "since": "2026-11-11"
  },
  "patterns_n": 7515,
- "updated": "2026-11-30T18:01:19Z",
+ "updated": "2026-11-30T18:16:21Z",
  "patterns_agent": {
   "day": "2026-11-30",
   "updated": "2026-11-30T17:31:31Z",
