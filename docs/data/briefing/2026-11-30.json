@@ -157,14 +157,14 @@
    "start": "2026-12-01T00:00Z",
    "side": "Under",
    "point": 9.5,
-   "dec": 1.81,
-   "am": -123,
+   "dec": 1.82,
+   "am": -122,
    "conv": 34,
    "tier": "Pass",
-   "p": 0.542,
+   "p": 0.539,
    "p_sim": 0.444,
-   "p_mkt": 0.52,
-   "p_kalshi": 0.505,
+   "p_mkt": 0.517,
+   "p_kalshi": 0.495,
    "ev": -0.019,
    "verdict": "Pass: recent form and projection agree; the main risk is simulation.",
    "home": "DET",
@@ -256,8 +256,8 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.845,
-    "floor_am": -118,
+    "floor_dec": 1.855,
+    "floor_am": -117,
     "line": 9.5,
     "next": 8.5
    },
@@ -281,13 +281,13 @@
    ],
    "kill": [
     "The line reaching 8.5",
-    "The price at 9.5 going past \u2212118",
+    "The price at 9.5 going past \u2212117",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 9.5,
     "now": 9.5,
-    "kalshi": 0.505
+    "kalshi": 0.495
    },
    "started": false,
    "published": {
@@ -308,7 +308,7 @@
    },
    "first_seen": "2026-11-30T11:45:27Z",
    "removed": null,
-   "status": "Past play-to"
+   "status": "Holding"
   },
   "p|3945274|pts|Under": {
    "key": "p|3945274|pts|Under",
@@ -749,13 +749,13 @@
    "start": "2026-12-01T00:30Z",
    "side": "Under",
    "point": 6.5,
-   "dec": 1.9,
-   "am": -111,
+   "dec": 1.86,
+   "am": -116,
    "conv": 34,
    "tier": "Pass",
-   "p": 0.516,
+   "p": 0.528,
    "p_sim": 0.547,
-   "p_mkt": 0.495,
+   "p_mkt": 0.505,
    "p_kalshi": 0.51,
    "ev": -0.019,
    "verdict": "Pass: recent form and tonight's spot agree; the main risk is minutes.",
@@ -832,15 +832,15 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.938,
-    "floor_am": -107,
+    "floor_dec": 1.894,
+    "floor_am": -112,
     "line": null,
     "next": 5.5
    },
    "watch": [],
    "kill": [
     "The line reaching 5.5",
-    "The price at 6.5 going past \u2212107",
+    "The price at 6.5 going past \u2212112",
     "His minutes projection falling 15% or more"
    ],
    "market": {
@@ -867,7 +867,7 @@
    },
    "first_seen": "2026-11-30T14:01:41Z",
    "removed": null,
-   "status": "New"
+   "status": "Past play-to"
   },
   "p|3134907|pts|Under": {
    "key": "p|3134907|pts|Under",
@@ -1027,15 +1027,15 @@
    "start": "2026-12-01T01:00Z",
    "side": "Under",
    "point": 12.5,
-   "dec": 1.78,
-   "am": -128,
+   "dec": 1.81,
+   "am": -123,
    "conv": 34,
    "tier": "Pass",
-   "p": 0.552,
+   "p": 0.542,
    "p_sim": 0.58,
-   "p_mkt": 0.529,
+   "p_mkt": 0.52,
    "p_kalshi": 0.528,
-   "ev": -0.018,
+   "ev": -0.019,
    "verdict": "Pass: simulation and history agree; the main risk is minutes.",
    "home": "DAL",
    "away": "BOS",
@@ -1126,8 +1126,8 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.812,
-    "floor_am": -123,
+    "floor_dec": 1.845,
+    "floor_am": -118,
     "line": 12.5,
     "next": 11.5
    },
@@ -1151,7 +1151,7 @@
    ],
    "kill": [
     "The line reaching 11.5",
-    "The price at 12.5 going past \u2212123",
+    "The price at 12.5 going past \u2212118",
     "A change in Daniel Gafford (questionable), Caleb Martin (doubtful): the model re-prices on the next run",
     "His minutes projection falling 15% or more"
    ],
@@ -1514,8 +1514,11 @@
     }
    },
    "first_seen": "2026-11-30T16:01:29Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-11-30T17:01:25Z",
+    "why": "no longer +EV at tonight's line (16.5 at -127)"
+   },
+   "status": "Removed"
   },
   "p|4432639|pts|Under": {
    "key": "p|4432639|pts|Under",
@@ -1791,6 +1794,292 @@
     }
    },
    "first_seen": "2026-11-30T16:31:23Z",
+   "removed": {
+    "at": "2026-11-30T17:01:25Z",
+    "why": "no longer +EV at tonight's line (15.5 at -104)"
+   },
+   "status": "Removed"
+  },
+  "p|3907498|pts|Under": {
+   "key": "p|3907498|pts|Under",
+   "kind": "prop",
+   "label": "Matisse Thybulle Under 6.5 points",
+   "espn_id": "401910064",
+   "game": "LAL @ HOU",
+   "start": "2026-12-01T00:30Z",
+   "side": "Under",
+   "point": 6.5,
+   "dec": 1.71,
+   "am": -141,
+   "conv": 34,
+   "tier": "Pass",
+   "p": 0.575,
+   "p_sim": 0.587,
+   "p_mkt": 0.55,
+   "p_kalshi": 0.554,
+   "ev": -0.017,
+   "verdict": "Pass: matchup strength and simulation agree; the main risk is minutes.",
+   "home": "HOU",
+   "away": "LAL",
+   "pid": "3907498",
+   "name": "Matisse Thybulle",
+   "team": "LAL",
+   "opp": "HOU",
+   "stat": "pts",
+   "proj": 6,
+   "sim": 6,
+   "ob_ind": 5.5,
+   "avg10": 7,
+   "minutes": 23.1,
+   "for": [
+    {
+     "tag": "simulation",
+     "t": "Goes under in 59% of 10,000 simulated games (sim average 6).",
+     "rec": [
+      2127,
+      1889
+     ]
+    },
+    {
+     "tag": "projection",
+     "t": "Model projects 6.1 points against a line of 6.5.",
+     "rec": [
+      2159,
+      1965
+     ]
+    },
+    {
+     "tag": "matchup strength",
+     "t": "Matchup strength 4 of 5, and the matchup points under.",
+     "rec": [
+      366,
+      350
+     ]
+    },
+    {
+     "tag": "Vegas",
+     "t": "Vegas team total -4 vs model.",
+     "rec": [
+      339,
+      336
+     ]
+    },
+    {
+     "tag": "similar players",
+     "t": "Players with his profile: -5% points vs HOU (219 close comps).",
+     "rec": [
+      844,
+      844
+     ]
+    }
+   ],
+   "against": [
+    {
+     "tag": "line move",
+     "t": "The line moved against it (5.5 to 6.5), though you now get a higher number than the opener's would have been.",
+     "rec": [
+      260,
+      226
+     ]
+    },
+    {
+     "tag": "minutes",
+     "t": "It misses when he plays long: 26.7 minutes in the games he went over vs 22.9 otherwise. He's projected for 23.1 tonight.",
+     "rec": [
+      2044,
+      1935
+     ]
+    },
+    {
+     "tag": "model record",
+     "t": "The market has out-predicted the model on points this season, so lean on the price here.",
+     "rec": [
+      716,
+      735
+     ]
+    }
+   ],
+   "play_to": {
+    "floor_dec": 1.739,
+    "floor_am": -135,
+    "line": 6.5,
+    "next": 5.5
+   },
+   "watch": [],
+   "kill": [
+    "The line reaching 5.5",
+    "The price at 6.5 going past \u2212135",
+    "His minutes projection falling 15% or more"
+   ],
+   "market": {
+    "open": 5.5,
+    "now": 6.5,
+    "kalshi": 0.554
+   },
+   "started": false,
+   "published": {
+    "at": "2026-11-30T17:01:25Z",
+    "edition": "update",
+    "point": 6.5,
+    "dec": 1.71,
+    "am": -141,
+    "conv": 34,
+    "tier": "Pass",
+    "p": 0.575,
+    "play_to": {
+     "floor_dec": 1.739,
+     "floor_am": -135,
+     "line": 6.5,
+     "next": 5.5
+    }
+   },
+   "first_seen": "2026-11-30T17:01:25Z",
+   "removed": null,
+   "status": "Past play-to"
+  },
+  "p|4066372|pts|Under": {
+   "key": "p|4066372|pts|Under",
+   "kind": "prop",
+   "label": "Kevin Huerter Under 12.5 points",
+   "espn_id": "401910062",
+   "game": "DEN @ DET",
+   "start": "2026-12-01T00:00Z",
+   "side": "Under",
+   "point": 12.5,
+   "dec": 1.81,
+   "am": -123,
+   "conv": 34,
+   "tier": "Pass",
+   "p": 0.542,
+   "p_sim": 0.496,
+   "p_mkt": 0.521,
+   "p_kalshi": 0.528,
+   "ev": -0.019,
+   "verdict": "Pass: recent form and blowout agree; the main risk is matchup.",
+   "home": "DET",
+   "away": "DEN",
+   "pid": "4066372",
+   "name": "Kevin Huerter",
+   "team": "DET",
+   "opp": "DEN",
+   "stat": "pts",
+   "proj": 12.3,
+   "sim": 12.6,
+   "ob_ind": 12.5,
+   "avg10": 11.6,
+   "minutes": 30.1,
+   "for": [
+    {
+     "tag": "recent form",
+     "t": "Stayed under 12.5 in 7 of his last 10 (3 of the last 5).",
+     "rec": [
+      1936,
+      1778
+     ]
+    },
+    {
+     "tag": "blowout",
+     "t": "Blowout risk: 36% of sims end 15+ points apart, when starters sit late.",
+     "rec": [
+      1300,
+      1246
+     ]
+    },
+    {
+     "tag": "Vegas",
+     "t": "Vegas team total -9 vs model.",
+     "rec": [
+      339,
+      336
+     ]
+    }
+   ],
+   "against": [
+    {
+     "tag": "minutes",
+     "t": "It misses when he plays long: 35.3 minutes in the games he went over vs 23.5 otherwise. He's projected for 30.1 tonight.",
+     "rec": [
+      2044,
+      1935
+     ]
+    },
+    {
+     "tag": "matchup",
+     "t": "Cunningham out: points +6% tonight. With him off the floor (924 possessions) his usage goes 15% \u2192 20%; 69% of his recent games were next to Cunningham.",
+     "rec": [
+      1446,
+      1378
+     ]
+    },
+    {
+     "tag": "thin margin",
+     "t": "Thin margin: 5 of his last 10 finished within 2 of this number, so it often comes down to one play.",
+     "rec": [
+      901,
+      863
+     ]
+    },
+    {
+     "tag": "history",
+     "t": "His history vs DEN: 20.0 points/g in 1 games (+4%).",
+     "rec": [
+      570,
+      592
+     ]
+    }
+   ],
+   "play_to": {
+    "floor_dec": 1.845,
+    "floor_am": -118,
+    "line": 12.5,
+    "next": 11.5
+   },
+   "watch": [
+    {
+     "pid": "4432166",
+     "name": "Cade Cunningham",
+     "team": "DET",
+     "status": "Out",
+     "self": false,
+     "min": 36.2
+    },
+    {
+     "pid": "3157465",
+     "name": "Duncan Robinson",
+     "team": "DET",
+     "status": "Out",
+     "self": false,
+     "min": 29.6
+    }
+   ],
+   "kill": [
+    "The line reaching 11.5",
+    "The price at 12.5 going past \u2212118",
+    "His minutes projection falling 15% or more"
+   ],
+   "market": {
+    "open": 12.5,
+    "now": 12.5,
+    "kalshi": 0.528
+   },
+   "started": false,
+   "published": {
+    "at": "2026-11-30T17:01:25Z",
+    "edition": "update",
+    "point": 12.5,
+    "dec": 1.81,
+    "am": -123,
+    "conv": 34,
+    "tier": "Pass",
+    "p": 0.542,
+    "play_to": {
+     "floor_dec": 1.845,
+     "floor_am": -118,
+     "line": 12.5,
+     "next": 11.5
+    }
+   },
+   "first_seen": "2026-11-30T17:01:25Z",
    "removed": null,
    "status": "Past play-to"
   }
@@ -2946,6 +3235,55 @@
    "kind": "removed",
    "text": "Removed: DEN +1.5 (DEN @ DET) \u2014 other plays ranked higher",
    "alert": false
+  },
+  {
+   "at": "2026-11-30T17:01:25Z",
+   "key": "p|3907498|pts|Under",
+   "kind": "added",
+   "text": "Added: Matisse Thybulle Under 6.5 points at \u2212141, conviction 34",
+   "alert": true
+  },
+  {
+   "at": "2026-11-30T17:01:25Z",
+   "key": "p|4066372|pts|Under",
+   "kind": "added",
+   "text": "Added: Kevin Huerter Under 12.5 points at \u2212123, conviction 34",
+   "alert": true
+  },
+  {
+   "at": "2026-11-30T17:01:25Z",
+   "key": "p|3978|pts|Under",
+   "kind": "line",
+   "text": "DeMar DeRozan: line 9.5 at \u2212123 \u2192 9.5 at \u2212122",
+   "alert": false
+  },
+  {
+   "at": "2026-11-30T17:01:25Z",
+   "key": "p|4592691|pts|Under",
+   "kind": "line",
+   "text": "Jake LaRavia: line 6.5 at \u2212111 \u2192 6.5 at \u2212116 \u2014 past the play-to line; don't add at this number",
+   "alert": true
+  },
+  {
+   "at": "2026-11-30T17:01:25Z",
+   "key": "p|4278078|pts|Under",
+   "kind": "line",
+   "text": "P.J. Washington: line 12.5 at \u2212128 \u2192 12.5 at \u2212123",
+   "alert": false
+  },
+  {
+   "at": "2026-11-30T17:01:25Z",
+   "key": "p|5107199|pts|Under",
+   "kind": "removed",
+   "text": "Removed: Daniss Jenkins Under 16.5 points \u2014 no longer +EV at tonight's line (16.5 at -127)",
+   "alert": true
+  },
+  {
+   "at": "2026-11-30T17:01:25Z",
+   "key": "p|4277905|pts|Under",
+   "kind": "removed",
+   "text": "Removed: Trae Young Under 16.5 points \u2014 no longer +EV at tonight's line (15.5 at -104)",
+   "alert": true
   }
  ],
  "narratives": [
@@ -3002,7 +3340,7 @@
     "status": "Day-To-Day"
    }
   ],
-  "picks": 12
+  "picks": 14
  },
  "leans_record": {
   "w": 31,
@@ -3011,5 +3349,5 @@
   "since": "2026-11-11"
  },
  "patterns_n": 7515,
- "updated": "2026-11-30T16:45:29Z"
+ "updated": "2026-11-30T17:01:25Z"
 }
