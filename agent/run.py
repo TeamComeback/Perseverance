@@ -1094,6 +1094,31 @@ def catch_up(mode):
         print(f"[catch-up] skipped: {e}")
 
 
+def score_probe():
+    """Read-only check for bets stuck open: for each sport with an open bet past its grading time, ask the scores
+    endpoint (2 credits a sport) and print whether the bet's game came back and whether it is marked completed.
+    Settles nothing and saves nothing but the credit count. HQ item fix-ungraded-perseverance."""
+    state, manual = load_all()
+    budget = Budget()
+    client = OddsClient(budget)
+    for sport in sorted(bk.due_sports([state["book"], manual["book"]])):
+        legs = [(b["id"], l) for book in (state["book"], manual["book"]) for b in bk.open_bets(book)
+                for l in b["legs"] if l.get("sport") == sport and l["result"] is None]
+        try:
+            games = client.scores(sport)
+        except Exception as e:  # noqa: BLE001
+            print(f"[scoreprobe] {sport}: scores call failed: {type(e).__name__}: {str(e)[:160]}")
+            continue
+        by_id = {g["id"]: g for g in games}
+        print(f"[scoreprobe] {sport}: endpoint returned {len(games)} games, {sum(1 for g in games if g.get('completed'))} completed")
+        for bid, l in legs:
+            g = by_id.get(l["event_id"])
+            names = [f"{g['home_team']} v {g['away_team']}" for g in games if l["home"] in (g.get("home_team"), g.get("away_team"))]
+            print(f"[scoreprobe]   bet {bid} {l['away']} @ {l['home']}: " +
+                  (f"found, completed={g.get('completed')}, scores={g.get('scores')}" if g else f"event id NOT in response; same team elsewhere: {names or 'none'}"))
+    budget.save()
+
+
 def nd_et():
     from . import nba_data
     return nba_data.ET
@@ -1104,7 +1129,7 @@ if __name__ == "__main__":
     citynow.start(_mode)
     {"cycle": cycle, "nightly": nightly, "props": props_run, "props-backup": lambda: props_run(backup=True),
      "research": research_run, "live": live_run, "injwatch": injwatch_run, "auto": auto_run, "manual-issue": manual_issue, "backtest": backtest_run,
-     "briefing": briefing_run,
+     "briefing": briefing_run, "scoreprobe": score_probe,
      "probe": lambda: __import__("agent.probe", fromlist=["run"]).run()}[_mode]()
     catch_up(_mode)
     if _mode not in ("manual-issue", "probe", "briefing"):
