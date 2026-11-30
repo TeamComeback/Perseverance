@@ -6513,6 +6513,13 @@
    "kind": "removed",
    "text": "Removed: Ryan Rollins Under 12.5 points \u2014 no longer +EV at tonight's line (12.5 at -111)",
    "alert": true
+  },
+  {
+   "at": "2026-11-30T23:35:30Z",
+   "key": "g|401910062|spread|away",
+   "kind": "override",
+   "text": "Writer flags DEN +4.5 (DEN @ DET): The NBA's 6:30pm ET official injury report lists DeMar DeRozan (low back spasms) out for Denver alongside Murray, Braun and Gordon; the brief's re-price names only the latter three.",
+   "alert": false
   }
  ],
  "narratives": [
@@ -6584,9 +6591,46 @@
     }
    ],
    "changes_at_write": 107
+  },
+  {
+   "edition": "final",
+   "at": "2026-11-30T23:35:30Z",
+   "author": "claude",
+   "headline": "Final: all 5 live props sit past their play-to prices; Denver now without Murray, Braun, Gordon and DeRozan",
+   "briefing": "Seven games, all still to tip, and the final board is thin: every prop left carries a Pass conviction (33 or 34), and all five that remain (Doncic, P.J. Washington, Michael Porter Jr., Mikel Brown Jr. rebounds, Malik Monk) are priced past their play-to lines, so none should be added at tonight's number. The market spent the afternoon taking value away: Mikel Brown Jr. points, Cameron Johnson, Daniss Jenkins, Fred VanVleet, Alperen Sengun, Ajay Mitchell and Ryan Rollins were all removed as no longer +EV at tonight's line. The biggest late news is in Detroit, where the 6:30pm official report ruled out Jamal Murray, Christian Braun, Aaron Gordon and DeMar DeRozan for Denver; the model re-priced DEN +4.5 for the first three. Kevin Huerter and Duncan Robinson are still Questionable for Detroit, and Keldon Johnson and Jaime Jaquez Jr. are Questionable in SA @ MIL. Be honest about the record: the morning report is 20-37-0 (-18.97u), the final 29-31-0 (-3.68u), and game lines are 31-55 (-27.38u) since 2026-11-11.",
+   "cards": {
+    "p|3945274|pts|Under": "Doncic is not on the Lakers' injury report, so the case is intact: 6 of his last 10 under 32.5, HOU gives point guards -5% (#5 toughest of 30) and 38% of sims end 15+ apart. But the price is \u2212119 against a play-to of \u2212114, so it is past the line where it was worth taking; you are wrong if his shot volume climbs toward the 27 shots seen in his misses.",
+    "p|4278078|pts|Under": "Paul George (rest) is out for Boston and Daniel Gafford was upgraded to probable, and the model re-priced this at 12.5 \u2212125 with conviction 33. The sim has 57% under, but \u2212125 is past the \u2212119 play-to, and the line already moved against it (11.5 to 12.5). It loses if he plays long: 31.9 minutes in his overs.",
+    "p|4278104|pts|Under": "Back on the board at 19.5 \u2212125, past its \u2212120 play-to. The form side is fine (6 of his last 10 under, 7 of 10 under his posted line) and Oklahoma City's long injury list raises blowout risk to 42% of sims, but the simulation disagrees (only 44% under) and Nolan Traore being out pushes his usage from 26% to 28%.",
+    "p|5101761|reb|Under": "The cleanest numbers on the board: 9 of his last 10 under 2.5, averaging 1.6 rebounds, sim 68% under. The problem is the price: \u2212185 is past the \u2212176 play-to and needs 65% just to break even, so one long rebound stretch beats you.",
+    "p|4066262|pts|Under": "Monk has averaged 7.9 over his last 10 and gone under his posted line in 6 of 7 tracked games, but Zach LaVine is out for Sacramento, NO gives point guards +8% (#2 softest of 30) and he went under 10.5 in only 2 of 6 against NO. The \u2212127 price is past the \u2212120 play-to; the miss is minutes, 22 in his overs vs 12.8 otherwise.",
+    "g|401910062|spread|away": "New lean: DEN +4.5 covers in 62% of sims against 50% at DraftKings, with the sim calling it dead even. The model re-priced for Murray, Braun and Gordon out, but the 6:30pm report also has DeMar DeRozan out, which the facts do not show the model pricing. Detroit is also missing Cade Cunningham."
+   },
+   "leans_note": "NO -1.5 was upgraded (covers in 69% of sims vs 51% at DraftKings) and WSH @ CHA Over 213.5 is holding, while SA @ MIL Under 228.5 and BKN +9.5 are past their play-to lines; these are leans only, and game lines are 31-55 since 2026-11-11.",
+   "patterns_note": "Patterns is following 58 building and 3 watching trends with 0 Confident and 0 Consider, so nothing clears the bar tonight; that is expected early, since a trend needs 25 live bets to qualify.",
+   "sources": [
+    {
+     "title": "NBA Official Injury Report, 11/30/26 6:30 PM ET",
+     "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-30_06_30PM.pdf"
+    },
+    {
+     "title": "NBA Official Injury Report, 11/30/26 5:00 PM ET",
+     "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-30_05_00PM.pdf"
+    }
+   ],
+   "changes_at_write": 200
   }
  ],
- "overrides": [],
+ "overrides": [
+  {
+   "at": "2026-11-30T23:35:30Z",
+   "edition": "final",
+   "key": "g|401910062|spread|away",
+   "action": "flag",
+   "reason": "The NBA's 6:30pm ET official injury report lists DeMar DeRozan (low back spasms) out for Denver alongside Murray, Braun and Gordon; the brief's re-price names only the latter three.",
+   "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-30_06_30PM.pdf"
+  }
+ ],
  "alerts": 6,
  "slate": {
   "games": 7,
@@ -6623,7 +6667,7 @@
   "since": "2026-11-11"
  },
  "patterns_n": 7515,
- "updated": "2026-11-30T23:31:32Z",
+ "updated": "2026-11-30T23:35:30Z",
  "patterns_agent": {
   "day": "2026-11-30",
   "updated": "2026-11-30T17:31:31Z",
