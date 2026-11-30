@@ -532,3 +532,30 @@ The Trends live tracker now shows how live bets did by how big the sim's edge wa
 
 ## Backtester catch-up (Nov 28)
 GitHub's Sunday schedule can drop, and the outside 15-minute timer (`auto`) never ran the Backtester, so the report once went 11 days stale. Now `auto_run` calls `backtest_catchup()`: if `backtest.json` is older than 6.5 days, it is past 3:23am ET, and there was no attempt in the last 6 hours (`tried` is stamped in the report), it runs the Backtester inside its own credit allotment (`backtest_run` still refuses when the key is locked or out of credits). Model > Health lists "Backtester (weekly)" in data freshness and flags the report "overdue" after 8 days.
+
+## Edge Lab (Nov 30): an always-learning search for points-prop edges (Model > Edge Lab)
+`agent/edgelab.py` is a trial agent (28 days, points props with Kalshi as the second price). It reads files the agent
+already saves (`dk/<day>.json`, `kalshi/<day>.json`, the box-score store), so it **spends no Odds API credits and never
+places or changes a bet**. Runs inside the nightly job (after grading and box scores) and at the end of every research
+run (to lock the day's paper picks).
+- **Rows:** one per points prop: DraftKings morning and closing line + prices, final points, Kalshi's chance of the over at
+  that line (needs 1,000+ contracts traded), and features from games before the prop (last 5/10 average, minutes trend,
+  rest, usual starter, opponent points allowed, spread, total, home).
+- **Rules:** 28 plain-English conditions (`ATOMS`) as singles and as pairs of different features, each as an over or an
+  under bet (~780 rules). A rule that needs closing information (Kalshi gap, line move, our model) is bet at the closing
+  price; the rest at the morning price.
+- **Scoring:** profit beyond what the no-vig price promises (z-test), so a rule must beat the market, not just win.
+  p-values go through Benjamini-Hochberg (q = 10%) across every rule with 40+ bets.
+- **Stages:** 0 tracking, 1 candidate (60+ bets, beats the price, passes the correction), 2 replicated (positive in both
+  halves), 3 confirmed (50+ bets over 10+ days after the rule was registered, one-sided p < 10%), 4 ready for paper bets
+  (needs the owner's OK). A rule that wins on old games and loses on fresh ones is retired. Nothing is auto-applied.
+- **Paper picks:** rules at stage 1+ get 1-unit paper picks, locked the first time they show up and graded the next night.
+- **Researcher loop:** `python -m agent.edgelab brief` (what is known, what is untried) and
+  `python -m agent.edgelab add ideas.json` (new rules `{id, side, when: [[feature, ge|le|eq, value]], label, why}`;
+  each starts its own fresh-games test the day it is added). `docs/data/edgelab_ideas.json` holds them.
+- **Files:** `edgelab.json` (what the tab shows), `edgelab_state.json` (the day each rule was registered, history),
+  `edgelab_picks.json`, `edgelab_ideas.json`. Tests: `python -m pytest tests/test_edgelab.py -q` (maths, a no-edge world,
+  a planted edge, fresh-games gate, no look-ahead, picks locking).
+- **Honest limits:** with 23 days of history nothing should pass yet. About 8% of no-edge test worlds still flagged
+  something, and a planted 5-point edge was caught in 3 of 6 worlds of 60 days. A "Ready" rule has shown an edge on one
+  trial month, nothing more.

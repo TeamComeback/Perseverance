@@ -283,6 +283,22 @@
    "name": "Kalshi vs DraftKings record",
    "fresh_h": 48
   },
+  "edgelab.json": {
+   "name": "Edge Lab results (points props + Kalshi trial)",
+   "fresh_h": 30
+  },
+  "edgelab_state.json": {
+   "name": "Edge Lab rule registry and history",
+   "fresh_h": 48
+  },
+  "edgelab_picks.json": {
+   "name": "Edge Lab locked paper picks",
+   "fresh_h": 48
+  },
+  "edgelab_ideas.json": {
+   "name": "Edge Lab researcher ideas",
+   "fresh_h": 24000
+  },
   "budget.json": {
    "name": "Odds API credit ledger",
    "fresh_h": 48
@@ -793,6 +809,27 @@
     "conv_switch.json"
    ],
    "via": "audit_score"
+  },
+  {
+   "id": "edgelab",
+   "company": "lab",
+   "title": "Edge Scientist",
+   "code": [
+    "agent/edgelab.py"
+   ],
+   "job": "Searches points props for edges: tests a fixed family of rules against DraftKings and Kalshi prices, corrects for how many it tried, and only trusts what wins again on fresh games. Paper picks only.",
+   "reads": [
+    "dk/*",
+    "kalshi/*",
+    "nba/games",
+    "budget.json",
+    "edgelab_ideas.json"
+   ],
+   "writes": [
+    "edgelab.json",
+    "edgelab_state.json",
+    "edgelab_picks.json"
+   ]
   },
   {
    "id": "understudy",
@@ -1376,6 +1413,7 @@
     "dvp.json",
     "history.json",
     "kalshi_track.json",
+    "edgelab.json",
     "lines.json",
     "live_track.json",
     "manual.json",

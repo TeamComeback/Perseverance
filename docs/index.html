@@ -624,6 +624,17 @@ details.sec>summary .meta{color:var(--dim2)}
 .mvr{display:flex;justify-content:space-between;font-size:12px;padding:2px 0;color:var(--dim)} .mvr.me{color:var(--text);font-weight:700}
 .mvl{margin-top:4px;max-height:150px;overflow:auto}
 .bankrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+/* Edge Lab (Model > Edge Lab) */
+#v-edge .card{margin-bottom:10px}
+#v-edge .row2{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:4px 0;border-top:1px solid var(--line)}#v-edge .row2 span:first-child{color:var(--dim)}
+.elf{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.elc{background:var(--panel2);border-radius:10px;padding:8px 2px;text-align:center}.elc b{display:block;font-size:20px;font-family:var(--mono)}.elc span{font-size:10px;color:var(--dim);letter-spacing:.04em}
+.elc.gold b{color:var(--gold)}.elc.mars b{color:var(--mars)}.elc.pos b{color:var(--win)}
+.elr{border-top:1px solid var(--line);padding:10px 0}.elr:first-of-type{border-top:0}.elr.dead{opacity:.7}
+.elh{display:flex;gap:8px;align-items:flex-start}.elt{font-size:13px;font-weight:600;line-height:1.35}
+.elb{flex:none;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:99px;background:var(--panel2);color:var(--dim);margin-top:1px}
+.elb.gold{background:var(--gold-d);color:var(--gold)}.elb.mars{background:var(--mars-d);color:var(--mars)}.elb.pos{background:var(--win-d);color:var(--win)}
+.els{display:flex;align-items:center;gap:12px;margin-top:6px;flex-wrap:wrap}.elg{display:flex;flex-direction:column;font-size:10px;color:var(--dim)}.elg b{font-size:14px;color:var(--text);font-family:var(--mono)}.elg b.pos{color:var(--win)}.elg b.neg{color:var(--loss)}
+.elsp{width:86px;height:24px;margin-left:auto}.eld{font-size:11.5px;color:var(--dim);margin-top:5px;line-height:1.4}.eld b.pos{color:var(--win)}.eld b.neg{color:var(--loss)}
 </style>
 </head>
 <body>
@@ -638,7 +649,7 @@ details.sec>summary .meta{color:var(--dim2)}
   <section class="view" id="v-games"></section>
   <section class="view" id="v-sim"></section>
   <section class="view" id="v-bets"></section>
-  <section class="view" id="v-model"><div class="seg mseg" id="mSeg"></div><div class="mview" id="v-health"></div><div class="mview" id="v-book"></div><div class="mview" id="v-trends"></div><div class="mview" id="v-agent"></div></section>
+  <section class="view" id="v-model"><div class="seg mseg" id="mSeg"></div><div class="mview" id="v-health"></div><div class="mview" id="v-book"></div><div class="mview" id="v-trends"></div><div class="mview" id="v-agent"></div><div class="mview" id="v-edge"></div></section>
   <p class="note">Paper money only. A good paper run is not a reason to bet real money: small samples lie.</p>
 </div>
 
@@ -1549,10 +1560,10 @@ document.addEventListener("click", e => { const g = e.target.closest && e.target
 // ===================================================== Model tab: health, trends, agent
 function renderModel() {
   const sub = store.get("msub", "health");
-  $("mSeg").innerHTML = [["health", "Health"], ["book", "Our book"], ["trends", "Trends"], ["agent", "Agent"]].map(([k, l]) => `<button data-m="${k}" class="${k === sub ? "on" : ""}">${l}</button>`).join("");
+  $("mSeg").innerHTML = [["health", "Health"], ["book", "Our book"], ["trends", "Trends"], ["edge", "Edge Lab"], ["agent", "Agent"]].map(([k, l]) => `<button data-m="${k}" class="${k === sub ? "on" : ""}">${l}</button>`).join("");
   $("mSeg").querySelectorAll("button").forEach(b => b.onclick = () => { store.set("msub", b.dataset.m); renderModel(); });
   document.querySelectorAll("#v-model .mview").forEach(el => el.style.display = el.id === "v-" + sub ? "" : "none");
-  ({health: renderHealth, book: renderBook, trends: renderTrends, agent: renderAgent})[sub]();
+  ({health: renderHealth, book: renderBook, trends: renderTrends, agent: renderAgent, edge: renderEdge})[sub]();
 }
 // ---------- Our Book: the lines we post ourselves, frozen at 9am, noon, 3pm, 6pm and each tip, graded nightly ----------
 const OB_ORDER = ["9am", "noon", "3pm", "6pm", "tip"], OB_LBL = {"9am": "9 AM", noon: "Noon", "3pm": "3 PM", "6pm": "6 PM", tip: "Tip"};
@@ -3757,10 +3768,68 @@ async function liveTick() {
   } finally { _liveBusy = false; }
 }
 
+// ===================================================== EDGE LAB: points props + Kalshi trial (started Nov 30 2026)
+// agent/edgelab.py tests a fixed family of rules against the market every night and writes docs/data/edgelab.json.
+// Nothing here ever places or changes a bet: the top stage only says "ready for paper bets, needs your OK".
+const EL_STAGE = [["Tracking", "dim"], ["Candidate", "gold"], ["Replicated", "mars"], ["Confirmed", "pos"], ["Ready", "pos"]];
+function elSpark(cum) {
+  if (!cum || cum.length < 2) return "";
+  const v = cum.map(c => c[1]), lo = Math.min(0, ...v), hi = Math.max(0, ...v), W = 86, H = 24, rg = (hi - lo) || 1;
+  const pts = v.map((y, i) => (i / (v.length - 1) * W).toFixed(1) + "," + (H - 2 - (y - lo) / rg * (H - 4)).toFixed(1)).join(" ");
+  const z = (H - 2 - (0 - lo) / rg * (H - 4)).toFixed(1);
+  return `<svg class="elsp" viewBox="0 0 ${W} ${H}"><line x1="0" x2="${W}" y1="${z}" y2="${z}" stroke="#232c42"/><polyline points="${pts}" fill="none" stroke="${v[v.length - 1] >= 0 ? "#3ddc97" : "#ff5d73"}" stroke-width="1.6"/></svg>`;
+}
+const elPct = (v, d = 1) => v == null ? "–" : (v >= 0 ? "+" : "") + (v * 100).toFixed(d) + "%";
+function elRule(t, R) {
+  const [sn, sc] = EL_STAGE[t.stage] || EL_STAGE[0];
+  const half = t.roi_h1 == null ? "–" : `<b class="${t.roi_h1 > 0 ? "pos" : "neg"}">${elPct(t.roi_h1, 0)}</b> / <b class="${t.roi_h2 > 0 ? "pos" : "neg"}">${elPct(t.roi_h2, 0)}</b>`;
+  const fresh = t.fwd_n ? `${t.fwd_n} of ${R.fwd_n} bets · <b class="${t.fwd_roi > 0 ? "pos" : "neg"}">${elPct(t.fwd_roi, 0)}</b>` : `0 of ${R.fwd_n} bets`;
+  return `<div class="elr${t.dead ? " dead" : ""}"><div class="elh"><span class="elb ${sc}">${t.dead ? "Retired" : sn}</span><span class="elt">${esc(t.label)}</span></div>
+    <div class="els"><div class="elg"><span>Bets</span><b>${t.n}</b></div><div class="elg"><span>Hit</span><b>${pl(t.hit, 0)}</b></div>
+      <div class="elg"><span>ROI</span><b class="${t.roi > 0 ? "pos" : "neg"}">${elPct(t.roi, 1)}</b></div>
+      <div class="elg"><span>Beats price (z)</span><b class="${t.bh ? "pos" : ""}">${t.z.toFixed(1)}</b></div>${elSpark(t.cum)}</div>
+    <div class="eld">Both halves: ${half} · Fresh games: ${fresh} · bets ${t.price === "open" ? "at the morning price" : "at the closing price"}${t.why ? " · " + esc(t.why) : ""}</div></div>`;
+}
+async function renderEdge() {
+  const el = $("v-edge");
+  el.innerHTML = '<div class="empty">Loading the Edge Lab…</div>';
+  const E = await get("edgelab.json", null);
+  if (!E) { el.innerHTML = '<div class="card"><div class="lbl" style="margin-top:0">Edge Lab · points props + Kalshi</div><div class="empty">The first nightly run builds this page. It reads the prop history the agent already saves, so it buys nothing from the Odds API.</div></div>'; return; }
+  const R = E.rules, F = E.family, S = E.stages, d = E.data, B = E.baselines || {};
+  const pct = Math.round(E.day / E.trial_days * 100);
+  const head = `<div class="card"><div class="lbl" style="margin-top:0">Edge Lab · points props + Kalshi trial</div>
+    <div class="row2"><span>Trial</span><span><b>Day ${E.day}</b> of ${E.trial_days} · ends ${esc(E.trial_end.slice(5))}</span></div>
+    <div class="track"><div class="fill" style="width:${pct}%;background:var(--mars)"></div></div>
+    <div class="row2"><span>Graded points lines</span><span><b>${d.lines.toLocaleString()}</b> over ${d.days} days${d.first ? ` (${esc(d.first.slice(5))} to ${esc(d.last.slice(5))})` : ""}</span></div>
+    <div class="row2"><span>With a Kalshi price</span><span><b>${d.with_kalshi.toLocaleString()}</b> lines</span></div>
+    <div class="row2"><span>Odds API credits used by the lab</span><span><b>${E.credits.edge_lab_used}</b>${E.credits.plan_remaining != null ? ` · plan has ${E.credits.plan_remaining.toLocaleString()} left` : ""}</span></div>
+    <div class="desc" style="margin-top:6px">A search for points-prop edges. Every night it tests <b>${F.registered}</b> pre-registered rules (single ideas and pairs, over and under) against the market's own price, corrects for how many it tried, then makes survivors win again on games played <i>after</i> the rule was registered. It only reads data the agent already saves. It never places or changes a bet.</div></div>`;
+  const labels = ["Tracking", "Candidate", "Replicated", "Confirmed", "Ready"];
+  const funnel = `<div class="card"><div class="lbl" style="margin-top:0">Where the rules stand</div>
+    <div class="elf">${S.map((n, i) => `<div class="elc ${n && i ? EL_STAGE[i][1] : ""}"><b>${n}</b><span>${labels[i]}</span></div>`).join("")}</div>
+    <div class="desc" style="margin-top:6px"><b>${F.tested}</b> of ${F.registered} rules have enough bets (${R.min_n}+) to test. <b>${F.bh_pass}</b> beat the market by more than luck would give after the correction (false-discovery rate ${pl(F.fdr_q, 0)}).
+    <b>Candidate</b>: ${R.cand_n}+ bets, beat the price, passed the correction. <b>Replicated</b>: also won in both halves of the data. <b>Confirmed</b>: also won on ${R.fwd_n}+ fresh bets over ${R.fwd_days}+ days. <b>Ready</b>: confirmed and still significant, needs your OK before any paper bet.</div></div>`;
+  const bl = (k, n) => B[k] ? `<td>${pl(B[k].hit, 1)}</td><td class="${B[k].roi > 0 ? "pos" : "neg"}">${elPct(B[k].roi, 1)}</td>` : "<td>–</td><td>–</td>";
+  const base = `<div class="card"><div class="lbl" style="margin-top:0">The market with no rule</div><div class="scroll"><table class="tbl"><tr><th>Bet every…</th><th>Morning hit</th><th>ROI</th><th>Closing hit</th><th>ROI</th></tr>
+    <tr><td class="t">Over</td>${bl("over_open")}${bl("over_close")}</tr><tr><td class="t">Under</td>${bl("under_open")}${bl("under_close")}</tr></table></div>
+    <div class="desc" style="margin-top:6px">The bar a rule has to clear. Every bet pays the book's cut, so blind betting loses; a rule has to beat the price it is bet at, not just win.</div></div>`;
+  const rules = E.top.length ? E.top.map(t => elRule(t, R)).join("") : '<div class="empty">No rule has enough bets yet.</div>';
+  const lead = sec("el-top", "Best rules so far", E.top.length + " shown", `<div class="desc" style="margin-bottom:6px">Ranked by stage, then by how far past luck they are. Early on, a high rank with Tracking next to it usually means luck. The <b>z</b> turns green once it passes the correction. The line under each rule shows the units it won or lost, bet after bet.</div>${rules}`, true);
+  const P = E.picks || {today: []};
+  const pk = P.today.length ? `<div class="scroll"><table class="tbl"><tr><th>Player</th><th>Bet</th><th>Rule</th></tr>${P.today.map(p => `<tr><td class="t">${esc(p.name)}<div class="dim" style="font-size:11px">${esc(p.team)} vs ${esc(p.opp)}</div></td><td>${p.side === "over" ? "Over" : "Under"} ${p.line}<div class="dim" style="font-size:11px">${p.odds}</div></td><td class="t" style="white-space:normal;font-size:11.5px">${esc(p.label)}</td></tr>`).join("")}</table></div>`
+    : '<div class="empty">No rule is past the candidate stage yet, so there are no paper picks today. That is normal this early.</div>';
+  const picks = sec("el-picks", "Today's paper picks", P.graded ? `${P.record} · ${P.units >= 0 ? "+" : ""}${P.units}u` : "", `<div class="desc" style="margin-bottom:6px">One unit each, fake money, locked the first time they show up and graded the next night. They exist to prove a rule works going forward. Nothing here touches your bets.</div>${pk}`, P.today.length > 0);
+  const hist = (E.history || []).slice(-14).reverse();
+  const prog = sec("el-hist", "Progress by day", hist.length + " days", `<div class="scroll"><table class="tbl"><tr><th>Day</th><th>Lines</th><th>Tested</th><th>Cand</th><th>Repl</th><th>Conf</th><th>Best z</th></tr>${hist.map(h => `<tr><td class="t">${esc(h.date.slice(5))}</td><td>${h.lines}</td><td>${h.tested}</td><td>${h.stage1}</td><td>${h.stage2}</td><td>${h.stage3}</td><td>${h.best_z}</td></tr>`).join("")}</table></div>`, false);
+  const dead = (E.dead || []).length ? sec("el-dead", "Retired rules", E.dead.length + "", `<div class="desc" style="margin-bottom:6px">Looked good on old games, then lost on fresh ones. They stay here so nobody re-tries them.</div>${E.dead.map(t => elRule(t, R)).join("")}`, false) : "";
+  const how = sec("el-how", "How to read this", "", `<div class="desc">Each rule is a plain statement, like "under when the line is 2+ above his last-10 average". <b>ROI</b> is what betting it every time would have returned after the book's cut. <b>z</b> measures profit beyond what the price already promised, so a rule has to beat the market, not just win. With about ${F.registered} rules tried, a few will look good by luck, which is why nothing counts until it survives the correction, both halves, and fresh games. A rule at <b>Ready</b> has shown an edge on one trial month of points props, nothing more. Ideas added by the researcher: <b>${F.ideas}</b>. Updated ${esc(E.updated.slice(0, 16).replace("T", " "))} UTC.</div>`, false);
+  el.innerHTML = head + funnel + base + lead + picks + prog + dead + how;
+}
+
 // ===================================================== navigation + boot
 const RENDER = {today: renderToday, props: renderProps, bets: renderBets, model: renderModel};
 function go(v) {
-  if (["trends", "agent", "health", "book"].includes(v)) { store.set("msub", v); v = "model"; }
+  if (["trends", "agent", "health", "book", "edge"].includes(v)) { store.set("msub", v); v = "model"; }
   if (!RENDER[v]) v = "today";
   document.querySelectorAll(".view").forEach(el => el.classList.toggle("on", el.id === "v-" + v));
   document.querySelectorAll("nav.tabs button").forEach(b => b.classList.toggle("on", b.dataset.v === v || (v === "sim" && b.dataset.v === "games")));

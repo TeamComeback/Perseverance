@@ -485,6 +485,16 @@ def line_moves(log=print):
     return out
 
 
+def edgelab_run(state):
+    """Edge Lab (points props + Kalshi trial): reads files the agent already saves, spends no credits, never bets."""
+    try:
+        citynow.mark("edgelab", "Testing points-prop rules against the market's prices", quiet=True)
+        from . import edgelab
+        edgelab.run()
+    except Exception as e:
+        brain.note(state, "error", f"Edge Lab failed: {e}")
+
+
 def research_run():
     """Free daily refresh (morning and late afternoon): box scores, lineups, projections, trends."""
     from . import research
@@ -512,6 +522,7 @@ def research_run():
         recaps(state, manual, limit=6)
     except Exception as e:
         print(f"[research] extras failed: {e}")
+    edgelab_run(state)                      # locks today's paper picks from rules past the first stage (local files, no credits)
     run_sims()
     save_all(state, manual)
     print(state["journal"][-1]["text"])
@@ -650,6 +661,7 @@ def nightly():
         nba_data.update(log=lambda m: None)
     except Exception as e:
         brain.note(state, "error", f"NBA box-score refresh failed: {e}")
+    edgelab_run(state)                      # after grading and box scores: the points-prop search reads both
     try:
         citynow.mark("team", "Rating the teams and re-running the walk-forward backtest")
         from . import team_model
