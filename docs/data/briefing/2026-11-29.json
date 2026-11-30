@@ -1659,8 +1659,11 @@
     }
    },
    "first_seen": "2026-11-29T15:01:49Z",
-   "removed": null,
-   "status": "New"
+   "removed": {
+    "at": "2026-11-30T00:30:58Z",
+    "why": "no longer +EV at tonight's line (5.5 at -116)"
+   },
+   "status": "Removed"
   },
   "p|4684742|pts|Under": {
    "key": "p|4684742|pts|Under",
@@ -1977,15 +1980,15 @@
    "start": "2026-11-30T01:30Z",
    "side": "Under",
    "point": 6.5,
-   "dec": 1.89,
-   "am": -112,
+   "dec": 1.8,
+   "am": -125,
    "conv": 35,
    "tier": "Pass",
-   "p": 0.52,
-   "p_sim": 0.572,
-   "p_mkt": 0.499,
-   "p_kalshi": 0.51,
-   "ev": -0.017,
+   "p": 0.547,
+   "p_sim": 0.584,
+   "p_mkt": 0.524,
+   "p_kalshi": 0.52,
+   "ev": -0.016,
    "verdict": "Pass: history and matchup strength agree; the main risk is recent form.",
    "home": "GS",
    "away": "LAC",
@@ -1995,14 +1998,14 @@
    "opp": "LAC",
    "stat": "pts",
    "proj": 5.9,
-   "sim": 6,
-   "ob_ind": 5.5,
+   "sim": 5.9,
+   "ob_ind": 6.5,
    "avg10": 8.4,
    "minutes": 20.8,
    "for": [
     {
      "tag": "simulation",
-     "t": "Goes under in 57% of 10,000 simulated games (sim average 6).",
+     "t": "Goes under in 58% of 10,000 simulated games (sim average 5.9).",
      "rec": [
       1973,
       1752
@@ -2034,7 +2037,7 @@
     },
     {
      "tag": "similar players",
-     "t": "Players with his profile: -8% points vs LAC (190 close comps).",
+     "t": "Players with his profile: -8% points vs LAC (195 close comps).",
      "rec": [
       769,
       760
@@ -2076,9 +2079,9 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.923,
-    "floor_am": -108,
-    "line": null,
+    "floor_dec": 1.828,
+    "floor_am": -121,
+    "line": 6.5,
     "next": 5.5
    },
    "watch": [
@@ -2093,13 +2096,13 @@
    ],
    "kill": [
     "The line reaching 5.5",
-    "The price at 6.5 going past \u2212108",
+    "The price at 6.5 going past \u2212121",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 6.5,
     "now": 6.5,
-    "kalshi": 0.51
+    "kalshi": 0.52
    },
    "started": false,
    "published": {
@@ -2119,11 +2122,8 @@
     }
    },
    "first_seen": "2026-11-29T18:01:26Z",
-   "removed": {
-    "at": "2026-11-29T20:02:18Z",
-    "why": "no longer +EV at tonight's line (6.5 at -116)"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "Past play-to"
   },
   "p|5149077|pts|Under": {
    "key": "p|5149077|pts|Under",
@@ -3222,29 +3222,29 @@
   "g|401910059|spread|away": {
    "key": "g|401910059|spread|away",
    "kind": "spread",
-   "label": "LAC +2.5 (LAC @ GS)",
+   "label": "LAC +3.5 (LAC @ GS)",
    "espn_id": "401910059",
    "game": "LAC @ GS",
    "start": "2026-11-30T01:30Z",
    "side": "away",
-   "point": 2.5,
-   "dec": 1.99,
-   "am": -101,
-   "conv": 31,
+   "point": 3.5,
+   "dec": 1.83,
+   "am": -120,
+   "conv": 28,
    "tier": "Pass",
-   "p": 0.487,
-   "p_sim": 0.563,
-   "p_mkt": 0.479,
+   "p": 0.526,
+   "p_sim": 0.569,
+   "p_mkt": 0.521,
    "p_kalshi": null,
-   "ev": -0.03,
-   "verdict": "Pass: simulation carries it; the main risk is team model.",
+   "ev": -0.038,
+   "verdict": "Pass: simulation carries it; the main risk is line move.",
    "home": "GS",
    "away": "LAC",
-   "why": "Sim: dead even on average (LAC 107.9, GS 107.7) \u00b7 LAC +2.5 covers in 56% of sims vs 48% DraftKings",
+   "why": "Sim: dead even on average (LAC 107.2, GS 107.5) \u00b7 LAC +3.5 covers in 57% of sims vs 52% DraftKings",
    "for": [
     {
      "tag": "simulation",
-     "t": "Covers in 56% of 10,000 simulated games.",
+     "t": "Covers in 57% of 10,000 simulated games.",
      "rec": [
       1973,
       1752
@@ -3253,24 +3253,27 @@
    ],
    "against": [
     {
+     "tag": "line move",
+     "t": "The line has moved against this side since it opened (-2.5 to -3.5).",
+     "rec": [
+      246,
+      211
+     ]
+    },
+    {
      "tag": "model record",
      "t": "Game lines are the hardest market to beat: in the backtest our team ratings went 663-682 against DraftKings' spreads. Treat this as a lean.",
      "rec": [
       597,
       609
      ]
-    },
-    {
-     "tag": "team model",
-     "t": "Team ratings with tonight's lineups make it GS by 4.0, 1.5 worse than this number.",
-     "rec": null
     }
    ],
    "play_to": {
-    "floor_dec": 2.053,
-    "floor_am": 105,
+    "floor_dec": 1.901,
+    "floor_am": -111,
     "line": null,
-    "next": 1.5
+    "next": 2.5
    },
    "watch": [
     {
@@ -3283,12 +3286,12 @@
     }
    ],
    "kill": [
-    "The line reaching 1.5",
-    "The price at 2.5 going past +105"
+    "The line reaching 2.5",
+    "The price at 3.5 going past \u2212111"
    ],
    "market": {
     "open": null,
-    "now": 2.5,
+    "now": 3.5,
     "kalshi": null
    },
    "started": false,
@@ -3310,7 +3313,7 @@
    },
    "first_seen": "2026-11-29T11:45:24Z",
    "removed": null,
-   "status": "Past play-to"
+   "status": "Holding"
   },
   "g|401910056|spread|home": {
    "key": "g|401910056|spread|home",
@@ -4084,7 +4087,18 @@
    },
    "first_seen": "2026-11-29T16:01:47Z",
    "removed": null,
-   "status": "Started"
+   "status": "Lost",
+   "result": {
+    "res": "loss",
+    "units": -1,
+    "actual": 217
+   },
+   "result_final": {
+    "res": "loss",
+    "units": -1,
+    "actual": 217
+   },
+   "clv": null
   },
   "g|401910055|total|Over": {
    "key": "g|401910055|total|Over",
@@ -5639,6 +5653,34 @@
    "kind": "line",
    "text": "LAC +2.5 (LAC @ GS): line 3.5 at \u2212119 \u2192 2.5 at \u2212101 \u2014 past the play-to line; don't add at this number",
    "alert": false
+  },
+  {
+   "at": "2026-11-30T00:30:58Z",
+   "key": "p|4897262|pts|Under",
+   "kind": "back",
+   "text": "Back on the board: Will Richard Under 6.5 points at \u2212125",
+   "alert": false
+  },
+  {
+   "at": "2026-11-30T00:30:58Z",
+   "key": "p|4897262|pts|Under",
+   "kind": "line",
+   "text": "Will Richard: line 6.5 at \u2212112 \u2192 6.5 at \u2212125 \u2014 past the play-to line; don't add at this number",
+   "alert": true
+  },
+  {
+   "at": "2026-11-30T00:30:58Z",
+   "key": "p|6589|pts|Under",
+   "kind": "removed",
+   "text": "Removed: Draymond Green Under 5.5 points \u2014 no longer +EV at tonight's line (5.5 at -116)",
+   "alert": true
+  },
+  {
+   "at": "2026-11-30T00:30:58Z",
+   "key": "g|401910059|spread|away",
+   "kind": "line",
+   "text": "LAC +3.5 (LAC @ GS): line 2.5 at \u2212101 \u2192 3.5 at \u2212120",
+   "alert": false
   }
  ],
  "narratives": [
@@ -5747,5 +5789,5 @@
   "since": "2026-11-11"
  },
  "patterns_n": 6874,
- "updated": "2026-11-30T00:15:29Z"
+ "updated": "2026-11-30T00:30:58Z"
 }
