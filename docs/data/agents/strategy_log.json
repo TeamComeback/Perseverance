@@ -151,5 +151,16 @@
    }
   ],
   "summary": "The record is 114 bets, 35-77-2, -$205.16 on $653.54 (-31.4% ROI) with equity at $50.83, yet overall CLV is +0.21% on 110 closes, so the agent is roughly matching the close while results keep running cold. Longshot is now 15 bets with no wins (-$75) but the best CLV of any playbook (+4.9% on 12 closes per the Backtester), and arb sits at 20 bets, +$2.03, +3.3% CLV; both are under 30 bets, as are value_fav (7), value_dog (12, paused) and matchup_over (12, +$24.75 but -1.6% CLV), so none of them move tonight. Props still show no CLV gradient by edge (10%+ -3.9%, under 3% -3.8%) and the anchor governs them, so prop_min_edge and prop_model_weight stay put and kelly_mult is already at its 0.05 floor."
+ },
+ {
+  "at": "2026-12-01T10:13:56Z",
+  "proposals": [
+   {
+    "param": "prop_max_bets",
+    "value": 3,
+    "why": "Fourteenth night, same direction and the numbers have not turned: matchup_under is still the only playbook past 30 bets (48 bets, -$106.65 on $240, clv_sum -0.796 over 41 closes, Backtester -1.94% average CLV), about 58% of the total -$182.66 loss, and stays paused; the anchor lets the model move prop prices in no stat (model log-loss above market everywhere, e.g. pra 0.7633 vs 0.6930, only reb on watch at w 0.15 with +0.0007 gain), so trimming prop volume from 4 to 3 per run remains a cheap backstop if the pause lifts."
+   }
+  ],
+  "summary": "The record is 116 bets, 36-78-2, -$182.66 on $663.54 (-27.5% ROI) with equity up to $73.33, and overall CLV improved to +1.01% on 114 closes, so the agent is beating the close slightly while results run cold. Longshot got its first win (Milwaukee +550, +$27.50) and is now 17 bets, -$52.50, with the best CLV of any playbook (+4.9% on 12 closes per the Backtester), while arb holds at 20 bets, +$2.03, +3.3% CLV; both are under 30 bets, as are value_fav (7), value_dog (12, paused) and matchup_over (12, +$24.75 but -1.6% CLV), so none of them move tonight. Props still show no CLV gradient by edge (10%+ -3.9%, under 3% -3.8%) and the anchor governs them, so prop_min_edge and prop_model_weight stay put and kelly_mult is already at its 0.05 floor."
  }
 ]
