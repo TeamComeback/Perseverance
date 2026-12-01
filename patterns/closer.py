@@ -36,23 +36,25 @@ def _started(start, now):
         return False
 
 
-def todays_matches(H, trends, stats, day, now=None):
-    """Every trend that fires on today's slate, fully scored."""
+def todays_matches(H, trends, stats, day, now=None, research=False):
+    """Every trend that fires on today's slate, fully scored. research=True also includes trends still under the
+    testing minimum (Watching): they carry no score and can never be a pick, they only show what fits."""
     now = now or datetime.now(timezone.utc)
     lines = D.latest_game_lines(day)
     out_names = D.out_players()
     by = {t["id"]: t for t in trends}
-    live = [t for t in trends if stats[t["id"]].get("tested") and stats[t["id"]]["status"] != "Retired"]
+    live = [t for t in trends if stats[t["id"]]["status"] != "Retired" and (research or stats[t["id"]].get("tested"))]
     cards = []
 
     def card(t, st, key, game, text, parts, extra):
-        score = round(sum(st["parts"].values()) + sum(parts.values()), 1)
-        tier = E.tier_of(score, st, st["bh"])
+        tested = bool(st.get("parts"))
+        score = round(sum(st["parts"].values()) + sum(parts.values()), 1) if tested else None
+        tier = E.tier_of(score, st, st["bh"]) if tested else "Pass"
         why, risk = R.MECH.get(t["mech"], ("", ""))
         cards.append({"trend": t["id"], "mkt": t["mkt"], "bet": t["bet"], "label": t["label"], "mech": t["mech"], "key": key,
-                      "eid": game, "text": text, "score": score, "tier": tier, "parts": {**st["parts"], **parts},
-                      "why": why, "risk": risk, "n": st["n"], "hit": st["hit"], "roi": st["roi"], "live_n": (st.get("live") or {}).get("n", 0),
-                      "bh": st["bh"], "lean": bool(st.get("lean")), **extra})
+                      "eid": game, "text": text, "score": score, "tier": tier, "parts": {**st["parts"], **parts} if tested else {},
+                      "why": why, "risk": risk, "n": st["n"], "hit": st.get("hit"), "roi": st.get("roi"), "live_n": (st.get("live") or {}).get("n", 0),
+                      "bh": st["bh"], "lean": bool(st.get("lean")), "status": st["status"], **extra})
 
     # ---- game sides and totals
     for eid, g in lines.items():
@@ -106,15 +108,15 @@ def todays_matches(H, trends, stats, day, now=None):
                 po = nv(L[1], L[2])
                 pf, odds = (po, L[1]) if t["bet"] == "over" else (1 - po, L[2])
                 out = row["name"].lower() in out_names
-                diff = pf - st["p0"]
+                diff = pf - st.get("p0", pf)
                 pm = row.get("pm")
                 ag = E.NEUTRAL["agree"] if pm is None else 5 * E.clamp(((pm - 0.5) if t["bet"] == "over" else (0.5 - pm)) / 0.05)
                 parts = {"market": round(15 * E.clamp((0.04 - diff) / 0.03), 1),
                          "context": 0 if out else (3 if stale else 7), "agree": round(ag, 1)}
                 card(t, st, row["key"], row.get("eid"), f"{row['name']} {t['bet']} {L[0]:g} {mkt.upper()}", parts,
-                     {"line": L[0], "price": odds, "game": f"{row['opp']} vs {row['team']}", "player": row["name"],
+                     {"line": L[0], "price": odds, "game": (f"{g['away']}@{g['home']}" if g.get("home") else f"{row['opp']} vs {row['team']}"), "player": row["name"],
                       "stale": stale, "out": out})
-    cards.sort(key=lambda c: (TIER_ORDER[c["tier"]], -c["score"]))
+    cards.sort(key=lambda c: (TIER_ORDER[c["tier"]], -(c["score"] or 0)))
     return cards
 
 
@@ -140,3 +142,42 @@ def stack(cards):
                              if len(scripts) > 1 else "More than one trend points at this game; read them as one script, not as separate edges.")
             out.append(entry)
     return out
+
+
+def script_of(c):
+    """Which game script a fit points at: 'high' (fast, more scoring/volume), 'low', or None (a side bet has none)."""
+    if c["mkt"] == "total":
+        return "high" if c["bet"] == "over" else "low"
+    if c["mkt"] in R.PROP_MARKETS or c["mkt"] in ("pts", "ast", "reb"):
+        return "high" if c["bet"] == "over" else "low"
+    return None
+
+
+def fits(cards, lines):
+    """Research view: EVERY trend that fits today's slate, grouped by game (nothing here is a play).
+    Retired trends and players RotoWire lists as unlikely to play are left out. Compact on purpose: the page looks up
+    each trend's label, record and reasons by id from the trends list.
+    A conflict is the same player-and-stat (or the game total) with trends pointing both over and under."""
+    games, players, dirs = {}, {}, {}
+    for c in cards:
+        if c.get("out") or c["status"] == "Retired":
+            continue
+        eid = c.get("eid") or c["key"]
+        g = games.setdefault(eid, {"eid": eid, "game": c.get("game"), "start": (lines.get(eid) or {}).get("start"), "fits": []})
+        status = "Leaning" if c.get("lean") else c["status"]
+        g["fits"].append({"t": c["trend"], "x": c["text"], "m": c["mkt"], "b": c["bet"], "l": c.get("line"), "s": status,
+                          "sc": c["score"], "stale": bool(c.get("stale")), **({"p": c["player"]} if c.get("player") else {})})
+        if c.get("player"):
+            players.setdefault(c["player"], set()).add(c["trend"])
+        if c["mkt"] != "side":
+            dirs.setdefault((eid, c.get("player") or "TOTAL", c["mkt"]), set()).add(c["bet"])
+    out = []
+    for g in games.values():
+        g["n"] = len(g["fits"])
+        g["lean"] = sum(1 for f_ in g["fits"] if f_["s"] == "Leaning")
+        g["conflicts"] = sum(1 for k, v in dirs.items() if k[0] == g["eid"] and len(v) > 1)
+        g["fits"].sort(key=lambda f_: ({"Leaning": 0, "Building": 1, "Watching": 2}.get(f_["s"], 3), -(f_["sc"] or 0)))
+        out.append(g)
+    out.sort(key=lambda g: (-g["lean"], -g["n"]))
+    return {"games": out, "players": {k: len(v) for k, v in players.items() if len(v) >= 2},
+            "total": sum(g["n"] for g in out)}

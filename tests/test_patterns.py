@@ -203,3 +203,34 @@ def test_briefing_gets_patterns_facts_only_for_today_and_allows_their_numbers(mo
     B._numbers_in({"patterns_agent": pa}, allowed)
     assert B.unverified("One Confident trend, score 72, hit 59% over 120 old bets and 31 live.", allowed) == []
     assert B.unverified("It hits 80% of the time.", allowed) == ["80"]      # a number that is not in the facts is rejected
+
+
+# ---------------------------------------------------------------- research fits
+def _card(trend, mkt, bet, eid, player=None, status="Building", lean=False, out=False, score=30.0):
+    return {"trend": trend, "mkt": mkt, "bet": bet, "eid": eid, "text": f"{player or 'x'} {bet}", "status": status, "lean": lean,
+            "out": out, "score": score, "game": "AAA@BBB", "line": 1.5, **({"player": player} if player else {})}
+
+
+def test_fits_group_by_game_skip_retired_and_out_and_flag_conflicts():
+    cards = [_card("tpm:a", "tpm", "over", "1", "P One", lean=True), _card("tpm:b", "tpm", "under", "1", "P One"),
+             _card("tpm:c", "tpm", "over", "1", "P Two", out=True), _card("ra:d", "ra", "over", "1", "P Three", status="Retired"),
+             _card("side:e", "side", "team", "1"), _card("total:f", "total", "over", "2", score=None, status="Watching")]
+    F = closer.fits(cards, {"1": {"start": "x"}, "2": {}})
+    g = {x["eid"]: x for x in F["games"]}
+    assert F["total"] == 4 and g["1"]["n"] == 3 and g["1"]["lean"] == 1          # out player and retired trend are left out
+    assert g["1"]["conflicts"] == 1                                              # P One has an over and an under trend
+    assert g["1"]["fits"][0]["s"] == "Leaning"                                   # leaning sorts first
+    assert F["games"][0]["eid"] == "1" and F["players"] == {"P One": 2}
+
+
+def test_research_mode_includes_untested_trends_but_never_scores_them():
+    G = make_games(n_days=30)
+    H = D.History(G)
+    t = {"id": "side:t", "mkt": "side", "bet": "team", "when": [["home", "eq", 1]], "label": "home", "mech": "market", "fam": "t"}
+    st = {"side:t": {"n": 3, "tested": False, "bh": False, "status": "Watching", "tier": "Pass", "score": None, "parts": None}}
+    day = G[-1]["d"]
+    import patterns.data as DD
+    DD.latest_game_lines = lambda d: {"1": {"home": "AAA", "away": "BBB", "start": None, "sp": -3.5, "tot": 220.5, "mv": None}}
+    assert closer.todays_matches(H, [t], st, day, research=False) == []
+    cards = closer.todays_matches(H, [t], st, day, research=True)
+    assert cards and all(c["score"] is None and c["tier"] == "Pass" and c["status"] == "Watching" for c in cards)

@@ -91,9 +91,30 @@ function trend(t) {
       <div class="note" style="margin-top:8px">Rule: ${esc(t.when.join(" and "))} · priced at ${esc(t.price)}.<br><b class="pos">Why it can hit:</b> ${esc(t.why)}<br><b class="neg">Why it may not:</b> ${esc(t.risk)}${t.source ? "<br>Lead from: " + esc(t.source) : ""}</div></div></details>`;
 }
 let D;
-async function main() {
-  let r;
-  try { r = await fetch("data/patterns/patterns.json?" + Date.now()); D = await r.json(); } catch (e) { D = null; }
+
+const PF = {mkt: "all", status: "all", q: "", open: null};
+function fitsHtml() {
+  const F = (D.today || {}).fits;
+  if (!F || !F.games.length) return `<div class="card"><div class="empty">No games or trend fits today.</div></div>`;
+  const T = Object.fromEntries(D.trends.map(t => [t.id, t]));
+  const ok = f => (PF.mkt === "all" || f.m === PF.mkt) && (PF.status === "all" || (PF.status === "lean" ? f.s === "Leaning" : f.s !== "Watching")) && (!PF.q || (f.p || f.x).toLowerCase().includes(PF.q.toLowerCase()));
+  const sel = (k, opts) => `<select onchange="PF.${k}=this.value;render()" style="background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px">${opts.map(([v, l]) => `<option value="${v}"${PF[k] === v ? " selected" : ""}>${l}</option>`).join("")}</select>`;
+  let h = `<div class="note"><b>Research only, not plays.</b> Every game or prop that fits a trend Patterns is watching today, tested or not. A fit only means the situation matches; none has a proven live edge. A <b>conflict</b> means trends point both over and under on the same player or total. Retired trends and players RotoWire lists as unlikely to play are left out.</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0">${sel("mkt", [["all", "All markets"], ["side", "Sides"], ["total", "Totals"], ["tpm", "3PM"], ["ra", "R+A"]])}${sel("status", [["all", "Every trend"], ["built", "Tested only"], ["lean", "Leaning only"]])}
+    <input id="q" value="${esc(PF.q)}" placeholder="Search player or team" style="flex:1;min-width:140px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px" oninput="PF.q=this.value;clearTimeout(PF.tm);PF.tm=setTimeout(()=>{render();const i=document.getElementById('q');i.focus();i.setSelectionRange(99,99)},350)"></div>`;
+  const multi = Object.entries(F.players).sort((a, b) => b[1] - a[1]).slice(0, 12);
+  if (multi.length) h += `<div class="note">Most fits: ${multi.map(([n, c]) => `${esc(n)} (${c})`).join(" · ")}</div>`;
+  h += F.games.map(g => {
+    const fs = g.fits.filter(ok); if (!fs.length) return "";
+    const open = PF.open === g.eid || !!PF.q;
+    return `<details class="t" ${open ? "open" : ""} ontoggle="if(this.open)PF.open='${g.eid}'"><summary><div class="hd"><div class="t">${esc(g.game || g.eid)}<div class="sub">${fs.length} fit${fs.length > 1 ? "s" : ""}${g.lean ? " · " + g.lean + " leaning" : ""}${g.conflicts ? " · <span class='gold'>" + g.conflicts + " conflict" + (g.conflicts > 1 ? "s" : "") + "</span>" : ""}</div></div></div></summary><div class="body">` +
+      fs.slice(0, 120).map(f => { const t = T[f.t] || {}; return `<div style="padding:6px 0;border-top:1px solid var(--line)"><span class="badge b-${f.s === "Leaning" ? "Consider" : "Building"}">${f.s}</span> <b>${esc(f.x)}</b><div class="sub">${esc(t.label || f.t)} · ${t.n != null ? t.n + " old bets" + (t.hit != null ? ", " + pc(t.hit, 0) + " hit, ROI " + sg(t.roi, 0) : "") : ""} · live ${(t.live || {}).n || 0}${f.stale ? " · game started" : ""}</div><div class="note"><b class="pos">Can hit:</b> ${esc(t.why || "")} <b class="neg">May not:</b> ${esc(t.risk || "")}</div></div>`; }).join("") + (fs.length > 120 ? `<div class="sub">…${fs.length - 120} more: narrow with the filters</div>` : "") + `</div></details>`;
+  }).join("");
+  return h;
+}
+function render() { main(true); }
+async function main(again) {
+  if (!again) { try { const r = await fetch("data/patterns/patterns.json?" + Date.now()); D = await r.json(); } catch (e) { D = null; } }
   if (!D) { $("#app").innerHTML = '<div class="card"><div class="empty">The first Patterns run builds this page. It reads files Perseverance already saves, so it spends no Odds API credits.</div></div>'; $("#upd").textContent = "No run yet"; return; }
   $("#upd").textContent = `Updated ${D.updated.replace("T", " ").slice(0, 16)}Z · ${D.mode} run for ${D.day}`;
   const c = D.counts, T = D.today, cards = (T.cards || []).filter(x => x.tier !== "Pass");
@@ -103,6 +124,7 @@ async function main() {
     <div><b>${c.Building}</b><span>Building</span></div><div><b>${c.Watching}</b><span>Watching</span></div><div><b class="neg">${c.Retired}</b><span>Retired</span></div></div>`;
   h += `<h2>Today's high-conviction trends</h2>`;
   h += cards.length ? cards.map(card).join("") : `<div class="card"><div class="empty"><b>Nothing clears the bar today, and that is the system working.</b> A trend only shows here when it beats the market's price, survives the correction for everything tested, has a reason behind it, and keeps winning on games played <i>after</i> it was registered. Trends started ${esc(D.start)}; each needs ${D.params.live_n} live bets to reach Confident.</div></div>`;
+  h += `<h2>Today's fits (research only) · ${(T.fits || {}).total || 0} across ${((T.fits || {}).games || []).length} games</h2>` + fitsHtml();
   if (T.stacks && T.stacks.length) h += `<h2>Stacks and conflicts</h2>` + T.stacks.map(s => `<div class="card"><b class="${s.kind === "conflict" ? "neg" : "pos"}">${s.kind === "conflict" ? "Conflict" : "Stack"}</b> · ${esc(s.game)}<div class="sub">${s.cards.map(esc).join(" · ")}</div><div class="note">${esc(s.note)}</div></div>`).join("");
   if (lean.length) {
     const byT = {};

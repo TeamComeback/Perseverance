@@ -135,7 +135,8 @@ def run(mode="daily", day=None, log=print):
     for t in trends:
         state["reg"].setdefault(t["id"], day if day > START else START)
     stats = E.evaluate(trends, rows, state["reg"])
-    cards = closer.todays_matches(H, trends, stats, day)
+    cards = closer.todays_matches(H, trends, stats, day, research=True)
+    fits = closer.fits(cards, D.latest_game_lines(day))
     stacks = closer.stack(cards)
     state["picks"] = grade_picks(state["picks"], H)
     state["picks"] = lock_picks(state["picks"], cards, day)
@@ -157,7 +158,7 @@ def run(mode="daily", day=None, log=print):
            "markets": R.MARKETS, "data": inventory(H, rows), "baselines": E.baselines(rows),
            "params": {"fdr_q": E.FDR_Q, "min_n": E.MIN_N, "live_n": E.LIVE_N, "confident": E.CONFIDENT, "consider": E.CONSIDER,
                       "prior_n": 40, "price": PRICE, "intake_day": LD.MAX_PER_DAY, "intake_week": LD.MAX_PER_WEEK},
-           "counts": counts, "trends": rows_out, "today": {"cards": [c for c in cards if c["tier"] != "Pass" or c.get("lean")], "matches": len(cards), "stacks": stacks},
+           "counts": counts, "trends": rows_out, "today": {"cards": [c for c in cards if c["tier"] != "Pass" or c.get("lean")], "matches": len(cards), "stacks": stacks, "fits": fits},
            "ledger": ledger(state["picks"]), "picks": state["picks"][-80:], "history": state["days"][-30:],
            "leads": {"registered": len(LD.load()["leads"]), "recent": LD.load()["leads"][-8:]}}
     _save("patterns.json", doc, compact=True)

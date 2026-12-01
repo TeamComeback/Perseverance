@@ -1373,7 +1373,7 @@ function cRow(x, mx) {
   const olHtml = ol ? `<div class="why ol">Our line <b style="color:var(--text)">${f1(ol.line)}</b> <span class="dim">o${amT(ol.over)} / u${amT(ol.under)}</span>${bl != null ? ` · <span class="${Math.abs(ol.line - bl) >= 0.5 ? "gold" : "dim"}">${esc(vsBookOU(ol.line, bl))}</span>` : ""}</div>` : "";
   const sig = (x.signals || []).find(g => g.k === "dvp") || (x.signals || [])[0];
   const why = sig ? sig.txt : (x.dvp ? `${x.opp} ranks #${x.dvp} of 30 vs ${x.role}s in ${STATL[x.stat].toLowerCase()} (1 = softest)` : "");
-  return `<div class="cr" data-pid="${x.pid}" data-stat="${x.stat}"><div><span class="nm">${esc(x.name)}</span>${priced ? `<span class="lean ${x.side}${weak ? " weak" : ""}"${weak ? ' title="the model gives this side under 50% to hit; the other side is likelier"' : ""}>${x.side.toUpperCase()}</span>` : mArrow(x)}${statusBadge(x)}
+  return `<div class="cr" data-pid="${x.pid}" data-stat="${x.stat}"><div><span class="nm">${esc(x.name)}</span>${(D.ptfits && D.ptfits[x.name]) ? `<span class="tchip" style="color:var(--mars);border-color:var(--mars)" title="Research only: trends Patterns is watching that fit this player today">fits ${D.ptfits[x.name].length} trend${D.ptfits[x.name].length > 1 ? "s" : ""}</span> ` : ""}${priced ? `<span class="lean ${x.side}${weak ? " weak" : ""}"${weak ? ' title="the model gives this side under 50% to hit; the other side is likelier"' : ""}>${x.side.toUpperCase()}</span>` : mArrow(x)}${statusBadge(x)}
       <div class="gm">${esc(x.team)} ${x.home ? "vs" : "@"} ${esc(x.opp)} · ${x.state === "in" ? '<span class="neg">live</span>' : tod(x.start)} · ${x.minutes.toFixed(0)} min</div></div>
     <div class="rt">${rt}</div>${olHtml}
     <div class="why">${mline}${focusOf(x.stat) === "edge" ? ' · <span class="pos">model-edge stat</span>' : focusOf(x.stat) === "skip" ? ' · <span class="neg">market wins this stat</span>' : ""} · ${esc(ms.why.join(" · "))}</div>
@@ -3857,6 +3857,32 @@ function ptTrend(t) {
       <div class="elg"><span>Beats price (z)</span><b class="${t.bh ? "pos" : ""}">${t.z.toFixed(1)}</b></div>${elSpark(t.cum)}</div>
     <div class="eld">Score <b>${t.score == null ? "–" : Math.round(t.score)}</b> · ${esc(t.why)}${L.n ? ` · live ${pl(L.hit, 0)} hit, ${elPct(L.roi, 0)} ROI` : ""}</div></div>`;
 }
+
+// ---- Today's fits: every trend that fits today's slate, by game. Research only: never a play, never a pick.
+const PTF = {mkt: "all", status: "all", q: "", open: null};
+function ptFitsHtml(P) {
+  const F = (P.today || {}).fits;
+  if (!F || !F.games.length) return `<div class="empty">No games or trend fits today.</div>`;
+  const T = Object.fromEntries(P.trends.map(t => [t.id, t]));
+  const ok = f => (PTF.mkt === "all" || f.m === PTF.mkt) && (PTF.status === "all" || (PTF.status === "lean" ? f.s === "Leaning" : f.s !== "Watching")) &&
+    (!PTF.q || (f.p || f.x).toLowerCase().includes(PTF.q.toLowerCase()));
+  const chip = (k, v, l) => `<button class="${PTF[k] === v ? "on" : ""}" onclick="PTF.${k}='${v}';renderPatterns()">${l}</button>`;
+  const bar = `<div class="seg" style="margin:6px 0">${[["all", "All"], ["side", "Sides"], ["total", "Totals"], ["tpm", "3PM"], ["ra", "R+A"]].map(([v, l]) => chip("mkt", v, l)).join("")}</div>
+    <div class="seg" style="margin:6px 0">${[["all", "Every trend"], ["built", "Tested only"], ["lean", "Leaning only"]].map(([v, l]) => chip("status", v, l)).join("")}</div>
+    <input id="ptq" value="${esc(PTF.q)}" placeholder="Search a player or team" style="width:100%;margin:6px 0;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit" oninput="PTF.q=this.value;clearTimeout(PTF.tm);PTF.tm=setTimeout(()=>{renderPatterns().then(()=>{const i=$('ptq');i.focus();i.setSelectionRange(99,99)})},350)">`;
+  const multi = Object.entries(F.players).sort((a, b) => b[1] - a[1]).slice(0, 12);
+  const rows = F.games.map(g => {
+    const fs = g.fits.filter(ok);
+    if (!fs.length) return "";
+    const open = PTF.open === g.eid || !!PTF.q;
+    const body = open ? fs.slice(0, 120).map(f => { const t = T[f.t] || {};
+      return `<div class="elr"><div class="elh"><span class="elb ${f.s === "Leaning" ? "mars" : ""}">${f.s}</span><span class="elt">${esc(f.x)}<div class="eld">${esc(t.label || f.t)} · ${t.n != null ? `${t.n} old bets${t.hit != null ? ", " + pl(t.hit, 0) + " hit, ROI " + elPct(t.roi, 0) : ""}` : ""} · live ${(t.live || {}).n || 0}${f.stale ? " · <span class='gold'>game started</span>" : ""}</div>
+        <div class="eld"><b class="pos">Can hit:</b> ${esc(t.why || "")} <b class="neg">May not:</b> ${esc(t.risk || "")}</div></span></div></div>`; }).join("") + (fs.length > 120 ? `<div class="eld">…${fs.length - 120} more: narrow with the filters</div>` : "") : "";
+    return `<div class="card" style="padding:10px 12px"><div class="elh" style="cursor:pointer" onclick="PTF.open=${open && !PTF.q ? "null" : `'${g.eid}'`};renderPatterns()"><span class="elt">${esc(g.game || g.eid)}<div class="eld">${fs.length} fit${fs.length > 1 ? "s" : ""}${g.lean ? ` · ${g.lean} leaning` : ""}${g.conflicts ? ` · <span class="gold">${g.conflicts} conflict${g.conflicts > 1 ? "s" : ""}</span>` : ""}</div></span><span class="dim" style="margin-left:auto">${open ? "▾" : "▸"}</span></div>${body}</div>`;
+  }).join("");
+  return `<div class="desc" style="margin-bottom:6px"><b>Research only, not plays.</b> Every game or prop that fits a trend Patterns is watching today, tested or not. None of these has proven a live edge: a fit just means the situation matches. A <b>conflict</b> means trends point both over and under on the same player or total. Retired trends and players RotoWire lists as unlikely to play are left out.</div>${bar}
+    ${multi.length ? `<div class="eld" style="margin:6px 0"><b>Most fits:</b> ${multi.map(([n, c]) => `<a href="#" onclick="PTF.q='${esc(n).replace(/'/g, "\\'")}';renderPatterns();return false">${esc(n)} (${c})</a>`).join(" · ")}</div>` : ""}${rows || '<div class="empty">Nothing matches those filters.</div>'}`;
+}
 let PTD = null;
 async function renderPatterns() {
   const el = $("v-patterns");
@@ -3891,7 +3917,8 @@ async function renderPatterns() {
     <div class="desc" style="margin-top:6px">The bar a trend has to clear. Break-even at -110 is 52.4%. Game lines are saved without juice, so sides and totals are priced flat at -110.</div>`, false);
   const leads = sec("pt-leads", "Outside leads", P.leads.registered + " registered", `<div class="desc">Ideas from published trends, added by the scheduled research task (capped at ${P.params.intake_day} a day, ${P.params.intake_week} a week so intake cannot inflate the number of tests). A published record never counts: every lead starts its own clock the day it is added.</div>` +
     (P.leads.recent || []).map(l => `<div class="eld" style="margin-top:6px"><b>${esc(l.label)}</b> · ${esc(l.source || "owner")} · ${esc(l.added)}</div>`).join(""), false);
-  el.innerHTML = head + today + stacks + leanH + picks + list + base + leads;
+  const fitsS = sec("pt-fits", "Today's fits (research only)", ((P.today.fits || {}).total || 0) + " across " + (((P.today.fits || {}).games || []).length) + " games", ptFitsHtml(P), PTF.open != null || !!PTF.q);
+  el.innerHTML = head + today + fitsS + stacks + leanH + picks + list + base + leads;
 }
 
 // ===================================================== navigation + boot
@@ -3918,6 +3945,7 @@ window.addEventListener("hashchange", () => { const v = location.hash.slice(1); 
     get("state.json", null), get("manual.json", null), get("budget.json", {}), get("board.json", {events: []}), get("history.json", []),
     get("props.json", {}), get("players.json", {games: [], players: {}}), get("saved.json", {items: []}), get("dvp.json", null), get("best.json", {days: {}}).then(x => D.best = x), get("ranked.json", null).then(x => D.rank = x), get("conv_switch.json", null).then(x => D.convsw = x), get("players.json", null).then(pj => pj && pj.date ? get(`dk/${pj.date}.json`, null).then(x => { if (x) D.dkday = {date: pj.date, ...x}; }) : null), get("scoreboard.json", {}).then(x => D.sb = x), get("kalshi_track.json", null).then(x => D.kt = x), get("book_flags.json", null).then(x => D.bf = x),
       get("players.json", null).then(pj => pj && pj.date ? get(`kalshi/${pj.date}.json`, null).then(x => { if (x) D.kalshi = {date: pj.date, ...x}; }) : null),
+      get("patterns/patterns.json", null).then(x => { if (x) { PTD = x; D.ptfits = {}; ((x.today.fits || {}).games || []).forEach(g => g.fits.forEach(f => { if (f.p) (D.ptfits[f.p] = D.ptfits[f.p] || []).push(f); })); } }),
       get("players.json", null).then(pj => pj && pj.date ? get(`briefing/${pj.date}.json`, null).then(x => { D.brief = x; }) : null), get("briefing_track.json", null).then(x => D.btrack = x)]);
   D.repoSaved = saved;
   if (!state) { $("updated").textContent = "waiting for first run"; $("v-today").innerHTML = '<div class="card">The agent hasn\'t run yet. Trigger the Agent workflow once in GitHub Actions.</div>'; $("v-today").classList.add("on"); return; }
