@@ -976,8 +976,11 @@
     }
    },
    "first_seen": "2026-12-01T11:49:14Z",
-   "removed": null,
-   "status": "New"
+   "removed": {
+    "at": "2026-12-01T22:01:40Z",
+    "why": "no longer +EV at tonight's line (10.5 at -103)"
+   },
+   "status": "Removed"
   },
   "p|4278402|pts|Under": {
    "key": "p|4278402|pts|Under",
@@ -993,11 +996,11 @@
    "conv": 33,
    "tier": "Pass",
    "p": 0.548,
-   "p_sim": 0.535,
+   "p_sim": 0.571,
    "p_mkt": 0.526,
    "p_kalshi": 0.532,
    "ev": -0.02,
-   "verdict": "Pass: tonight's spot and similar players agree; the main risk is history.",
+   "verdict": "Pass: simulation and tonight's spot agree; the main risk is history.",
    "home": "PHX",
    "away": "LAC",
    "pid": "4278402",
@@ -1006,11 +1009,19 @@
    "opp": "LAC",
    "stat": "pts",
    "proj": 8.3,
-   "sim": 8.4,
+   "sim": 8,
    "ob_ind": 8.5,
    "avg10": 9.4,
    "minutes": 21.3,
    "for": [
+    {
+     "tag": "simulation",
+     "t": "Goes under in 57% of 10,000 simulated games (sim average 8).",
+     "rec": [
+      2237,
+      1973
+     ]
+    },
     {
      "tag": "tonight's spot",
      "t": "Against LAC: 4 of 6 under 8.5 (67% vs 45% lately).",
@@ -1101,16 +1112,16 @@
    "start": "2026-12-02T01:00Z",
    "side": "Under",
    "point": 9.5,
-   "dec": 1.8,
-   "am": -125,
-   "conv": 34,
+   "dec": 1.77,
+   "am": -130,
+   "conv": 33,
    "tier": "Pass",
-   "p": 0.545,
-   "p_sim": 0.587,
-   "p_mkt": 0.524,
+   "p": 0.553,
+   "p_sim": 0.602,
+   "p_mkt": 0.532,
    "p_kalshi": 0.545,
-   "ev": -0.019,
-   "verdict": "Pass: matchup strength and simulation agree; the main risk is recent form.",
+   "ev": -0.021,
+   "verdict": "Pass: simulation and matchup strength agree; the main risk is recent form.",
    "home": "CHI",
    "away": "NY",
    "pid": "4432822",
@@ -1119,14 +1130,14 @@
    "opp": "NY",
    "stat": "pts",
    "proj": 8.3,
-   "sim": 8.7,
+   "sim": 8.5,
    "ob_ind": 8.5,
    "avg10": 9.5,
    "minutes": 28.0,
    "for": [
     {
      "tag": "simulation",
-     "t": "Goes under in 59% of 10,000 simulated games (sim average 8.7).",
+     "t": "Goes under in 60% of 10,000 simulated games (sim average 8.5).",
      "rec": [
       2237,
       1973
@@ -1200,8 +1211,8 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.835,
-    "floor_am": -120,
+    "floor_dec": 1.808,
+    "floor_am": -124,
     "line": 9.5,
     "next": 8.5
    },
@@ -1233,7 +1244,7 @@
    ],
    "kill": [
     "The line reaching 8.5",
-    "The price at 9.5 going past \u2212120",
+    "The price at 9.5 going past \u2212124",
     "His minutes projection falling 15% or more"
    ],
    "market": {
@@ -1259,11 +1270,8 @@
     }
    },
    "first_seen": "2026-12-01T11:49:14Z",
-   "removed": {
-    "at": "2026-12-01T21:31:17Z",
-    "why": "no longer +EV at tonight's line (9.5 at -119)"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "Past play-to"
   },
   "p|4592492|pts|Under": {
    "key": "p|4592492|pts|Under",
@@ -1274,15 +1282,15 @@
    "start": "2026-12-02T04:00Z",
    "side": "Under",
    "point": 13.5,
-   "dec": 1.87,
-   "am": -115,
+   "dec": 1.8,
+   "am": -125,
    "conv": 34,
    "tier": "Pass",
-   "p": 0.524,
+   "p": 0.546,
    "p_sim": 0.538,
-   "p_mkt": 0.504,
-   "p_kalshi": 0.523,
-   "ev": -0.019,
+   "p_mkt": 0.524,
+   "p_kalshi": 0.525,
+   "ev": -0.017,
    "verdict": "Pass: recent form and tonight's spot agree; the main risk is minutes.",
    "home": "POR",
    "away": "MIN",
@@ -1349,9 +1357,9 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.908,
-    "floor_am": -110,
-    "line": null,
+    "floor_dec": 1.832,
+    "floor_am": -120,
+    "line": 13.5,
     "next": 12.5
    },
    "watch": [
@@ -1374,13 +1382,13 @@
    ],
    "kill": [
     "The line reaching 12.5",
-    "The price at 13.5 going past \u2212110",
+    "The price at 13.5 going past \u2212120",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 13.5,
     "now": 13.5,
-    "kalshi": 0.523
+    "kalshi": 0.525
    },
    "started": false,
    "published": {
@@ -1663,8 +1671,11 @@
     }
    },
    "first_seen": "2026-12-01T15:01:48Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-12-01T22:01:40Z",
+    "why": "no longer +EV at tonight's line (9.5 at +107)"
+   },
+   "status": "Removed"
   },
   "p|4278067|pts|Under": {
    "key": "p|4278067|pts|Under",
@@ -1675,15 +1686,15 @@
    "start": "2026-12-02T01:00Z",
    "side": "Under",
    "point": 7.5,
-   "dec": 1.88,
-   "am": -114,
+   "dec": 1.9,
+   "am": -111,
    "conv": 33,
    "tier": "Pass",
-   "p": 0.521,
-   "p_sim": 0.503,
-   "p_mkt": 0.501,
+   "p": 0.515,
+   "p_sim": 0.495,
+   "p_mkt": 0.496,
    "p_kalshi": 0.487,
-   "ev": -0.02,
+   "ev": -0.021,
    "verdict": "Pass: similar players and matchup agree; the main risk is recent form.",
    "home": "CHI",
    "away": "NY",
@@ -1766,8 +1777,8 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.919,
-    "floor_am": -109,
+    "floor_dec": 1.942,
+    "floor_am": -106,
     "line": null,
     "next": 6.5
    },
@@ -1799,7 +1810,7 @@
    ],
    "kill": [
     "The line reaching 6.5",
-    "The price at 7.5 going past \u2212109",
+    "The price at 7.5 going past \u2212106",
     "His minutes projection falling 15% or more"
    ],
    "market": {
@@ -1825,11 +1836,8 @@
     }
    },
    "first_seen": "2026-12-01T18:18:30Z",
-   "removed": {
-    "at": "2026-12-01T19:04:00Z",
-    "why": "no longer +EV at tonight's line (7.5 at -115)"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "Past play-to"
   },
   "p|3202|pts|Under": {
    "key": "p|3202|pts|Under",
@@ -2303,6 +2311,14 @@
    },
    "watch": [
     {
+     "pid": "3992",
+     "name": "James Harden",
+     "team": "CLE",
+     "status": "Questionable",
+     "self": false,
+     "min": 34.6
+    },
+    {
      "pid": "4432158",
      "name": "Evan Mobley",
      "team": "CLE",
@@ -2313,7 +2329,8 @@
    ],
    "kill": [
     "The line reaching -4.5",
-    "The price at -3.5 going past \u2212105"
+    "The price at -3.5 going past \u2212105",
+    "A change in James Harden (questionable): the model re-prices on the next run"
    ],
    "market": {
     "open": null,
@@ -2552,18 +2569,26 @@
    "point": -8.5,
    "dec": 1.92,
    "am": -109,
-   "conv": 28,
+   "conv": 29,
    "tier": "Pass",
-   "p": 0.5,
-   "p_sim": 0.536,
+   "p": 0.502,
+   "p_sim": 0.555,
    "p_mkt": 0.496,
    "p_kalshi": null,
-   "ev": -0.04,
-   "verdict": "Pass: who's out carries it; the main risk is team model.",
+   "ev": -0.036,
+   "verdict": "Pass: simulation and who's out agree; the main risk is team model.",
    "home": "CHI",
    "away": "NY",
-   "why": "Sim: NY by 10.2 on average (NY 115.5, CHI 105.3) \u00b7 NY -8.5 covers in 54% of sims vs 50% DraftKings",
+   "why": "Sim: NY by 10.7 on average (NY 116.4, CHI 105.7) \u00b7 NY -8.5 covers in 56% of sims vs 50% DraftKings",
    "for": [
+    {
+     "tag": "simulation",
+     "t": "Covers in 56% of 10,000 simulated games.",
+     "rec": [
+      2237,
+      1973
+     ]
+    },
     {
      "tag": "who's out",
      "t": "CHI without Norman Powell, Zach Collins: worth about 1.3 points.",
@@ -2594,8 +2619,8 @@
     }
    ],
    "play_to": {
-    "floor_dec": 2.0,
-    "floor_am": 100,
+    "floor_dec": 1.992,
+    "floor_am": -101,
     "line": null,
     "next": -9.5
    },
@@ -2627,7 +2652,7 @@
    ],
    "kill": [
     "The line reaching -9.5",
-    "The price at -8.5 going past +100"
+    "The price at -8.5 going past \u2212101"
    ],
    "market": {
     "open": null,
@@ -3139,20 +3164,28 @@
    "start": "2026-12-02T04:00Z",
    "side": "Over",
    "point": 216.5,
-   "dec": 1.94,
-   "am": -106,
-   "conv": 28,
+   "dec": 1.86,
+   "am": -116,
+   "conv": 27,
    "tier": "Pass",
-   "p": 0.496,
-   "p_sim": 0.541,
-   "p_mkt": 0.491,
+   "p": 0.516,
+   "p_sim": 0.558,
+   "p_mkt": 0.512,
    "p_kalshi": null,
-   "ev": -0.038,
-   "verdict": "Pass: team model carries it; the main risk is line move.",
+   "ev": -0.039,
+   "verdict": "Pass: simulation and team model agree; the main risk is line move.",
    "home": "POR",
    "away": "MIN",
-   "why": "Sim total 218.9 vs 216.5 \u00b7 over in 54% of sims vs 49% DraftKings",
+   "why": "Sim total 219.8 vs 216.5 \u00b7 over in 56% of sims vs 51% DraftKings",
    "for": [
+    {
+     "tag": "simulation",
+     "t": "Goes over in 56% of 10,000 simulated games.",
+     "rec": [
+      2237,
+      1973
+     ]
+    },
     {
      "tag": "team model",
      "t": "Team ratings project 223.4 points, 6.9 on your side of 216.5.",
@@ -3178,8 +3211,8 @@
     }
    ],
    "play_to": {
-    "floor_dec": 2.016,
-    "floor_am": 102,
+    "floor_dec": 1.938,
+    "floor_am": -107,
     "line": null,
     "next": 217.5
    },
@@ -3206,12 +3239,12 @@
      "team": "POR",
      "status": "Questionable",
      "self": false,
-     "min": 28.5
+     "min": 26.3
     }
    ],
    "kill": [
     "The line reaching 217.5",
-    "The price at 216.5 going past +102",
+    "The price at 216.5 going past \u2212107",
     "A change in Deni Avdija (questionable): the model re-prices on the next run"
    ],
    "market": {
@@ -3237,11 +3270,8 @@
     }
    },
    "first_seen": "2026-12-01T17:16:22Z",
-   "removed": {
-    "at": "2026-12-01T19:04:00Z",
-    "why": "line moved 216.5 \u2192 217.5"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "New"
   },
   "g|401910073|total|Under": {
    "key": "g|401910073|total|Under",
@@ -3332,8 +3362,11 @@
     }
    },
    "first_seen": "2026-12-01T20:32:23Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-12-01T22:01:40Z",
+    "why": "confidence fell 28 \u2192 27"
+   },
+   "status": "Removed"
   }
  },
  "changes": [
@@ -4141,6 +4174,76 @@
    "kind": "removed",
    "text": "Removed: Isaac Okoro Under 9.5 points \u2014 no longer +EV at tonight's line (9.5 at -119)",
    "alert": true
+  },
+  {
+   "at": "2026-12-01T22:01:40Z",
+   "key": "p|4592492|pts|Under",
+   "kind": "line",
+   "text": "Bones Hyland: line 13.5 at \u2212115 \u2192 13.5 at \u2212125",
+   "alert": false
+  },
+  {
+   "at": "2026-12-01T22:01:40Z",
+   "key": "p|4432822|pts|Under",
+   "kind": "back",
+   "text": "Back on the board: Isaac Okoro Under 9.5 points at \u2212130",
+   "alert": false
+  },
+  {
+   "at": "2026-12-01T22:01:40Z",
+   "key": "p|4432822|pts|Under",
+   "kind": "line",
+   "text": "Isaac Okoro: line 9.5 at \u2212125 \u2192 9.5 at \u2212130",
+   "alert": false
+  },
+  {
+   "at": "2026-12-01T22:01:40Z",
+   "key": "p|4278067|pts|Under",
+   "kind": "back",
+   "text": "Back on the board: Nic Claxton Under 7.5 points at \u2212111",
+   "alert": false
+  },
+  {
+   "at": "2026-12-01T22:01:40Z",
+   "key": "p|4278067|pts|Under",
+   "kind": "line",
+   "text": "Nic Claxton: line 7.5 at \u2212114 \u2192 7.5 at \u2212111",
+   "alert": false
+  },
+  {
+   "at": "2026-12-01T22:01:40Z",
+   "key": "p|4431736|pts|Under",
+   "kind": "removed",
+   "text": "Removed: Toumani Camara Under 11.5 points \u2014 no longer +EV at tonight's line (10.5 at -103)",
+   "alert": true
+  },
+  {
+   "at": "2026-12-01T22:01:40Z",
+   "key": "p|3134908|pts|Under",
+   "kind": "removed",
+   "text": "Removed: Jakob Poeltl Under 10.5 points \u2014 no longer +EV at tonight's line (9.5 at +107)",
+   "alert": true
+  },
+  {
+   "at": "2026-12-01T22:01:40Z",
+   "key": "g|401910074|total|Over",
+   "kind": "back",
+   "text": "Back on the board: MIN @ POR Over 216.5 at \u2212116",
+   "alert": false
+  },
+  {
+   "at": "2026-12-01T22:01:40Z",
+   "key": "g|401910074|total|Over",
+   "kind": "line",
+   "text": "MIN @ POR Over 216.5: line 216.5 at \u2212106 \u2192 216.5 at \u2212116",
+   "alert": false
+  },
+  {
+   "at": "2026-12-01T22:01:40Z",
+   "key": "g|401910073|total|Under",
+   "kind": "removed",
+   "text": "Removed: LAC @ PHX Under 222.5 \u2014 confidence fell 28 \u2192 27",
+   "alert": false
   }
  ],
  "narratives": [
@@ -4296,6 +4399,11 @@
   "first": "2026-12-02T00:00Z",
   "questionable": [
    {
+    "name": "James Harden",
+    "team": "CLE",
+    "status": "Questionable"
+   },
+   {
     "name": "Brandin Podziemski",
     "team": "GS",
     "status": "Questionable"
@@ -4353,5 +4461,5 @@
   "stacks": []
  },
  "patterns_n": 7947,
- "updated": "2026-12-01T21:45:24Z"
+ "updated": "2026-12-01T22:01:40Z"
 }
