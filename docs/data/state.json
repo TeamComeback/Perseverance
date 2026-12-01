@@ -2,7 +2,7 @@
  "book": {
   "name": "Perseverance",
   "run": 3,
-  "cash": 43.33,
+  "cash": 48.33,
   "start": 100.0,
   "goal": 1000.0,
   "peak": 100.0,
@@ -23115,7 +23115,7 @@
       "book": "draftkings",
       "fair_p": 0.516,
       "close_p": 0.5143,
-      "result": null,
+      "result": "void",
       "shop": {
        "median": 1.835,
        "gain": 0.0899,
@@ -23132,10 +23132,10 @@
     "note": "3.2% edge vs 4-book consensus",
     "group": null,
     "issue": null,
-    "status": "open",
-    "payout": null,
-    "profit": null,
-    "settled": null,
+    "status": "push",
+    "payout": 5.0,
+    "profit": 0.0,
+    "settled": "2026-12-01T18:00:46Z",
     "shadow": {
      "newsroom": {
       "hold": false,
@@ -23145,7 +23145,33 @@
       "hold": false,
       "final": true
      }
-    }
+    },
+    "review": {
+     "headline": "PUSH: Voided (no final score)",
+     "final": null,
+     "legs": [
+      {
+       "outcome": "KooKoo",
+       "result": "void",
+       "headline": "Voided (no final score)",
+       "final": null,
+       "why": [
+        "No final score was found within the grading window, so the stake was returned.",
+        "We priced it at 52% to hit vs 50% needed to break even at 2x (+3.2% expected edge).",
+        "Closing consensus 51% vs 50% implied by our price: we beat the closing line."
+       ],
+       "tags": [
+        "void",
+        "beat-closing-line"
+       ]
+      }
+     ],
+     "tags": [
+      "beat-closing-line",
+      "void"
+     ]
+    },
+    "recap_tried": 1
    },
    {
     "id": "fc7a3a28",
@@ -25090,11 +25116,11 @@
  },
  "arms": {
   "value_fav": {
-   "bets": 7,
-   "staked": 35.0,
+   "bets": 8,
+   "staked": 40.0,
    "profit": -15.19,
-   "clv_n": 7,
-   "clv_sum": -0.029706999999999817,
+   "clv_n": 8,
+   "clv_sum": -0.001106999999999858,
    "tags": {
     "blowout": {
      "n": 3,
@@ -25107,7 +25133,7 @@
      "lost": 2
     },
     "beat-closing-line": {
-     "n": 3,
+     "n": 4,
      "won": 0,
      "lost": 3
     },
@@ -25120,6 +25146,11 @@
      "n": 1,
      "won": 0,
      "lost": 1
+    },
+    "void": {
+     "n": 1,
+     "won": 0,
+     "lost": 0
     }
    },
    "clv_gate": false
@@ -25506,7 +25537,7 @@
    "last_scanned": "2026-11-22T07:45:21Z"
   },
   "basketball_nbl": {
-   "last_scanned": "2026-12-01T16:30:28Z"
+   "last_scanned": "2026-12-01T18:00:37Z"
   },
   "icehockey_sweden_allsvenskan": {
    "last_scanned": "2026-12-01T17:30:29Z"
@@ -25524,7 +25555,10 @@
    "last_scanned": "2026-11-17T19:01:11Z"
   },
   "icehockey_liiga": {
-   "last_scanned": "2026-12-01T16:45:24Z"
+   "last_scanned": "2026-12-01T18:00:37Z",
+   "bets": 1.0,
+   "staked": 5.0,
+   "profit": 0.0
   },
   "soccer_uefa_champs_league_women": {
    "last_scanned": "2026-11-19T18:00:29Z"
@@ -25645,16 +25679,6 @@
   }
  },
  "journal": [
-  {
-   "ts": "2026-11-24T21:45:28Z",
-   "kind": "scan",
-   "text": "Scout: basketball_ncaab (92) for 3 credits. Placed 3: Duke Blue Devils @ +130 (DraftKings); UConn Huskies @ -122 (FanDuel); South Carolina Gamecocks @ +450 (FanDuel). Equity $100.00."
-  },
-  {
-   "ts": "2026-11-24T22:00:42Z",
-   "kind": "props",
-   "text": "NBA matchups: 3 games, strongest spots: Derrick White ast +16% vs WSH; Desmond Bane ast -13% vs DET; Neemias Queta ra +15% vs WSH. Bought prop odds for BOS@WSH (ast, ra, pra, team totals), DET@ORL (ast, ra, pra, team totals), DAL@DEN (ast, ra, pra, team totals) (12 credits). Nothing cleared the bar."
-  },
   {
    "ts": "2026-11-24T22:45:38Z",
    "kind": "research",
@@ -27144,6 +27168,16 @@
    "ts": "2026-12-01T17:15:39Z",
    "kind": "research",
    "text": "Research refresh for Tue Dec 1: 8 games, 187 players projected, lineups for 8 games."
+  },
+  {
+   "ts": "2026-12-01T18:00:46Z",
+   "kind": "result",
+   "text": "PUSH $0.00: KooKoo @ +100 (DraftKings) \u2014 PUSH: Voided (no final score) [beat-closing-line, void]"
+  },
+  {
+   "ts": "2026-12-01T18:00:57Z",
+   "kind": "props",
+   "text": "NBA matchups: 8 games, strongest spots: Isaac Okoro ra -13% vs NY; Jalen Brunson ast +14% vs CHI; James Harden ra +13% vs IND. Bought prop odds for NY@CHI (ra, ast, pra, team totals), IND@CLE (ra, ast, pra, team totals), TOR@HOU (ra, ast, pra, team totals), ATL@MIA (ra, ast, team totals), UTAH@GS (pra, ast, tpm, ra, team totals), MEM@PHI (ast, ra, pra, team totals), LAC@PHX (ast, ra, tpm, team totals) (32 credits). Nothing cleared the bar."
   }
  ],
  "learned_ids": [
@@ -27262,29 +27296,30 @@
   "20a5009e",
   "db3bbc0d",
   "1ee123f0",
-  "c577437c"
+  "c577437c",
+  "8801d46d"
  ],
  "strategist": null,
- "updated": "2026-12-01T17:45:25Z",
+ "updated": "2026-12-01T18:01:45Z",
  "stats": {
-  "bets": 116,
+  "bets": 117,
   "won": 36,
   "lost": 78,
   "shop_n": 61,
   "shop_avg": 0.0764,
-  "push": 2,
-  "staked": 663.54,
+  "push": 3,
+  "staked": 668.54,
   "profit": -182.66,
-  "roi": -0.2753,
+  "roi": -0.2732,
   "clv": 0.0118,
   "clv_n": 114,
   "clv_no_close": 8,
   "close_mins_median": 4,
-  "open": 6,
+  "open": 5,
   "equity": 73.33
  },
  "weights": {
-  "value_fav": 0.676,
+  "value_fav": 0.696,
   "value_dog": 0.396,
   "longshot": 0.47,
   "arb": 1.115,
@@ -27296,7 +27331,7 @@
   "value_dog",
   "matchup_under"
  ],
- "dry_scans": 29,
+ "dry_scans": 30,
  "scorecard": {
   "run": 3,
   "current": {
@@ -27337,15 +27372,15 @@
     "paused": false
    },
    "value_fav": {
-    "bets": 6,
+    "bets": 7,
     "won": 2,
     "lost": 4,
-    "push": 0,
-    "staked": 30.0,
+    "push": 1,
+    "staked": 35.0,
     "profit": -10.19,
-    "roi": -0.3397,
+    "roi": -0.2911,
     "clv": 0.0042,
-    "open": 1,
+    "open": 0,
     "paused": false
    }
   },
@@ -27411,15 +27446,15 @@
     "paused": true
    },
    "value_fav": {
-    "bets": 7,
+    "bets": 8,
     "won": 2,
     "lost": 5,
-    "push": 0,
-    "staked": 35.0,
+    "push": 1,
+    "staked": 40.0,
     "profit": -15.19,
-    "roi": -0.434,
+    "roi": -0.3798,
     "clv": -0.0001,
-    "open": 1,
+    "open": 0,
     "paused": false
    }
   }
