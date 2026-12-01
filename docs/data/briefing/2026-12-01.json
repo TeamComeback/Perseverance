@@ -359,7 +359,7 @@
    "p": 0.56,
    "p_sim": 0.53,
    "p_mkt": 0.537,
-   "p_kalshi": 0.532,
+   "p_kalshi": 0.511,
    "ev": -0.02,
    "verdict": "Pass: recent form and history agree; the main risk is thin margin.",
    "home": "MIA",
@@ -467,7 +467,7 @@
    "market": {
     "open": 10.5,
     "now": 10.5,
-    "kalshi": 0.532
+    "kalshi": 0.511
    },
    "started": false,
    "published": {
@@ -987,7 +987,7 @@
    "p": 0.556,
    "p_sim": 0.563,
    "p_mkt": 0.534,
-   "p_kalshi": 0.526,
+   "p_kalshi": 0.528,
    "ev": -0.021,
    "verdict": "Pass: tonight's spot and simulation agree; the main risk is history.",
    "home": "PHX",
@@ -1069,7 +1069,7 @@
    "market": {
     "open": 7.5,
     "now": 8.5,
-    "kalshi": 0.526
+    "kalshi": 0.528
    },
    "started": false,
    "published": {
@@ -1804,8 +1804,11 @@
     }
    },
    "first_seen": "2026-12-01T11:45:22Z",
-   "removed": null,
-   "status": "Holding"
+   "removed": {
+    "at": "2026-12-01T18:04:50Z",
+    "why": "confidence fell 29 \u2192 27"
+   },
+   "status": "Removed"
   },
   "g|401910068|spread|home": {
    "key": "g|401910068|spread|home",
@@ -1919,26 +1922,18 @@
    "point": 6.5,
    "dec": 1.92,
    "am": -109,
-   "conv": 29,
+   "conv": 28,
    "tier": "Pass",
-   "p": 0.503,
-   "p_sim": 0.563,
+   "p": 0.5,
+   "p_sim": 0.541,
    "p_mkt": 0.496,
    "p_kalshi": null,
-   "ev": -0.035,
-   "verdict": "Pass: simulation and team model agree; the main risk is model record.",
+   "ev": -0.039,
+   "verdict": "Pass: team model carries it; the main risk is model record.",
    "home": "PHX",
    "away": "LAC",
-   "why": "Sim: PHX by 4.0 on average (LAC 108.3, PHX 112.3) \u00b7 LAC +6.5 covers in 56% of sims vs 50% DraftKings",
+   "why": "Sim: PHX by 5.0 on average (LAC 108.2, PHX 113.1) \u00b7 LAC +6.5 covers in 54% of sims vs 50% DraftKings",
    "for": [
-    {
-     "tag": "simulation",
-     "t": "Covers in 56% of 10,000 simulated games.",
-     "rec": [
-      2237,
-      1973
-     ]
-    },
     {
      "tag": "team model",
      "t": "Team ratings with tonight's lineups make it PHX by 4.5, 2.0 better than this number.",
@@ -1956,15 +1951,15 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.988,
-    "floor_am": -101,
+    "floor_dec": 2.0,
+    "floor_am": 100,
     "line": null,
     "next": 5.5
    },
    "watch": [],
    "kill": [
     "The line reaching 5.5",
-    "The price at 6.5 going past \u2212101"
+    "The price at 6.5 going past +100"
    ],
    "market": {
     "open": null,
@@ -1989,11 +1984,8 @@
     }
    },
    "first_seen": "2026-12-01T11:45:22Z",
-   "removed": {
-    "at": "2026-12-01T15:31:27Z",
-    "why": "confidence fell 29 \u2192 28"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "Past play-to"
   },
   "g|401910075|spread|away": {
    "key": "g|401910075|spread|away",
@@ -3280,6 +3272,20 @@
    "kind": "line",
    "text": "MIN @ POR Over 216.5: line 215.5 at \u2212116 \u2192 216.5 at \u2212106",
    "alert": false
+  },
+  {
+   "at": "2026-12-01T18:04:50Z",
+   "key": "g|401910073|spread|away",
+   "kind": "back",
+   "text": "Back on the board: LAC +6.5 (LAC @ PHX) at \u2212109",
+   "alert": false
+  },
+  {
+   "at": "2026-12-01T18:04:50Z",
+   "key": "g|401910070|spread|home",
+   "kind": "removed",
+   "text": "Removed: MIA -1.5 (ATL @ MIA) \u2014 confidence fell 29 \u2192 27",
+   "alert": false
   }
  ],
  "narratives": [
@@ -3442,5 +3448,5 @@
   "stacks": []
  },
  "patterns_n": 7947,
- "updated": "2026-12-01T18:01:45Z"
+ "updated": "2026-12-01T18:04:50Z"
 }
