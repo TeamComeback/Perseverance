@@ -2,7 +2,7 @@
  "book": {
   "name": "Perseverance",
   "run": 3,
-  "cash": 48.33,
+  "cash": 43.33,
   "start": 100.0,
   "goal": 1000.0,
   "peak": 100.0,
@@ -23171,7 +23171,7 @@
       "void"
      ]
     },
-    "recap_tried": 2
+    "recap_tried": 3
    },
    {
     "id": "fc7a3a28",
@@ -24916,8 +24916,8 @@
        "gain": 0.1598,
        "n": 5
       },
-      "close_at": "2026-12-01T17:15:28Z",
-      "close_mins": 404
+      "close_at": "2026-12-01T18:18:29Z",
+      "close_mins": 341
      }
     ],
     "dec": 7.249,
@@ -24959,8 +24959,8 @@
        "gain": 0.1455,
        "n": 6
       },
-      "close_at": "2026-12-01T17:15:28Z",
-      "close_mins": 584
+      "close_at": "2026-12-01T18:18:29Z",
+      "close_mins": 521
      }
     ],
     "dec": 7.847,
@@ -24995,15 +24995,15 @@
       "price": 6.735,
       "book": "kalshi",
       "fair_p": 0.1628,
-      "close_p": 0.1697,
+      "close_p": 0.174,
       "result": null,
       "shop": {
        "median": 5.975,
        "gain": 0.1271,
        "n": 6
       },
-      "close_at": "2026-12-01T17:15:28Z",
-      "close_mins": 404
+      "close_at": "2026-12-01T18:18:29Z",
+      "close_mins": 341
      }
     ],
     "dec": 6.735,
@@ -25038,15 +25038,15 @@
       "price": 5.7,
       "book": "draftkings",
       "fair_p": 0.1819,
-      "close_p": 0.1824,
+      "close_p": 0.1861,
       "result": null,
       "shop": {
        "median": 5.45,
        "gain": 0.0459,
        "n": 6
       },
-      "close_at": "2026-12-01T17:15:28Z",
-      "close_mins": 524
+      "close_at": "2026-12-01T18:18:29Z",
+      "close_mins": 461
      }
     ],
     "dec": 5.7,
@@ -25054,6 +25054,47 @@
     "ev": 0.0367,
     "p": 0.1819,
     "note": "3.7% edge vs 6-book consensus",
+    "group": null,
+    "issue": null,
+    "status": "open",
+    "payout": null,
+    "profit": null,
+    "settled": null,
+    "shadow": {}
+   },
+   {
+    "id": "d1cb0d79",
+    "placed": "2026-12-01T18:18:29Z",
+    "run": 3,
+    "source": "agent",
+    "playbook": "longshot",
+    "legs": [
+     {
+      "event_id": "e8fff6ebc817246d6079747978928388",
+      "sport": "basketball_ncaab",
+      "commence": "2026-12-02T01:00:00Z",
+      "home": "SMU Mustangs",
+      "away": "Stephen F. Austin Lumberjacks",
+      "market": "h2h",
+      "outcome": "Stephen F. Austin Lumberjacks",
+      "point": null,
+      "price": 6.735,
+      "book": "kalshi",
+      "fair_p": 0.1561,
+      "close_p": null,
+      "result": null,
+      "shop": {
+       "median": 6.25,
+       "gain": 0.0775,
+       "n": 9
+      }
+     }
+    ],
+    "dec": 6.735,
+    "stake": 5.0,
+    "ev": 0.0516,
+    "p": 0.1561,
+    "note": "5.2% edge vs 9-book consensus",
     "group": null,
     "issue": null,
     "status": "open",
@@ -25408,13 +25449,13 @@
  },
  "sports": {
   "basketball_nba": {
-   "last_scanned": "2026-12-01T17:15:27Z",
+   "last_scanned": "2026-12-01T18:18:29Z",
    "bets": 73.0,
    "staked": 386.16999999999996,
    "profit": -79.87
   },
   "icehockey_nhl": {
-   "last_scanned": "2026-12-01T17:15:27Z",
+   "last_scanned": "2026-12-01T18:18:29Z",
    "bets": 6.0,
    "staked": 39.01,
    "profit": -8.98
@@ -25495,10 +25536,10 @@
    "last_scanned": "2026-10-29T23:54:28Z"
   },
   "soccer_epl": {
-   "last_scanned": "2026-12-01T17:15:27Z"
+   "last_scanned": "2026-12-01T18:18:29Z"
   },
   "basketball_ncaab": {
-   "last_scanned": "2026-12-01T17:15:28Z",
+   "last_scanned": "2026-12-01T18:18:29Z",
    "bets": 17.0,
    "staked": 113.63000000000001,
    "profit": -24.42
@@ -25675,20 +25716,10 @@
    "last_scanned": "2026-12-01T17:30:29Z"
   },
   "soccer_italy_coppa_italia": {
-   "last_scanned": "2026-12-01T15:15:27Z"
+   "last_scanned": "2026-12-01T18:18:29Z"
   }
  },
  "journal": [
-  {
-   "ts": "2026-11-24T23:00:34Z",
-   "kind": "adapt",
-   "text": "Three scans in a row with nothing worth betting. Easing the minimum edge to 6.00% so I get enough bets to learn from."
-  },
-  {
-   "ts": "2026-11-24T23:00:43Z",
-   "kind": "props",
-   "text": "NBA matchups: 3 games, strongest spots: Derrick White ast +16% vs WSH; Desmond Bane ast -13% vs DET; Neemias Queta ra +15% vs WSH. Bought prop odds for BOS@WSH (ast, ra, pra, team totals), DET@ORL (ast, ra, pra, team totals), DAL@DEN (ast, ra, pra, team totals) (12 credits). Nothing cleared the bar."
-  },
   {
    "ts": "2026-11-24T23:15:59Z",
    "kind": "research",
@@ -27178,6 +27209,16 @@
    "ts": "2026-12-01T18:04:09Z",
    "kind": "research",
    "text": "Research refresh for Tue Dec 1: 8 games, 187 players projected, lineups for 8 games."
+  },
+  {
+   "ts": "2026-12-01T18:17:46Z",
+   "kind": "research",
+   "text": "Research refresh for Tue Dec 1: 8 games, 190 players projected, lineups for 8 games."
+  },
+  {
+   "ts": "2026-12-01T18:18:30Z",
+   "kind": "scan",
+   "text": "Scout: icehockey_nhl (12), soccer_epl (9), basketball_nba (8), basketball_ncaab (51), soccer_italy_coppa_italia (2) for 13 credits. Placed 1: Stephen F. Austin Lumberjacks @ +574 (Kalshi). Equity $73.33."
   }
  ],
  "learned_ids": [
@@ -27300,22 +27341,22 @@
   "8801d46d"
  ],
  "strategist": null,
- "updated": "2026-12-01T18:04:50Z",
+ "updated": "2026-12-01T18:18:30Z",
  "stats": {
   "bets": 117,
   "won": 36,
   "lost": 78,
-  "shop_n": 61,
+  "shop_n": 62,
   "shop_avg": 0.0764,
   "push": 3,
   "staked": 668.54,
   "profit": -182.66,
   "roi": -0.2732,
-  "clv": 0.0118,
+  "clv": 0.0123,
   "clv_n": 114,
   "clv_no_close": 8,
   "close_mins_median": 4,
-  "open": 5,
+  "open": 6,
   "equity": 73.33
  },
  "weights": {
@@ -27331,7 +27372,7 @@
   "value_dog",
   "matchup_under"
  ],
- "dry_scans": 30,
+ "dry_scans": 0,
  "scorecard": {
   "run": 3,
   "current": {
@@ -27355,8 +27396,8 @@
     "staked": 55.0,
     "profit": -22.5,
     "roi": -0.4091,
-    "clv": 0.1001,
-    "open": 5,
+    "clv": 0.1032,
+    "open": 6,
     "paused": false
    },
    "matchup_over": {
@@ -27405,8 +27446,8 @@
     "staked": 85.0,
     "profit": -52.5,
     "roi": -0.6176,
-    "clv": 0.0815,
-    "open": 5,
+    "clv": 0.0838,
+    "open": 6,
     "paused": false
    },
    "matchup_over": {
