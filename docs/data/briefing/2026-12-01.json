@@ -194,7 +194,7 @@
    "conv": 34,
    "tier": "Pass",
    "p": 0.546,
-   "p_sim": 0.571,
+   "p_sim": 0.552,
    "p_mkt": 0.524,
    "p_kalshi": 0.525,
    "ev": -0.018,
@@ -207,14 +207,14 @@
    "opp": "TOR",
    "stat": "pts",
    "proj": 13.9,
-   "sim": 13.6,
+   "sim": 13.9,
    "ob_ind": 14.5,
    "avg10": 14,
    "minutes": 30.8,
    "for": [
     {
      "tag": "simulation",
-     "t": "Goes under in 57% of 10,000 simulated games (sim average 13.6).",
+     "t": "Goes under in 55% of 10,000 simulated games (sim average 13.9).",
      "rec": [
       2237,
       1973
@@ -246,7 +246,7 @@
     },
     {
      "tag": "Vegas",
-     "t": "Vegas team total -5 vs model.",
+     "t": "Vegas team total -6 vs model.",
      "rec": [
       376,
       369
@@ -827,9 +827,9 @@
    "conv": 34,
    "tier": "Pass",
    "p": 0.552,
-   "p_sim": 0.52,
+   "p_sim": 0.534,
    "p_mkt": 0.529,
-   "p_kalshi": 0.531,
+   "p_kalshi": 0.519,
    "ev": -0.017,
    "verdict": "Pass: history and recent form agree; the main risk is matchup.",
    "home": "POR",
@@ -840,8 +840,8 @@
    "opp": "MIN",
    "stat": "pts",
    "proj": 11.4,
-   "sim": 11.4,
-   "ob_ind": null,
+   "sim": 11.2,
+   "ob_ind": 11.5,
    "avg10": 10.4,
    "minutes": 31.2,
    "for": [
@@ -945,7 +945,7 @@
    "market": {
     "open": 11.5,
     "now": 11.5,
-    "kalshi": 0.531
+    "kalshi": 0.519
    },
    "started": false,
    "published": {
@@ -965,11 +965,8 @@
     }
    },
    "first_seen": "2026-12-01T11:49:14Z",
-   "removed": {
-    "at": "2026-12-01T14:16:11Z",
-    "why": "no longer +EV at tonight's line (10.5 at -103)"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "Past play-to"
   },
   "p|4278402|pts|Under": {
    "key": "p|4278402|pts|Under",
@@ -1089,8 +1086,11 @@
     }
    },
    "first_seen": "2026-12-01T11:49:14Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-12-01T17:16:22Z",
+    "why": "no longer +EV at tonight's line (8.5 at -132)"
+   },
+   "status": "Removed"
   },
   "p|4432822|pts|Under": {
    "key": "p|4432822|pts|Under",
@@ -1277,22 +1277,22 @@
   "p|4592492|pts|Under": {
    "key": "p|4592492|pts|Under",
    "kind": "prop",
-   "label": "Bones Hyland Under 13.5 points",
+   "label": "Bones Hyland Under 14.5 points",
    "espn_id": "401910074",
    "game": "MIN @ POR",
    "start": "2026-12-02T04:00Z",
    "side": "Under",
-   "point": 13.5,
-   "dec": 1.98,
-   "am": -102,
+   "point": 14.5,
+   "dec": 1.81,
+   "am": -123,
    "conv": 34,
    "tier": "Pass",
-   "p": 0.494,
-   "p_sim": 0.575,
-   "p_mkt": 0.476,
-   "p_kalshi": 0.509,
-   "ev": -0.021,
-   "verdict": "Pass: recent form and tonight's spot agree; the main risk is minutes.",
+   "p": 0.543,
+   "p_sim": 0.644,
+   "p_mkt": 0.521,
+   "p_kalshi": 0.555,
+   "ev": -0.018,
+   "verdict": "Pass: recent form and simulation agree; the main risk is minutes.",
    "home": "POR",
    "away": "MIN",
    "pid": "4592492",
@@ -1301,38 +1301,46 @@
    "opp": "POR",
    "stat": "pts",
    "proj": 13.3,
-   "sim": 12.7,
+   "sim": 12.6,
    "ob_ind": 12.5,
    "avg10": 12.1,
    "minutes": 22.3,
    "for": [
     {
      "tag": "simulation",
-     "t": "Goes under in 57% of 10,000 simulated games (sim average 12.7).",
+     "t": "Goes under in 64% of 10,000 simulated games (sim average 12.6).",
      "rec": [
       2237,
       1973
      ]
     },
     {
+     "tag": "average",
+     "t": "Averaging 12.1 points over his last 10; the line is 14.5.",
+     "rec": [
+      913,
+      813
+     ]
+    },
+    {
+     "tag": "projection",
+     "t": "Model projects 13.3 points against a line of 14.5.",
+     "rec": [
+      2270,
+      2054
+     ]
+    },
+    {
      "tag": "recent form",
-     "t": "Stayed under 13.5 in 6 of his last 10 (2 of the last 5).",
+     "t": "Stayed under 14.5 in 7 of his last 10 (3 of the last 5).",
      "rec": [
       2052,
       1862
      ]
     },
     {
-     "tag": "tonight's spot",
-     "t": "Against POR: 7 of 8 under 13.5 (88% vs 65% lately).",
-     "rec": [
-      905,
-      850
-     ]
-    },
-    {
      "tag": "Vegas",
-     "t": "Vegas team total -7 vs model.",
+     "t": "Vegas team total -6 vs model.",
      "rec": [
       376,
       369
@@ -1341,8 +1349,16 @@
    ],
    "against": [
     {
+     "tag": "line move",
+     "t": "The line moved against it (13.5 to 14.5), though you now get a higher number than the opener's would have been.",
+     "rec": [
+      268,
+      237
+     ]
+    },
+    {
      "tag": "minutes",
-     "t": "It misses when he plays long: 20 minutes in the games he went over vs 13.9 otherwise. He's projected for 22.3 tonight.",
+     "t": "It misses when he plays long: 22.2 minutes in the games he went over vs 14 otherwise. He's projected for 22.3 tonight.",
      "rec": [
       2166,
       2031
@@ -1358,7 +1374,7 @@
     },
     {
      "tag": "shot volume",
-     "t": "Depends on shot volume: 11 shots in the misses vs 6.5 in the hits.",
+     "t": "Depends on shot volume: 12.4 shots in the misses vs 6.6 in the hits.",
      "rec": [
       277,
       278
@@ -1366,10 +1382,10 @@
     }
    ],
    "play_to": {
-    "floor_dec": 2.024,
-    "floor_am": 102,
-    "line": null,
-    "next": 12.5
+    "floor_dec": 1.842,
+    "floor_am": -119,
+    "line": 14.5,
+    "next": 13.5
    },
    "watch": [
     {
@@ -1398,15 +1414,15 @@
     }
    ],
    "kill": [
-    "The line reaching 12.5",
-    "The price at 13.5 going past +102",
+    "The line reaching 13.5",
+    "The price at 14.5 going past \u2212119",
     "A change in Deni Avdija (questionable): the model re-prices on the next run",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 13.5,
-    "now": 13.5,
-    "kalshi": 0.509
+    "now": 14.5,
+    "kalshi": 0.555
    },
    "started": false,
    "published": {
@@ -1543,11 +1559,11 @@
    "conv": 34,
    "tier": "Pass",
    "p": 0.545,
-   "p_sim": 0.589,
+   "p_sim": 0.607,
    "p_mkt": 0.522,
-   "p_kalshi": 0.525,
+   "p_kalshi": 0.529,
    "ev": -0.019,
-   "verdict": "Pass: recent form and matchup strength agree; the main risk is minutes.",
+   "verdict": "Pass: recent form and simulation agree; the main risk is minutes.",
    "home": "HOU",
    "away": "TOR",
    "pid": "3134908",
@@ -1556,14 +1572,14 @@
    "opp": "HOU",
    "stat": "pts",
    "proj": 9.6,
-   "sim": 9.8,
+   "sim": 9.6,
    "ob_ind": 10.5,
    "avg10": 10.3,
    "minutes": 28.1,
    "for": [
     {
      "tag": "simulation",
-     "t": "Goes under in 59% of 10,000 simulated games (sim average 9.8).",
+     "t": "Goes under in 61% of 10,000 simulated games (sim average 9.6).",
      "rec": [
       2237,
       1973
@@ -1661,7 +1677,7 @@
    "market": {
     "open": 10.5,
     "now": 10.5,
-    "kalshi": 0.525
+    "kalshi": 0.529
    },
    "started": false,
    "published": {
@@ -2351,39 +2367,30 @@
   "g|401910071|total|Under": {
    "key": "g|401910071|total|Under",
    "kind": "total",
-   "label": "NY @ CHI Under 222.5",
+   "label": "NY @ CHI Under 220.5",
    "espn_id": "401910071",
    "game": "NY @ CHI",
    "start": "2026-12-02T01:00Z",
    "side": "Under",
-   "point": 222.5,
-   "dec": 1.92,
-   "am": -109,
-   "conv": 29,
+   "point": 220.5,
+   "dec": 1.95,
+   "am": -105,
+   "conv": 28,
    "tier": "Pass",
-   "p": 0.502,
-   "p_sim": 0.557,
-   "p_mkt": 0.496,
+   "p": 0.494,
+   "p_sim": 0.542,
+   "p_mkt": 0.488,
    "p_kalshi": null,
-   "ev": -0.036,
-   "verdict": "Pass: simulation carries it; the main risk is team model.",
+   "ev": -0.038,
+   "verdict": "Pass: the price is the case; the main risk is team model.",
    "home": "CHI",
    "away": "NY",
-   "why": "Sim total 220.4 vs 222.5 \u00b7 under in 56% of sims vs 50% DraftKings",
-   "for": [
-    {
-     "tag": "simulation",
-     "t": "Goes under in 56% of 10,000 simulated games.",
-     "rec": [
-      2237,
-      1973
-     ]
-    }
-   ],
+   "why": "Sim total 219.3 vs 220.5 \u00b7 under in 54% of sims vs 49% DraftKings",
+   "for": [],
    "against": [
     {
      "tag": "line move",
-     "t": "The line has moved against this side since it opened (219.5 to 222.5).",
+     "t": "The line has moved against this side since it opened (219.5 to 220.5).",
      "rec": [
       268,
       237
@@ -2399,15 +2406,15 @@
     },
     {
      "tag": "team model",
-     "t": "Team ratings project 226.1 points, 3.6 the wrong side of 222.5.",
+     "t": "Team ratings project 226.1 points, 5.6 the wrong side of 220.5.",
      "rec": null
     }
    ],
    "play_to": {
-    "floor_dec": 1.992,
-    "floor_am": -101,
+    "floor_dec": 2.024,
+    "floor_am": 102,
     "line": null,
-    "next": 221.5
+    "next": 219.5
    },
    "watch": [
     {
@@ -2430,7 +2437,7 @@
      "pid": "4871145",
      "name": "Josh Giddey",
      "team": "CHI",
-     "status": "Probable",
+     "status": "Prob",
      "self": false,
      "min": 28.7
     },
@@ -2444,13 +2451,13 @@
     }
    ],
    "kill": [
-    "The line reaching 221.5",
-    "The price at 222.5 going past \u2212101",
-    "A change in Josh Hart (questionable), Josh Giddey (probable): the model re-prices on the next run"
+    "The line reaching 219.5",
+    "The price at 220.5 going past +102",
+    "A change in Josh Hart (questionable), Josh Giddey (prob): the model re-prices on the next run"
    ],
    "market": {
     "open": null,
-    "now": 222.5,
+    "now": 220.5,
     "kalshi": null
    },
    "started": false,
@@ -2472,7 +2479,7 @@
    },
    "first_seen": "2026-12-01T14:16:11Z",
    "removed": null,
-   "status": "Past play-to"
+   "status": "New"
   },
   "g|401910069|total|Over": {
    "key": "g|401910069|total|Over",
@@ -2588,8 +2595,11 @@
     }
    },
    "first_seen": "2026-12-01T15:01:48Z",
-   "removed": null,
-   "status": "New"
+   "removed": {
+    "at": "2026-12-01T17:16:22Z",
+    "why": "line moved 227.5 \u2192 226.5"
+   },
+   "status": "Removed"
   },
   "g|401910075|total|Over": {
    "key": "g|401910075|total|Over",
@@ -2719,6 +2729,124 @@
     "why": "confidence fell 29 \u2192 28"
    },
    "status": "Removed"
+  },
+  "g|401910074|total|Over": {
+   "key": "g|401910074|total|Over",
+   "kind": "total",
+   "label": "MIN @ POR Over 215.5",
+   "espn_id": "401910074",
+   "game": "MIN @ POR",
+   "start": "2026-12-02T04:00Z",
+   "side": "Over",
+   "point": 215.5,
+   "dec": 1.86,
+   "am": -116,
+   "conv": 28,
+   "tier": "Pass",
+   "p": 0.517,
+   "p_sim": 0.564,
+   "p_mkt": 0.512,
+   "p_kalshi": null,
+   "ev": -0.038,
+   "verdict": "Pass: simulation and team model agree; the main risk is line move.",
+   "home": "POR",
+   "away": "MIN",
+   "why": "Sim total 218.9 vs 215.5 \u00b7 over in 56% of sims vs 51% DraftKings",
+   "for": [
+    {
+     "tag": "simulation",
+     "t": "Goes over in 56% of 10,000 simulated games.",
+     "rec": [
+      2237,
+      1973
+     ]
+    },
+    {
+     "tag": "team model",
+     "t": "Team ratings project 223.4 points, 7.9 on your side of 215.5.",
+     "rec": null
+    }
+   ],
+   "against": [
+    {
+     "tag": "line move",
+     "t": "The line has moved against this side since it opened (221.5 to 215.5).",
+     "rec": [
+      268,
+      237
+     ]
+    },
+    {
+     "tag": "model record",
+     "t": "Game lines are the hardest market to beat: in the backtest our team ratings went 655-700 against DraftKings' totals. Treat this as a lean.",
+     "rec": [
+      798,
+      786
+     ]
+    }
+   ],
+   "play_to": {
+    "floor_dec": 1.934,
+    "floor_am": -107,
+    "line": null,
+    "next": 216.5
+   },
+   "watch": [
+    {
+     "pid": "6606",
+     "name": "Damian Lillard",
+     "team": "POR",
+     "status": "Out",
+     "self": false,
+     "min": 31.9
+    },
+    {
+     "pid": "4432816",
+     "name": "LaMelo Ball",
+     "team": "MIN",
+     "status": "Out",
+     "self": false,
+     "min": 30.1
+    },
+    {
+     "pid": "4683021",
+     "name": "Deni Avdija",
+     "team": "POR",
+     "status": "Questionable",
+     "self": false,
+     "min": 28.5
+    }
+   ],
+   "kill": [
+    "The line reaching 216.5",
+    "The price at 215.5 going past \u2212107",
+    "A change in Deni Avdija (questionable): the model re-prices on the next run"
+   ],
+   "market": {
+    "open": null,
+    "now": 215.5,
+    "kalshi": null
+   },
+   "started": false,
+   "published": {
+    "at": "2026-12-01T17:16:22Z",
+    "edition": "update",
+    "point": 215.5,
+    "dec": 1.86,
+    "am": -116,
+    "conv": 28,
+    "tier": "Pass",
+    "p": 0.517,
+    "play_to": {
+     "floor_dec": 1.934,
+     "floor_am": -107,
+     "line": null,
+     "next": 216.5
+    }
+   },
+   "first_seen": "2026-12-01T17:16:22Z",
+   "removed": null,
+   "status": "Past play-to"
   }
  },
  "changes": [
@@ -3064,6 +3192,55 @@
    "kind": "line",
    "text": "MEM @ PHI Over 225.5: line 226.5 at \u2212112 \u2192 225.5 at \u2212112",
    "alert": false
+  },
+  {
+   "at": "2026-12-01T17:16:22Z",
+   "key": "p|4431736|pts|Under",
+   "kind": "back",
+   "text": "Back on the board: Toumani Camara Under 11.5 points at \u2212128",
+   "alert": false
+  },
+  {
+   "at": "2026-12-01T17:16:22Z",
+   "key": "p|4592492|pts|Under",
+   "kind": "line",
+   "text": "Bones Hyland: line 13.5 at \u2212102 \u2192 14.5 at \u2212123",
+   "alert": false
+  },
+  {
+   "at": "2026-12-01T17:16:22Z",
+   "key": "p|4278402|pts|Under",
+   "kind": "removed",
+   "text": "Removed: Jordan Goodwin Under 8.5 points \u2014 no longer +EV at tonight's line (8.5 at -132)",
+   "alert": true
+  },
+  {
+   "at": "2026-12-01T17:16:22Z",
+   "key": "g|401910071|total|Under",
+   "kind": "line",
+   "text": "NY @ CHI Under 220.5: line 222.5 at \u2212109 \u2192 220.5 at \u2212105",
+   "alert": false
+  },
+  {
+   "at": "2026-12-01T17:16:22Z",
+   "key": "g|401910071|total|Under",
+   "kind": "injury",
+   "text": "Josh Giddey probable \u2192 prob (NY @ CHI Under 220.5 re-priced: 220.5 at \u2212105, conviction 28)",
+   "alert": false
+  },
+  {
+   "at": "2026-12-01T17:16:22Z",
+   "key": "g|401910074|total|Over",
+   "kind": "added",
+   "text": "Added: MIN @ POR Over 215.5 at \u2212116, conviction 28",
+   "alert": false
+  },
+  {
+   "at": "2026-12-01T17:16:22Z",
+   "key": "g|401910069|total|Over",
+   "kind": "removed",
+   "text": "Removed: MEM @ PHI Over 225.5 \u2014 line moved 227.5 \u2192 226.5",
+   "alert": false
   }
  ],
  "narratives": [
@@ -3181,7 +3358,7 @@
    {
     "name": "Josh Giddey",
     "team": "CHI",
-    "status": "Probable"
+    "status": "Prob"
    },
    {
     "name": "Deni Avdija",
@@ -3226,5 +3403,5 @@
   "stacks": []
  },
  "patterns_n": 7947,
- "updated": "2026-12-01T17:01:09Z"
+ "updated": "2026-12-01T17:16:22Z"
 }
