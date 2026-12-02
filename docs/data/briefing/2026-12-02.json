@@ -354,7 +354,7 @@
    "p": 0.522,
    "p_sim": 0.618,
    "p_mkt": 0.501,
-   "p_kalshi": 0.493,
+   "p_kalshi": 0.489,
    "ev": -0.019,
    "verdict": "Pass: recent form and simulation agree; the main risk is minutes.",
    "home": "SA",
@@ -486,7 +486,7 @@
    "market": {
     "open": 10.5,
     "now": 10.5,
-    "kalshi": 0.493
+    "kalshi": 0.489
    },
    "started": false,
    "published": {
@@ -843,22 +843,22 @@
   "p|3032976|pts|Under": {
    "key": "p|3032976|pts|Under",
    "kind": "prop",
-   "label": "Rudy Gobert Under 10.5 points",
+   "label": "Rudy Gobert Under 9.5 points",
    "espn_id": "401910084",
    "game": "MIN @ LAC",
    "start": "2026-12-03T03:30Z",
    "side": "Under",
-   "point": 10.5,
-   "dec": 1.8,
-   "am": -125,
+   "point": 9.5,
+   "dec": 1.98,
+   "am": -102,
    "conv": 34,
    "tier": "Pass",
-   "p": 0.546,
-   "p_sim": 0.66,
-   "p_mkt": 0.524,
-   "p_kalshi": 0.51,
-   "ev": -0.018,
-   "verdict": "Pass: simulation and recent form agree; the main risk is matchup.",
+   "p": 0.494,
+   "p_sim": 0.544,
+   "p_mkt": 0.476,
+   "p_kalshi": 0.45,
+   "ev": -0.021,
+   "verdict": "Pass: recent form and tonight's spot agree; the main risk is matchup.",
    "home": "LAC",
    "away": "MIN",
    "pid": "3032976",
@@ -866,23 +866,15 @@
    "team": "MIN",
    "opp": "LAC",
    "stat": "pts",
-   "proj": 8.9,
-   "sim": 8.9,
-   "ob_ind": null,
+   "proj": 8.8,
+   "sim": 9,
+   "ob_ind": 9.5,
    "avg10": 9.2,
-   "minutes": 30.0,
+   "minutes": 29.8,
    "for": [
     {
-     "tag": "simulation",
-     "t": "Goes under in 66% of 10,000 simulated games (sim average 8.9).",
-     "rec": [
-      2373,
-      2095
-     ]
-    },
-    {
      "tag": "projection",
-     "t": "Model projects 8.9 points against a line of 10.5.",
+     "t": "Model projects 8.8 points against a line of 9.5.",
      "rec": [
       2412,
       2173
@@ -890,7 +882,7 @@
     },
     {
      "tag": "recent form",
-     "t": "Stayed under 10.5 in 6 of his last 10 (2 of the last 5).",
+     "t": "Stayed under 9.5 in 6 of his last 10 (2 of the last 5).",
      "rec": [
       2177,
       1976
@@ -898,10 +890,18 @@
     },
     {
      "tag": "tonight's spot",
-     "t": "Against LAC: 8 of 8 under 10.5 (100% vs 75% lately).",
+     "t": "Against LAC: 7 of 8 under 9.5 (88% vs 65% lately).",
      "rec": [
       983,
       910
+     ]
+    },
+    {
+     "tag": "blowout",
+     "t": "Blowout risk: 39% of sims end 15+ points apart, when starters sit late.",
+     "rec": [
+      1492,
+      1420
      ]
     },
     {
@@ -937,21 +937,13 @@
       904,
       886
      ]
-    },
-    {
-     "tag": "shot volume",
-     "t": "Depends on shot volume: 9.6 shots in the misses vs 5.3 in the hits.",
-     "rec": [
-      286,
-      290
-     ]
     }
    ],
    "play_to": {
-    "floor_dec": 1.832,
-    "floor_am": -120,
-    "line": 10.5,
-    "next": 9.5
+    "floor_dec": 2.024,
+    "floor_am": 102,
+    "line": null,
+    "next": 8.5
    },
    "watch": [
     {
@@ -964,14 +956,14 @@
     }
    ],
    "kill": [
-    "The line reaching 9.5",
-    "The price at 10.5 going past \u2212120",
+    "The line reaching 8.5",
+    "The price at 9.5 going past +102",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 10.5,
-    "now": 10.5,
-    "kalshi": 0.51
+    "now": 9.5,
+    "kalshi": 0.45
    },
    "started": false,
    "published": {
@@ -991,11 +983,8 @@
     }
    },
    "first_seen": "2026-12-02T12:00:00Z",
-   "removed": {
-    "at": "2026-12-02T14:16:48Z",
-    "why": "no longer +EV at tonight's line (9.5 at +102)"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "Past play-to"
   },
   "p|4433247|pts|Under": {
    "key": "p|4433247|pts|Under",
@@ -1148,8 +1137,11 @@
     }
    },
    "first_seen": "2026-12-02T12:00:00Z",
-   "removed": null,
-   "status": "New"
+   "removed": {
+    "at": "2026-12-02T16:01:44Z",
+    "why": "no longer +EV at tonight's line (15.5 at -123)"
+   },
+   "status": "Removed"
   },
   "p|4395630|pts|Under": {
    "key": "p|4395630|pts|Under",
@@ -1167,7 +1159,7 @@
    "p": 0.494,
    "p_sim": 0.522,
    "p_mkt": 0.476,
-   "p_kalshi": 0.481,
+   "p_kalshi": 0.478,
    "ev": -0.021,
    "verdict": "Pass: matchup and blowout agree; the main risk is matchup.",
    "home": "SA",
@@ -1291,7 +1283,7 @@
    "market": {
     "open": 11.5,
     "now": 11.5,
-    "kalshi": 0.481
+    "kalshi": 0.478
    },
    "started": false,
    "published": {
@@ -1747,8 +1739,11 @@
     }
    },
    "first_seen": "2026-12-02T14:16:48Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-12-02T16:01:44Z",
+    "why": "no longer +EV at tonight's line (8.5 at -122)"
+   },
+   "status": "Removed"
   },
   "p|4066354|pts|Under": {
    "key": "p|4066354|pts|Under",
@@ -1764,7 +1759,7 @@
    "conv": 34,
    "tier": "Pass",
    "p": 0.536,
-   "p_sim": 0.573,
+   "p_sim": 0.593,
    "p_mkt": 0.515,
    "p_kalshi": 0.537,
    "ev": -0.02,
@@ -1777,14 +1772,14 @@
    "opp": "CHA",
    "stat": "pts",
    "proj": 12.1,
-   "sim": 12.7,
+   "sim": 12.4,
    "ob_ind": 12.5,
    "avg10": 12.4,
    "minutes": 28.0,
    "for": [
     {
      "tag": "simulation",
-     "t": "Goes under in 57% of 10,000 simulated games (sim average 12.7).",
+     "t": "Goes under in 59% of 10,000 simulated games (sim average 12.4).",
      "rec": [
       2373,
       2095
@@ -1800,7 +1795,7 @@
     },
     {
      "tag": "blowout",
-     "t": "Blowout risk: 43% of sims end 15+ points apart, when starters sit late.",
+     "t": "Blowout risk: 45% of sims end 15+ points apart, when starters sit late.",
      "rec": [
       1492,
       1420
@@ -1808,7 +1803,7 @@
     },
     {
      "tag": "Vegas",
-     "t": "Vegas team total -6 vs model.",
+     "t": "Vegas team total -7 vs model.",
      "rec": [
       417,
       424
@@ -2052,6 +2047,152 @@
     "why": "no longer +EV at tonight's line (13.5 at -125)"
    },
    "status": "Removed"
+  },
+  "p|4431671|pts|Under": {
+   "key": "p|4431671|pts|Under",
+   "kind": "prop",
+   "label": "Jaden McDaniels Under 17.5 points",
+   "espn_id": "401910084",
+   "game": "MIN @ LAC",
+   "start": "2026-12-03T03:30Z",
+   "side": "Under",
+   "point": 17.5,
+   "dec": 1.84,
+   "am": -119,
+   "conv": 34,
+   "tier": "Pass",
+   "p": 0.533,
+   "p_sim": 0.579,
+   "p_mkt": 0.512,
+   "p_kalshi": 0.52,
+   "ev": -0.02,
+   "verdict": "Pass: simulation and projection agree; the main risk is minutes.",
+   "home": "LAC",
+   "away": "MIN",
+   "pid": "4431671",
+   "name": "Jaden McDaniels",
+   "team": "MIN",
+   "opp": "LAC",
+   "stat": "pts",
+   "proj": 16.3,
+   "sim": 16.5,
+   "ob_ind": 17.5,
+   "avg10": 19.7,
+   "minutes": 31.7,
+   "for": [
+    {
+     "tag": "simulation",
+     "t": "Goes under in 58% of 10,000 simulated games (sim average 16.5).",
+     "rec": [
+      2373,
+      2095
+     ]
+    },
+    {
+     "tag": "projection",
+     "t": "Model projects 16.3 points against a line of 17.5.",
+     "rec": [
+      2412,
+      2173
+     ]
+    },
+    {
+     "tag": "blowout",
+     "t": "Blowout risk: 39% of sims end 15+ points apart, when starters sit late.",
+     "rec": [
+      1492,
+      1420
+     ]
+    },
+    {
+     "tag": "Vegas",
+     "t": "Vegas team total -5 vs model.",
+     "rec": [
+      417,
+      424
+     ]
+    }
+   ],
+   "against": [
+    {
+     "tag": "minutes",
+     "t": "It misses when he plays long: 36.4 minutes in the games he went over vs 31.8 otherwise. He's projected for 31.7 tonight.",
+     "rec": [
+      2317,
+      2159
+     ]
+    },
+    {
+     "tag": "model record",
+     "t": "The market has out-predicted the model on points this season, so lean on the price here.",
+     "rec": [
+      904,
+      886
+     ]
+    },
+    {
+     "tag": "average",
+     "t": "Averaging 19.7 points over his last 10; the line is 17.5.",
+     "rec": [
+      363,
+      357
+     ]
+    },
+    {
+     "tag": "shot volume",
+     "t": "Depends on shot volume: 16 shots in the misses vs 11.7 in the hits.",
+     "rec": [
+      286,
+      290
+     ]
+    }
+   ],
+   "play_to": {
+    "floor_dec": 1.876,
+    "floor_am": -114,
+    "line": null,
+    "next": 16.5
+   },
+   "watch": [
+    {
+     "pid": "4432816",
+     "name": "LaMelo Ball",
+     "team": "MIN",
+     "status": "Out",
+     "self": false,
+     "min": 30.1
+    }
+   ],
+   "kill": [
+    "The line reaching 16.5",
+    "The price at 17.5 going past \u2212114",
+    "His minutes projection falling 15% or more"
+   ],
+   "market": {
+    "open": 17.5,
+    "now": 17.5,
+    "kalshi": 0.52
+   },
+   "started": false,
+   "published": {
+    "at": "2026-12-02T16:01:44Z",
+    "edition": "update",
+    "point": 17.5,
+    "dec": 1.84,
+    "am": -119,
+    "conv": 34,
+    "tier": "Pass",
+    "p": 0.533,
+    "play_to": {
+     "floor_dec": 1.876,
+     "floor_am": -114,
+     "line": null,
+     "next": 16.5
+    }
+   },
+   "first_seen": "2026-12-02T16:01:44Z",
+   "removed": null,
+   "status": "Past play-to"
   }
  },
  "leans": {
@@ -2066,21 +2207,21 @@
    "point": 12.5,
    "dec": 1.9,
    "am": -111,
-   "conv": 31,
+   "conv": 29,
    "tier": "Pass",
-   "p": 0.511,
-   "p_sim": 0.595,
+   "p": 0.508,
+   "p_sim": 0.57,
    "p_mkt": 0.501,
    "p_kalshi": null,
-   "ev": -0.03,
+   "ev": -0.034,
    "verdict": "Pass: simulation and team model agree; the main risk is model record.",
    "home": "BOS",
    "away": "CHA",
-   "why": "Sim: BOS by 8.7 on average (CHA 98.7, BOS 107.5) \u00b7 CHA +12.5 covers in 59% of sims vs 50% DraftKings",
+   "why": "Sim: BOS by 9.7 on average (CHA 96.7, BOS 106.4) \u00b7 CHA +12.5 covers in 57% of sims vs 50% DraftKings",
    "for": [
     {
      "tag": "simulation",
-     "t": "Covers in 59% of 10,000 simulated games.",
+     "t": "Covers in 57% of 10,000 simulated games.",
      "rec": [
       2373,
       2095
@@ -2111,8 +2252,8 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.957,
-    "floor_am": -104,
+    "floor_dec": 1.969,
+    "floor_am": -103,
     "line": null,
     "next": 11.5
    },
@@ -2136,7 +2277,7 @@
    ],
    "kill": [
     "The line reaching 11.5",
-    "The price at 12.5 going past \u2212104"
+    "The price at 12.5 going past \u2212103"
    ],
    "market": {
     "open": null,
@@ -2175,21 +2316,21 @@
    "point": 223.5,
    "dec": 1.87,
    "am": -115,
-   "conv": 27,
+   "conv": 29,
    "tier": "Pass",
-   "p": 0.513,
-   "p_sim": 0.551,
+   "p": 0.516,
+   "p_sim": 0.579,
    "p_mkt": 0.509,
    "p_kalshi": null,
-   "ev": -0.04,
+   "ev": -0.035,
    "verdict": "Pass: simulation and line move agree; the main risk is model record.",
    "home": "PHX",
    "away": "SAC",
-   "why": "Sim total 221.9 vs 223.5 \u00b7 under in 55% of sims vs 51% DraftKings",
+   "why": "Sim total 220.5 vs 223.5 \u00b7 under in 58% of sims vs 51% DraftKings",
    "for": [
     {
      "tag": "simulation",
-     "t": "Goes under in 55% of 10,000 simulated games.",
+     "t": "Goes under in 58% of 10,000 simulated games.",
      "rec": [
       2373,
       2095
@@ -2215,8 +2356,8 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.949,
-    "floor_am": -105,
+    "floor_dec": 1.938,
+    "floor_am": -107,
     "line": null,
     "next": 222.5
    },
@@ -2232,7 +2373,7 @@
    ],
    "kill": [
     "The line reaching 222.5",
-    "The price at 223.5 going past \u2212105"
+    "The price at 223.5 going past \u2212107"
    ],
    "market": {
     "open": null,
@@ -2715,8 +2856,11 @@
     }
    },
    "first_seen": "2026-12-02T12:00:00Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-12-02T16:01:44Z",
+    "why": "other plays ranked higher"
+   },
+   "status": "Removed"
   },
   "g|401910077|spread|home": {
    "key": "g|401910077|spread|home",
@@ -2830,6 +2974,85 @@
     }
    },
    "first_seen": "2026-12-02T14:16:48Z",
+   "removed": null,
+   "status": "Past play-to"
+  },
+  "g|401910082|spread|away": {
+   "key": "g|401910082|spread|away",
+   "kind": "spread",
+   "label": "BKN +11.5 (BKN @ OKC)",
+   "espn_id": "401910082",
+   "game": "BKN @ OKC",
+   "start": "2026-12-03T01:00Z",
+   "side": "away",
+   "point": 11.5,
+   "dec": 1.95,
+   "am": -105,
+   "conv": 29,
+   "tier": "Pass",
+   "p": 0.494,
+   "p_sim": 0.545,
+   "p_mkt": 0.488,
+   "p_kalshi": null,
+   "ev": -0.037,
+   "verdict": "Pass: the price is the case; the main risk is model record.",
+   "home": "OKC",
+   "away": "BKN",
+   "why": "Sim: OKC by 9.4 on average (BKN 106.0, OKC 115.4) \u00b7 BKN +11.5 covers in 54% of sims vs 49% DraftKings",
+   "for": [],
+   "against": [
+    {
+     "tag": "model record",
+     "t": "Game lines are the hardest market to beat: in the backtest our team ratings went 679-691 against DraftKings' spreads. Treat this as a lean.",
+     "rec": [
+      904,
+      886
+     ]
+    }
+   ],
+   "play_to": {
+    "floor_dec": 2.024,
+    "floor_am": 102,
+    "line": null,
+    "next": 10.5
+   },
+   "watch": [
+    {
+     "pid": "5279130",
+     "name": "Nolan Traore",
+     "team": "BKN",
+     "status": "Out",
+     "self": false,
+     "min": 22.4
+    }
+   ],
+   "kill": [
+    "The line reaching 10.5",
+    "The price at 11.5 going past +102"
+   ],
+   "market": {
+    "open": null,
+    "now": 11.5,
+    "kalshi": null
+   },
+   "started": false,
+   "published": {
+    "at": "2026-12-02T16:01:44Z",
+    "edition": "update",
+    "point": 11.5,
+    "dec": 1.95,
+    "am": -105,
+    "conv": 29,
+    "tier": "Pass",
+    "p": 0.494,
+    "play_to": {
+     "floor_dec": 2.024,
+     "floor_am": 102,
+     "line": null,
+     "next": 10.5
+    }
+   },
+   "first_seen": "2026-12-02T16:01:44Z",
    "removed": null,
    "status": "Past play-to"
   }
@@ -3135,6 +3358,55 @@
    "kind": "line",
    "text": "SAC @ PHX Under 223.5: line 223.5 at \u2212111 \u2192 223.5 at \u2212115",
    "alert": false
+  },
+  {
+   "at": "2026-12-02T16:01:44Z",
+   "key": "p|4431671|pts|Under",
+   "kind": "added",
+   "text": "Added: Jaden McDaniels Under 17.5 points at \u2212119, conviction 34",
+   "alert": true
+  },
+  {
+   "at": "2026-12-02T16:01:44Z",
+   "key": "p|3032976|pts|Under",
+   "kind": "back",
+   "text": "Back on the board: Rudy Gobert Under 9.5 points at \u2212102",
+   "alert": false
+  },
+  {
+   "at": "2026-12-02T16:01:44Z",
+   "key": "p|3032976|pts|Under",
+   "kind": "line",
+   "text": "Rudy Gobert: line 10.5 at \u2212125 \u2192 9.5 at \u2212102",
+   "alert": false
+  },
+  {
+   "at": "2026-12-02T16:01:44Z",
+   "key": "p|4433247|pts|Under",
+   "kind": "removed",
+   "text": "Removed: Jonathan Kuminga Under 15.5 points \u2014 no longer +EV at tonight's line (15.5 at -123)",
+   "alert": true
+  },
+  {
+   "at": "2026-12-02T16:01:44Z",
+   "key": "p|3133626|pts|Under",
+   "kind": "removed",
+   "text": "Removed: Kenrich Williams Under 8.5 points \u2014 no longer +EV at tonight's line (8.5 at -122)",
+   "alert": true
+  },
+  {
+   "at": "2026-12-02T16:01:44Z",
+   "key": "g|401910082|spread|away",
+   "kind": "added",
+   "text": "Added: BKN +11.5 (BKN @ OKC) at \u2212105, conviction 29",
+   "alert": false
+  },
+  {
+   "at": "2026-12-02T16:01:44Z",
+   "key": "g|401910079|spread|home",
+   "kind": "removed",
+   "text": "Removed: DAL -1.5 (ORL @ DAL) \u2014 other plays ranked higher",
+   "alert": false
   }
  ],
  "narratives": [
@@ -3205,7 +3477,7 @@
     "status": "Questionable"
    }
   ],
-  "picks": 13
+  "picks": 14
  },
  "leans_record": {
   "w": 37,
@@ -3227,5 +3499,5 @@
   "stacks": []
  },
  "patterns_n": 8505,
- "updated": "2026-12-02T15:58:39Z"
+ "updated": "2026-12-02T16:01:44Z"
 }
