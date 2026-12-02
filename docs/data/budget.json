@@ -1,23 +1,9 @@
 {
  "month": "2026-11-17",
- "remaining": 18599,
- "used": 1401,
- "runs": 1596,
+ "remaining": 18595,
+ "used": 1405,
+ "runs": 1597,
  "log": [
-  {
-   "ts": "2026-12-02T15:16:38Z",
-   "ep": "/sports/icehockey_nhl/events",
-   "cost": 0,
-   "rem": 18647,
-   "job": "scan"
-  },
-  {
-   "ts": "2026-12-02T15:16:38Z",
-   "ep": "/sports/mma_mixed_martial_arts/events",
-   "cost": 0,
-   "rem": 18647,
-   "job": "scan"
-  },
   {
    "ts": "2026-12-02T15:16:39Z",
    "ep": "/sports/soccer_epl/events",
@@ -423,23 +409,23 @@
    "cost": 0,
    "rem": 18599,
    "job": "scan"
+  },
+  {
+   "ts": "2026-12-02T15:49:27Z",
+   "ep": "/sports/basketball_nba/odds",
+   "cost": 3,
+   "rem": 18596,
+   "job": "sharp"
+  },
+  {
+   "ts": "2026-12-02T15:49:27Z",
+   "ep": "/sports/basketball_nba/events/553f927b33101f213f02080af0b0aa8f/odds",
+   "cost": 1,
+   "rem": 18595,
+   "job": "sharp"
   }
  ],
  "paid": [
-  {
-   "ts": "2026-11-24T07:03:20Z",
-   "ep": "/sports/basketball_nba/scores",
-   "cost": 2,
-   "rem": 14546,
-   "job": "scan"
-  },
-  {
-   "ts": "2026-11-24T07:03:21Z",
-   "ep": "/sports/soccer_uefa_champs_league/odds",
-   "cost": 2,
-   "rem": 14544,
-   "job": "scan"
-  },
   {
    "ts": "2026-11-24T07:03:21Z",
    "ep": "/sports/basketball_ncaab/odds",
@@ -10925,10 +10911,24 @@
    "cost": 4,
    "rem": 18599,
    "job": "props"
+  },
+  {
+   "ts": "2026-12-02T15:49:27Z",
+   "ep": "/sports/basketball_nba/odds",
+   "cost": 3,
+   "rem": 18596,
+   "job": "sharp"
+  },
+  {
+   "ts": "2026-12-02T15:49:27Z",
+   "ep": "/sports/basketball_nba/events/553f927b33101f213f02080af0b0aa8f/odds",
+   "cost": 1,
+   "rem": 18595,
+   "job": "sharp"
   }
  ],
  "ext": [],
- "own_month": 9749,
+ "own_month": 9753,
  "external_month": 2631,
  "monthly": 20000,
  "reserve": 300,
@@ -10936,7 +10936,8 @@
   "scan": 4742,
   "props": 2384,
   "closer": 1,
-  "backtest": 2622
+  "backtest": 2622,
+  "sharp": 4
  },
  "backtest_used": 3587,
  "ext_days": {
@@ -10964,17 +10965,20 @@
  "backtest_cap": 5000,
  "jobs_day": {
   "scan": 215,
-  "props": 94
+  "props": 94,
+  "sharp": 4
  },
  "days_left": 15,
  "day_budget": 1146,
  "spent_today": 309,
- "units_today": 51,
+ "units_today": 52,
  "set_aside": 0,
  "ext_rate": 0.0,
  "plan": 20000,
- "allowance": 0,
+ "allowance": 150,
  "locked": false,
- "updated": "2026-12-02T15:45:25Z",
- "day": "2026-12-02"
+ "updated": "2026-12-02T15:49:27Z",
+ "day": "2026-12-02",
+ "sharp_used": 4,
+ "sharp_cap": 3000
 }
