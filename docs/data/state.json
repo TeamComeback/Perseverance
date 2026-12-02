@@ -2,7 +2,7 @@
  "book": {
   "name": "Perseverance",
   "run": 3,
-  "cash": 49.57,
+  "cash": 44.57,
   "start": 100.0,
   "goal": 1000.0,
   "peak": 104.57,
@@ -25769,8 +25769,8 @@
        "gain": 0.0849,
        "n": 9
       },
-      "close_at": "2026-12-02T22:45:24Z",
-      "close_mins": 144
+      "close_at": "2026-12-02T23:00:30Z",
+      "close_mins": 129
      }
     ],
     "dec": 5.75,
@@ -25812,8 +25812,8 @@
        "gain": 0.0545,
        "n": 10
       },
-      "close_at": "2026-12-02T22:45:24Z",
-      "close_mins": 144
+      "close_at": "2026-12-02T23:00:30Z",
+      "close_mins": 129
      }
     ],
     "dec": 5.8,
@@ -25848,15 +25848,15 @@
       "price": 3.35,
       "book": "betrivers",
       "fair_p": 0.3053,
-      "close_p": 0.4119,
+      "close_p": 0.4162,
       "result": null,
       "shop": {
        "median": 3.2,
        "gain": 0.0469,
        "n": 9
       },
-      "close_at": "2026-12-02T22:45:24Z",
-      "close_mins": 84
+      "close_at": "2026-12-02T23:00:30Z",
+      "close_mins": 69
      }
     ],
     "dec": 3.35,
@@ -25996,14 +25996,18 @@
       "book": "betrivers",
       "fair_p": 0.1981,
       "close_p": 0.1711,
-      "result": null,
+      "result": "loss",
       "shop": {
        "median": 4.75,
        "gain": 0.0737,
        "n": 9
       },
       "close_at": "2026-12-02T19:15:26Z",
-      "close_mins": 14
+      "close_mins": 14,
+      "final": {
+       "home": 2.0,
+       "away": 0.0
+      }
      }
     ],
     "dec": 5.1,
@@ -26013,10 +26017,10 @@
     "note": "1.0% edge vs 9-book consensus",
     "group": null,
     "issue": null,
-    "status": "open",
-    "payout": null,
-    "profit": null,
-    "settled": null,
+    "status": "lost",
+    "payout": 0.0,
+    "profit": -5.0,
+    "settled": "2026-12-02T23:00:38Z",
     "shadow": {
      "newsroom": {
       "hold": false,
@@ -26026,7 +26030,106 @@
       "hold": false,
       "final": true
      }
+    },
+    "review": {
+     "headline": "LOST: Leeds United lost by 2",
+     "final": "Leeds United 0 \u2013 Manchester City 2",
+     "legs": [
+      {
+       "outcome": "Leeds United",
+       "result": "loss",
+       "headline": "Leeds United lost by 2",
+       "final": "Leeds United 0 \u2013 Manchester City 2",
+       "why": [
+        "Leeds United lost by 2.",
+        "We priced it at 20% to hit vs 20% needed to break even at 5.1x (+1.0% expected edge).",
+        "Closing consensus 17% vs 20% implied by our price: the market moved against us before the game."
+       ],
+       "tags": [
+        "underdog-lost",
+        "lost-closing-line"
+       ]
+      }
+     ],
+     "tags": [
+      "lost-closing-line",
+      "underdog-lost"
+     ],
+     "recaps": [
+      {
+       "kind": "generic",
+       "final": "LEE 0 \u2013 MNC 2",
+       "periods": {
+        "away": [
+         "0",
+         "0"
+        ],
+        "home": [
+         "2",
+         "0"
+        ]
+       },
+       "scoring": [],
+       "leaders": [
+        "MNC Total Shots: Iliman Ndiaye 3",
+        "MNC Accurate Passes: Josko Gvardiol 56",
+        "MNC Defensive Interventions: Matheus Nunes 16",
+        "LEE Total Shots: James Justin 3",
+        "LEE Accurate Passes: Tarik Muharemovic 63",
+        "LEE Defensive Interventions: Melvin Bard 15"
+       ],
+       "story": [
+        "By period: P1 0-2, P2 0-0 (LEE-MNC)."
+       ],
+       "espn_id": "401879218",
+       "link": "https://www.espn.com/soccer/match/_/gameId/401879218"
+      }
+     ]
     }
+   },
+   {
+    "id": "a08b311d",
+    "placed": "2026-12-02T23:00:49Z",
+    "run": 3,
+    "source": "agent",
+    "playbook": "value_fav",
+    "legs": [
+     {
+      "event_id": "5facc89070f97fbf6de9a946d1560265",
+      "sport": "basketball_nba",
+      "commence": "2026-12-03T00:40:00Z",
+      "home": "Boston Celtics",
+      "away": "Charlotte Hornets",
+      "market": "team_totals",
+      "outcome": "Over",
+      "point": 95.5,
+      "price": 1.91,
+      "book": "draftkings",
+      "fair_p": 0.5267,
+      "close_p": 0.5134,
+      "result": null,
+      "shop": {
+       "median": 1.823,
+       "gain": 0.0476,
+       "n": 2
+      },
+      "team": "Charlotte Hornets",
+      "close_at": "2026-12-02T23:00:49Z",
+      "close_mins": 99
+     }
+    ],
+    "dec": 1.91,
+    "stake": 5.0,
+    "ev": 0.006,
+    "p": 0.5267,
+    "note": "0.6% edge vs 2-book consensus",
+    "group": null,
+    "issue": null,
+    "status": "open",
+    "payout": null,
+    "profit": null,
+    "settled": null,
+    "shadow": {}
    }
   ],
   "runs": [
@@ -26163,16 +26266,16 @@
    "bench_noted": true
   },
   "longshot": {
-   "bets": 22,
-   "staked": 110.0,
-   "profit": -41.260000000000005,
-   "clv_n": 22,
-   "clv_sum": 1.883152600000001,
+   "bets": 23,
+   "staked": 115.0,
+   "profit": -46.260000000000005,
+   "clv_n": 23,
+   "clv_sum": 1.755762600000001,
    "tags": {
     "lost-closing-line": {
-     "n": 3,
+     "n": 4,
      "won": 0,
-     "lost": 3
+     "lost": 4
     },
     "near-miss": {
      "n": 4,
@@ -26180,9 +26283,9 @@
      "lost": 4
     },
     "underdog-lost": {
-     "n": 17,
+     "n": 18,
      "won": 0,
-     "lost": 17
+     "lost": 18
     },
     "beat-closing-line": {
      "n": 18,
@@ -26374,7 +26477,7 @@
  },
  "sports": {
   "basketball_nba": {
-   "last_scanned": "2026-12-02T22:45:24Z",
+   "last_scanned": "2026-12-02T23:00:30Z",
    "bets": 73.0,
    "staked": 386.16999999999996,
    "profit": -79.87
@@ -26461,7 +26564,10 @@
    "last_scanned": "2026-10-29T23:54:28Z"
   },
   "soccer_epl": {
-   "last_scanned": "2026-12-02T22:15:25Z"
+   "last_scanned": "2026-12-02T22:15:25Z",
+   "bets": 1.0,
+   "staked": 5.0,
+   "profit": -5.0
   },
   "basketball_ncaab": {
    "last_scanned": "2026-12-02T22:30:32Z",
@@ -26645,16 +26751,6 @@
   }
  },
  "journal": [
-  {
-   "ts": "2026-11-25T23:34:14Z",
-   "kind": "scan",
-   "text": "No scan this run (allowance 0 credits, 13958 left this cycle)."
-  },
-  {
-   "ts": "2026-11-26T00:01:30Z",
-   "kind": "props",
-   "text": "NBA matchups: 7 games, strongest spots: Sam Merrill ast -14% vs NY; Jaylon Tyson ra -13% vs NY; Sam Merrill ra -13% vs NY. Bought prop odds for CLE@NY (ast, ra, pra, team totals), PHX@HOU (ra, pra, ast, team totals), BKN@MIL (pra, ra, ast, tpm, team totals), MIN@OKC (tpm, ra, pra, team totals), LAC@MEM (ast, ra, pra, team totals), SAC@GS (ast, pra, tpm, ra, team totals) (26 credits). Nothing cleared the bar."
-  },
   {
    "ts": "2026-11-26T00:30:43Z",
    "kind": "props",
@@ -28144,6 +28240,16 @@
    "ts": "2026-12-02T22:00:56Z",
    "kind": "props",
    "text": "NBA matchups: 11 games, strongest spots: Sam Hauser ra -12% vs CHA; Luka Doncic ast +13% vs NO; Neemias Queta ra -11% vs CHA. Bought prop odds for CHA@BOS (ra, pra, ast, team totals), NY@MIL (ra, pra, ast, team totals), IND@ATL (ra, ast, pra, team totals), LAL@NO (ast, ra, pra, team totals), MEM@DET (ra, pra, ast, team totals), TOR@SA (ra, ast, tpm, pra, team totals), ORL@DAL (ra, ast, pra, team totals), SAC@PHX (ast, pra, ra, team totals), BKN@OKC (ast, ra, tpm, team totals), MIN@LAC (ra, tpm, pra, team totals), DEN@PHI (ra, ast, pra, team totals) (49 credits). Nothing cleared the bar."
+  },
+  {
+   "ts": "2026-12-02T23:00:38Z",
+   "kind": "result",
+   "text": "LOST -$5.00: Leeds United @ +410 (BetRivers) \u2014 LOST: Leeds United lost by 2 [lost-closing-line, underdog-lost]"
+  },
+  {
+   "ts": "2026-12-02T23:00:49Z",
+   "kind": "props",
+   "text": "NBA matchups: 11 games, strongest spots: Sam Hauser ra -12% vs CHA; Luka Doncic ast +13% vs NO; Neemias Queta ra -11% vs CHA. Bought prop odds for CHA@BOS (ra, pra, ast, team totals), NY@MIL (ra, pra, ast, team totals), IND@ATL (ra, ast, pra, team totals), LAL@NO (ast, ra, pra, team totals), MEM@DET (ra, pra, ast, team totals), TOR@SA (ra, ast, tpm, pra, team totals), ORL@DAL (ra, ast, pra, team totals), SAC@PHX (ast, pra, ra, team totals), BKN@OKC (ast, ra, tpm, team totals), MIN@LAC (ra, tpm, pra, team totals), DEN@PHI (ra, ast, pra, team totals) (51 credits). Placed 1: Charlotte Hornets team total Over 95.5 @ -110 (DraftKings)"
   }
  ],
  "learned_ids": [
@@ -28268,31 +28374,32 @@
   "ee9375d7",
   "be16e81f",
   "816910a8",
-  "d1cb0d79"
+  "d1cb0d79",
+  "7d3e36f0"
  ],
  "strategist": null,
- "updated": "2026-12-02T22:45:24Z",
+ "updated": "2026-12-02T23:01:44Z",
  "stats": {
-  "bets": 122,
+  "bets": 123,
   "won": 37,
-  "lost": 82,
-  "shop_n": 68,
-  "shop_avg": 0.0754,
+  "lost": 83,
+  "shop_n": 69,
+  "shop_avg": 0.075,
   "push": 3,
-  "staked": 693.54,
-  "profit": -171.42,
-  "roi": -0.2472,
-  "clv": 0.0123,
-  "clv_n": 121,
+  "staked": 698.54,
+  "profit": -176.42,
+  "roi": -0.2526,
+  "clv": 0.0121,
+  "clv_n": 122,
   "clv_no_close": 8,
   "close_mins_median": 9,
   "open": 7,
-  "equity": 84.57
+  "equity": 79.57
  },
  "weights": {
   "value_fav": 0.696,
   "value_dog": 0.396,
-  "longshot": 0.771,
+  "longshot": 0.7,
   "arb": 1.115,
   "parlay_ev": 1.0,
   "matchup_over": 1.386,
@@ -28302,7 +28409,7 @@
   "value_dog",
   "matchup_under"
  ],
- "dry_scans": 48,
+ "dry_scans": 49,
  "scorecard": {
   "run": 3,
   "current": {
@@ -28319,15 +28426,15 @@
     "paused": false
    },
    "longshot": {
-    "bets": 16,
+    "bets": 17,
     "won": 2,
-    "lost": 14,
+    "lost": 15,
     "push": 0,
-    "staked": 80.0,
-    "profit": -11.26,
-    "roi": -0.1408,
+    "staked": 85.0,
+    "profit": -16.26,
+    "roi": -0.1913,
     "clv": 0.0684,
-    "open": 4,
+    "open": 3,
     "paused": false
    },
    "matchup_over": {
@@ -28350,7 +28457,7 @@
     "staked": 0,
     "profit": 0,
     "roi": null,
-    "clv": 0.1851,
+    "clv": 0.1923,
     "open": 2,
     "paused": true
    },
@@ -28362,8 +28469,8 @@
     "staked": 35.0,
     "profit": -10.19,
     "roi": -0.2911,
-    "clv": 0.0036,
-    "open": 1,
+    "clv": 0.001,
+    "open": 2,
     "paused": false
    }
   },
@@ -28381,15 +28488,15 @@
     "paused": false
    },
    "longshot": {
-    "bets": 22,
+    "bets": 23,
     "won": 2,
-    "lost": 20,
+    "lost": 21,
     "push": 0,
-    "staked": 110.0,
-    "profit": -41.26,
-    "roi": -0.3751,
+    "staked": 115.0,
+    "profit": -46.26,
+    "roi": -0.4023,
     "clv": 0.06,
-    "open": 4,
+    "open": 3,
     "paused": false
    },
    "matchup_over": {
@@ -28424,7 +28531,7 @@
     "staked": 60.0,
     "profit": -35.1,
     "roi": -0.585,
-    "clv": 0.0173,
+    "clv": 0.0184,
     "open": 2,
     "paused": true
    },
@@ -28436,8 +28543,8 @@
     "staked": 40.0,
     "profit": -15.19,
     "roi": -0.3798,
-    "clv": -0.0002,
-    "open": 1,
+    "clv": -0.0021,
+    "open": 2,
     "paused": false
    }
   }
