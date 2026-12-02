@@ -1887,7 +1887,25 @@ function simTopHtml() {
     ${S.picks.some(c => Math.abs(c.sim - c.mkt) >= 0.25) ? '<div class="desc neg" style="margin-top:6px">⚠ marks picks where the sim and the market are 25+ points apart. Gaps that big have lost money in the audit, so trust the calibrated number.</div>' : ""}
     <div class="desc" style="margin-top:6px">${d ? `Record so far: <b>${r.w}-${r.l}${r.push ? "-" + r.push : ""}</b> (${pc(r.w / d)} hit) at ${r.units >= 0 ? "+" : ""}${r.units} units flat. The sim promised ${pc(r.sim)}, the calibrated chance said ${pc(r.cal)}, and the prices needed ${pc(r.need)}.` : "No graded picks yet: yesterday's picks are graded each morning."}</div>`;
 }
+// Matchup top 5 (agent/matchtop.py): the softest (overs) and toughest (unders) defense-vs-position spots tonight, -120 or better. Research only.
+function matchTopMeta(card) { const S = D.matchtop, r = S && S.record && S.record[card]; return r && (r.w + r.l) ? `${r.w}-${r.l}${r.push ? "-" + r.push : ""} · ${r.units >= 0 ? "+" : ""}${r.units}u` : ""; }
+function matchTopHtml(card) {
+  const S = D.matchtop, STN = {pts: "PTS", reb: "REB", ast: "AST", tpm: "3PM", pra: "PRA", ra: "R+A"}, soft = card === "soft";
+  if (S === undefined) return '<div class="empty">Loading…</div>';
+  if (!S || !S[card]) return '<div class="empty">The matchup lists build on the next research refresh.</div>';
+  const R = S.rules || {}, F = (S.funnel || {})[card] || {}, r = (S.record || {})[card] || {}, d = (r.w || 0) + (r.l || 0), pc = x => Math.round(x * 100) + "%", sg = x => (x > 0 ? "+" : "") + Math.round(x * 100) + "%";
+  const rows = S[card].map(c => { const res = c.result === "win" ? ' <span class="pill won">W</span>' : c.result === "loss" ? ' <span class="pill lost">L</span>' : c.result === "push" ? ' <span class="pill">P</span>' : "";
+    return `<div class="ur" data-pid="${esc(c.pid)}" data-stat="${esc(c.stat)}" data-side="${esc(c.side)}" data-line="${c.line}"><div class="l1"><span class="nm">${esc(c.name)}${res}</span><span class="ubt ${c.side}">${esc(c.side.toUpperCase())} ${f1(c.line)} ${STN[c.stat] || c.stat}</span><span class="od">${am(c.dec)}</span></div>
+      <div class="l2" style="white-space:normal">${esc(c.team)} vs ${esc(c.opp)} · ${esc(c.opp)} ${soft ? "gives up" : "holds"} <b class="${soft ? "pos" : "neg"}">${sg(c.shift)}</b> ${STN[c.stat] || c.stat} to ${esc(c.role || "his position")}s (#${c.rank} of 30) · model ${f1(c.proj)} vs the ${f1(c.line)} line${c.cal != null ? ` · hit chance ${pc(c.cal)}` : ""}${c.status ? ` · <span class="neg">${esc(c.status)}</span>` : ""}</div></div>`; }).join("");
+  const empty = `<div class="empty">No ${soft ? "soft" : "tough"} spot clears every rule right now (${F.spots || 0} spots checked).</div>`;
+  const short = S[card].length < (R.top_n || 5) ? ` Only <b>${S[card].length}</b> of ${R.top_n || 5} qualify tonight, and that is fine: a thin card beats a bad price.` : "";
+  return `<div class="desc" style="margin-bottom:6px">${soft ? "Players facing the defenses that give up the most to their position. The bet is the <b>over</b>." : "Players facing the defenses that shut their position down. The bet is the <b>under</b>."} Strongest matchup first, one per player, only at <b>-120 or better</b> (a spot with no prop, or a worse price, is skipped and the next one down is tried). Needs a ${Math.round((R.min_shift || .08) * 100)}%+ matchup, ${R.min_min || 20}+ projected minutes, and the model's projection on the same side of the line. <b>Research only</b>, not plays.${short}</div>
+    ${S[card].length ? `<div class="ulist">${rows}</div>` : empty}
+    <div class="desc" style="margin-top:6px">Tonight: ${F.spots || 0} ${soft ? "soft" : "tough"} spots checked. Skipped: ${F.no_prop || 0} with no prop, ${F.price || 0} priced worse than -120, ${F.model || 0} where the model sat on the other side of the line.</div>
+    <div class="desc" style="margin-top:6px">${d ? `Record so far: <b>${r.w}-${r.l}${r.push ? "-" + r.push : ""}</b> (${pc(r.w / d)} hit) at ${r.units >= 0 ? "+" : ""}${r.units} units flat. The prices needed ${pc(r.need)}.` : "No graded picks yet: yesterday's and today's picks are graded from the box scores overnight."}</div>`;
+}
 function renderToday() {
+  if (D.matchtop === undefined && !D._mtl) { D._mtl = 1; get("matchtop.json", null).then(x => { D.matchtop = x; if (store.get("tab") === "today" && !$("sheet").classList.contains("on")) renderToday(); }); }
   if (D.simtop === undefined && !D._stl) { D._stl = 1; get("simtop.json", null).then(x => { D.simtop = x; if (store.get("tab") === "today" && !$("sheet").classList.contains("on")) renderToday(); }); }
   const {state, manual, players, pz} = D;
   const games = (players.games || []);
@@ -1923,6 +1941,8 @@ function renderToday() {
     ${liveNowHtml()}
     <h2>Best bets now</h2>${topHtml}
     ${sec("t-simtop", "Sim top 5", simTopMeta(), simTopHtml(), true)}
+    ${sec("t-mt-soft", "Softest matchups top 5 (overs)", matchTopMeta("soft"), matchTopHtml("soft"), true)}
+    ${sec("t-mt-tough", "Toughest matchups top 5 (unders)", matchTopMeta("tough"), matchTopHtml("tough"), true)}
     ${allOpen.length ? sec("t-open", "Open bets", allOpen.length + " · " + money(allOpen.reduce((t, b) => t + b.stake, 0)) + " riding", allOpen.map(betRow).join(""), false)
       : `<div class="hint"><span>No open bets</span><button class="btn" onclick="openLogBet()">+ Log a bet</button></div>`}
     ${sec("t-slate", "Tonight's games", games.length + " games", games.length ? `<div class="games">${gameLines}</div>` : '<div class="empty">No NBA games on the slate.</div>', true)}

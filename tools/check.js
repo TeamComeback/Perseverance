@@ -160,6 +160,17 @@ catch (e) { bad("city map: " + ((e.stderr || "") + (e.stdout || "")).trim().repl
         r.top && r.ats && r.fits ? ok("sim top 5 card (max 5, research only), ATS home/away columns, Edge Lab fits section render") : bad("new cards: " + JSON.stringify(r));
         r.price && r.pick ? ok("every sim pick and every fit is -130 or better; picks have a 45%+ calibrated chance") : bad("price/hit floors: " + JSON.stringify(r));
       } catch (e) { bad("sim top 5 / ATS / fits: " + e.message); }
+      console.log("5j. matchup top 5 (softest overs, toughest unders, -120 or better)");
+      try {
+        const r = await p.evaluate(async () => { D.matchtop = await get("matchtop.json", null); const M = D.matchtop;
+          const hs = matchTopHtml("soft"), ht = matchTopHtml("tough");
+          const picks = M ? (M.soft || []).concat(M.tough || []) : [];
+          return {render: /Research only/.test(hs) && /Research only/.test(ht), max: !M || (M.soft.length <= 5 && M.tough.length <= 5),
+            price: picks.every(c => Math.round(c.dec * 100) >= 183), sides: !M || (M.soft.every(c => c.side === "Over" && c.shift >= 0.08) && M.tough.every(c => c.side === "Under" && c.shift <= -0.08)),
+            model: picks.every(c => c.side === "Over" ? c.proj > c.line : c.proj < c.line)}; });
+        r.render && r.max && r.sides ? ok("matchup cards render (max 5 each, research only): softest are overs, toughest are unders") : bad("matchup cards: " + JSON.stringify(r));
+        r.price && r.model ? ok("every matchup pick is -120 or better and the model sits on the pick's side of the line") : bad("matchup price/model rule: " + JSON.stringify(r));
+      } catch (e) { bad("matchup top 5: " + e.message); }
       // simulation box on the player card: shown with avg, typical range, over/under at the card's line; moves with the line; shown for every player with a saved sim
       console.log("5c. simulation box on the player card");
       try {

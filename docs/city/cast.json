@@ -407,6 +407,14 @@
    "name": "Sim top 5 props",
    "fresh_h": 30
   },
+  "matchtop.json": {
+   "name": "Matchup top 5 (softest and toughest)",
+   "fresh_h": 30
+  },
+  "matchtop_state.json": {
+   "name": "Matchup top 5 picks history",
+   "fresh_h": 48
+  },
   "patterns/patterns.json": {
    "name": "Patterns trend book",
    "fresh_h": 30
@@ -1288,6 +1296,25 @@
    ],
    "writes": [
     "simtop.json"
+   ]
+  },
+  {
+   "id": "matchtop",
+   "company": "audit",
+   "title": "Matchup Ranker",
+   "code": [
+    "agent/matchtop.py"
+   ],
+   "job": "Lists the five softest matchups (overs) and five toughest (unders) tonight, walking down the ranking until each pick is priced -120 or better, then grades them next day. Research only.",
+   "reads": [
+    "players.json",
+    "dk/*",
+    "sims.json",
+    "simtop.json"
+   ],
+   "writes": [
+    "matchtop.json",
+    "matchtop_state.json"
    ]
   },
   {

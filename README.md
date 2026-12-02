@@ -594,3 +594,19 @@ and R+A, and only surfaces high-conviction ones. Zero Odds API credits: it reads
 
 ## Sharp books (research only, Dec 2 2026)
 `agent/sharp.py` reads Circa, Pinnacle, Novig, ProphetX, LowVig and BetOnline game lines (live included) in one call (3 credits), de-vigs and weights them (Circa/Pinnacle 3, Novig/ProphetX 2, others 1), and compares the consensus with DraftKings and Kalshi: win chance, fair spread, fair total, flags (1 pt spread, 1.5 pt total, 3% win) and sharp-EV at DraftKings' price. None of these books is bettable and `ALLOWED_BOOKS` is untouched. Own credit ledger `SHARP_MONTHLY` 3,000 per cycle and `SHARP_DAILY` 150 (`docs/data/sharp_state.json`), subtracted from the daily pacing like the Backtester's. Snapshots: first look (pre), every ~12 min inside the last 75 min before tip (the last one is the close), every ~25 min live, else every 3 hours. Files: `docs/data/sharp/<day>.json`, `docs/data/sharp.json`, probe in `docs/data/sharp/probe.json`. Modes: `sharp` (snapshot now), `sharp-probe`. Shown on the game brief (Sharp check), player cards (Trends tonight) and Model > Edge Lab.
+
+## Matchup top 5: softest overs and toughest unders, -120 or better (Dec 2)
+Two cards under **Sim top 5** on the Today page, from `agent/matchtop.py` (local files only: no Odds API credits, research
+only, never places a bet). **Softest** = players facing the defenses that give up the most to their position (bet the
+over); **Toughest** = players facing the defenses that shut their position down (bet the under). The matchup % is the same
+number as the Trends "Softest/Toughest matchups" lists, for the same four stats (R+A, assists, threes, PRA), read from
+`players.json` (new field `dvpf`: `[how far the opponent moves the stat for his position, games behind it]`).
+- **Price rule (owner rule):** the side we would bet must be **-120 or better** (DraftKings prices are saved to two decimals,
+  so 1.83 is the -120 mark). The list is walked strongest matchup first: a spot with no posted prop, or a price worse than
+  -120 on that side, is skipped and the next one down is tried, until five qualify. Fewer than five is fine; a card can show 3.
+- **Other rules (shown on the card):** a matchup of 8%+ against the norm, 8+ games behind it, 20+ projected minutes, not ruled
+  out, game not tipped, one pick per player (his strongest qualifying spot), and the model's projection on the same side of
+  the line as the pick. The card also says how many spots were skipped for no prop, price, or the model disagreeing.
+- **Grading:** picks lock when their game tips and are graded the next day from the saved DraftKings day files, with a flat
+  1-unit W-L record per card (`matchtop_state.json`), to learn whether matchup alone beats the market.
+- Runs in every research refresh (after the sims) and nightly. Tests: `python -m pytest tests/test_matchtop.py -q`.

@@ -1061,6 +1061,7 @@ def _index_row(p):
             "out": p["out"], "starter": (p["rw"] or {}).get("starter"), "lineup": (p["rw"] or {}).get("status"),
             "proj": {s: [v["proj"], v["base"], v["mult"], v.get("sd")] for s, v in p["proj"].items()},
             "dvp": {s: v[1] for s, v in p["dvp"].items()},
+            "dvpf": {s: [v[0], v[2]] for s, v in p["dvp"].items()},        # [how far his opponent moves this stat for his position (1.21 = +21%), games behind it]: the matchup cards read it
             "sos": p.get("sos") or None,
             "cv": {s: v[:2] for s, v in (p.get("cv") or {}).items()},
             "st": 1 if (p["rw"] or {}).get("starter") else 0,
