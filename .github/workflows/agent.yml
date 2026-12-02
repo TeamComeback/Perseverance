@@ -18,10 +18,10 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "cycle, props, research, nightly, live, injwatch, probe, briefing, backtest, scoreprobe, or auto (for an outside timer: works out what is due)"
+        description: "cycle, props, research, nightly, live, injwatch, probe, briefing, backtest, sharp, sharp-probe, scoreprobe, or auto (for an outside timer: works out what is due)"
         default: cycle
         type: choice
-        options: [cycle, props, research, nightly, live, injwatch, probe, briefing, backtest, scoreprobe, auto]
+        options: [cycle, props, research, nightly, live, injwatch, probe, briefing, backtest, sharp, sharp-probe, scoreprobe, auto]
 
 permissions:
   contents: write

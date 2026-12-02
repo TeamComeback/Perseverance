@@ -60,6 +60,18 @@ REGIONS = "us"             # fallback only; requests name the books below instea
 #    suing Kalshi over sports contracts, so treat both as price references for paper betting.
 ALLOWED_BOOKS = ("draftkings", "fanduel", "williamhill_us", "betmgm", "betrivers", "fanatics",
                  "espnbet", "hardrockbet", "kalshi", "polymarket_us")
+# Sharp-book REFERENCE (Dec 2 2026, owner: "Circa is a very sharp sportsbook... what the sharpest bookmakers think against our
+# line and other books"). These are NEVER bettable and NEVER touch ALLOWED_BOOKS or any bet decision: agent/sharp.py reads
+# them into its own files (docs/data/sharp/) and only compares. One call can name up to 10 books for the price of one
+# region, so all six cost the same as one. Circa and Pinnacle are on paid plans only.
+SHARP_BOOKS = ("circasports", "pinnacle", "novig", "prophetx", "lowvig", "betonlineag")
+SHARP_NAMES = {"circasports": "Circa", "pinnacle": "Pinnacle", "novig": "Novig", "prophetx": "ProphetX",
+               "lowvig": "LowVig", "betonlineag": "BetOnline"}
+SHARP_WEIGHTS = {"circasports": 3.0, "pinnacle": 3.0, "novig": 2.0, "prophetx": 2.0, "lowvig": 1.0, "betonlineag": 1.0}
+SHARP_MONTHLY = 3000       # credits per billing cycle the sharp-book reference may spend (its own ledger, like the Backtester's)
+SHARP_DAILY = 150          # and per ET day
+SPREAD_K = 0.033           # win-probability change per point of spread near a pick'em (~0.4 / a 12-point game sd)
+TOTAL_K = 0.03             # and per point of total
 BOOK_NAMES = {"draftkings": "DraftKings", "fanduel": "FanDuel", "williamhill_us": "Caesars",
               "betmgm": "BetMGM", "betrivers": "BetRivers", "fanatics": "Fanatics",
               "espnbet": "theScore Bet", "hardrockbet": "Hard Rock Bet", "kalshi": "Kalshi",

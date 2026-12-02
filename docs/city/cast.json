@@ -512,6 +512,18 @@
   "agents/gaps.json": {
    "name": "Model gaps for the Newsroom and Skeptic to check",
    "fresh_h": 30
+  },
+  "sharp.json": {
+   "name": "Sharp books vs DraftKings (research)",
+   "fresh_h": 30
+  },
+  "sharp_state.json": {
+   "name": "Sharp-book credit ledger",
+   "fresh_h": 30
+  },
+  "sharp/*": {
+   "name": "Sharp-book snapshots by day",
+   "fresh_h": 30
   }
  },
  "desks": [
@@ -1682,6 +1694,26 @@
     "agents.json",
     "state.json",
     "agents/shift.json"
+   ]
+  },
+  {
+   "id": "sharp",
+   "company": "audit",
+   "title": "Sharp Watch",
+   "code": [
+    "agent/sharp.py"
+   ],
+   "job": "Reads Circa, Pinnacle, Novig, ProphetX, LowVig and BetOnline game lines (live included) on its own credit ledger, compares them with DraftKings and Kalshi, keeps the close, and flags where the sharpest books disagree. Research only: never bettable.",
+   "reads": [
+    "board.json",
+    "dk/*",
+    "kalshi/*",
+    "sharp_state.json"
+   ],
+   "writes": [
+    "sharp.json",
+    "sharp/*",
+    "sharp_state.json"
    ]
   }
  ],

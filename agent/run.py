@@ -625,6 +625,52 @@ def backtest_run():
     save_all(state, manual, budget)
 
 
+def sharp_run(mode="auto", games=None):
+    """Sharp-book reference: Circa/Pinnacle/Novig/ProphetX/LowVig/BetOnline lines next to DraftKings and Kalshi (research only).
+    mode "probe" = one cheap look at what the API returns; "auto" = a snapshot when one is due; "snap" = a snapshot now.
+    Own credit ledger (config.SHARP_MONTHLY / SHARP_DAILY); a failure here never touches the rest of the run."""
+    from . import sharp, research
+    now = store.now()
+    day = research.et_today().isoformat()
+    led = store.load("sharp_state.json", {}) or {}
+    if mode == "auto":
+        if games is None:
+            games = research.slate_all(research.et_today())
+        gl = [{"start": store.parse(g["start"]) if isinstance(g.get("start"), str) else g["start"], "state": g["state"]}
+              for g in games if g.get("start")]
+        why = sharp.due(now, led.get("last"), gl)
+        if not why:
+            return
+    else:
+        why = mode
+    budget = Budget()
+    client = OddsClient(budget)
+    if budget.locked():
+        print("[sharp] the odds secret still holds the old free key: nothing bought")
+        return
+    budget.start_run(job="sharp")
+    citynow.mark("sharp", f"Sharp books: {why} look at Circa, Pinnacle and the other sharp lines")
+    try:
+        if mode == "probe":
+            rep = sharp.probe(client)
+            (config.DATA / "sharp").mkdir(parents=True, exist_ok=True)
+            store.save("sharp/probe.json", rep)
+            print("[sharp] probe:", rep)
+        else:
+            n = sharp.run_snapshot(client, budget, day, now, why)
+            print(f"[sharp] {why}: {n} games, {budget.spent_this_run} credits")
+    except Exception as e:
+        print(f"[sharp] failed: {e}")
+        led["error"] = str(e)[:160]
+    else:
+        led.pop("error", None)
+    new = sharp.bump_ledger(budget, day, now)
+    led.update(new)
+    led["last"] = store.iso(now)
+    store.save("sharp_state.json", led)
+    budget.save()
+
+
 BACKTEST_EVERY_H = 156     # the Backtester is weekly: 6.5 days old counts as due, so Sunday-to-Sunday never looks "too fresh"
 BACKTEST_RETRY_H = 6       # after an attempt, wait this long before trying again (a failed run can't burn the allotment)
 BACKTEST_AFTER_ET = 3.4    # not before the Sunday 3:23am ET slot
@@ -997,6 +1043,11 @@ def auto_run():
     citynow.mark("dispatcher", f"{len(live)} games live, {len(pre)} still to tip" + (", last night's games still on" if yday_live else "") + (": nothing is due" if not (live or pre or yday_live) else ""), quiet=True)
     if pre:
         _briefing_due_refresh()
+    if live or pre:                                 # Sharp books (research only): when a look is due, own credit ledger
+        try:
+            sharp_run("auto", games)
+        except Exception as e:
+            print(f"[sharp] failed: {e}")
     if live or pre:                                 # Kalshi: a second market's lines, free, a look every run
         citynow.mark("kalshi", "Reading the second market's lines on Kalshi", quiet=True)
         try:
@@ -1153,10 +1204,11 @@ if __name__ == "__main__":
     citynow.start(_mode)
     {"cycle": cycle, "nightly": nightly, "props": props_run, "props-backup": lambda: props_run(backup=True),
      "research": research_run, "live": live_run, "injwatch": injwatch_run, "auto": auto_run, "manual-issue": manual_issue, "backtest": backtest_run,
+     "sharp": lambda: sharp_run("snap"), "sharp-probe": lambda: sharp_run("probe"),
      "briefing": briefing_run, "scoreprobe": score_probe,
      "probe": lambda: __import__("agent.probe", fromlist=["run"]).run()}[_mode]()
     catch_up(_mode)
-    if _mode not in ("manual-issue", "probe", "briefing"):
+    if _mode not in ("manual-issue", "probe", "briefing", "sharp-probe"):
         try:                                        # Daily Briefing: publish when due, keep current, grade (local files only)
             citynow.mark("writer", "Keeping the Daily Briefing current", quiet=True)
             from . import briefing
