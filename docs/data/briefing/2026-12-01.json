@@ -371,7 +371,7 @@
    "p": 0.544,
    "p_sim": 0.554,
    "p_mkt": 0.522,
-   "p_kalshi": 0.524,
+   "p_kalshi": 0.537,
    "ev": -0.02,
    "verdict": "Pass: recent form and history agree; the main risk is thin margin.",
    "home": "MIA",
@@ -478,7 +478,7 @@
    "market": {
     "open": 10.5,
     "now": 10.5,
-    "kalshi": 0.524
+    "kalshi": 0.537
    },
    "started": false,
    "published": {
@@ -1112,11 +1112,11 @@
    "conv": 33,
    "tier": "Pass",
    "p": 0.55,
-   "p_sim": 0.608,
+   "p_sim": 0.603,
    "p_mkt": 0.529,
-   "p_kalshi": 0.565,
+   "p_kalshi": 0.575,
    "ev": -0.02,
-   "verdict": "Pass: simulation and matchup strength agree; the main risk is recent form.",
+   "verdict": "Pass: second market and simulation agree; the main risk is recent form.",
    "home": "CHI",
    "away": "NY",
    "pid": "4432822",
@@ -1131,8 +1131,16 @@
    "minutes": 28.0,
    "for": [
     {
+     "tag": "second market",
+     "t": "Kalshi likes it more: 57% there vs 53% at DraftKings. When the two have split by 4+ points, the result went Kalshi's way 760 of 1351 times.",
+     "rec": [
+      272,
+      209
+     ]
+    },
+    {
      "tag": "simulation",
-     "t": "Goes under in 61% of 10,000 simulated games (sim average 8.5).",
+     "t": "Goes under in 60% of 10,000 simulated games (sim average 8.5).",
      "rec": [
       2237,
       1973
@@ -1144,14 +1152,6 @@
      "rec": [
       2270,
       2054
-     ]
-    },
-    {
-     "tag": "matchup",
-     "t": "NY gives small forwards -6% points vs their norm (#4 toughest of 30).",
-     "rec": [
-      1573,
-      1471
      ]
     },
     {
@@ -1245,7 +1245,7 @@
    "market": {
     "open": 8.5,
     "now": 9.5,
-    "kalshi": 0.565
+    "kalshi": 0.575
    },
    "started": false,
    "published": {
@@ -1277,15 +1277,15 @@
    "start": "2026-12-02T04:00Z",
    "side": "Under",
    "point": 13.5,
-   "dec": 1.83,
-   "am": -120,
+   "dec": 1.8,
+   "am": -125,
    "conv": 34,
    "tier": "Pass",
-   "p": 0.536,
+   "p": 0.546,
    "p_sim": 0.56,
-   "p_mkt": 0.515,
+   "p_mkt": 0.524,
    "p_kalshi": 0.525,
-   "ev": -0.019,
+   "ev": -0.017,
    "verdict": "Pass: recent form and tonight's spot agree; the main risk is minutes.",
    "home": "POR",
    "away": "MIN",
@@ -1360,8 +1360,8 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.866,
-    "floor_am": -116,
+    "floor_dec": 1.832,
+    "floor_am": -120,
     "line": 13.5,
     "next": 12.5
    },
@@ -1385,7 +1385,7 @@
    ],
    "kill": [
     "The line reaching 12.5",
-    "The price at 13.5 going past \u2212116",
+    "The price at 13.5 going past \u2212120",
     "His minutes projection falling 15% or more"
    ],
    "market": {
@@ -2140,7 +2140,7 @@
    "conv": 33,
    "tier": "Pass",
    "p": 0.535,
-   "p_sim": 0.49,
+   "p_sim": 0.485,
    "p_mkt": 0.515,
    "p_kalshi": 0.58,
    "ev": -0.02,
@@ -2445,15 +2445,15 @@
    "start": "2026-12-02T02:00Z",
    "side": "Over",
    "point": 0.5,
-   "dec": 14,
-   "am": 1300,
+   "dec": 14.2,
+   "am": 1320,
    "conv": 37,
    "tier": "Pass",
-   "p": 0.067,
-   "p_sim": 0.112,
-   "p_mkt": 0.069,
-   "p_kalshi": null,
-   "ev": -0.069,
+   "p": 0.065,
+   "p_sim": 0.098,
+   "p_mkt": 0.068,
+   "p_kalshi": 0.1,
+   "ev": -0.077,
    "verdict": "Pass: similar players and matchup agree; the main risk is recent form.",
    "home": "PHX",
    "away": "LAC",
@@ -2512,7 +2512,7 @@
     },
     {
      "tag": "simulation",
-     "t": "The simulation disagrees: only 11% of 10,000 games go over.",
+     "t": "The simulation disagrees: only 10% of 10,000 games go over.",
      "rec": [
       879,
       990
@@ -2528,21 +2528,21 @@
     }
    ],
    "play_to": {
-    "floor_dec": 14.925,
-    "floor_am": 1393,
+    "floor_dec": 15.385,
+    "floor_am": 1438,
     "line": null,
     "next": 1.5
    },
    "watch": [],
    "kill": [
     "The line reaching 1.5",
-    "The price at 0.5 going past +1393",
+    "The price at 0.5 going past +1438",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 0.5,
     "now": 0.5,
-    "kalshi": null
+    "kalshi": 0.1
    },
    "started": false,
    "published": {
@@ -2748,7 +2748,7 @@
     "now": -1.5,
     "kalshi": null
    },
-   "started": false,
+   "started": true,
    "published": {
     "at": "2026-12-01T11:45:22Z",
     "edition": "morning",
@@ -2767,7 +2767,7 @@
    },
    "first_seen": "2026-12-01T11:45:22Z",
    "removed": null,
-   "status": "Holding"
+   "status": "Started"
   },
   "g|401910073|spread|away": {
    "key": "g|401910073|spread|away",
@@ -2972,29 +2972,29 @@
   "g|401910071|spread|away": {
    "key": "g|401910071|spread|away",
    "kind": "spread",
-   "label": "NY -8.5 (NY @ CHI)",
+   "label": "NY -7.5 (NY @ CHI)",
    "espn_id": "401910071",
    "game": "NY @ CHI",
    "start": "2026-12-02T01:00Z",
    "side": "away",
-   "point": -8.5,
-   "dec": 1.92,
-   "am": -109,
-   "conv": 29,
+   "point": -7.5,
+   "dec": 1.85,
+   "am": -118,
+   "conv": 28,
    "tier": "Pass",
-   "p": 0.502,
-   "p_sim": 0.558,
-   "p_mkt": 0.496,
+   "p": 0.521,
+   "p_sim": 0.581,
+   "p_mkt": 0.514,
    "p_kalshi": null,
    "ev": -0.036,
-   "verdict": "Pass: simulation and who's out agree; the main risk is team model.",
+   "verdict": "Pass: simulation and who's out agree; the main risk is line move.",
    "home": "CHI",
    "away": "NY",
-   "why": "Sim: NY by 10.8 on average (NY 116.2, CHI 105.4) \u00b7 NY -8.5 covers in 56% of sims vs 50% DraftKings",
+   "why": "Sim: NY by 10.9 on average (NY 116.4, CHI 105.5) \u00b7 NY -7.5 covers in 58% of sims vs 51% DraftKings",
    "for": [
     {
      "tag": "simulation",
-     "t": "Covers in 56% of 10,000 simulated games.",
+     "t": "Covers in 58% of 10,000 simulated games.",
      "rec": [
       2237,
       1973
@@ -3009,7 +3009,7 @@
    "against": [
     {
      "tag": "line move",
-     "t": "The line has moved against this side since it opened (9.5 to 8.5).",
+     "t": "The line has moved against this side since it opened (9.5 to 7.5).",
      "rec": [
       268,
       237
@@ -3022,18 +3022,13 @@
       798,
       786
      ]
-    },
-    {
-     "tag": "team model",
-     "t": "Team ratings with tonight's lineups make it NY by 6.2, 2.3 worse than this number.",
-     "rec": null
     }
    ],
    "play_to": {
-    "floor_dec": 1.992,
-    "floor_am": -101,
+    "floor_dec": 1.919,
+    "floor_am": -109,
     "line": null,
-    "next": -9.5
+    "next": -8.5
    },
    "watch": [
     {
@@ -3062,12 +3057,12 @@
     }
    ],
    "kill": [
-    "The line reaching -9.5",
-    "The price at -8.5 going past \u2212101"
+    "The line reaching -8.5",
+    "The price at -7.5 going past \u2212109"
    ],
    "market": {
     "open": null,
-    "now": -8.5,
+    "now": -7.5,
     "kalshi": null
    },
    "started": false,
@@ -3088,11 +3083,8 @@
     }
    },
    "first_seen": "2026-12-01T11:45:22Z",
-   "removed": {
-    "at": "2026-12-02T00:01:52Z",
-    "why": "other plays ranked higher"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "Holding"
   },
   "g|401910069|spread|home": {
    "key": "g|401910069|spread|home",
@@ -3408,7 +3400,7 @@
     "now": 225.5,
     "kalshi": null
    },
-   "started": false,
+   "started": true,
    "published": {
     "at": "2026-12-01T15:01:48Z",
     "edition": "update",
@@ -3427,7 +3419,7 @@
    },
    "first_seen": "2026-12-01T15:01:48Z",
    "removed": null,
-   "status": "New"
+   "status": "Started"
   },
   "g|401910075|total|Over": {
    "key": "g|401910075|total|Over",
@@ -3899,8 +3891,11 @@
     }
    },
    "first_seen": "2026-12-02T00:01:52Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-12-02T00:31:32Z",
+    "why": "other plays ranked higher"
+   },
+   "status": "Removed"
   }
  },
  "changes": [
@@ -5072,6 +5067,41 @@
    "kind": "removed",
    "text": "Removed: NY -8.5 (NY @ CHI) \u2014 other plays ranked higher",
    "alert": false
+  },
+  {
+   "at": "2026-12-02T00:31:32Z",
+   "key": "p|5203685|tpm|Over",
+   "kind": "line",
+   "text": "Khaman Maluach: line 0.5 at +1300 \u2192 0.5 at +1320",
+   "alert": false
+  },
+  {
+   "at": "2026-12-02T00:31:32Z",
+   "key": "p|4592492|pts|Under",
+   "kind": "line",
+   "text": "Bones Hyland: line 13.5 at \u2212120 \u2192 13.5 at \u2212125",
+   "alert": false
+  },
+  {
+   "at": "2026-12-02T00:31:32Z",
+   "key": "g|401910071|spread|away",
+   "kind": "back",
+   "text": "Back on the board: NY -7.5 (NY @ CHI) at \u2212118",
+   "alert": false
+  },
+  {
+   "at": "2026-12-02T00:31:32Z",
+   "key": "g|401910071|spread|away",
+   "kind": "line",
+   "text": "NY -7.5 (NY @ CHI): line -8.5 at \u2212109 \u2192 -7.5 at \u2212118",
+   "alert": false
+  },
+  {
+   "at": "2026-12-02T00:31:32Z",
+   "key": "g|401910072|spread|home",
+   "kind": "removed",
+   "text": "Removed: HOU -5.5 (TOR @ HOU) \u2014 other plays ranked higher",
+   "alert": false
   }
  ],
  "narratives": [
@@ -5241,18 +5271,13 @@
  "alerts": 6,
  "slate": {
   "games": 8,
-  "to_tip": 8,
+  "to_tip": 6,
   "first": "2026-12-02T00:00Z",
   "questionable": [
    {
     "name": "Brandin Podziemski",
     "team": "GS",
     "status": "Questionable"
-   },
-   {
-    "name": "Allen Graves",
-    "team": "TOR",
-    "status": "Probable"
    },
    {
     "name": "Deni Avdija",
@@ -5287,5 +5312,5 @@
   "stacks": []
  },
  "patterns_n": 7947,
- "updated": "2026-12-02T00:15:33Z"
+ "updated": "2026-12-02T00:31:32Z"
 }
