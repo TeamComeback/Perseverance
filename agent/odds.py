@@ -68,6 +68,11 @@ class Budget:
         # the Backtester's ledger lives in backtest.json (it can run outside the agent's own runs)
         self.bt_before = ((store.load("backtest.json", {}) or {}).get("credits") or {}).get(cyc, 0)
         self.b["backtest_used"] = self.bt_before
+        # the sharp-book reference has its own ledger too (sharp_state.json): per cycle and per ET day
+        led = store.load("sharp_state.json", {}) or {}
+        self.sh_before = (led.get("credits") or {}).get(cyc, 0)
+        self.sh_day_before = (led.get("days") or {}).get(_et().strftime("%Y-%m-%d"), 0)
+        self.b["sharp_used"], self.b["sharp_cap"] = self.sh_before, config.SHARP_MONTHLY
         self.spent_this_run = 0
         self.allowance = 0
         self.job = "scan"
@@ -94,6 +99,14 @@ class Budget:
         mine = self.spent_this_run if self.job == "backtest" else 0
         return max(0, config.BACKTEST_MONTHLY - self.bt_before - mine)
 
+    def sharp_left(self):
+        mine = self.spent_this_run if self.job == "sharp" else 0
+        return max(0, config.SHARP_MONTHLY - self.sh_before - mine)
+
+    def sharp_day_left(self):
+        mine = self.spent_this_run if self.job == "sharp" else 0
+        return max(0, config.SHARP_DAILY - self.sh_day_before - mine)
+
     def _day(self):
         n = _et()
         today = n.strftime("%Y-%m-%d")
@@ -104,7 +117,7 @@ class Budget:
             rate = self.ext_rate()
             # what the other apps are likely to take before the reset, but they stop at their own floor
             others = min(round(rate * days_left), max(0, rem - config.OTHER_APPS_FLOOR)) if rate else 0
-            spendable = max(0, rem - config.RESERVE_CREDITS - others - self.backtest_left())
+            spendable = max(0, rem - config.RESERVE_CREDITS - others - self.backtest_left() - self.sharp_left())
             self.b.update(day=today, days_left=days_left, day_budget=spendable // days_left,
                           spent_today=0, units_today=0, set_aside=others, ext_rate=round(rate, 1), jobs_day={})
         return self.b
@@ -126,6 +139,8 @@ class Budget:
             self.allowance = 0
         elif self.job == "backtest":
             self.allowance = min(self.backtest_left(), config.RUN_CAP * 10)
+        elif self.job == "sharp":
+            self.allowance = int(min(self.sharp_left(), self.sharp_day_left(), config.RUN_CAP))
         elif self.job == "scan":
             ahead = b["day_budget"] * min(1.0, self.pace() + config.PACE_HEADROOM) - b["spent_today"]
             self.allowance = int(max(0, min(config.RUN_CAP, left_today, ahead)))
@@ -149,6 +164,8 @@ class Budget:
             return False
         if self.job == "backtest" and cost > self.backtest_left():
             return False
+        if self.job == "sharp" and (cost > self.sharp_left() or cost > self.sharp_day_left()):
+            return False
         return essential or self.spent_this_run + cost <= self.allowance
 
     def record(self, endpoint, cost, remaining, used):
@@ -156,6 +173,8 @@ class Budget:
         self.spent_this_run += cost
         if self.job == "backtest":
             b["backtest_used"] = self.bt_before + self.spent_this_run
+        elif self.job == "sharp":
+            b["sharp_used"] = self.sh_before + self.spent_this_run      # its own ledger: not part of the paced daily budget
         else:
             self._day()["spent_today"] += cost
         if cost:
@@ -196,6 +215,15 @@ def only_allowed(data):
     def one(ev):
         if isinstance(ev, dict) and "bookmakers" in ev:
             ev = {**ev, "bookmakers": [b for b in ev["bookmakers"] if config.book_ok(b.get("key"))]}
+        return ev
+    return [one(e) for e in data] if isinstance(data, list) else one(data)
+
+
+def only_sharp(data):
+    """Keep only the sharp reference books (the mirror of only_allowed: the two lists never mix)."""
+    def one(ev):
+        if isinstance(ev, dict) and "bookmakers" in ev:
+            ev = {**ev, "bookmakers": [b for b in ev["bookmakers"] if b.get("key") in config.SHARP_BOOKS]}
         return ev
     return [one(e) for e in data] if isinstance(data, list) else one(data)
 
@@ -280,13 +308,30 @@ class OddsClient:
         return self._by_books(f"/sports/{sport}/events/{event_id}/odds",
                               {"markets": ",".join(markets), "oddsFormat": "decimal"}, len(markets))
 
+    # -- sharp-book reference (research only: never bettable, never filtered through ALLOWED_BOOKS) ------------------
+    def sharp_odds(self, sport="basketball_nba", back_h=5, fwd_h=20, markets="h2h,spreads,totals"):
+        """Game lines from the sharp books, live games included (the window starts a few hours back). Billed as one
+        region however many of the six books answer: cost = number of markets."""
+        n = store.now()
+        data = self._get(f"/sports/{sport}/odds", {
+            "markets": markets, "oddsFormat": "decimal", "bookmakers": ",".join(config.SHARP_BOOKS),
+            "commenceTimeFrom": store.iso(n - timedelta(hours=back_h)), "commenceTimeTo": store.iso(n + timedelta(hours=fwd_h))},
+            len(markets.split(",")) * max(1, -(-len(config.SHARP_BOOKS) // 10)))
+        return only_sharp(data)
+
+    def sharp_event_odds(self, sport, event_id, markets):
+        data = self._get(f"/sports/{sport}/events/{event_id}/odds", {
+            "markets": ",".join(markets), "oddsFormat": "decimal", "bookmakers": ",".join(config.SHARP_BOOKS)},
+            len(markets) * max(1, -(-len(config.SHARP_BOOKS) // 10)))
+        return only_sharp(data)
+
     def scores(self, sport, essential=True):
         return self._get(f"/sports/{sport}/scores", {"daysFrom": 3}, 2, essential)
 
 
 # ---- Mock market for offline testing ----------------------------------------
 MOCK_SPORTS = ["basketball_nba", "icehockey_nhl", "soccer_epl"]
-BOOKS = ["draftkings", "fanduel", "betmgm", "betrivers", "kalshi", "bovada", "pinnacle"]   # mock: extras prove the filter works
+BOOKS = ["draftkings", "fanduel", "betmgm", "betrivers", "kalshi", "bovada", "pinnacle", "circasports"]   # mock: extras prove the filter works
 
 
 def _rng(*parts):
