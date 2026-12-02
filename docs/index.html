@@ -1865,7 +1865,25 @@ function briefHtml() {
   setTimeout(tickBriefing, 0);
   return sec("t-brief", "Daily Briefing", meta, body, true);
 }
+// Sim top 5 (agent/simtop.py): the props the Monte Carlo sims like most against DraftKings' price. Research only.
+function simTopMeta() { const S = D.simtop, r = S && S.record; return r && (r.w + r.l) ? `${r.w}-${r.l}${r.push ? "-" + r.push : ""} · ${r.units >= 0 ? "+" : ""}${r.units}u` : ""; }
+function simTopHtml() {
+  const S = D.simtop, STN = {pts: "PTS", reb: "REB", ast: "AST", tpm: "3PM", pra: "PRA", ra: "R+A"};
+  if (S === undefined) return '<div class="empty">Loading…</div>';
+  if (!S || !(S.picks || []).length) return '<div class="empty">No sim pick clears the filters right now (needs -130 or better and a 45%+ calibrated chance), or the sims for tonight are not in yet.</div>';
+  const r = S.record || {}, d = (r.w || 0) + (r.l || 0), w = S.w || {}, pc = x => Math.round(x * 100) + "%", sg = x => (x > 0 ? "+" : "") + Math.round(x * 100) + "%";
+  const rows = S.picks.map(c => { const gap = Math.abs(c.sim - c.mkt), res = c.result === "win" ? ' <span class="pill won">W</span>' : c.result === "loss" ? ' <span class="pill lost">L</span>' : c.result === "push" ? ' <span class="pill">P</span>' : "";
+    return `<div class="ur" data-pid="${esc(c.pid)}" data-stat="${esc(c.stat)}"><div class="l1"><span class="nm">${esc(c.name)}${res}</span><span class="ubt ${c.side}">${esc(c.side.toUpperCase())} ${f1(c.line)} ${STN[c.stat] || c.stat}</span><span class="od">${am(c.dec)}</span></div>
+      <div class="l2" style="white-space:normal">${esc(c.team)} vs ${esc(c.opp)} · sim avg ${f1(c.avg)} · sim <b>${pc(c.sim)}</b> · calibrated <b>${pc(c.cal)}</b> · price needs ${pc(1 / c.dec)} · edge <span class="${c.cal_ev > 0 ? "pos" : "neg"}">${sg(c.cal_ev)}</span> <span class="dim">(raw ${sg(c.ev)})</span></div>
+      ${gap >= 0.25 ? `<div class="l2 neg" style="white-space:normal">Sim and market are ${Math.round(gap * 100)} points apart. Gaps this big have lost money in the audit: trust the calibrated number.</div>` : ""}</div>`; }).join("");
+  const wt = w.source === "fit" ? `Calibration keeps ${pc(w.all)} of the sim's chance and ${pc(1 - w.all)} of DraftKings' (learned from ${w.n.toLocaleString()} graded props).`
+    : `Calibration keeps ${pc(w.all)} of the sim's chance and ${pc(1 - w.all)} of DraftKings' (a starting guess: it is learned once ${(1500).toLocaleString()} props are graded, ${(S.graded_rows || 0).toLocaleString()} so far).`;
+  return `<div class="desc" style="margin-bottom:6px">The five props the Monte Carlo sims like most against DraftKings' price, at -130 or better, one per player, with a 45%+ calibrated chance of cashing. <b>Research only</b>, not plays. ${wt}</div>
+    <div class="ulist">${rows}</div>
+    <div class="desc" style="margin-top:6px">${d ? `Record so far: <b>${r.w}-${r.l}${r.push ? "-" + r.push : ""}</b> (${pc(r.w / d)} hit) at ${r.units >= 0 ? "+" : ""}${r.units} units flat. The sim promised ${pc(r.sim)}, the calibrated chance said ${pc(r.cal)}, and the prices needed ${pc(r.need)}.` : "No graded picks yet: yesterday's picks are graded each morning."}</div>`;
+}
 function renderToday() {
+  if (D.simtop === undefined && !D._stl) { D._stl = 1; get("simtop.json", null).then(x => { D.simtop = x; if (store.get("tab") === "today" && !$("sheet").classList.contains("on")) renderToday(); }); }
   const {state, manual, players, pz} = D;
   const games = (players.games || []);
   const open = state.book.bets.filter(b => b.status === "open").reverse();
@@ -1899,6 +1917,7 @@ function renderToday() {
   $("v-today").innerHTML = `${bank}
     ${liveNowHtml()}
     <h2>Best bets now</h2>${topHtml}
+    ${sec("t-simtop", "Sim top 5", simTopMeta(), simTopHtml(), true)}
     ${allOpen.length ? sec("t-open", "Open bets", allOpen.length + " · " + money(allOpen.reduce((t, b) => t + b.stake, 0)) + " riding", allOpen.map(betRow).join(""), false)
       : `<div class="hint"><span>No open bets</span><button class="btn" onclick="openLogBet()">+ Log a bet</button></div>`}
     ${sec("t-slate", "Tonight's games", games.length + " games", games.length ? `<div class="games">${gameLines}</div>` : '<div class="empty">No NBA games on the slate.</div>', true)}
@@ -3497,11 +3516,16 @@ function trackHtml() {
 function teamTable() {
   const rows = (D.trends.teams || []).slice();
   const k = D._ts || "team", dir = D._tsd || 1;
-  rows.sort((a, b) => (typeof a[k] === "string" ? a[k].localeCompare(b[k]) : (a[k] ?? 0) - (b[k] ?? 0)) * dir);
-  const cols = [["team", "Team"], ["pace10", "Pace L10"], ["pace_rank", "Pace #"], ["ortg_rank", "Off #"], ["drtg_rank", "Def #"], ["ppg10", "PPG L10"], ["oppg10", "Opp L10"], ["ats", "ATS"], ["ou", "O/U"], ["ou10", "O/U L10"], ["h2_net", "2H net"]];
+  const SK = {ats: "ats_pct", ats_h: "ats_h_pct", ats_a: "ats_a_pct"}, sv = (r, c) => r[SK[c] || c];        // ATS columns sort by cover %, not by the text
+  rows.sort((a, b) => (typeof sv(a, k) === "string" ? sv(a, k).localeCompare(sv(b, k)) : (sv(a, k) ?? -1) - (sv(b, k) ?? -1)) * dir);
+  const cols = [["team", "Team"], ["pace10", "Pace L10"], ["pace_rank", "Pace #"], ["ortg_rank", "Off #"], ["drtg_rank", "Def #"], ["ppg10", "PPG L10"], ["oppg10", "Opp L10"], ["ats", "ATS"], ["ats_h", "ATS home"], ["ats_a", "ATS away"], ["ats_mgn", "ATS margin"], ["ou", "O/U"], ["ou10", "O/U L10"], ["h2_net", "2H net"]];
+  const cell = (r, c) => { if (c === "team") return "<b>" + esc(r[c]) + "</b>";
+    if (SK[c]) { const p = r[SK[c]]; return p == null ? "—" : `${esc(r[c])} <span class="${p >= 0.55 ? "h" : p <= 0.45 ? "m" : "dim"}">${Math.round(p * 100)}%</span>`; }
+    if (c === "ats_mgn") return r[c] == null ? "—" : `<span class="${r[c] > 0 ? "h" : r[c] < 0 ? "m" : "dim"}">${r[c] > 0 ? "+" : ""}${r[c]}</span>`;
+    return esc(r[c] ?? "—"); };
   return `<div class="scroll"><table class="tbl" id="ttbl"><tr>${cols.map(([c, l]) => `<th data-k="${c}">${l}${k === c ? (dir > 0 ? " ▲" : " ▼") : ""}</th>`).join("")}</tr>
-    ${rows.map(r => `<tr>${cols.map(([c]) => `<td class="${c === "team" ? "t" : ""}">${c === "team" ? "<b>" + esc(r[c]) + "</b>" : esc(r[c] ?? "—")}</td>`).join("")}</tr>`).join("")}</table></div>
-    <div class="desc" style="margin-top:6px">Off/Def # are efficiency ranks (1 = best), Pace # 1 = fastest. 2H net = average second-half margin.</div>`;
+    ${rows.map(r => `<tr>${cols.map(([c]) => `<td class="${c === "team" ? "t" : ""}">${cell(r, c)}</td>`).join("")}</tr>`).join("")}</table></div>
+    <div class="desc" style="margin-top:6px">Off/Def # are efficiency ranks (1 = best), Pace # 1 = fastest. 2H net = average second-half margin. <b>ATS</b> is the team's record against the spread this season, overall and when playing at home or away, with the cover % (pushes left out). Green is 55%+, red 45% or less. <b>ATS margin</b> is the average points better (+) or worse (-) than the spread. Spreads are ESPN's pregame lines, so a record is on a handful of games early on: read 8 or fewer games as noise.</div>`;
 }
 function bindTeamSort() {
   const t = $("ttbl"); if (!t) return;
@@ -3799,6 +3823,23 @@ function elRule(t, R) {
       <div class="elg"><span>Beats price (z)</span><b class="${t.bh ? "pos" : ""}">${t.z.toFixed(1)}</b></div>${elSpark(t.cum)}</div>
     <div class="eld">Both halves: ${half} · Fresh games: ${fresh} · bets ${t.price === "open" ? "at the morning price" : "at the closing price"}${t.why ? " · " + esc(t.why) : ""}</div></div>`;
 }
+// Today's fits (research only): tonight's props that fit a rule Edge Lab is tracking or testing, or one of Patterns' 3PM / R+A trends, priced -130 or better.
+const ELF = {all: false, n: 12};
+function elFitsSec(E) {
+  const F = E.fits; if (!F) return "";
+  const ahead = F.edge.filter(g => g.top_z != null && g.top_z >= 1), list = ELF.all ? F.edge : ahead, shown = list.slice(0, ELF.n);
+  const stg = s => `<span class="elb ${EL_STAGE[s][1]}" style="font-size:10px">${EL_STAGE[s][0]}</span>`, od = d => am(d);
+  const row = g => `<div class="elr"><div class="elh"><span class="elt"><b>${esc(g.name)}</b> <span class="dim">${esc(g.team)} vs ${esc(g.opp)}</span><div class="eld"><b>${g.side === "over" ? "Over" : "Under"} ${f1(g.line)} PTS</b> ${od(g.odds)} · fits ${g.n_rules} rule${g.n_rules > 1 ? "s" : ""}${g.conflict ? ' · <span class="neg">other rules point the other way</span>' : ""}</div></span>${stg(g.best_stage)}</div>
+    ${g.rules.slice(0, 3).map(r => `<div class="eld">${esc(r.label)} · ${r.n >= (E.rules.min_n || 40) ? `${r.n} bets, ${pl(r.hit, 0)} hit, ${elPct(r.roi, 0)} ROI, z ${r.z.toFixed(1)}` : `tracking (${r.n} bets, needs ${E.rules.min_n})`}</div>`).join("")}</div>`;
+  const prow = g => `<div class="elr"><div class="elh"><span class="elt"><b>${esc(g.name)}</b> <span class="dim">${esc(g.team)} vs ${esc(g.opp)}</span><div class="eld"><b>${g.side === "over" ? "Over" : "Under"} ${f1(g.line)} ${g.stat === "tpm" ? "3PM" : "R+A"}</b> ${od(g.odds)}</div></span><span class="elb">${esc(g.status)}</span></div>
+    <div class="eld">${esc(g.label)}${g.n ? ` · ${g.n} bets, ${pl(g.hit, 0)} hit, ${elPct(g.roi, 0)} ROI` : ""} <span class="dim">(Patterns)</span></div></div>`;
+  return sec("el-fits", "Today's fits · -130 or better", `${F.edge_ahead} ahead · ${F.patterns_total} from Patterns`, `<div class="desc" style="margin-bottom:6px">Tonight's player props that fit a rule Edge Lab is tracking or testing, plus the 3PM and R+A trends Patterns is watching, where the price on the fitting side is <b>-130 or better</b>. <b>Research only</b>: these are not picks and nothing here is bet. A rule being "ahead" means it has beaten the market's price on old games; none has passed the correction for the ~800 rules tried yet, so read a fit as a lead to study, not an edge. Rules still under ${E.rules.min_n} bets are tracking only.</div>
+    <div class="seg" style="margin:6px 0"><button class="${ELF.all ? "" : "on"}" onclick="ELF.all=false;ELF.n=12;renderEdge()">Ahead of the market (${F.edge_ahead})</button><button class="${ELF.all ? "on" : ""}" onclick="ELF.all=true;ELF.n=12;renderEdge()">Every fit (${F.edge_total})</button></div>
+    ${shown.length ? shown.map(row).join("") : '<div class="empty">No points prop fits a tested rule at -130 or better right now.</div>'}
+    ${list.length > shown.length ? `<button class="more" onclick="ELF.n+=12;renderEdge()">Show ${Math.min(12, list.length - shown.length)} more (${shown.length} of ${list.length}${F.edge_total > F.edge.length ? ", top " + F.edge.length + " of " + F.edge_total + " saved" : ""})</button>` : ""}
+    <div class="lbl">Patterns' prop trends (3PM and R+A)</div>
+    ${F.patterns.length ? F.patterns.slice(0, ELF.n).map(prow).join("") + (F.patterns.length > ELF.n ? `<button class="more" onclick="ELF.n+=12;renderEdge()">Show more (${ELF.n} of ${F.patterns.length})</button>` : "") : '<div class="empty">No 3PM or R+A trend fits tonight at -130 or better.</div>'}`, false);
+}
 async function renderEdge() {
   const el = $("v-edge");
   el.innerHTML = '<div class="empty">Loading the Edge Lab…</div>';
@@ -3832,7 +3873,7 @@ async function renderEdge() {
   const prog = sec("el-hist", "Progress by day", hist.length + " days", `<div class="scroll"><table class="tbl"><tr><th>Day</th><th>Lines</th><th>Tested</th><th>Cand</th><th>Repl</th><th>Conf</th><th>Best z</th></tr>${hist.map(h => `<tr><td class="t">${esc(h.date.slice(5))}</td><td>${h.lines}</td><td>${h.tested}</td><td>${h.stage1}</td><td>${h.stage2}</td><td>${h.stage3}</td><td>${h.best_z}</td></tr>`).join("")}</table></div>`, false);
   const dead = (E.dead || []).length ? sec("el-dead", "Retired rules", E.dead.length + "", `<div class="desc" style="margin-bottom:6px">Looked good on old games, then lost on fresh ones. They stay here so nobody re-tries them.</div>${E.dead.map(t => elRule(t, R)).join("")}`, false) : "";
   const how = sec("el-how", "How to read this", "", `<div class="desc">Each rule is a plain statement, like "under when the line is 2+ above his last-10 average". <b>ROI</b> is what betting it every time would have returned after the book's cut. <b>z</b> measures profit beyond what the price already promised, so a rule has to beat the market, not just win. With about ${F.registered} rules tried, a few will look good by luck, which is why nothing counts until it survives the correction, both halves, and fresh games. A rule at <b>Ready</b> has shown an edge on one trial month of points props, nothing more. Ideas added by the researcher: <b>${F.ideas}</b>. Updated ${esc(E.updated.slice(0, 16).replace("T", " "))} UTC.</div>`, false);
-  el.innerHTML = head + funnel + base + lead + picks + prog + dead + how;
+  el.innerHTML = head + funnel + base + lead + elFitsSec(E) + picks + prog + dead + how;
 }
 
 

@@ -427,6 +427,15 @@ def load_ideas():
     return store.load(IDEAS, [])
 
 
+def _patterns():
+    """Patterns' saved file (its prop trends' fits), or None: Edge Lab never depends on it."""
+    try:
+        p = config.DATA / "patterns" / "patterns.json"
+        return json.load(open(p)) if p.exists() else None
+    except Exception:
+        return None
+
+
 def run(log=print):
     P, T = load_logs()
     rows = build_rows(P, T)
@@ -478,7 +487,7 @@ def run(log=print):
            "family": {"registered": len(H), "tested": len(res), "bh_pass": sum(1 for st in res.values() if st["bh"]),
                       "ideas": sum(1 for h in H.values() if h["fam"] == "idea"), "fdr_q": FDR_Q},
            "stages": counts, "stage_names": STAGES, "top": tops, "dead": dead[:10], "baselines": baselines(rows),
-           "picks": picks, "history": state["history"],
+           "picks": picks, "fits": fits_today(rows, H, res, today, _patterns()), "history": state["history"],
            "credits": {"edge_lab_used": 0, "plan_remaining": budget.get("remaining")},
            "rules": {"min_n": MIN_N, "cand_n": CAND_N, "fwd_n": FWD_N, "fwd_days": FWD_DAYS, "fwd_p": FWD_P}}
     store.save(FILE, out, compact=True)
@@ -528,6 +537,76 @@ def picks_tick(rows, H, res, state, today):
     return {"today": book.get(today, [])[:60], "graded": len(done),
             "units": round(sum(p["profit"] for p in done), 2),
             "record": f"{sum(1 for p in done if p['res'] == 'win')}-{sum(1 for p in done if p['res'] == 'loss')}"}
+
+
+# ------------------------------------------------------------------ today's fits (research only, Dec 1 2026)
+PRICE_FLOOR = 1 + 100 / 130       # -130 or better: the price on the fitting side
+FIT_MAX_PROPS, FIT_MAX_RULES = 60, 8
+FIT_AHEAD_Z = 1.0                 # a fit counts as "ahead of the market" when a tested rule it fits beats the price by z >= 1
+
+
+def fits_today(rows, H, res, today, patterns=None):
+    """Tonight's props that fit a rule Edge Lab is tracking or testing (and Patterns' 3PM and R+A prop trends), where the
+    price on the fitting side is -130 or better. Research only: this is a list of what fits, never a pick, and it spends
+    nothing. A rule that has already shown it loses (tested, below the market) is left out, since its mirror-image rule
+    is the one that wins; Retired rules are left out. Rules still under the testing minimum are listed as tracking."""
+    groups = {}
+    for r in rows:
+        if r["day"] != today or r.get("actual") is not None or not r.get("c"):
+            continue
+        for hid, h in H.items():
+            st = res.get(hid) or {}
+            if st.get("dead") or (st.get("n", 0) >= MIN_N and st.get("z", 0) < 0):
+                continue
+            if not fires(h, r):
+                continue
+            L = r["o"] if h["mode"] == "open" else r["c"]
+            odds = L[1] if h["side"] == "over" else L[2]
+            if not odds or odds < PRICE_FLOOR:
+                continue
+            g = groups.setdefault((r["key"], h["side"]), {"key": r["key"], "name": r["name"], "team": r["team"], "opp": r["opp"], "stat": "pts",
+                                                          "side": h["side"], "line": L[0], "odds": odds, "rules": []})
+            if odds > g["odds"]:
+                g["odds"], g["line"] = odds, L[0]
+            g["rules"].append({"id": hid, "label": h["label"], "stage": st.get("stage", 0), "n": st.get("n", 0),
+                               "hit": round(st["hit"], 3) if st.get("hit") is not None else None,
+                               "roi": round(st["roi"], 3) if st.get("roi") is not None else None,
+                               "z": round(st.get("z", 0), 2), "fwd_n": st.get("fwd_n", 0)})
+    out = []
+    for g in groups.values():
+        g["rules"].sort(key=lambda x: (-x["stage"], -(x["z"] if x["n"] >= MIN_N else -9)))
+        g["n_rules"], g["best_stage"] = len(g["rules"]), g["rules"][0]["stage"]
+        tz = [x["z"] for x in g["rules"] if x["n"] >= MIN_N]
+        g["top_z"] = max(tz) if tz else None          # best z among rules with enough bets to be tested (None = all still tracking)
+        g["rules"] = g["rules"][:FIT_MAX_RULES]
+        out.append(g)
+    out.sort(key=lambda g: (-g["best_stage"], -(g["top_z"] if g["top_z"] is not None else -9), -g["n_rules"]))
+    both = {k for k in {g["key"] for g in out} if len({g["side"] for g in out if g["key"] == k}) > 1}
+    for g in out:
+        g["conflict"] = g["key"] in both
+    prop = []
+    if patterns:
+        day = store.load(f"dk/{today}.json", {}).get("props", {})
+        by_name = {(v["name"], v["stat"]): v for v in day.values() if v.get("c")}
+        T = {t["id"]: t for t in patterns.get("trends", [])}
+        for gm in ((patterns.get("today") or {}).get("fits") or {}).get("games", []):
+            for f in gm["fits"]:
+                if f.get("m") not in ("tpm", "ra") or not f.get("p"):
+                    continue
+                rec = by_name.get((f["p"], f["m"]))
+                if not rec or rec.get("actual") is not None:
+                    continue
+                c = rec["c"]
+                odds = c[1] if f["b"] == "over" else c[2]
+                if not odds or odds < PRICE_FLOOR:
+                    continue
+                t = T.get(f["t"], {})
+                prop.append({"key": f"{rec['pid']}|{f['m']}", "name": f["p"], "team": rec["team"], "opp": rec["opp"], "stat": f["m"], "side": f["b"],
+                             "line": c[0], "odds": odds, "trend": f["t"], "label": t.get("label") or f["x"], "status": f["s"],
+                             "n": t.get("n"), "hit": round(t["hit"], 3) if t.get("hit") is not None else None,
+                             "roi": round(t["roi"], 3) if t.get("roi") is not None else None, "game": gm["game"]})
+    return {"edge": out[:FIT_MAX_PROPS], "edge_total": len(out), "edge_ahead": sum(1 for g in out if g["top_z"] is not None and g["top_z"] >= FIT_AHEAD_Z), "patterns": prop[:FIT_MAX_PROPS], "patterns_total": len(prop),
+            "price_floor": round(PRICE_FLOOR, 4)}
 
 
 # ------------------------------------------------------------------ the researcher loop

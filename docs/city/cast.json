@@ -403,6 +403,14 @@
    "name": "Calibration shadow",
    "fresh_h": 30
   },
+  "simtop.json": {
+   "name": "Sim top 5 props",
+   "fresh_h": 30
+  },
+  "patterns/patterns.json": {
+   "name": "Patterns trend book",
+   "fresh_h": 30
+  },
   "checks.json": {
    "name": "Inspection report",
    "fresh_h": 6
@@ -1252,6 +1260,41 @@
    ],
    "writes": [
     "calibration.json"
+   ]
+  },
+  {
+   "id": "simtop",
+   "company": "audit",
+   "title": "Sim Ranker",
+   "code": [
+    "agent/simtop.py"
+   ],
+   "job": "Ranks tonight's props by what the Monte Carlo sims say against DraftKings' price (-130 or better, 45%+ calibrated chance), grades them next day and learns how much of the sim's chance to trust. Research only.",
+   "reads": [
+    "sims.json",
+    "dk/*"
+   ],
+   "writes": [
+    "simtop.json"
+   ]
+  },
+  {
+   "id": "patterns",
+   "company": "audit",
+   "title": "Pattern Hunter",
+   "code": [
+    "patterns/run.py",
+    "patterns/engine.py",
+    "patterns/closer.py",
+    "docs/patterns.html",
+    ".github/workflows/patterns.yml"
+   ],
+   "job": "Finds, follows and tests named game and prop trends against the market; only trends that hold on games after they were registered can reach Confident. Research only.",
+   "reads": [
+    "dk/*"
+   ],
+   "writes": [
+    "patterns/patterns.json"
    ]
   },
   {
