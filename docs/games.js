@@ -148,7 +148,7 @@ function gameSub(g, n) {
     if (!n) return '<div class="empty">Loading the live game…</div>';
     return `<div class="card">${liveValueHtml(n, c, A, H)}<div class="desc">Updated ${esc(n.at ? n.at.toLocaleTimeString([], {hour: "numeric", minute: "2-digit", second: "2-digit"}).toLowerCase() : "")} · refreshes every 30s</div>
       ${uid(livePlaysHtml(n, A, H))}</div>
-      ${topProps(g, 3, true)}`;
+      ${researchHtml(g, "in")}${topProps(g, 3, true)}`;
   }
   if (st === "post") {
     const sc = n ? {away: n.score[0], home: n.score[1]} : sbOf(id) ? {away: sbOf(id).away.score, home: sbOf(id).home.score} : null;
@@ -190,7 +190,7 @@ function gameSub(g, n) {
       ${vegasLine(g) ? `<div class="desc" style="margin-top:6px">${vegasLine(g).replace(/^<div class="mdl">|<\/div>$/g, "")}</div>` : ""}
       ${sim && sim.mh ? coverHtml(sim.mh, sim.th, c && c.sp != null ? c.sp : sim.vegas && sim.vegas.spread_home, c && c.tot != null ? c.tot : sim.vegas && sim.vegas.total, H, A, c) : ""}
       <div class="desc" style="margin-top:6px">Live tracking (score, box score, live value) starts at tip-off.</div></div>
-    ${spotsHtml(g)}${topProps(g, 3, true)}`;
+    ${researchHtml(g, "pre")}${spotsHtml(g)}${topProps(g, 3, true)}`;
 }
 // schedule spots (rest, travel, time zones, altitude) and tonight's referee crew
 function spotsHtml(g) {
