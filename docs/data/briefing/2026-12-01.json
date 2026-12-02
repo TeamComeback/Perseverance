@@ -838,9 +838,9 @@
    "conv": 34,
    "tier": "Pass",
    "p": 0.508,
-   "p_sim": 0.569,
+   "p_sim": 0.556,
    "p_mkt": 0.488,
-   "p_kalshi": 0.527,
+   "p_kalshi": 0.522,
    "ev": -0.02,
    "verdict": "Pass: history and recent form agree; the main risk is matchup.",
    "home": "POR",
@@ -851,14 +851,14 @@
    "opp": "MIN",
    "stat": "pts",
    "proj": 11.4,
-   "sim": 10.8,
+   "sim": 10.9,
    "ob_ind": 11.5,
    "avg10": 10.4,
    "minutes": 31.2,
    "for": [
     {
      "tag": "simulation",
-     "t": "Goes under in 57% of 10,000 simulated games (sim average 10.8).",
+     "t": "Goes under in 56% of 10,000 simulated games (sim average 10.9).",
      "rec": [
       2237,
       1973
@@ -956,7 +956,7 @@
    "market": {
     "open": 11.5,
     "now": 11.5,
-    "kalshi": 0.527
+    "kalshi": 0.522
    },
    "started": false,
    "published": {
@@ -1824,7 +1824,7 @@
     "now": 7.5,
     "kalshi": null
    },
-   "started": false,
+   "started": true,
    "published": {
     "at": "2026-12-01T18:18:30Z",
     "edition": "update",
@@ -1843,7 +1843,7 @@
    },
    "first_seen": "2026-12-01T18:18:30Z",
    "removed": null,
-   "status": "Past play-to"
+   "status": "Started"
   },
   "p|3202|pts|Under": {
    "key": "p|3202|pts|Under",
@@ -1986,7 +1986,7 @@
     "now": 21.5,
     "kalshi": 0.53
    },
-   "started": false,
+   "started": true,
    "published": {
     "at": "2026-12-01T19:04:00Z",
     "edition": "update",
@@ -2005,7 +2005,7 @@
    },
    "first_seen": "2026-12-01T19:04:00Z",
    "removed": null,
-   "status": "Past play-to"
+   "status": "Started"
   },
   "p|4278585|pts|Under": {
    "key": "p|4278585|pts|Under",
@@ -2850,21 +2850,21 @@
    "point": 4.5,
    "dec": 1.89,
    "am": -112,
-   "conv": 29,
+   "conv": 30,
    "tier": "Pass",
-   "p": 0.51,
-   "p_sim": 0.564,
+   "p": 0.513,
+   "p_sim": 0.594,
    "p_mkt": 0.504,
    "p_kalshi": null,
-   "ev": -0.036,
+   "ev": -0.031,
    "verdict": "Pass: simulation carries it; the main risk is model record.",
    "home": "GS",
    "away": "UTAH",
-   "why": "Sim: GS by 1.5 on average (UTAH 108.4, GS 109.9) \u00b7 UTAH +4.5 covers in 56% of sims vs 50% DraftKings",
+   "why": "Sim: dead even on average (UTAH 109.2, GS 109.7) \u00b7 UTAH +4.5 covers in 59% of sims vs 50% DraftKings",
    "for": [
     {
      "tag": "simulation",
-     "t": "Covers in 56% of 10,000 simulated games.",
+     "t": "Covers in 59% of 10,000 simulated games.",
      "rec": [
       2237,
       1973
@@ -2882,8 +2882,8 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.961,
-    "floor_am": -104,
+    "floor_dec": 1.949,
+    "floor_am": -105,
     "line": null,
     "next": 3.5
    },
@@ -2892,7 +2892,7 @@
      "pid": "4709138",
      "name": "Brandin Podziemski",
      "team": "GS",
-     "status": "Questionable",
+     "status": "Ques",
      "self": false,
      "min": 32.4
     },
@@ -2916,7 +2916,7 @@
      "pid": "4066436",
      "name": "De'Anthony Melton",
      "team": "GS",
-     "status": "Questionable",
+     "status": "Ques",
      "self": false,
      "min": 26.0
     },
@@ -2931,8 +2931,8 @@
    ],
    "kill": [
     "The line reaching 3.5",
-    "The price at 4.5 going past \u2212104",
-    "A change in Brandin Podziemski (questionable), De'Anthony Melton (questionable): the model re-prices on the next run"
+    "The price at 4.5 going past \u2212105",
+    "A change in Brandin Podziemski (ques), De'Anthony Melton (ques): the model re-prices on the next run"
    ],
    "market": {
     "open": null,
@@ -3061,7 +3061,7 @@
     "now": -8.5,
     "kalshi": null
    },
-   "started": false,
+   "started": true,
    "published": {
     "at": "2026-12-01T11:45:22Z",
     "edition": "morning",
@@ -3080,7 +3080,7 @@
    },
    "first_seen": "2026-12-01T11:45:22Z",
    "removed": null,
-   "status": "Past play-to"
+   "status": "Started"
   },
   "g|401910069|spread|home": {
    "key": "g|401910069|spread|home",
@@ -5168,6 +5168,20 @@
    "kind": "line",
    "text": "NY -8.5 (NY @ CHI): line -7.5 at \u2212118 \u2192 -8.5 at \u2212105 \u2014 past the play-to line; don't add at this number",
    "alert": false
+  },
+  {
+   "at": "2026-12-02T01:46:06Z",
+   "key": "g|401910075|spread|away",
+   "kind": "injury",
+   "text": "Brandin Podziemski questionable \u2192 ques (UTAH +4.5 (UTAH @ GS) re-priced: 4.5 at \u2212112, conviction 30)",
+   "alert": false
+  },
+  {
+   "at": "2026-12-02T01:46:06Z",
+   "key": "g|401910075|spread|away",
+   "kind": "injury",
+   "text": "De'Anthony Melton questionable \u2192 ques (UTAH +4.5 (UTAH @ GS) re-priced: 4.5 at \u2212112, conviction 30)",
+   "alert": false
   }
  ],
  "narratives": [
@@ -5337,13 +5351,13 @@
  "alerts": 6,
  "slate": {
   "games": 8,
-  "to_tip": 5,
+  "to_tip": 3,
   "first": "2026-12-02T00:00Z",
   "questionable": [
    {
     "name": "Brandin Podziemski",
     "team": "GS",
-    "status": "Questionable"
+    "status": "Ques"
    },
    {
     "name": "Deni Avdija",
@@ -5353,7 +5367,7 @@
    {
     "name": "De'Anthony Melton",
     "team": "GS",
-    "status": "Questionable"
+    "status": "Ques"
    }
   ],
   "picks": 17
@@ -5378,5 +5392,5 @@
   "stacks": []
  },
  "patterns_n": 7947,
- "updated": "2026-12-02T01:30:40Z"
+ "updated": "2026-12-02T01:46:06Z"
 }
