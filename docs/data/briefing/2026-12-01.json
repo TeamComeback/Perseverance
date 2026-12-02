@@ -976,8 +976,11 @@
     }
    },
    "first_seen": "2026-12-01T11:49:14Z",
-   "removed": null,
-   "status": "New"
+   "removed": {
+    "at": "2026-12-02T03:01:10Z",
+    "why": "no longer +EV at tonight's line (10.5 at -103)"
+   },
+   "status": "Removed"
   },
   "p|4278402|pts|Under": {
    "key": "p|4278402|pts|Under",
@@ -1282,9 +1285,9 @@
    "conv": 34,
    "tier": "Pass",
    "p": 0.546,
-   "p_sim": 0.56,
+   "p_sim": 0.566,
    "p_mkt": 0.524,
-   "p_kalshi": 0.525,
+   "p_kalshi": 0.536,
    "ev": -0.017,
    "verdict": "Pass: recent form and tonight's spot agree; the main risk is minutes.",
    "home": "POR",
@@ -1295,14 +1298,14 @@
    "opp": "POR",
    "stat": "pts",
    "proj": 13.3,
-   "sim": 12.8,
+   "sim": 12.7,
    "ob_ind": 12.5,
    "avg10": 12.1,
    "minutes": 22.3,
    "for": [
     {
      "tag": "simulation",
-     "t": "Goes under in 56% of 10,000 simulated games (sim average 12.8).",
+     "t": "Goes under in 57% of 10,000 simulated games (sim average 12.7).",
      "rec": [
       2237,
       1973
@@ -1391,7 +1394,7 @@
    "market": {
     "open": 13.5,
     "now": 13.5,
-    "kalshi": 0.525
+    "kalshi": 0.536
    },
    "started": false,
    "published": {
@@ -1411,11 +1414,8 @@
     }
    },
    "first_seen": "2026-12-01T14:16:11Z",
-   "removed": {
-    "at": "2026-12-02T01:01:25Z",
-    "why": "no longer +EV at tonight's line (13.5 at -123)"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "Past play-to"
   },
   "p|2991139|pts|Under": {
    "key": "p|2991139|pts|Under",
@@ -2535,7 +2535,7 @@
     "now": 0.5,
     "kalshi": 0.1
    },
-   "started": false,
+   "started": true,
    "published": {
     "at": "2026-12-02T00:01:52Z",
     "edition": "update",
@@ -2554,7 +2554,7 @@
    },
    "first_seen": "2026-12-02T00:01:52Z",
    "removed": null,
-   "status": "Past play-to"
+   "status": "Started"
   }
  },
  "leans": {
@@ -2863,19 +2863,19 @@
    "am": -112,
    "conv": 30,
    "tier": "Pass",
-   "p": 0.513,
-   "p_sim": 0.594,
+   "p": 0.512,
+   "p_sim": 0.581,
    "p_mkt": 0.504,
    "p_kalshi": null,
-   "ev": -0.031,
+   "ev": -0.033,
    "verdict": "Pass: simulation carries it; the main risk is model record.",
    "home": "GS",
    "away": "UTAH",
-   "why": "Sim: dead even on average (UTAH 109.2, GS 109.7) \u00b7 UTAH +4.5 covers in 59% of sims vs 50% DraftKings",
+   "why": "Sim: GS by 0.8 on average (UTAH 108.8, GS 109.6) \u00b7 UTAH +4.5 covers in 58% of sims vs 50% DraftKings",
    "for": [
     {
      "tag": "simulation",
-     "t": "Covers in 59% of 10,000 simulated games.",
+     "t": "Covers in 58% of 10,000 simulated games.",
      "rec": [
       2237,
       1973
@@ -2893,7 +2893,7 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.949,
+    "floor_dec": 1.953,
     "floor_am": -105,
     "line": null,
     "next": 3.5
@@ -5193,6 +5193,20 @@
    "kind": "injury",
    "text": "De'Anthony Melton questionable \u2192 ques (UTAH +4.5 (UTAH @ GS) re-priced: 4.5 at \u2212112, conviction 30)",
    "alert": false
+  },
+  {
+   "at": "2026-12-02T03:01:10Z",
+   "key": "p|4592492|pts|Under",
+   "kind": "back",
+   "text": "Back on the board: Bones Hyland Under 13.5 points at \u2212125",
+   "alert": false
+  },
+  {
+   "at": "2026-12-02T03:01:10Z",
+   "key": "p|4431736|pts|Under",
+   "kind": "removed",
+   "text": "Removed: Toumani Camara Under 11.5 points \u2014 no longer +EV at tonight's line (10.5 at -103)",
+   "alert": true
   }
  ],
  "narratives": [
@@ -5362,15 +5376,9 @@
  "alerts": 6,
  "slate": {
   "games": 8,
-  "to_tip": 3,
+  "to_tip": 2,
   "first": "2026-12-02T00:00Z",
-  "questionable": [
-   {
-    "name": "Deni Avdija",
-    "team": "POR",
-    "status": "Questionable"
-   }
-  ],
+  "questionable": [],
   "picks": 17
  },
  "leans_record": {
@@ -5393,5 +5401,5 @@
   "stacks": []
  },
  "patterns_n": 7947,
- "updated": "2026-12-02T02:45:46Z"
+ "updated": "2026-12-02T03:01:10Z"
 }
