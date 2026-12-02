@@ -150,6 +150,16 @@ catch (e) { bad("city map: " + ((e.stderr || "") + (e.stdout || "")).trim().repl
         const r = await p.evaluate(() => ({old: backtestHtml({updated: new Date(Date.now() - 264 * 3600e3).toISOString(), verdict: []}), fresh: backtestHtml({updated: new Date().toISOString(), verdict: []})}));
         /overdue/.test(r.old) && !/overdue/.test(r.fresh) ? ok("backtester shows overdue after 8 days, not when fresh") : bad("backtester overdue flag: " + JSON.stringify({old: /overdue/.test(r.old), fresh: /overdue/.test(r.fresh)}));
       } catch (e) { bad("backtester overdue: " + e.message); }
+      console.log("5i. sim top 5, ATS home/away, Edge Lab fits");
+      try {
+        const r = await p.evaluate(async () => { D.simtop = await get("simtop.json", null); const h = simTopHtml();
+          D.trends = D.trends || await get("trends.json", {teams: []}); const t = teamTable();
+          const E = await get("edgelab.json", null); const f = E ? elFitsSec(E) : "";
+          return {top: !D.simtop || (D.simtop.picks || []).length === 0 || (/Research only/.test(h) && (h.match(/class="urow"/g) || []).length <= 5), ats: /ATS home/.test(t) && /ATS away/.test(t) && /ATS margin/.test(t), fits: !E || (!E.fits) || (/Research only/.test(f) && /-130 or better/.test(f)),
+            price: !E || !E.fits || E.fits.edge.every(g => g.odds >= 1.769) && E.fits.patterns.every(g => g.odds >= 1.769), pick: D.simtop && D.simtop.picks ? D.simtop.picks.every(c => c.dec >= 1.769 && c.cal >= 0.45) : true}; });
+        r.top && r.ats && r.fits ? ok("sim top 5 card (max 5, research only), ATS home/away columns, Edge Lab fits section render") : bad("new cards: " + JSON.stringify(r));
+        r.price && r.pick ? ok("every sim pick and every fit is -130 or better; picks have a 45%+ calibrated chance") : bad("price/hit floors: " + JSON.stringify(r));
+      } catch (e) { bad("sim top 5 / ATS / fits: " + e.message); }
       // simulation box on the player card: shown with avg, typical range, over/under at the card's line; moves with the line; shown for every player with a saved sim
       console.log("5c. simulation box on the player card");
       try {

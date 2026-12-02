@@ -859,6 +859,7 @@ def build_trends(ctx):
                 sp = line["spread"] if me["home"] else -line["spread"]
                 m = me["score"] - th["score"] + sp
                 rec["ats"] = "W" if m > 0 else "L" if m < 0 else "P"
+                rec["atsm"] = m                                  # points better (+) or worse (-) than the closing spread
             if line.get("total") is not None:
                 tot = me["score"] + th["score"]
                 rec["ou"] = "O" if tot > line["total"] else "U" if tot < line["total"] else "P"
@@ -874,6 +875,11 @@ def build_trends(ctx):
         ats = [r["ats"] for r in rs if "ats" in r]
         ou = [r["ou"] for r in rs if "ou" in r]
         l10ou = [r["ou"] for r in l10 if "ou" in r]
+        ats_h = [r["ats"] for r in rs if "ats" in r and r["home"]]
+        ats_a = [r["ats"] for r in rs if "ats" in r and not r["home"]]
+        atsm = [r["atsm"] for r in rs if "atsm" in r]
+        rec_s = lambda a: f"{a.count('W')}-{a.count('L')}" + (f"-{a.count('P')}" if a.count("P") else "")
+        cover = lambda a: round(a.count("W") / (a.count("W") + a.count("L")), 3) if (a.count("W") + a.count("L")) else None
         T = model.teams.get(t, {})
         team_rows.append({"team": t, "gp": len(rs), "ppg": round(sum(r["pf"] for r in rs) / len(rs), 1),
                           "oppg": round(sum(r["pa"] for r in rs) / len(rs), 1),
@@ -884,6 +890,8 @@ def build_trends(ctx):
                           "ortg_rank": T.get("ortg_rank"), "drtg_rank": T.get("drtg_rank"),
                           "ats": f"{ats.count('W')}-{ats.count('L')}" + (f"-{ats.count('P')}" if ats.count("P") else ""),
                           "ou": f"{ou.count('O')}-{ou.count('U')}" + (f"-{ou.count('P')}" if ou.count("P") else ""),
+                          "ats_h": rec_s(ats_h), "ats_a": rec_s(ats_a), "ats_pct": cover(ats), "ats_h_pct": cover(ats_h),
+                          "ats_a_pct": cover(ats_a), "ats_mgn": round(sum(atsm) / len(atsm), 1) if atsm else None,
                           "ou10": f"{l10ou.count('O')}-{l10ou.count('U')}", "lined": len(ats),
                           "h2_net": round(sum(r.get("h2", 0) for r in rs) / len(rs), 1)})
     team_rows.sort(key=lambda r: r["team"])

@@ -586,3 +586,8 @@ and R+A, and only surfaces high-conviction ones. Zero Odds API credits: it reads
   section (facts from `docs/data/patterns/top.json`; the writer may add a `patterns_note`, numbers checked like the rest).
 * **Outside trends**: a scheduled Claude task reads published trend pages and registers leads with
   `python -m patterns lead FILE.json` (runbook: `patterns/RESEARCH_TASK.md`).
+
+## Sim top 5, ATS home/away, Edge Lab fits (Dec 1)
+- **Sim top 5** (`agent/simtop.py`, Today tab): the five props the Monte Carlo sims like most against DraftKings' price (all six stats), -130 or better, one per player, 45%+ calibrated chance, players projected 15+ minutes. Shows the sim's chance, a calibrated chance (blend of the sim and DraftKings' no-vig number; the sim weight starts at a stated 25% guess and is learned once 1,500 props are graded) and both edges. A pick locks when its game tips. Every priced prop is logged nightly (`simtop_log.json`) and graded from the DraftKings day files; the top 5's record is shown. Research only. Runs after the sims and in `nightly()`; zero credits.
+- **ATS home/away** (Model > Trends > Team table): ATS overall, home, away with cover %, plus average ATS margin. ESPN pregame spreads, pushes left out of the %.
+- **Edge Lab fits** (`fits_today` in `agent/edgelab.py`): tonight's points props that fit a tracked or tested rule, plus Patterns' 3PM and R+A prop trends, only where the fitting side is -130 or better. Rules that already lose (tested, below the market) and retired rules are left out. Research only, never a pick.
