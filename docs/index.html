@@ -611,6 +611,7 @@ a{color:var(--sky)}
 .sav{position:absolute;bottom:-5px;width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:6px solid var(--text);transform:translateX(-50%)}
 .sax{position:relative;height:16px;margin-top:6px;font:600 10px var(--mono);color:var(--dim)}.sax span{position:absolute;transform:translateX(-50%)}
 .slg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11px;color:var(--dim);margin-top:4px}.slg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:-1px}.slg i.w{background:var(--win)}.slg i.l{background:var(--loss)}.slg i.av{background:none;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:7px solid var(--text);border-radius:0;width:0;height:0}
+details.hfold>summary{cursor:pointer;list-style:none;padding:2px 0} details.hfold>summary::-webkit-details-marker{display:none} details.hfold>summary:after{content:" ▾";color:var(--dim)}
 .ur .ubt{flex:none;font:700 12.5px var(--mono);color:var(--sky)} .ur .ubt.Over{color:var(--over)} .ur .ubt.Under{color:var(--under)}
 .ur .od{flex:none;font:600 12.5px var(--mono);color:var(--text);min-width:38px;text-align:right}
 .ur .l2{margin-top:2px;font-size:11.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1663,24 +1664,28 @@ async function renderHealth() {
   $("v-health").innerHTML = '<div class="empty">Checking…</div>';
   const date = D.players.date;
   const [ck, sims, team, dk, sb, cw] = await Promise.all([get("checks.json", null), get("sims.json", {}), get("team_model.json", {}), get(`dk/${date}.json`, {}), D.sb ? D.sb : get("scoreboard.json", {}), get("conv_switch.json", null)]);
-  const [btr, agx] = await Promise.all([get("backtest.json", null), get("agents.json", null)]);
+  const [btr, agx, shs] = await Promise.all([get("backtest.json", null), get("agents.json", null), get("sharp_state.json", null)]);
   D.convsw = cw;
   const pre = (D.players.games || []).some(g => g.state === "pre");
   const age = ts => ts ? (Date.now() - new Date(ts)) / 3600e3 : null;
   const src = [["Research (lineups, projections)", D.players.updated, pre ? 4.5 : 30], ["Simulations", sims.updated, pre ? 4.5 : 30], ["DraftKings lines", dk.updated, pre ? 4.5 : 30],
-    ["Best bets", (D.best || {}).updated, pre ? 4.5 : 30], ["Team model", team.updated, 30], ["Model vs market scoreboard", sb.updated, 36], ["Agent run", D.state.updated, 2], ["Odds credits", D.budget.updated, 30], ["Backtester (weekly)", btr && btr.updated, 192]];
+    ["Best bets", (D.best || {}).updated, pre ? 4.5 : 30], ["Team model", team.updated, 30], ["Model vs market scoreboard", sb.updated, 36], ["Agent run", D.state.updated, 2], ["Odds credits", D.budget.updated, 30], ["Backtester (weekly)", btr && btr.updated, 192], ["Sharp books", shs && shs.last, pre ? 5 : 30]];
   const dot = st => `<span class="hdot ${st}"></span>`;
   const rows = src.map(([n, ts, lim]) => { const a = age(ts), st = a == null ? "fail" : a <= lim ? "ok" : a <= lim * 2 ? "warn" : "fail";
     return `<div class="ti"><span>${dot(st)}${esc(n)}</span><b class="${st === "ok" ? "dim" : st === "warn" ? "gold" : "neg"}">${a == null ? "never" : ago(ts)}</b></div>`; }).join("");
   const C = ck ? ck.checks : [];
-  $("v-health").innerHTML = `<h2>Data freshness</h2><div class="card">${rows}<div class="desc" style="margin-top:6px">Green within the normal refresh window (4.5 hours on game days), gold late, red missing or very late. The timer runs every 15 minutes, so red usually means a source failed.</div></div>
-    <h2>Self-checks ${ck ? `<span class="tag">${ago(ck.updated)}</span>` : ""}</h2><div class="card">${C.length ? C.map(c => `<div class="ti"><span>${dot(c.status)}<b style="color:var(--text)">${esc(c.name)}</b><br><span class="dim" style="font-size:12px">${esc(c.detail)}</span></span><b class="${c.status === "ok" ? "dim" : c.status === "warn" ? "gold" : "neg"}">${c.status.toUpperCase()}</b></div>`).join("")
+  const stOf = (ts, lim) => { const a = age(ts); return a == null ? "fail" : a <= lim ? "ok" : a <= lim * 2 ? "warn" : "fail"; };
+  const badSrc = src.filter(([n, ts, lim]) => stOf(ts, lim) !== "ok").map(x => x[0]), badChk = C.filter(c => c.status !== "ok").map(c => c.name), allOk = !badSrc.length && !badChk.length;
+  const fold = (title, tag, body, open) => `<details class="hfold"${open ? " open" : ""}><summary><h2 style="display:inline">${title}</h2> ${tag}</summary>${body}</details>`;
+  $("v-health").innerHTML = `<div class="card"><div class="ti"><span>${dot(allOk ? "ok" : badSrc.length && stOf(0, 0) ? "warn" : "warn")}<b style="color:var(--text)">${allOk ? "Everything is current and every self-check passes" : "Needs a look"}</b><br><span class="dim" style="font-size:12px">${src.length - badSrc.length} of ${src.length} sources fresh · ${C.length - badChk.length} of ${C.length} self-checks passing${badSrc.length ? " · late: " + esc(badSrc.join(", ")) : ""}${badChk.length ? " · failing: " + esc(badChk.join(", ")) : ""}</span></span></div></div>
+    ${fold("Data freshness", "", `<div class="card">${rows}<div class="desc" style="margin-top:6px">Green within the normal refresh window (4.5 hours on game days), gold late, red missing or very late. The timer runs every 15 minutes, so red usually means a source failed.</div></div>`, !!badSrc.length)}
+    ${fold("Self-checks", ck ? `<span class="tag">${ago(ck.updated)}</span>` : "", `<div class="card">${C.length ? C.map(c => `<div class="ti"><span>${dot(c.status)}<b style="color:var(--text)">${esc(c.name)}</b><br><span class="dim" style="font-size:12px">${esc(c.detail)}</span></span><b class="${c.status === "ok" ? "dim" : c.status === "warn" ? "gold" : "neg"}">${c.status.toUpperCase()}</b></div>`).join("")
       : '<div class="empty">The first self-check runs with the next agent run.</div>'}
-      <div class="desc" style="margin-top:6px">Run after every refresh: minutes add up, every game is simulated, lines are fresh, picks still have their minutes, no test runs in the log, credits last the month. A failure is also written to the agent's journal.</div></div>
-    ${agentsHtml(agx)}
+      <div class="desc" style="margin-top:6px">Run after every refresh: minutes add up, every game is simulated, lines are fresh, picks still have their minutes, no test runs in the log, credits last the month. A failure is also written to the agent's journal.</div></div>`, !!badChk.length)}
+    ${agx ? fold("Agent team", `<span class="tag">${ago(agx.updated)}</span>`, agentsHtml(agx).replace(/^<h2>.*?<\/h2>/, ""), false) : ""}
     ${backtestHtml(btr)}
     ${convSwitchHtml(cw)}
-    <h2>Glossary</h2><div class="card">${Object.entries(GL).map(([k, v]) => `<div class="ti"><span><b style="color:var(--text)">${k}</b> · ${esc(v)}</span></div>`).join("")}</div>`;
+    ${fold("Glossary", "", `<div class="card">${Object.entries(GL).map(([k, v]) => `<div class="ti"><span><b style="color:var(--text)">${k}</b> · ${esc(v)}</span></div>`).join("")}</div>`, false)}`;
 }
 
 // Backtester (agent/backtest.py): closing lines from the paid plan's historical odds.
@@ -1873,13 +1878,13 @@ function simTopHtml() {
   if (!S || !(S.picks || []).length) return '<div class="empty">No sim pick clears the filters right now (needs -130 or better and a 45%+ calibrated chance), or the sims for tonight are not in yet.</div>';
   const r = S.record || {}, d = (r.w || 0) + (r.l || 0), w = S.w || {}, pc = x => Math.round(x * 100) + "%", sg = x => (x > 0 ? "+" : "") + Math.round(x * 100) + "%";
   const rows = S.picks.map(c => { const gap = Math.abs(c.sim - c.mkt), res = c.result === "win" ? ' <span class="pill won">W</span>' : c.result === "loss" ? ' <span class="pill lost">L</span>' : c.result === "push" ? ' <span class="pill">P</span>' : "";
-    return `<div class="ur" data-pid="${esc(c.pid)}" data-stat="${esc(c.stat)}"><div class="l1"><span class="nm">${esc(c.name)}${res}</span><span class="ubt ${c.side}">${esc(c.side.toUpperCase())} ${f1(c.line)} ${STN[c.stat] || c.stat}</span><span class="od">${am(c.dec)}</span></div>
-      <div class="l2" style="white-space:normal">${esc(c.team)} vs ${esc(c.opp)} · sim avg ${f1(c.avg)} · sim <b>${pc(c.sim)}</b> · calibrated <b>${pc(c.cal)}</b> · price needs ${pc(1 / c.dec)} · edge <span class="${c.cal_ev > 0 ? "pos" : "neg"}">${sg(c.cal_ev)}</span> <span class="dim">(raw ${sg(c.ev)})</span></div>
-      ${gap >= 0.25 ? `<div class="l2 neg" style="white-space:normal">Sim and market are ${Math.round(gap * 100)} points apart. Gaps this big have lost money in the audit: trust the calibrated number.</div>` : ""}</div>`; }).join("");
+    return `<div class="ur" data-pid="${esc(c.pid)}" data-stat="${esc(c.stat)}" data-side="${esc(c.side)}" data-line="${c.line}"><div class="l1"><span class="nm">${esc(c.name)}${res}</span><span class="ubt ${c.side}">${esc(c.side.toUpperCase())} ${f1(c.line)} ${STN[c.stat] || c.stat}</span><span class="od">${am(c.dec)}</span></div>
+      <div class="l2" style="white-space:normal">${esc(c.team)} vs ${esc(c.opp)} · sim avg ${f1(c.avg)} · sim <b>${pc(c.sim)}</b> → calibrated <b>${pc(c.cal)}</b> · edge <span class="${c.cal_ev > 0 ? "pos" : "neg"}">${sg(c.cal_ev)}</span>${gap >= 0.25 ? ' <span class="neg" title="Sim and market 25+ points apart: gaps this big have lost money in the audit">⚠ big gap</span>' : ""}</div></div>`; }).join("");
   const wt = w.source === "fit" ? `Calibration keeps ${pc(w.all)} of the sim's chance and ${pc(1 - w.all)} of DraftKings' (learned from ${w.n.toLocaleString()} graded props).`
     : `Calibration keeps ${pc(w.all)} of the sim's chance and ${pc(1 - w.all)} of DraftKings' (a starting guess: it is learned once ${(1500).toLocaleString()} props are graded, ${(S.graded_rows || 0).toLocaleString()} so far).`;
   return `<div class="desc" style="margin-bottom:6px">The five props the Monte Carlo sims like most against DraftKings' price, at -130 or better, one per player, with a 45%+ calibrated chance of cashing. <b>Research only</b>, not plays. ${wt}</div>
     <div class="ulist">${rows}</div>
+    ${S.picks.some(c => Math.abs(c.sim - c.mkt) >= 0.25) ? '<div class="desc neg" style="margin-top:6px">⚠ marks picks where the sim and the market are 25+ points apart. Gaps that big have lost money in the audit, so trust the calibrated number.</div>' : ""}
     <div class="desc" style="margin-top:6px">${d ? `Record so far: <b>${r.w}-${r.l}${r.push ? "-" + r.push : ""}</b> (${pc(r.w / d)} hit) at ${r.units >= 0 ? "+" : ""}${r.units} units flat. The sim promised ${pc(r.sim)}, the calibrated chance said ${pc(r.cal)}, and the prices needed ${pc(r.need)}.` : "No graded picks yet: yesterday's picks are graded each morning."}</div>`;
 }
 function renderToday() {
@@ -2351,7 +2356,7 @@ function propRow(x) {
     ${line}<div class="ln">${why}</div></div>`;
 }
 function bindPlayerLinks(root) {
-  root.querySelectorAll("[data-pid]").forEach(el => el.onclick = e => { e.stopPropagation(); openPlayer(el.dataset.pid, el.dataset.stat); });
+  root.querySelectorAll("[data-pid]").forEach(el => el.onclick = e => { e.stopPropagation(); openPlayer(el.dataset.pid, el.dataset.stat, el.dataset.side, el.dataset.line); });
 }
 // "Winning bets": priced at 3%+ edge, the matchup does not point the other way, a secure role, and not flagged Pass.
 // (Audit Nov 22: the market price is the anchor, so an edge only counts when the price is better than fair.)
@@ -2368,7 +2373,7 @@ function uRow(x) {
     if (x.conv != null) bits.push(`conv ${x.conv}`);
   } else bits.push(`proj ${f1(x.proj)}`);
   bits.push(`<span class="dots">${dots(ms.n)}</span> ${mArrow(x)}${ag === false ? ' <span class="gold">opposed</span>' : ""}`);
-  return `<div class="ur${win ? " win" : ""}" data-pid="${x.pid}" data-stat="${x.stat}"><div class="l1"><span class="nm">${esc(x.name)}</span><span class="ubt ${sideOf(x)}">${bet}</span><span class="od">${priced ? amS(x.am) : ""}</span></div>
+  return `<div class="ur${win ? " win" : ""}" data-pid="${x.pid}" data-stat="${x.stat}" data-side="${esc(sideOf(x) || "")}" data-line="${x.line ?? ""}"><div class="l1"><span class="nm">${esc(x.name)}</span><span class="ubt ${sideOf(x)}">${bet}</span><span class="od">${priced ? amS(x.am) : ""}</span></div>
     <div class="l2">${bits.join(" · ")}${x.more ? ` · +${x.more} more` : ""}</div></div>`;
 }
 function gameLineRows() {
@@ -2493,13 +2498,75 @@ async function gameFile(id) {
 const SV = {ra: r => r[5] + r[6], ast: r => r[6], tpm: r => r[7], pra: r => r[4] + r[5] + r[6], pts: r => r[4], reb: r => r[5]};
 // the card opens on the bet side at DraftKings' line (same side as every list); with no line, his estimated line and the
 // side his projection is on
+
+// ===================================================== RESEARCH ON CARDS (Dec 2)
+// Sharp-book check, ATS home/away and the trends that fit tonight, shown on the game brief and the player card. Research only.
+const SHN = {circasports: "Circa", pinnacle: "Pinnacle", novig: "Novig", prophetx: "ProphetX", lowvig: "LowVig", betonlineag: "BetOnline"};
+function ensureResearch(redraw) {
+  if (D._rs) return; D._rs = 1;
+  Promise.all([get("sharp.json", null).then(x => D.sharp = x || {games: {}}), get("edgelab.json", null).then(x => D.elfits = x),
+    get("patterns/patterns.json", null).then(x => { D.ptd = x; D.ptfits = {}; ((x && x.today && x.today.fits || {}).games || []).forEach(g => g.fits.forEach(f => { if (f.p) (D.ptfits[f.p] = D.ptfits[f.p] || []).push({...f, eid: g.eid}); })); }),
+    D.trends ? 0 : get("trends.json", {sections: [], teams: []}).then(x => D.trends = x)]).catch(() => {}).then(() => { D._rs = 2; redraw && redraw(); });
+}
+const sgn1 = x => (x > 0 ? "+" : "") + x.toFixed(1);
+function sharpHtml(eid, g) {
+  const S = D.sharp && D.sharp.games && D.sharp.games[eid]; if (!S || !S.cons) return "";
+  const c = S.cons, dk = S.dk || {}, k = S.kalshi || {}, H = g ? g.home : S.home, A = g ? g.away : S.away, pc = x => x == null ? "–" : Math.round(x * 100) + "%";
+  const fsp = o => o && o.sp != null ? (o.sp - (o.sp_p - 0.5) / 0.033) : null, ftt = o => o && o.tot != null ? (o.tot + (o.tot_p - 0.5) / 0.03) : null;
+  const sp = v => v == null ? "–" : H + " " + (v > 0 ? "+" : "") + v.toFixed(1), tt = v => v == null ? "–" : v.toFixed(1);
+  const books = Object.entries(S.books || {}).map(([b, v]) => `<tr><td class="t">${esc(SHN[b] || b)}</td><td>${v.sp != null ? (v.sp > 0 ? "+" : "") + v.sp : "–"}</td><td>${v.tot != null ? v.tot : "–"}</td><td>${pc(v.win)}</td></tr>`).join("");
+  const fl = (S.flags || []).map(f => `<div class="neg" style="font-weight:600;margin:4px 0">${esc(f.txt)}</div>`).join("") || '<div class="desc">Sharps and DraftKings agree within the flag lines (1 pt spread, 1.5 pt total, 3% win).</div>';
+  const mv = S.open && c.sp != null && S.open.sp != null && Math.abs(c.sp - S.open.sp) >= 0.5 ? ` · sharp number moved ${sgn1(c.sp - S.open.sp)} since the first look` : "";
+  return `<div class="card" style="margin-top:10px"><div class="lbl" style="margin-top:0">Sharp check <span class="dim">${S.live ? "live" : "pregame"} · ${c.n} sharp books${mv}</span></div>${fl}
+    <div class="scroll"><table class="tbl"><tr><th></th><th>Sharp books</th><th>DraftKings</th>${k.win != null ? "<th>Kalshi</th>" : ""}</tr>
+      <tr><td class="t">${esc(H)} win</td><td><b>${pc(c.win)}</b></td><td>${pc(dk.win)}</td>${k.win != null ? `<td>${pc(k.win)}</td>` : ""}</tr>
+      <tr><td class="t">Fair spread</td><td><b>${sp(c.sp)}</b></td><td>${sp(fsp(dk))}</td>${k.win != null ? `<td>${k.sp != null ? sp(k.sp) : "–"}</td>` : ""}</tr>
+      <tr><td class="t">Fair total</td><td><b>${tt(c.tot)}</b></td><td>${tt(ftt(dk))}</td>${k.win != null ? `<td>${k.tot != null ? tt(k.tot) : "–"}</td>` : ""}</tr></table></div>
+    <details style="margin-top:6px"><summary class="desc" style="cursor:pointer">Each sharp book's line</summary><div class="scroll"><table class="tbl"><tr><th></th><th>Spread</th><th>Total</th><th>${esc(H)} win</th></tr>${books}</table></div></details>
+    <div class="desc" style="margin-top:6px"><b>Research only</b>: Circa, Pinnacle and the others are never bet. Fair = the number where each side is a coin flip after removing the vig.${S.ev ? ` Sharp win chance at DraftKings' price: ${esc(H)} ${S.ev.home > 0 ? "+" : ""}${Math.round(S.ev.home * 100)}%, ${esc(A)} ${S.ev.away > 0 ? "+" : ""}${Math.round(S.ev.away * 100)}% EV.` : ""}</div></div>`;
+}
+function atsHtml(g) {
+  const T = (D.trends && D.trends.teams) || [], a = T.find(x => x.team === g.away), h = T.find(x => x.team === g.home); if (!a || !h || !a.ats) return "";
+  const cell = (x, k, kp) => x[k] ? `${x[k]} <span class="dim">${Math.round((x[kp] || 0) * 100)}%</span>` : "–";
+  return `<div class="card" style="margin-top:10px"><div class="lbl" style="margin-top:0">Against the spread</div><div class="scroll"><table class="tbl"><tr><th></th><th>Overall</th><th>Home</th><th>Away</th></tr>
+    ${[h, a].map(x => `<tr><td class="t"><b>${esc(x.team)}</b></td><td>${cell(x, "ats", "ats_pct")}</td><td${x.team === g.home ? " class=\"gold\"" : ""}>${cell(x, "ats_h", "ats_h_pct")}</td><td${x.team === g.away ? " class=\"gold\"" : ""}>${cell(x, "ats_a", "ats_a_pct")}</td></tr>`).join("")}</table></div>
+    <div class="desc">Today's venue is highlighted. Small samples: treat as colour, not a signal.</div></div>`;
+}
+function fitRows(list, STN) { return list.map(f => `<div class="ti"><span><b>${esc(f.name)}</b> ${esc(f.side === "over" ? "Over" : "Under")} ${f1(f.line)} ${STN[f.stat] || f.stat} <span class="dim">${f.src}${f.conflict ? " · other rules point the other way" : ""}</span></span></div>`).join(""); }
+function gameFits(g) {
+  const out = [], E = D.elfits && D.elfits.fits, P = D.ptd && D.ptd.today && D.ptd.today.fits;
+  if (E) (E.edge || []).filter(x => (x.team === g.home || x.team === g.away) && x.top_z != null && x.top_z >= 1).forEach(x => out.push({name: x.name, side: x.side, line: x.line, stat: x.stat, src: `Edge Lab · ${x.n_rules} rule${x.n_rules > 1 ? "s" : ""}`, conflict: x.conflict}));
+  if (P) (E ? E.patterns || [] : []).filter(x => x.game && x.game.split("@").some(t => t === g.home || t === g.away) && (x.team === g.home || x.team === g.away)).forEach(x => out.push({name: x.name, side: x.side, line: x.line, stat: x.stat, src: `Patterns · ${x.status}`}));
+  return out;
+}
+function researchHtml(g, st) {
+  ensureResearch(() => { if (typeof fillGame === "function" && GV.view === g.espn_id) fillGame(true); });
+  if (D._rs !== 2) return "";
+  const STN = {pts: "PTS", tpm: "3PM", ra: "R+A", reb: "REB", ast: "AST", pra: "PRA"}, fits = gameFits(g);
+  return sharpHtml(g.espn_id, g) + (st === "pre" ? atsHtml(g) : "") + (st === "pre" && fits.length ? `<div class="card" style="margin-top:10px"><div class="lbl" style="margin-top:0">Trends tonight <span class="dim">props that fit a tracked trend at -130 or better</span></div>${fitRows(fits.slice(0, 8), STN)}${fits.length > 8 ? `<div class="desc">+${fits.length - 8} more in Model → Edge Lab</div>` : ""}<div class="desc"><b>Research only</b>: trends are being tested, not proven.</div></div>` : "");
+}
+function cardResearchHtml(p, s, side) {
+  ensureResearch(() => { if (D.pc && D.pc.p === p && $("sheet").classList.contains("on")) renderCard(); });
+  if (D._rs !== 2) return "";
+  const rows = [], E = D.elfits && D.elfits.fits, STN = {pts: "PTS", tpm: "3PM", ra: "R+A"};
+  const eg = E && (E.edge || []).find(x => String(x.key) === p.pid + "|" + s);
+  if (eg) { const r = eg.rules[0]; rows.push({side: eg.side, line: eg.line, txt: `Edge Lab: fits ${eg.n_rules} rule${eg.n_rules > 1 ? "s" : ""}${eg.top_z != null ? `, best z ${eg.top_z.toFixed(1)}` : ""} · ${esc(r.label)}`}); }
+  const pf = E && (E.patterns || []).find(x => String(x.key) === p.pid + "|" + s);
+  if (pf) rows.push({side: pf.side, line: pf.line, txt: `Patterns: ${esc(pf.label)} (${esc(pf.status)}${pf.n ? `, ${pf.n} bets, ${Math.round(pf.hit * 100)}% hit` : ""})`});
+  const S = D.sharp && D.sharp.games && D.sharp.games[p.game], fl = S && (S.flags || []).filter(f => f.mkt === "total" || f.mkt === "spread");
+  const meta = rows.length ? `${rows.length} fit${rows.length > 1 ? "s" : ""}` : fl && fl.length ? "sharp flag" : "";
+  if (!rows.length && !(fl && fl.length)) return "";
+  const body = rows.map(r => { const same = r.side && side && r.side.toLowerCase() === side.toLowerCase(); return `<div class="ti"><span><b class="${same ? "pos" : "neg"}">${esc(r.side === "over" ? "Over" : "Under")} ${f1(r.line)}</b> · ${r.txt}${same ? "" : ' <span class="neg">· points the other way from the bet you are viewing</span>'}</span></div>`; }).join("")
+    + (fl && fl.length ? fl.map(f => `<div class="ti"><span>Sharp check, this game: ${esc(f.txt)}</span></div>`).join("") : "");
+  return sec("cg-trend", "Trends tonight", meta, `${body}<div class="desc" style="margin-top:6px"><b>Research only</b>: trends are being tested, not proven. Nothing here changes the model's pick.</div>`, true);
+}
 function cardSide(p, s) {
   const pj = p.proj[s], r = {pid: p.pid, stat: s, proj: pj.proj, sd: pj.sd, mult: pj.mult}; dkFill(r);
   if (r.line != null) return {line: r.line, side: r.side};
   const pr = (D.pz.priced || {})[p.pid + "|" + s]; if (pr) return {line: pr.line, side: pr.side};
   const line = estLine({pid: p.pid, stat: s, base: pj.base}).line; return {line, side: pj.proj > line ? "Over" : "Under"};
 }
-async function openPlayer(pid, stat) {
+async function openPlayer(pid, stat, side, line) {
   const idx = (D.players.players || {})[pid];
   if (!idx) return;
   $("pane").innerHTML = `<div class="hd"><button class="x" onclick="closeSheet()">×</button><div class="name">${esc(idx.name)}</div><div class="desc">Loading…</div></div>`;
@@ -2515,6 +2582,8 @@ async function openPlayer(pid, stat) {
   if (!D.kalshi || D.kalshi.date !== D.players.date) { const k = await get(`kalshi/${D.players.date}.json`, null); D.kalshi = k ? {date: D.players.date, ...k} : {date: D.players.date, games: {}, props: {}}; }
   const pc = D.pc = {p, players: g.players, shots: (g.shots || {})[pid] || [], stat: stat || "ra", side: null, line: null, win: "L10", loc: "all", opp: false, mates: {}, swin: "season"};
   Object.assign(pc, cardSide(p, pc.stat));
+  if (side === "Over" || side === "Under") pc.side = side;                // opened from a pick: show that exact bet (Sim top 5, Dec 2)
+  if (line != null && line !== "" && !isNaN(+line)) pc.line = +line;
   renderCard();
 }
 
@@ -2751,6 +2820,7 @@ function renderCard() {
       <div class="seg" id="side"><button data-v="Over" class="${pc.side === "Over" ? "on" : ""}">Over</button><button data-v="Under" class="${pc.side === "Under" ? "on" : ""}">Under</button></div>
       ${priced ? `<span class="desc">Market: <b style="color:var(--text)">${priced.side} ${priced.line}</b> ${amS(priced.am)} ${esc(bookName(priced.book))}${priced.ev > 0 ? ' <span class="pos">' + pct(priced.ev) + "</span>" : ""}</span>` : (e => /^DraftKings/.test(e.src) ? `<span class="desc">${esc(e.src)}: <b style="color:var(--text)">${f1(e.line)}</b>. Change it to your book's number if it differs.</span>` : `<span class="desc">No line posted yet: starting at ${esc(e.src)} ${f1(e.line)}. Set it to your book's number.</span>`)(estLine({pid: p.pid, stat: s, base: pj.base}))}</div>
     ${allCtl("card")}
+    ${cardResearchHtml(p, s, pc.side)}
     ${sec("cg-bet", "The bet", esc(pc.side) + " " + pc.line + (cs && cs.conv != null ? " · " + cs.conv + " " + esc(cs.tier) : ""), `
     ${(() => { const ol = ourProp(p.game, p.pid, s); if (!ol) return "";
       const bl = priced ? priced.line : (e => /^DraftKings/.test(e.src) ? e.line : null)(estLine({pid: p.pid, stat: s, base: pj.base}));
@@ -3840,10 +3910,21 @@ function elFitsSec(E) {
     <div class="lbl">Patterns' prop trends (3PM and R+A)</div>
     ${F.patterns.length ? F.patterns.slice(0, ELF.n).map(prow).join("") + (F.patterns.length > ELF.n ? `<button class="more" onclick="ELF.n+=12;renderEdge()">Show more (${ELF.n} of ${F.patterns.length})</button>` : "") : '<div class="empty">No 3PM or R+A trend fits tonight at -130 or better.</div>'}`, false);
 }
+// Sharp board (Dec 2): where Circa, Pinnacle & co. disagree with DraftKings tonight. Research only.
+function sharpBoardSec(SH, st) {
+  const gs = Object.entries((SH && SH.games) || {}).map(([id, g]) => ({id, ...g})).sort((a, b) => (b.flags || []).length - (a.flags || []).length || a.start.localeCompare(b.start));
+  const used = st && st.credits ? Object.values(st.credits).slice(-1)[0] : null, today = st && st.days ? Object.values(st.days).slice(-1)[0] : null;
+  const meta = gs.length ? `${gs.filter(g => (g.flags || []).length).length} of ${gs.length} games flagged` : "waiting for the first look";
+  const rows = gs.map(g => `<div class="elr" data-bgame="${g.id}"><div class="elh"><span class="elt"><b>${esc(g.away)} @ ${esc(g.home)}</b> <span class="dim">${g.live ? "live" : tod(g.start)} · ${g.cons ? g.cons.n : 0} books</span>
+      ${(g.flags || []).map(f => `<div class="eld neg">${esc(f.txt)}</div>`).join("") || '<div class="eld">In line with DraftKings</div>'}</span></div></div>`).join("");
+  return sec("el-sharp", "Sharp books vs DraftKings", meta, `<div class="desc" style="margin-bottom:6px">Circa, Pinnacle, Novig, ProphetX, LowVig and BetOnline, de-vigged and weighted (Circa and Pinnacle count most), against DraftKings. A flag means the sharp number is 1+ pt on the spread, 1.5+ on the total or 3%+ on the win chance away from DraftKings. <b>Research only</b>: none of these books is ever bet, and nothing here changes a pick. Tap a game for the full comparison.</div>
+    ${rows || '<div class="empty">No sharp look yet today: the first one lands before tip-off.</div>'}
+    <div class="desc" style="margin-top:6px">Own credit ledger: ${used != null ? `${used.toLocaleString()} of ${(st.cap || 3000).toLocaleString()} this cycle, ${today || 0} of ${st.daily_cap || 150} today` : "nothing spent yet"}.</div>`, true, el => el.querySelectorAll("[data-bgame]").forEach(r => r.onclick = () => window.openGame && openGame(r.dataset.bgame)));
+}
 async function renderEdge() {
   const el = $("v-edge");
   el.innerHTML = '<div class="empty">Loading the Edge Lab…</div>';
-  const E = await get("edgelab.json", null);
+  const [E, SH, SHS] = await Promise.all([get("edgelab.json", null), get("sharp.json", null), get("sharp_state.json", null)]);
   if (!E) { el.innerHTML = '<div class="card"><div class="lbl" style="margin-top:0">Edge Lab · points props + Kalshi</div><div class="empty">The first nightly run builds this page. It reads the prop history the agent already saves, so it buys nothing from the Odds API.</div></div>'; return; }
   const R = E.rules, F = E.family, S = E.stages, d = E.data, B = E.baselines || {};
   const pct = Math.round(E.day / E.trial_days * 100);
@@ -3873,7 +3954,7 @@ async function renderEdge() {
   const prog = sec("el-hist", "Progress by day", hist.length + " days", `<div class="scroll"><table class="tbl"><tr><th>Day</th><th>Lines</th><th>Tested</th><th>Cand</th><th>Repl</th><th>Conf</th><th>Best z</th></tr>${hist.map(h => `<tr><td class="t">${esc(h.date.slice(5))}</td><td>${h.lines}</td><td>${h.tested}</td><td>${h.stage1}</td><td>${h.stage2}</td><td>${h.stage3}</td><td>${h.best_z}</td></tr>`).join("")}</table></div>`, false);
   const dead = (E.dead || []).length ? sec("el-dead", "Retired rules", E.dead.length + "", `<div class="desc" style="margin-bottom:6px">Looked good on old games, then lost on fresh ones. They stay here so nobody re-tries them.</div>${E.dead.map(t => elRule(t, R)).join("")}`, false) : "";
   const how = sec("el-how", "How to read this", "", `<div class="desc">Each rule is a plain statement, like "under when the line is 2+ above his last-10 average". <b>ROI</b> is what betting it every time would have returned after the book's cut. <b>z</b> measures profit beyond what the price already promised, so a rule has to beat the market, not just win. With about ${F.registered} rules tried, a few will look good by luck, which is why nothing counts until it survives the correction, both halves, and fresh games. A rule at <b>Ready</b> has shown an edge on one trial month of points props, nothing more. Ideas added by the researcher: <b>${F.ideas}</b>. Updated ${esc(E.updated.slice(0, 16).replace("T", " "))} UTC.</div>`, false);
-  el.innerHTML = head + funnel + base + lead + elFitsSec(E) + picks + prog + dead + how;
+  el.innerHTML = head + sharpBoardSec(SH, SHS) + funnel + base + lead + elFitsSec(E) + picks + prog + dead + how;
 }
 
 

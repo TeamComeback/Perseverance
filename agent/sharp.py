@@ -216,7 +216,7 @@ def view(day, f):
         last = g["live"][-1] if g.get("live") else (g.get("close") or {})
         games[eid] = {"home": g["home"], "away": g["away"], "start": g["start"], "t": last.get("t"),
                       "cons": last.get("cons"), "dk": last.get("dk"), "vs_dk": last.get("vs_dk"), "flags": g.get("flags", []),
-                      "ev": g.get("ev"), "live": bool(g.get("live")),
+                      "ev": g.get("ev"), "live": bool(g.get("live")), "kalshi": (g.get("close") or g.get("pre") or {}).get("kalshi"),
                       "books": {k: {"win": v.get("win"), "sp": v.get("sp"), "tot": v.get("tot"), "fsp": fair_sp(v), "ftot": fair_tot(v)}
                                 for k, v in (last.get("books") or {}).items()},
                       "open": {k: g["pre"]["cons"].get(k) for k in ("win", "sp", "tot")} if g.get("pre") else None}
