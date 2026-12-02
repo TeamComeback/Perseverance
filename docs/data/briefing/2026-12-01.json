@@ -371,7 +371,7 @@
    "p": 0.544,
    "p_sim": 0.554,
    "p_mkt": 0.522,
-   "p_kalshi": 0.525,
+   "p_kalshi": 0.524,
    "ev": -0.02,
    "verdict": "Pass: recent form and history agree; the main risk is thin margin.",
    "home": "MIA",
@@ -478,7 +478,7 @@
    "market": {
     "open": 10.5,
     "now": 10.5,
-    "kalshi": 0.525
+    "kalshi": 0.524
    },
    "started": false,
    "published": {
@@ -1092,8 +1092,11 @@
     }
    },
    "first_seen": "2026-12-01T11:49:14Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-12-02T00:01:52Z",
+    "why": "no longer +EV at tonight's line (8.5 at -132)"
+   },
+   "status": "Removed"
   },
   "p|4432822|pts|Under": {
    "key": "p|4432822|pts|Under",
@@ -1104,15 +1107,15 @@
    "start": "2026-12-02T01:00Z",
    "side": "Under",
    "point": 9.5,
-   "dec": 1.77,
-   "am": -130,
+   "dec": 1.78,
+   "am": -128,
    "conv": 33,
    "tier": "Pass",
-   "p": 0.553,
-   "p_sim": 0.602,
-   "p_mkt": 0.532,
-   "p_kalshi": 0.545,
-   "ev": -0.021,
+   "p": 0.55,
+   "p_sim": 0.608,
+   "p_mkt": 0.529,
+   "p_kalshi": 0.565,
+   "ev": -0.02,
    "verdict": "Pass: simulation and matchup strength agree; the main risk is recent form.",
    "home": "CHI",
    "away": "NY",
@@ -1129,7 +1132,7 @@
    "for": [
     {
      "tag": "simulation",
-     "t": "Goes under in 60% of 10,000 simulated games (sim average 8.5).",
+     "t": "Goes under in 61% of 10,000 simulated games (sim average 8.5).",
      "rec": [
       2237,
       1973
@@ -1203,8 +1206,8 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.808,
-    "floor_am": -124,
+    "floor_dec": 1.818,
+    "floor_am": -122,
     "line": 9.5,
     "next": 8.5
    },
@@ -1236,13 +1239,13 @@
    ],
    "kill": [
     "The line reaching 8.5",
-    "The price at 9.5 going past \u2212124",
+    "The price at 9.5 going past \u2212122",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 8.5,
     "now": 9.5,
-    "kalshi": 0.545
+    "kalshi": 0.565
    },
    "started": false,
    "published": {
@@ -1262,11 +1265,8 @@
     }
    },
    "first_seen": "2026-12-01T11:49:14Z",
-   "removed": {
-    "at": "2026-12-01T23:03:12Z",
-    "why": "no longer +EV at tonight's line (9.5 at -119)"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "Past play-to"
   },
   "p|4592492|pts|Under": {
    "key": "p|4592492|pts|Under",
@@ -2140,7 +2140,7 @@
    "conv": 33,
    "tier": "Pass",
    "p": 0.535,
-   "p_sim": 0.48,
+   "p_sim": 0.49,
    "p_mkt": 0.515,
    "p_kalshi": 0.58,
    "ev": -0.02,
@@ -2153,7 +2153,7 @@
    "opp": "NY",
    "stat": "pts",
    "proj": 13.4,
-   "sim": 14,
+   "sim": 13.8,
    "ob_ind": 14.5,
    "avg10": 14.8,
    "minutes": 27.3,
@@ -2430,6 +2430,138 @@
     }
    },
    "first_seen": "2026-12-01T23:31:23Z",
+   "removed": {
+    "at": "2026-12-02T00:01:52Z",
+    "why": "no longer +EV at tonight's line (2.5 at -192)"
+   },
+   "status": "Removed"
+  },
+  "p|5203685|tpm|Over": {
+   "key": "p|5203685|tpm|Over",
+   "kind": "prop",
+   "label": "Khaman Maluach Over 0.5 threes",
+   "espn_id": "401910073",
+   "game": "LAC @ PHX",
+   "start": "2026-12-02T02:00Z",
+   "side": "Over",
+   "point": 0.5,
+   "dec": 14,
+   "am": 1300,
+   "conv": 37,
+   "tier": "Pass",
+   "p": 0.067,
+   "p_sim": 0.112,
+   "p_mkt": 0.069,
+   "p_kalshi": null,
+   "ev": -0.069,
+   "verdict": "Pass: similar players and matchup agree; the main risk is recent form.",
+   "home": "PHX",
+   "away": "LAC",
+   "pid": "5203685",
+   "name": "Khaman Maluach",
+   "team": "PHX",
+   "opp": "LAC",
+   "stat": "tpm",
+   "proj": 0.1,
+   "sim": 0.1,
+   "ob_ind": 0.5,
+   "avg10": 0,
+   "minutes": 18.4,
+   "for": [
+    {
+     "tag": "matchup",
+     "t": "LAC gives centers +7% threes vs their norm (#8 softest of 30).",
+     "rec": [
+      1573,
+      1471
+     ]
+    },
+    {
+     "tag": "context",
+     "t": "Moderate matchup.",
+     "rec": [
+      262,
+      255
+     ]
+    },
+    {
+     "tag": "similar players",
+     "t": "Players with his profile: +9% threes vs LAC (146 close comps).",
+     "rec": [
+      906,
+      894
+     ]
+    }
+   ],
+   "against": [
+    {
+     "tag": "thin margin",
+     "t": "Thin margin: 10 of his last 10 finished within 1 of this number, so it often comes down to one play.",
+     "rec": [
+      963,
+      918
+     ]
+    },
+    {
+     "tag": "recent form",
+     "t": "Only 0 of his last 10 went over 0.5 (0 of the last 5).",
+     "rec": [
+      1040,
+      1085
+     ]
+    },
+    {
+     "tag": "simulation",
+     "t": "The simulation disagrees: only 11% of 10,000 games go over.",
+     "rec": [
+      879,
+      990
+     ]
+    },
+    {
+     "tag": "projection",
+     "t": "Model projects 0.1 threes against a line of 0.5.",
+     "rec": [
+      439,
+      552
+     ]
+    }
+   ],
+   "play_to": {
+    "floor_dec": 14.925,
+    "floor_am": 1393,
+    "line": null,
+    "next": 1.5
+   },
+   "watch": [],
+   "kill": [
+    "The line reaching 1.5",
+    "The price at 0.5 going past +1393",
+    "His minutes projection falling 15% or more"
+   ],
+   "market": {
+    "open": 0.5,
+    "now": 0.5,
+    "kalshi": null
+   },
+   "started": false,
+   "published": {
+    "at": "2026-12-02T00:01:52Z",
+    "edition": "update",
+    "point": 0.5,
+    "dec": 14,
+    "am": 1300,
+    "conv": 37,
+    "tier": "Pass",
+    "p": 0.067,
+    "play_to": {
+     "floor_dec": 14.925,
+     "floor_am": 1393,
+     "line": null,
+     "next": 1.5
+    }
+   },
+   "first_seen": "2026-12-02T00:01:52Z",
    "removed": null,
    "status": "Past play-to"
   }
@@ -2536,19 +2668,19 @@
    "am": -111,
    "conv": 32,
    "tier": "Pass",
-   "p": 0.512,
-   "p_sim": 0.622,
+   "p": 0.513,
+   "p_sim": 0.629,
    "p_mkt": 0.5,
    "p_kalshi": null,
-   "ev": -0.027,
+   "ev": -0.026,
    "verdict": "Pass: simulation and team model agree; the main risk is who's out.",
    "home": "CLE",
    "away": "IND",
-   "why": "Sim: CLE by 6.2 on average (IND 114.7, CLE 120.8) \u00b7 CLE -1.5 covers in 62% of sims vs 50% DraftKings",
+   "why": "Sim: CLE by 6.4 on average (IND 115.3, CLE 121.7) \u00b7 CLE -1.5 covers in 63% of sims vs 50% DraftKings",
    "for": [
     {
      "tag": "simulation",
-     "t": "Covers in 62% of 10,000 simulated games.",
+     "t": "Covers in 63% of 10,000 simulated games.",
      "rec": [
       2237,
       1973
@@ -2584,7 +2716,7 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.953,
+    "floor_dec": 1.949,
     "floor_am": -105,
     "line": null,
     "next": -2.5
@@ -2956,8 +3088,11 @@
     }
    },
    "first_seen": "2026-12-01T11:45:22Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-12-02T00:01:52Z",
+    "why": "other plays ranked higher"
+   },
+   "status": "Removed"
   },
   "g|401910069|spread|home": {
    "key": "g|401910069|spread|home",
@@ -3194,19 +3329,19 @@
    "start": "2026-12-02T00:00Z",
    "side": "Over",
    "point": 225.5,
-   "dec": 1.95,
-   "am": -105,
-   "conv": 28,
+   "dec": 1.9,
+   "am": -111,
+   "conv": 27,
    "tier": "Pass",
-   "p": 0.493,
-   "p_sim": 0.539,
-   "p_mkt": 0.488,
+   "p": 0.505,
+   "p_sim": 0.549,
+   "p_mkt": 0.5,
    "p_kalshi": null,
-   "ev": -0.038,
+   "ev": -0.041,
    "verdict": "Pass: team model carries it; the main risk is line move.",
    "home": "PHI",
    "away": "MEM",
-   "why": "Sim total 227.8 vs 225.5 \u00b7 over in 54% of sims vs 49% DraftKings",
+   "why": "Sim total 228.2 vs 225.5 \u00b7 over in 55% of sims vs 50% DraftKings",
    "for": [
     {
      "tag": "team model",
@@ -3233,8 +3368,8 @@
     }
    ],
    "play_to": {
-    "floor_dec": 2.028,
-    "floor_am": 103,
+    "floor_dec": 1.98,
+    "floor_am": -102,
     "line": null,
     "next": 226.5
    },
@@ -3266,7 +3401,7 @@
    ],
    "kill": [
     "The line reaching 226.5",
-    "The price at 225.5 going past +103"
+    "The price at 225.5 going past \u2212102"
    ],
    "market": {
     "open": null,
@@ -3638,6 +3773,134 @@
     "why": "confidence fell 28 \u2192 27"
    },
    "status": "Removed"
+  },
+  "g|401910072|spread|home": {
+   "key": "g|401910072|spread|home",
+   "kind": "spread",
+   "label": "HOU -5.5 (TOR @ HOU)",
+   "espn_id": "401910072",
+   "game": "TOR @ HOU",
+   "start": "2026-12-02T01:30Z",
+   "side": "home",
+   "point": -5.5,
+   "dec": 1.86,
+   "am": -116,
+   "conv": 27,
+   "tier": "Pass",
+   "p": 0.516,
+   "p_sim": 0.553,
+   "p_mkt": 0.512,
+   "p_kalshi": null,
+   "ev": -0.04,
+   "verdict": "Pass: simulation and who's out agree; the main risk is team model.",
+   "home": "HOU",
+   "away": "TOR",
+   "why": "Sim: HOU by 7.3 on average (TOR 103.8, HOU 111.1) \u00b7 HOU -5.5 covers in 55% of sims vs 51% DraftKings",
+   "for": [
+    {
+     "tag": "simulation",
+     "t": "Covers in 55% of 10,000 simulated games.",
+     "rec": [
+      2237,
+      1973
+     ]
+    },
+    {
+     "tag": "who's out",
+     "t": "TOR without RJ Barrett: worth about 1.2 points.",
+     "rec": null
+    }
+   ],
+   "against": [
+    {
+     "tag": "line move",
+     "t": "The line has moved against this side since it opened (-7.5 to -5.5).",
+     "rec": [
+      268,
+      237
+     ]
+    },
+    {
+     "tag": "model record",
+     "t": "Game lines are the hardest market to beat: in the backtest our team ratings went 669-686 against DraftKings' spreads. Treat this as a lean.",
+     "rec": [
+      798,
+      786
+     ]
+    },
+    {
+     "tag": "team model",
+     "t": "Team ratings with tonight's lineups make it HOU by 2.9, 2.6 worse than this number.",
+     "rec": null
+    },
+    {
+     "tag": "schedule",
+     "t": "Schedule spot favors TOR by 1.2 (rest and travel).",
+     "rec": null
+    }
+   ],
+   "play_to": {
+    "floor_dec": 1.938,
+    "floor_am": -107,
+    "line": null,
+    "next": -6.5
+   },
+   "watch": [
+    {
+     "pid": "4395625",
+     "name": "RJ Barrett",
+     "team": "TOR",
+     "status": "Out",
+     "self": false,
+     "min": 36.6
+    },
+    {
+     "pid": "2991230",
+     "name": "Fred VanVleet",
+     "team": "HOU",
+     "status": "Out",
+     "self": false,
+     "min": 29.9
+    },
+    {
+     "pid": "5149115",
+     "name": "Allen Graves",
+     "team": "TOR",
+     "status": "Probable",
+     "self": false,
+     "min": 28.4
+    }
+   ],
+   "kill": [
+    "The line reaching -6.5",
+    "The price at -5.5 going past \u2212107",
+    "A change in Allen Graves (probable): the model re-prices on the next run"
+   ],
+   "market": {
+    "open": null,
+    "now": -5.5,
+    "kalshi": null
+   },
+   "started": false,
+   "published": {
+    "at": "2026-12-02T00:01:52Z",
+    "edition": "update",
+    "point": -5.5,
+    "dec": 1.86,
+    "am": -116,
+    "conv": 27,
+    "tier": "Pass",
+    "p": 0.516,
+    "play_to": {
+     "floor_dec": 1.938,
+     "floor_am": -107,
+     "line": null,
+     "next": -6.5
+    }
+   },
+   "first_seen": "2026-12-02T00:01:52Z",
+   "removed": null,
+   "status": "Past play-to"
   }
  },
  "changes": [
@@ -4753,6 +5016,62 @@
    "kind": "removed",
    "text": "Removed: LAC @ PHX Under 222.5 \u2014 confidence fell 28 \u2192 27",
    "alert": false
+  },
+  {
+   "at": "2026-12-02T00:01:52Z",
+   "key": "p|5203685|tpm|Over",
+   "kind": "added",
+   "text": "Added: Khaman Maluach Over 0.5 threes at +1300, conviction 37",
+   "alert": true
+  },
+  {
+   "at": "2026-12-02T00:01:52Z",
+   "key": "p|4432822|pts|Under",
+   "kind": "back",
+   "text": "Back on the board: Isaac Okoro Under 9.5 points at \u2212128",
+   "alert": false
+  },
+  {
+   "at": "2026-12-02T00:01:52Z",
+   "key": "p|4432822|pts|Under",
+   "kind": "line",
+   "text": "Isaac Okoro: line 9.5 at \u2212130 \u2192 9.5 at \u2212128",
+   "alert": false
+  },
+  {
+   "at": "2026-12-02T00:01:52Z",
+   "key": "p|4278402|pts|Under",
+   "kind": "removed",
+   "text": "Removed: Jordan Goodwin Under 8.5 points \u2014 no longer +EV at tonight's line (8.5 at -132)",
+   "alert": true
+  },
+  {
+   "at": "2026-12-02T00:01:52Z",
+   "key": "p|6475|reb|Under",
+   "kind": "removed",
+   "text": "Removed: Klay Thompson Under 2.5 rebounds \u2014 no longer +EV at tonight's line (2.5 at -192)",
+   "alert": true
+  },
+  {
+   "at": "2026-12-02T00:01:52Z",
+   "key": "g|401910072|spread|home",
+   "kind": "added",
+   "text": "Added: HOU -5.5 (TOR @ HOU) at \u2212116, conviction 27",
+   "alert": false
+  },
+  {
+   "at": "2026-12-02T00:01:52Z",
+   "key": "g|401910069|total|Over",
+   "kind": "line",
+   "text": "MEM @ PHI Over 225.5: line 225.5 at \u2212105 \u2192 225.5 at \u2212111",
+   "alert": false
+  },
+  {
+   "at": "2026-12-02T00:01:52Z",
+   "key": "g|401910071|spread|away",
+   "kind": "removed",
+   "text": "Removed: NY -8.5 (NY @ CHI) \u2014 other plays ranked higher",
+   "alert": false
   }
  ],
  "narratives": [
@@ -4933,7 +5252,7 @@
    {
     "name": "Allen Graves",
     "team": "TOR",
-    "status": "Questionable"
+    "status": "Probable"
    },
    {
     "name": "Deni Avdija",
@@ -4946,7 +5265,7 @@
     "status": "Questionable"
    }
   ],
-  "picks": 16
+  "picks": 17
  },
  "leans_record": {
   "w": 35,
@@ -4968,5 +5287,5 @@
   "stacks": []
  },
  "patterns_n": 7947,
- "updated": "2026-12-01T23:45:31Z"
+ "updated": "2026-12-02T00:01:52Z"
 }
