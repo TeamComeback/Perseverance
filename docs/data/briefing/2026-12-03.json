@@ -37,7 +37,7 @@
    "p": 0.551,
    "p_sim": 0.489,
    "p_mkt": 0.529,
-   "p_kalshi": 0.547,
+   "p_kalshi": 0.539,
    "ev": -0.02,
    "verdict": "Pass: the price is the case; the main risk is tonight's spot.",
    "home": "CHI",
@@ -136,7 +136,7 @@
    "market": {
     "open": 12.5,
     "now": 13.5,
-    "kalshi": 0.547
+    "kalshi": 0.539
    },
    "started": false,
    "published": {
@@ -584,22 +584,22 @@
   "p|4683021|pts|Under": {
    "key": "p|4683021|pts|Under",
    "kind": "prop",
-   "label": "Deni Avdija Under 24.5 points",
+   "label": "Deni Avdija Under 23.5 points",
    "espn_id": "401910089",
    "game": "UTAH @ POR",
    "start": "2026-12-04T03:00Z",
    "side": "Under",
-   "point": 24.5,
-   "dec": 1.87,
-   "am": -115,
-   "conv": 31,
+   "point": 23.5,
+   "dec": 1.88,
+   "am": -114,
+   "conv": 33,
    "tier": "Pass",
-   "p": 0.52,
-   "p_sim": 0.644,
-   "p_mkt": 0.503,
-   "p_kalshi": null,
-   "ev": -0.027,
-   "verdict": "Pass: simulation and projection agree; the main risk is recent form.",
+   "p": 0.521,
+   "p_sim": 0.582,
+   "p_mkt": 0.501,
+   "p_kalshi": 0.477,
+   "ev": -0.021,
+   "verdict": "Pass: tonight's spot and simulation agree; the main risk is recent form.",
    "home": "POR",
    "away": "UTAH",
    "pid": "4683021",
@@ -608,49 +608,49 @@
    "opp": "UTAH",
    "stat": "pts",
    "proj": 23.1,
-   "sim": 22.2,
-   "ob_ind": null,
+   "sim": 22.3,
+   "ob_ind": 21.5,
    "avg10": 25,
    "minutes": 29.5,
    "for": [
     {
      "tag": "simulation",
-     "t": "Goes under in 64% of 10,000 simulated games (sim average 22.2).",
+     "t": "Goes under in 58% of 10,000 simulated games (sim average 22.3).",
      "rec": [
-      2373,
-      2095
+      2549,
+      2265
      ]
     },
     {
-     "tag": "projection",
-     "t": "Model projects 23.1 points against a line of 24.5.",
+     "tag": "tonight's spot",
+     "t": "In blowouts (15+ margin): 20 of 30 under 23.5 (67% vs 45% lately).",
      "rec": [
-      2412,
-      2173
+      1077,
+      1014
      ]
     },
     {
      "tag": "blowout",
      "t": "Blowout risk: 44% of sims end 15+ points apart, when starters sit late.",
      "rec": [
-      1492,
-      1420
+      1618,
+      1545
      ]
     },
     {
      "tag": "Vegas",
      "t": "Vegas team total -4 vs model.",
      "rec": [
-      417,
-      424
+      455,
+      475
      ]
     },
     {
-     "tag": "role tonight",
-     "t": "Minutes down tonight: -0.9 min blowout risk (POR starters sit 2.4 min in blowouts vs 2.1 league).",
+     "tag": "line move",
+     "t": "The line moved his way (24.5 to 23.5): money has been on the under.",
      "rec": [
-      403,
-      446
+      367,
+      421
      ]
     }
    ],
@@ -659,40 +659,40 @@
      "tag": "similar players",
      "t": "Players with his profile: +9% points vs UTAH (156 close comps).",
      "rec": [
-      986,
-      875
+      1065,
+      933
      ]
     },
     {
      "tag": "minutes",
-     "t": "It misses when he plays long: 34.5 minutes in the games he went over vs 30.7 otherwise. He's projected for 29.5 tonight.",
+     "t": "It misses when he plays long: 33.8 minutes in the games he went over vs 30.2 otherwise. He's projected for 29.5 tonight.",
      "rec": [
-      2317,
-      2159
+      2522,
+      2336
      ]
     },
     {
      "tag": "matchup",
      "t": "UTAH gives small forwards +8% points vs their norm (#1 softest of 30).",
      "rec": [
-      1620,
-      1543
+      1756,
+      1675
      ]
     },
     {
      "tag": "recent form",
-     "t": "Only 4 of his last 10 went under 24.5 (2 of the last 5).",
+     "t": "Only 3 of his last 10 went under 23.5 (2 of the last 5).",
      "rec": [
-      1126,
-      1182
+      1243,
+      1312
      ]
     }
    ],
    "play_to": {
-    "floor_dec": 1.923,
-    "floor_am": -108,
+    "floor_dec": 1.919,
+    "floor_am": -109,
     "line": null,
-    "next": 23.5
+    "next": 22.5
    },
    "watch": [
     {
@@ -713,14 +713,14 @@
     }
    ],
    "kill": [
-    "The line reaching 23.5",
-    "The price at 24.5 going past \u2212108",
+    "The line reaching 22.5",
+    "The price at 23.5 going past \u2212109",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 24.5,
-    "now": 24.5,
-    "kalshi": null
+    "now": 23.5,
+    "kalshi": 0.477
    },
    "started": false,
    "published": {
@@ -740,11 +740,8 @@
     }
    },
    "first_seen": "2026-12-03T11:45:23Z",
-   "removed": {
-    "at": "2026-12-03T13:31:09Z",
-    "why": "no longer +EV at tonight's line (23.5 at -119)"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "Holding"
   },
   "p|4433627|ast|Over": {
    "key": "p|4433627|ast|Over",
@@ -1406,8 +1403,11 @@
     }
    },
    "first_seen": "2026-12-03T13:31:09Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-12-03T16:05:26Z",
+    "why": "no longer +EV at tonight's line (2.5 at -185)"
+   },
+   "status": "Removed"
   },
   "p|4277905|reb|Under": {
    "key": "p|4277905|reb|Under",
@@ -1418,15 +1418,15 @@
    "start": "2026-12-04T00:30Z",
    "side": "Under",
    "point": 2.5,
-   "dec": 1.64,
-   "am": -156,
+   "dec": 1.54,
+   "am": -185,
    "conv": 33,
    "tier": "Pass",
-   "p": 0.599,
+   "p": 0.638,
    "p_sim": 0.646,
-   "p_mkt": 0.572,
-   "p_kalshi": 0.614,
-   "ev": -0.018,
+   "p_mkt": 0.608,
+   "p_kalshi": 0.617,
+   "ev": -0.017,
    "verdict": "Pass: recent form and simulation agree; the main risk is thin margin.",
    "home": "MIA",
    "away": "WSH",
@@ -1442,11 +1442,11 @@
    "minutes": 30.1,
    "for": [
     {
-     "tag": "second market",
-     "t": "Kalshi likes it more: 61% there vs 57% at DraftKings. When the two have split by 4+ points, the result went Kalshi's way 844 of 1515 times.",
+     "tag": "average",
+     "t": "Averaging 2 rebounds over his last 10; the line is 2.5.",
      "rec": [
-      324,
-      256
+      1073,
+      941
      ]
     },
     {
@@ -1517,21 +1517,21 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.669,
-    "floor_am": -149,
+    "floor_dec": 1.567,
+    "floor_am": -176,
     "line": 2.5,
     "next": 1.5
    },
    "watch": [],
    "kill": [
     "The line reaching 1.5",
-    "The price at 2.5 going past \u2212149",
+    "The price at 2.5 going past \u2212176",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 2.5,
     "now": 2.5,
-    "kalshi": 0.614
+    "kalshi": 0.617
    },
    "started": false,
    "published": {
@@ -1730,32 +1730,40 @@
   "g|401910089|total|Over": {
    "key": "g|401910089|total|Over",
    "kind": "total",
-   "label": "UTAH @ POR Over 224.5",
+   "label": "UTAH @ POR Over 225.5",
    "espn_id": "401910089",
    "game": "UTAH @ POR",
    "start": "2026-12-04T03:00Z",
    "side": "Over",
-   "point": 224.5,
-   "dec": 1.87,
-   "am": -115,
+   "point": 225.5,
+   "dec": 1.93,
+   "am": -108,
    "conv": 30,
    "tier": "Pass",
-   "p": 0.517,
-   "p_sim": 0.591,
-   "p_mkt": 0.509,
+   "p": 0.501,
+   "p_sim": 0.567,
+   "p_mkt": 0.493,
    "p_kalshi": null,
    "ev": -0.033,
-   "verdict": "Pass: simulation carries it; the main risk is blowout.",
+   "verdict": "Pass: simulation and line move agree; the main risk is blowout.",
    "home": "POR",
    "away": "UTAH",
-   "why": "Sim total 228.9 vs 224.5 \u00b7 over in 59% of sims vs 51% DraftKings",
+   "why": "Sim total 228.9 vs 225.5 \u00b7 over in 57% of sims vs 49% DraftKings",
    "for": [
     {
      "tag": "simulation",
-     "t": "Goes over in 59% of 10,000 simulated games.",
+     "t": "Goes over in 57% of 10,000 simulated games.",
      "rec": [
       2549,
       2265
+     ]
+    },
+    {
+     "tag": "line move",
+     "t": "The line has moved this way since it opened (224.5 to 225.5): you're with the money, at a worse number.",
+     "rec": [
+      367,
+      421
      ]
     }
    ],
@@ -1778,10 +1786,10 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.934,
-    "floor_am": -107,
+    "floor_dec": 1.996,
+    "floor_am": -100,
     "line": null,
-    "next": 225.5
+    "next": 226.5
    },
    "watch": [
     {
@@ -1810,12 +1818,12 @@
     }
    ],
    "kill": [
-    "The line reaching 225.5",
-    "The price at 224.5 going past \u2212107"
+    "The line reaching 226.5",
+    "The price at 225.5 going past \u2212100"
    ],
    "market": {
     "open": null,
-    "now": 224.5,
+    "now": 225.5,
     "kalshi": null
    },
    "started": false,
@@ -1837,7 +1845,7 @@
    },
    "first_seen": "2026-12-03T11:45:23Z",
    "removed": null,
-   "status": "Past play-to"
+   "status": "Holding"
   },
   "g|401910087|spread|away": {
    "key": "g|401910087|spread|away",
@@ -1965,36 +1973,49 @@
   "g|401910086|total|Over": {
    "key": "g|401910086|total|Over",
    "kind": "total",
-   "label": "WSH @ MIA Over 232.5",
+   "label": "WSH @ MIA Over 231.5",
    "espn_id": "401910086",
    "game": "WSH @ MIA",
    "start": "2026-12-04T00:30Z",
    "side": "Over",
-   "point": 232.5,
-   "dec": 1.9,
-   "am": -111,
-   "conv": 29,
+   "point": 231.5,
+   "dec": 1.86,
+   "am": -116,
+   "conv": 30,
    "tier": "Pass",
-   "p": 0.507,
-   "p_sim": 0.575,
-   "p_mkt": 0.5,
+   "p": 0.52,
+   "p_sim": 0.597,
+   "p_mkt": 0.512,
    "p_kalshi": null,
-   "ev": -0.036,
-   "verdict": "Pass: simulation carries it; the main risk is blowout.",
+   "ev": -0.032,
+   "verdict": "Pass: simulation and team model agree; the main risk is line move.",
    "home": "MIA",
    "away": "WSH",
-   "why": "Sim total 236.0 vs 232.5 \u00b7 over in 57% of sims vs 50% DraftKings",
+   "why": "Sim total 236.0 vs 231.5 \u00b7 over in 60% of sims vs 51% DraftKings",
    "for": [
     {
      "tag": "simulation",
-     "t": "Goes over in 57% of 10,000 simulated games.",
+     "t": "Goes over in 60% of 10,000 simulated games.",
      "rec": [
       2549,
       2265
      ]
+    },
+    {
+     "tag": "team model",
+     "t": "Team ratings project 234.6 points, 3.1 on your side of 231.5.",
+     "rec": null
     }
    ],
    "against": [
+    {
+     "tag": "line move",
+     "t": "The line has moved against this side since it opened (232.5 to 231.5).",
+     "rec": [
+      309,
+      274
+     ]
+    },
     {
      "tag": "blowout",
      "t": "48% of sims are blowouts, and benches slow the scoring late.",
@@ -2013,19 +2034,19 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.972,
-    "floor_am": -103,
+    "floor_dec": 1.923,
+    "floor_am": -108,
     "line": null,
-    "next": 233.5
+    "next": 232.5
    },
    "watch": [],
    "kill": [
-    "The line reaching 233.5",
-    "The price at 232.5 going past \u2212103"
+    "The line reaching 232.5",
+    "The price at 231.5 going past \u2212108"
    ],
    "market": {
     "open": null,
-    "now": 232.5,
+    "now": 231.5,
     "kalshi": null
    },
    "started": false,
@@ -2289,6 +2310,48 @@
    "kind": "removed",
    "text": "Removed: MIA -10.5 (WSH @ MIA) \u2014 other plays ranked higher",
    "alert": false
+  },
+  {
+   "at": "2026-12-03T16:05:26Z",
+   "key": "p|4277905|reb|Under",
+   "kind": "line",
+   "text": "Trae Young: line 2.5 at \u2212156 \u2192 2.5 at \u2212185",
+   "alert": false
+  },
+  {
+   "at": "2026-12-03T16:05:26Z",
+   "key": "p|4683021|pts|Under",
+   "kind": "back",
+   "text": "Back on the board: Deni Avdija Under 23.5 points at \u2212114",
+   "alert": false
+  },
+  {
+   "at": "2026-12-03T16:05:26Z",
+   "key": "p|4683021|pts|Under",
+   "kind": "line",
+   "text": "Deni Avdija: line 24.5 at \u2212115 \u2192 23.5 at \u2212114",
+   "alert": false
+  },
+  {
+   "at": "2026-12-03T16:05:26Z",
+   "key": "p|6475|reb|Under",
+   "kind": "removed",
+   "text": "Removed: Klay Thompson Under 2.5 rebounds \u2014 no longer +EV at tonight's line (2.5 at -185)",
+   "alert": true
+  },
+  {
+   "at": "2026-12-03T16:05:26Z",
+   "key": "g|401910086|total|Over",
+   "kind": "line",
+   "text": "WSH @ MIA Over 231.5: line 232.5 at \u2212111 \u2192 231.5 at \u2212116",
+   "alert": false
+  },
+  {
+   "at": "2026-12-03T16:05:26Z",
+   "key": "g|401910089|total|Over",
+   "kind": "line",
+   "text": "UTAH @ POR Over 225.5: line 224.5 at \u2212115 \u2192 225.5 at \u2212108",
+   "alert": false
   }
  ],
  "narratives": [
@@ -2444,5 +2507,5 @@
   ]
  },
  "patterns_n": 9242,
- "updated": "2026-12-03T16:00:47Z"
+ "updated": "2026-12-03T16:05:26Z"
 }
