@@ -3931,8 +3931,11 @@
     }
    },
    "first_seen": "2026-12-02T21:16:30Z",
-   "removed": null,
-   "status": "New"
+   "removed": {
+    "at": "2026-12-03T02:17:04Z",
+    "why": "no longer +EV at tonight's line (16.5 at -110)"
+   },
+   "status": "Removed"
   },
   "p|3134907|pts|Under": {
    "key": "p|3134907|pts|Under",
@@ -4233,6 +4236,184 @@
    "first_seen": "2026-12-03T01:01:33Z",
    "removed": null,
    "status": "Started"
+  },
+  "p|4065778|pts|Under": {
+   "key": "p|4065778|pts|Under",
+   "kind": "prop",
+   "label": "Max Strus Under 10.5 points",
+   "espn_id": "401910084",
+   "game": "MIN @ LAC",
+   "start": "2026-12-03T03:30Z",
+   "side": "Under",
+   "point": 10.5,
+   "dec": 1.85,
+   "am": -118,
+   "conv": 30,
+   "tier": "Pass",
+   "p": 0.524,
+   "p_sim": 0.551,
+   "p_mkt": 0.508,
+   "p_kalshi": 0.523,
+   "ev": -0.031,
+   "verdict": "Pass: recent form and cushion agree; the main risk is matchup.",
+   "home": "LAC",
+   "away": "MIN",
+   "pid": "4065778",
+   "name": "Max Strus",
+   "team": "LAC",
+   "opp": "MIN",
+   "stat": "pts",
+   "proj": 10.1,
+   "sim": 10,
+   "ob_ind": 8.5,
+   "avg10": 7.5,
+   "minutes": 31.5,
+   "for": [
+    {
+     "tag": "simulation",
+     "t": "Goes under in 55% of 10,000 simulated games (sim average 10).",
+     "rec": [
+      2373,
+      2095
+     ]
+    },
+    {
+     "tag": "recent form",
+     "t": "Stayed under 10.5 in 7 of his last 10 (4 of the last 5).",
+     "rec": [
+      2177,
+      1976
+     ]
+    },
+    {
+     "tag": "cushion",
+     "t": "Room to spare: he stayed under even 8.5 in 6 of his last 10.",
+     "rec": [
+      588,
+      534
+     ]
+    },
+    {
+     "tag": "matchup",
+     "t": "MIN gives shooting guards -6% points vs their norm (#5 toughest of 30).",
+     "rec": [
+      1687,
+      1580
+     ]
+    },
+    {
+     "tag": "similar players",
+     "t": "Players with his profile: -4% points vs MIN (117 close comps).",
+     "rec": [
+      975,
+      948
+     ]
+    }
+   ],
+   "against": [
+    {
+     "tag": "usage",
+     "t": "+42% without Ingram.",
+     "rec": [
+      242,
+      187
+     ]
+    },
+    {
+     "tag": "line move",
+     "t": "The line moved against it (9.5 to 10.5), though you now get a higher number than the opener's would have been.",
+     "rec": [
+      291,
+      252
+     ]
+    },
+    {
+     "tag": "matchup",
+     "t": "Hachimura out: points +5% tonight. With him off the floor (366 possessions) his usage goes 14% \u2192 16%; 68% of his recent games were next to Hachimura.",
+     "rec": [
+      1620,
+      1543
+     ]
+    },
+    {
+     "tag": "model record",
+     "t": "The market has out-predicted the model on points this season, so lean on the price here.",
+     "rec": [
+      904,
+      886
+     ]
+    }
+   ],
+   "play_to": {
+    "floor_dec": 1.908,
+    "floor_am": -110,
+    "line": null,
+    "next": 9.5
+   },
+   "watch": [
+    {
+     "pid": "4066648",
+     "name": "Rui Hachimura",
+     "team": "LAC",
+     "status": "Out",
+     "self": false,
+     "min": 33.1
+    },
+    {
+     "pid": "3913176",
+     "name": "Brandon Ingram",
+     "team": "LAC",
+     "status": "Out",
+     "self": false,
+     "min": 30.8
+    },
+    {
+     "pid": "4432816",
+     "name": "LaMelo Ball",
+     "team": "MIN",
+     "status": "Out",
+     "self": false,
+     "min": 30.1
+    },
+    {
+     "pid": "3032976",
+     "name": "Rudy Gobert",
+     "team": "MIN",
+     "status": "Out",
+     "self": false,
+     "min": 29.7
+    }
+   ],
+   "kill": [
+    "The line reaching 9.5",
+    "The price at 10.5 going past \u2212110",
+    "His minutes projection falling 15% or more"
+   ],
+   "market": {
+    "open": 9.5,
+    "now": 10.5,
+    "kalshi": 0.523
+   },
+   "started": false,
+   "published": {
+    "at": "2026-12-03T02:17:04Z",
+    "edition": "update",
+    "point": 10.5,
+    "dec": 1.85,
+    "am": -118,
+    "conv": 30,
+    "tier": "Pass",
+    "p": 0.524,
+    "play_to": {
+     "floor_dec": 1.908,
+     "floor_am": -110,
+     "line": null,
+     "next": 9.5
+    }
+   },
+   "first_seen": "2026-12-03T02:17:04Z",
+   "removed": null,
+   "status": "Past play-to"
   }
  },
  "leans": {
@@ -7346,6 +7527,20 @@
    "kind": "line",
    "text": "TOR @ SA Under 213.5: line 212.5 at \u2212105 \u2192 213.5 at \u2212111",
    "alert": false
+  },
+  {
+   "at": "2026-12-03T02:17:04Z",
+   "key": "p|4065778|pts|Under",
+   "kind": "added",
+   "text": "Added: Max Strus Under 10.5 points at \u2212118, conviction 30",
+   "alert": true
+  },
+  {
+   "at": "2026-12-03T02:17:04Z",
+   "key": "p|4432847|pts|Under",
+   "kind": "removed",
+   "text": "Removed: Terrence Shannon Jr. Under 16.5 points \u2014 no longer +EV at tonight's line (16.5 at -110)",
+   "alert": true
   }
  ],
  "narratives": [
@@ -7459,21 +7654,10 @@
  "alerts": 6,
  "slate": {
   "games": 11,
-  "to_tip": 2,
+  "to_tip": 1,
   "first": "2026-12-03T00:00Z",
-  "questionable": [
-   {
-    "name": "Rui Hachimura",
-    "team": "LAC",
-    "status": "Questionable"
-   },
-   {
-    "name": "Rudy Gobert",
-    "team": "MIN",
-    "status": "Questionable"
-   }
-  ],
-  "picks": 26
+  "questionable": [],
+  "picks": 27
  },
  "leans_record": {
   "w": 37,
@@ -7495,5 +7679,5 @@
   "stacks": []
  },
  "patterns_n": 8505,
- "updated": "2026-12-03T02:00:46Z"
+ "updated": "2026-12-03T02:17:04Z"
 }
