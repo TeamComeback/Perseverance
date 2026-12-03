@@ -4246,15 +4246,15 @@
    "start": "2026-12-03T03:30Z",
    "side": "Under",
    "point": 10.5,
-   "dec": 1.85,
-   "am": -118,
+   "dec": 1.91,
+   "am": -110,
    "conv": 30,
    "tier": "Pass",
-   "p": 0.524,
-   "p_sim": 0.551,
-   "p_mkt": 0.508,
-   "p_kalshi": 0.523,
-   "ev": -0.031,
+   "p": 0.506,
+   "p_sim": 0.51,
+   "p_mkt": 0.492,
+   "p_kalshi": 0.505,
+   "ev": -0.033,
    "verdict": "Pass: recent form and cushion agree; the main risk is matchup.",
    "home": "LAC",
    "away": "MIN",
@@ -4264,17 +4264,17 @@
    "opp": "MIN",
    "stat": "pts",
    "proj": 10.1,
-   "sim": 10,
+   "sim": 10.5,
    "ob_ind": 8.5,
    "avg10": 7.5,
    "minutes": 31.5,
    "for": [
     {
-     "tag": "simulation",
-     "t": "Goes under in 55% of 10,000 simulated games (sim average 10).",
+     "tag": "average",
+     "t": "Averaging 7.5 points over his last 10; the line is 10.5.",
      "rec": [
-      2373,
-      2095
+      975,
+      867
      ]
     },
     {
@@ -4345,8 +4345,8 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.908,
-    "floor_am": -110,
+    "floor_dec": 1.976,
+    "floor_am": -102,
     "line": null,
     "next": 9.5
    },
@@ -4386,13 +4386,13 @@
    ],
    "kill": [
     "The line reaching 9.5",
-    "The price at 10.5 going past \u2212110",
+    "The price at 10.5 going past \u2212102",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 9.5,
     "now": 10.5,
-    "kalshi": 0.523
+    "kalshi": 0.505
    },
    "started": false,
    "published": {
@@ -4413,7 +4413,7 @@
    },
    "first_seen": "2026-12-03T02:17:04Z",
    "removed": null,
-   "status": "Past play-to"
+   "status": "New"
   }
  },
  "leans": {
@@ -5215,7 +5215,13 @@
     "at": "2026-12-02T18:03:12Z",
     "why": "line moved 6.5 \u2192 7.5"
    },
-   "status": "Removed"
+   "status": "Lost",
+   "result": {
+    "res": "loss",
+    "units": -1,
+    "actual": -16
+   },
+   "clv": null
   },
   "g|401910082|spread|away": {
    "key": "g|401910082|spread|away",
@@ -5528,7 +5534,13 @@
     "at": "2026-12-02T18:15:07Z",
     "why": "other plays ranked higher"
    },
-   "status": "Removed"
+   "status": "Won",
+   "result": {
+    "res": "win",
+    "units": 0.94,
+    "actual": 222
+   },
+   "clv": null
   },
   "g|401910077|spread|away": {
    "key": "g|401910077|spread|away",
@@ -5666,7 +5678,18 @@
    },
    "first_seen": "2026-12-02T18:15:07Z",
    "removed": null,
-   "status": "Started"
+   "status": "Won",
+   "result": {
+    "res": "win",
+    "units": 0.97,
+    "actual": -16
+   },
+   "result_final": {
+    "res": "win",
+    "units": 0.95,
+    "actual": -16
+   },
+   "clv": null
   },
   "g|401910081|spread|away": {
    "key": "g|401910081|spread|away",
@@ -7541,6 +7564,13 @@
    "kind": "removed",
    "text": "Removed: Terrence Shannon Jr. Under 16.5 points \u2014 no longer +EV at tonight's line (16.5 at -110)",
    "alert": true
+  },
+  {
+   "at": "2026-12-03T02:31:01Z",
+   "key": "p|4065778|pts|Under",
+   "kind": "line",
+   "text": "Max Strus: line 10.5 at \u2212118 \u2192 10.5 at \u2212110",
+   "alert": false
   }
  ],
  "narratives": [
@@ -7679,5 +7709,5 @@
   "stacks": []
  },
  "patterns_n": 8505,
- "updated": "2026-12-03T02:17:04Z"
+ "updated": "2026-12-03T02:31:01Z"
 }
