@@ -3,10 +3,10 @@
   {
    "param": "prop_max_bets",
    "value": 3,
-   "why": "Fifteenth night, same direction and the numbers have not turned: matchup_under is still the only playbook past 30 bets (48 bets, -$106.65 on $240, clv_sum -0.796 over 41 closes, Backtester -1.94% average CLV), about 62% of the total -$171.42 loss, and stays paused; the anchor lets the model move prop prices in no stat (model log-loss above market everywhere, e.g. pra 0.7602 vs 0.6929, only reb on watch at w 0.15 with +0.0008 gain), so trimming prop volume from 4 to 3 per run remains a cheap backstop if the pause lifts."
+   "why": "Sixteenth night, same direction and the numbers have not turned: matchup_under is still the only playbook past 30 bets (48 bets, -$106.65 on $240, clv_sum -0.796 over 41 closes, Backtester -1.94% average CLV), about 60% of the total -$176.42 loss, and stays paused; the anchor lets the model move prop prices in no stat (model log-loss above market everywhere, e.g. pra 0.7602 vs 0.6929, only reb on watch at w 0.15 with +0.0008 gain), so trimming prop volume from 4 to 3 per run remains a cheap backstop if the pause lifts."
   }
  ],
- "summary": "The record is 122 bets, 37-82-3, -$171.42 on $693.54 (-24.7% ROI) with equity up to $84.57, and overall CLV improved again to +1.19% on 121 closes, so the agent keeps beating the close while results run cold. Longshot went 1-4 last night (Alabama A&M +625 won, +$31.24) and is now 22 bets, -$41.26 with clv_sum +1.88 over 22 closes (about +8.6% each; Backtester +4.9% on 12), every result tagged beat-closing-line, while arb holds at 20 bets, +$2.03, +3.3% CLV; all playbooks except matchup_under are under 30 bets, so none of them move tonight. Props still show no CLV gradient by edge (10%+ -3.9%, under 3% -3.8%) and the anchor governs them, so prop_min_edge and prop_model_weight stay put and kelly_mult is already at its 0.05 floor.",
- "updated": "2026-12-02T10:14:03Z",
+ "summary": "The record is 123 bets, 37-83-3, -$176.42 on $698.54 (-25.3% ROI) with equity at $79.57; the only new settlement was a longshot loss (Leeds United +410, -$5, lost the closing line), and overall CLV eased to +1.09% on 122 closes but stays positive. Longshot is 23 bets, -$46.26 with clv_sum +1.76 over 23 closes (about +7.6% each; Backtester +4.9% on 12) and arb holds at 20 bets, +$2.03, +3.3% CLV, but every playbook except matchup_under is under 30 bets, so none of them move tonight. Props still show no CLV gradient by edge (10%+ -3.9%, under 3% -3.8%) and the anchor governs them, so prop_min_edge and prop_model_weight stay put and kelly_mult is already at its 0.05 floor.",
+ "updated": "2026-12-03T10:13:42Z",
  "by": "strategist"
 }
