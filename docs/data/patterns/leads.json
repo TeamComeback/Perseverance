@@ -50,6 +50,57 @@
    "source": "VSiN Steve Makinen NBA trends Dec 2 2025 and VSiN NBA league-wide scheduling opportunities Oct 2025",
    "why": "A small rest disadvantage on the road is a widely priced angle; the market may overadjust for it, leaving the road side cheap.",
    "added": "2026-12-02"
+  },
+  {
+   "id": "side:lead:road_dog",
+   "mkt": "side",
+   "bet": "team",
+   "when": [
+    [
+     "home",
+     "eq",
+     0
+    ],
+    [
+     "fav",
+     "eq",
+     0
+    ]
+   ],
+   "label": "Road underdog (fading the home favorite)",
+   "mech": "market",
+   "fam": "lead",
+   "source": "Covers NBA league trends, 2026-12-03 (https://www.covers.com/sport/basketball/nba/league-trends)",
+   "why": "If the market and public overrate home court for favorites, the line is shaded toward the home side and the road underdog is underpriced.",
+   "added": "2026-12-03"
+  },
+  {
+   "id": "side:lead:road_1d_vs_home_b2b",
+   "mkt": "side",
+   "bet": "team",
+   "when": [
+    [
+     "home",
+     "eq",
+     0
+    ],
+    [
+     "rest",
+     "eq",
+     2
+    ],
+    [
+     "opp_rest",
+     "eq",
+     1
+    ]
+   ],
+   "label": "Road team with 1 day off against a home team on the second night of a back-to-back",
+   "mech": "fatigue",
+   "fam": "lead",
+   "source": "VSiN, Steve Makinen NBA trends, 2025-12-03 (https://vsin.com/nba/steve-makinens-nba-betting-trends-and-best-bets-for-wednesday-december-3/); the prior-game-away condition is not enforced",
+   "why": "The host played the night before and travelled home, which can offset home court against a visitor with a day to recover.",
+   "added": "2026-12-03"
   }
  ]
 }
