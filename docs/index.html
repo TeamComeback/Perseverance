@@ -4094,13 +4094,43 @@ document.querySelectorAll("nav.tabs button").forEach(b => b.onclick = () => go(b
 $("hsearch").onclick = () => { go("props"); setTimeout(() => { const el = $("pq"); if (el) { el.focus(); el.select(); } }, 50); };
 window.addEventListener("hashchange", () => { const v = location.hash.slice(1); if ((RENDER[v] || ["trends", "agent", "health", "book"].includes(v)) && D.state) go(v); });
 
-(async () => {
+async function coreLoad() {
   const [state, manual, budget, bd, hist, pz, players, saved, dvp] = await Promise.all([
     get("state.json", null), get("manual.json", null), get("budget.json", {}), get("board.json", {events: []}), get("history.json", []),
     get("props.json", {}), get("players.json", {games: [], players: {}}), get("saved.json", {items: []}), get("dvp.json", null), get("best.json", {days: {}}).then(x => D.best = x), get("ranked.json", null).then(x => D.rank = x), get("conv_switch.json", null).then(x => D.convsw = x), get("players.json", null).then(pj => pj && pj.date ? get(`dk/${pj.date}.json`, null).then(x => { if (x) D.dkday = {date: pj.date, ...x}; }) : null), get("scoreboard.json", {}).then(x => D.sb = x), get("kalshi_track.json", null).then(x => D.kt = x), get("book_flags.json", null).then(x => D.bf = x),
       get("players.json", null).then(pj => pj && pj.date ? get(`kalshi/${pj.date}.json`, null).then(x => { if (x) D.kalshi = {date: pj.date, ...x}; }) : null),
       get("patterns/patterns.json", null).then(x => { if (x) { PTD = x; D.ptfits = {}; ((x.today.fits || {}).games || []).forEach(g => g.fits.forEach(f => { if (f.p) (D.ptfits[f.p] = D.ptfits[f.p] || []).push(f); })); } }),
       get("players.json", null).then(pj => pj && pj.date ? get(`briefing/${pj.date}.json`, null).then(x => { D.brief = x; }) : null), get("briefing_track.json", null).then(x => D.btrack = x)]);
+  return {state, manual, budget, bd, hist, pz, players, saved, dvp};
+}
+// Soft refresh (Dec 3 2026): re-reads the agent's data files and redraws the tab you are on, without a page reload.
+// Runs when you come back to the app after 5+ minutes, every 5 minutes while it is open, and from the "updated" tag.
+// Never while a card/sheet is open, a field is being typed in, or a bet form is up: it waits for the next tick.
+let _refBusy = false, _refAt = Date.now();
+async function softRefresh(manualTap) {
+  if (_refBusy || !D.state) return;
+  const busy = $("sheet").classList.contains("on") || ["INPUT", "TEXTAREA", "SELECT"].includes((document.activeElement || {}).tagName);
+  if (busy && !manualTap) return;
+  _refBusy = true; const tag = $("updated"), was = tag.textContent;
+  if (manualTap) tag.textContent = "refreshing…";
+  try {
+    const c = await coreLoad(), changed = !c.state || c.state.updated !== D.state.updated || (c.players && c.players.date !== (D.players || {}).date) || (c.players && c.players.updated !== (D.players || {}).updated);
+    _refAt = Date.now();
+    if (!c.state) { tag.textContent = was; return; }
+    if (changed || manualTap) {
+      const keepY = window.scrollY, tab = store.get("tab", "today");
+      Object.assign(D, {state: c.state, budget: c.budget, bd: c.bd, hist: c.hist, pz: c.pz, players: c.players, dvp: c.dvp});
+      D.repoSaved = c.saved;                       // your own bets live on this phone: the refresh never touches them
+      ["_rs", "sims", "trends", "livetrack", "calib", "sharp", "elfits", "ptd", "matchtop", "simtop"].forEach(k => { D[k] = undefined; });
+      if (!busy && RENDER[tab]) { RENDER[tab](); window.scrollTo(0, keepY); }
+    }
+    tag.textContent = "updated " + ago(D.state.updated);
+    if (manualTap) toast(changed ? "Refreshed: new data from the agent" : "Already the latest the agent has saved");
+  } catch (e) { tag.textContent = was; if (manualTap) toast("Couldn't refresh: check your connection"); }
+  finally { _refBusy = false; }
+}
+(async () => {
+  const {state, manual, budget, bd, hist, pz, players, saved, dvp} = await coreLoad();
   D.repoSaved = saved;
   if (!state) { $("updated").textContent = "waiting for first run"; $("v-today").innerHTML = '<div class="card">The agent hasn\'t run yet. Trigger the Agent workflow once in GitHub Actions.</div>'; $("v-today").classList.add("on"); return; }
   Object.assign(D, {state, budget, bd, hist, pz, players, dvp});
@@ -4112,7 +4142,11 @@ window.addEventListener("hashchange", () => { const v = location.hash.slice(1); 
   go((location.hash || "").slice(1) || store.get("tab", "today"));
   setInterval(liveTick, 30000);
   gradeAll(); setInterval(gradeAll, 120000);
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) { liveTick(); gradeAll(); } });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) { liveTick(); gradeAll(); if (Date.now() - _refAt > 5 * 60e3) softRefresh(); } });
+  window.addEventListener("pageshow", e => { if (e.persisted && Date.now() - _refAt > 5 * 60e3) softRefresh(); });
+  setInterval(() => { if (!document.hidden && Date.now() - _refAt > 5 * 60e3) softRefresh(); }, 60000);
+  setInterval(() => { if (!_refBusy && D.state) $("updated").textContent = "updated " + ago(D.state.updated); }, 30000);
+  $("updated").style.cursor = "pointer"; $("updated").title = "Tap to refresh now"; $("updated").onclick = () => softRefresh(true);
 })();
 </script>
 <script src="case.js"></script>

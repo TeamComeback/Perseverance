@@ -181,6 +181,21 @@ catch (e) { bad("city map: " + ((e.stderr || "") + (e.stdout || "")).trim().repl
         r.tip && r.shrink && r.ot ? ok("game-script price: tip-off matches the close, the edge shrinks with time, overtime is skipped") : bad("script price: " + JSON.stringify(r));
         r.fav && r.edge ? ok("Model > live record shows the favorite-trailing table and the script edge table") : bad("script tables: " + JSON.stringify(r));
       } catch (e) { bad("script: " + e.message); }
+      console.log("5l. soft refresh");
+      try {
+        const r = await p.evaluate(async () => {
+          const before = D.state.updated; D.state = {...D.state, updated: "2000-01-01T00:00:00Z"};          // pretend the page is stale
+          let n = 0; const orig = RENDER[store.get("tab", "today")]; const t = store.get("tab", "today"); RENDER[t] = () => { n++; return orig(); };
+          await softRefresh(true); RENDER[t] = orig;
+          const fresh = D.state.updated === before && n === 1;
+          $("sheet").classList.add("on"); D.state = {...D.state, updated: "2000-01-01T00:00:00Z"}; n = 0;
+          await softRefresh(false); $("sheet").classList.remove("on");                                       // a card is open: it must wait
+          const waited = D.state.updated === "2000-01-01T00:00:00Z";
+          await softRefresh(true);
+          return {fresh, waited, tap: typeof $("updated").onclick === "function", label: /^updated/.test($("updated").textContent)}; });
+        r.fresh && r.waited ? ok("soft refresh: pulls new data and redraws the tab, waits while a card is open") : bad("soft refresh: " + JSON.stringify(r));
+        r.tap && r.label ? ok("the updated tag is tappable and shows the age again") : bad("updated tag: " + JSON.stringify(r));
+      } catch (e) { bad("soft refresh: " + e.message); }
       // simulation box on the player card: shown with avg, typical range, over/under at the card's line; moves with the line; shown for every player with a saved sim
       console.log("5c. simulation box on the player card");
       try {
