@@ -1,6 +1,24 @@
 {
- "holds": [],
- "notes": "9:15pm pass: only MIN @ LAC (03:30Z) has yet to tip; every open agent bet's event has already started, so nothing open can still be held. The one Best Bets item left in that game (Max Strus pts Under 10.5, -118) is already tier Pass at -3.1% EV, priced off the market, and is not in model_gaps, so no hold adds information. Watch item for whoever grades it: the brief has Brandon Ingram held out and Rui Hachimura questionable for LAC and Edwards/Ball out for MIN; if Strus is in the LAC rotation (a ClutchPoints preseason item ties him to the Clippers; not confirmed for tonight), that injury news pushes his role up, against the Under. Bookkeeping: bet d4f5633c (boxing h2h, commenced 2026-11-29) and the two Liiga spread bets (commenced 2026-12-02T16:30Z) are still listed open well after their start; settlement may be lagging.",
- "updated": "2026-12-03T02:19:35Z",
+ "holds": [
+  {
+   "game": "CLE @ CHI",
+   "kind": "news",
+   "reason": "James Harden is questionable with the illness that kept him out Tuesday and no confirmation he plays as of the 1pm ET report, so all three CLE @ CHI Best Bets (CLE -4.5 at 50% sims vs 49% market, Mitchell Under 27.5 with sim 26.9, Buzelis Under 19.5 which the sim itself takes only 42% of the time) ride an unresolved status the sim may not reflect."
+  },
+  {
+   "player": "Donovan Mitchell",
+   "stat": "pts",
+   "kind": "news",
+   "reason": "If Harden sits, Mitchell's usage rises against an Under 27.5 whose sim edge is only 0.6 points (26.9 avg), so the Under is the side most exposed to the Harden news."
+  },
+  {
+   "player": "Donovan Clingan",
+   "stat": "pts",
+   "kind": "news",
+   "reason": "Backup C Robert Williams III was downgraded to out in Portland's 4pm ET update, adding frontcourt minutes for Clingan and cutting against an Under 12.5 whose sim avg (11.7) is under a point below the line."
+  }
+ ],
+ "notes": "All 8 Best Bets are Pass tier with negative EV (-1.2% to -4.5%); holds target the two with live news against them plus the CLE @ CHI game while Harden is unresolved (my own search found no newer Harden update). model_gaps is empty. Open agent bets are non-NBA (Liiga spreads from Dec 2 awaiting settlement, NCAA totals/spreads, a combat-sports longshot); no line-move data in the brief to call any stale. WSH @ MIA left alone: Giannis listed available, no minutes limit reported. Backtest: prop model CLV -3.9% across edge buckets, hit ~50%, so bigger model edges have not earned more.",
+ "updated": "2026-12-03T23:18:38Z",
  "by": "skeptic"
 }
