@@ -438,8 +438,11 @@
     }
    },
    "first_seen": "2026-12-03T11:45:23Z",
-   "removed": null,
-   "status": "Holding"
+   "removed": {
+    "at": "2026-12-03T21:01:10Z",
+    "why": "no longer +EV at tonight's line (16.5 at -111)"
+   },
+   "status": "Removed"
   },
   "p|3032977|pts|Under": {
    "key": "p|3032977|pts|Under",
@@ -760,7 +763,7 @@
    "conv": 36,
    "tier": "Pass",
    "p": 0.474,
-   "p_sim": 0.506,
+   "p_sim": 0.533,
    "p_mkt": 0.448,
    "p_kalshi": 0.435,
    "ev": -0.015,
@@ -773,7 +776,7 @@
    "opp": "POR",
    "stat": "ast",
    "proj": 7,
-   "sim": 5.7,
+   "sim": 5.9,
    "ob_ind": 5.5,
    "avg10": 6.5,
    "minutes": 37.0,
@@ -830,7 +833,7 @@
     },
     {
      "tag": "blowout",
-     "t": "Blowout risk: 44% of sims end 15+ points apart, when starters sit late.",
+     "t": "Blowout risk: 43% of sims end 15+ points apart, when starters sit late.",
      "rec": [
       953,
       855
@@ -2214,6 +2217,144 @@
    "first_seen": "2026-12-03T19:15:48Z",
    "removed": null,
    "status": "Past play-to"
+  },
+  "p|4279888|pts|Under": {
+   "key": "p|4279888|pts|Under",
+   "kind": "prop",
+   "label": "Ja Morant Under 17.5 points",
+   "espn_id": "401910089",
+   "game": "UTAH @ POR",
+   "start": "2026-12-04T03:00Z",
+   "side": "Under",
+   "point": 17.5,
+   "dec": 1.94,
+   "am": -106,
+   "conv": 33,
+   "tier": "Pass",
+   "p": 0.503,
+   "p_sim": 0.545,
+   "p_mkt": 0.485,
+   "p_kalshi": 0.463,
+   "ev": -0.023,
+   "verdict": "Pass: Vegas and role tonight agree; the main risk is similar players.",
+   "home": "POR",
+   "away": "UTAH",
+   "pid": "4279888",
+   "name": "Ja Morant",
+   "team": "POR",
+   "opp": "UTAH",
+   "stat": "pts",
+   "proj": 17.2,
+   "sim": 17,
+   "ob_ind": 17.5,
+   "avg10": 20.2,
+   "minutes": 25.9,
+   "for": [
+    {
+     "tag": "Vegas",
+     "t": "Vegas team total -3 vs model.",
+     "rec": [
+      455,
+      475
+     ]
+    },
+    {
+     "tag": "role tonight",
+     "t": "Minutes down tonight: -0.9 min blowout risk (POR starters sit 2.4 min in blowouts vs 2.1 league).",
+     "rec": [
+      477,
+      508
+     ]
+    }
+   ],
+   "against": [
+    {
+     "tag": "similar players",
+     "t": "Players with his profile: +10% points vs UTAH (176 close comps).",
+     "rec": [
+      1065,
+      933
+     ]
+    },
+    {
+     "tag": "minutes",
+     "t": "It misses when he plays long: 30 minutes in the games he went over vs 26.1 otherwise. He's projected for 25.9 tonight.",
+     "rec": [
+      2522,
+      2336
+     ]
+    },
+    {
+     "tag": "matchup",
+     "t": "UTAH gives point guards +8% points vs their norm (#5 softest of 30).",
+     "rec": [
+      1756,
+      1675
+     ]
+    },
+    {
+     "tag": "tonight's spot",
+     "t": "Against UTAH: 1 of 4 under 17.5 (25% vs 55% lately).",
+     "rec": [
+      1442,
+      1410
+     ]
+    }
+   ],
+   "play_to": {
+    "floor_dec": 1.988,
+    "floor_am": -101,
+    "line": null,
+    "next": 16.5
+   },
+   "watch": [
+    {
+     "pid": "6606",
+     "name": "Damian Lillard",
+     "team": "POR",
+     "status": "Out",
+     "self": false,
+     "min": 31.9
+    },
+    {
+     "pid": "4066336",
+     "name": "Lauri Markkanen",
+     "team": "UTAH",
+     "status": "Out",
+     "self": false,
+     "min": 31.9
+    }
+   ],
+   "kill": [
+    "The line reaching 16.5",
+    "The price at 17.5 going past \u2212101",
+    "His minutes projection falling 15% or more"
+   ],
+   "market": {
+    "open": 17.5,
+    "now": 17.5,
+    "kalshi": 0.463
+   },
+   "started": false,
+   "published": {
+    "at": "2026-12-03T21:01:10Z",
+    "edition": "update",
+    "point": 17.5,
+    "dec": 1.94,
+    "am": -106,
+    "conv": 33,
+    "tier": "Pass",
+    "p": 0.503,
+    "play_to": {
+     "floor_dec": 1.988,
+     "floor_am": -101,
+     "line": null,
+     "next": 16.5
+    }
+   },
+   "first_seen": "2026-12-03T21:01:10Z",
+   "removed": null,
+   "status": "Past play-to"
   }
  },
  "leans": {
@@ -2231,14 +2372,14 @@
    "conv": 29,
    "tier": "Pass",
    "p": 0.511,
-   "p_sim": 0.575,
+   "p_sim": 0.572,
    "p_mkt": 0.504,
    "p_kalshi": null,
-   "ev": -0.034,
+   "ev": -0.035,
    "verdict": "Pass: simulation and line move agree; the main risk is blowout.",
    "home": "POR",
    "away": "UTAH",
-   "why": "Sim total 229.3 vs 225.5 \u00b7 over in 57% of sims vs 50% DraftKings",
+   "why": "Sim total 229.0 vs 225.5 \u00b7 over in 57% of sims vs 50% DraftKings",
    "for": [
     {
      "tag": "simulation",
@@ -2260,7 +2401,7 @@
    "against": [
     {
      "tag": "blowout",
-     "t": "44% of sims are blowouts, and benches slow the scoring late.",
+     "t": "43% of sims are blowouts, and benches slow the scoring late.",
      "rec": [
       953,
       855
@@ -2980,6 +3121,20 @@
    "kind": "removed",
    "text": "Removed: Jaylon Tyson Under 9.5 points \u2014 no longer +EV at tonight's line (9.5 at -109)",
    "alert": true
+  },
+  {
+   "at": "2026-12-03T21:01:10Z",
+   "key": "p|4279888|pts|Under",
+   "kind": "added",
+   "text": "Added: Ja Morant Under 17.5 points at \u2212106, conviction 33",
+   "alert": true
+  },
+  {
+   "at": "2026-12-03T21:01:10Z",
+   "key": "p|5142718|pts|Under",
+   "kind": "removed",
+   "text": "Removed: AJ Dybantsa Under 16.5 points \u2014 no longer +EV at tonight's line (16.5 at -111)",
+   "alert": true
   }
  ],
  "narratives": [
@@ -3072,7 +3227,7 @@
     "status": "Questionable"
    }
   ],
-  "picks": 14
+  "picks": 15
  },
  "leans_record": {
   "w": 41,
@@ -3170,5 +3325,5 @@
   ]
  },
  "patterns_n": 9242,
- "updated": "2026-12-03T20:47:06Z"
+ "updated": "2026-12-03T21:01:10Z"
 }
