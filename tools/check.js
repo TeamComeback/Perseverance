@@ -171,6 +171,16 @@ catch (e) { bad("city map: " + ((e.stderr || "") + (e.stdout || "")).trim().repl
         r.render && r.max && r.sides ? ok("matchup cards render (max 5 each, research only): softest are overs, toughest are unders") : bad("matchup cards: " + JSON.stringify(r));
         r.price && r.model ? ok("every matchup pick is -120 or better and the model sits on the pick's side of the line") : bad("matchup price/model rule: " + JSON.stringify(r));
       } catch (e) { bad("matchup top 5: " + e.message); }
+      console.log("5k. game-script price and favorite-trailing record");
+      try {
+        const r = await p.evaluate(() => { const S = window.SIMV, tip = S.scriptFair({period: 1, clock: 720, score: [0, 0]}, {sp: -8.5, tot: 220}, {sp: -8.5, tot: 220}),
+          early = S.scriptFair({period: 1, clock: 300, score: [30, 27]}, {sp: -4.5, tot: 220}, null), late = S.scriptFair({period: 3, clock: 100, score: [80, 77]}, {sp: -4.5, tot: 220}, null);
+          D.livetrack = {script: {fav: {"half|ml": {n: 5, w: 2, l: 3, units: -1, need: 2.8}}, edge: {all: {huge: {n: 4, w: 3, l: 1, push: 0, units: 1.2, p: 3, need: 2}}}}};
+          return {tip: tip && tip.win > 0.72 && Math.abs(tip.cover - 0.5) < 0.02, shrink: early && late && early.win > late.win, ot: S.scriptFair({period: 5, clock: 100, score: [1, 1]}, {sp: 1, tot: 1}, null) === null,
+            fav: /Pregame favorite trailing/.test(favTrailHtml()), edge: /game-script/.test(edgeHtml("script"))}; });
+        r.tip && r.shrink && r.ot ? ok("game-script price: tip-off matches the close, the edge shrinks with time, overtime is skipped") : bad("script price: " + JSON.stringify(r));
+        r.fav && r.edge ? ok("Model > live record shows the favorite-trailing table and the script edge table") : bad("script tables: " + JSON.stringify(r));
+      } catch (e) { bad("script: " + e.message); }
       // simulation box on the player card: shown with avg, typical range, over/under at the card's line; moves with the line; shown for every player with a saved sim
       console.log("5c. simulation box on the player card");
       try {

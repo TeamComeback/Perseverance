@@ -1322,6 +1322,49 @@ async function liveSimFromHere() {
   S.simBusy = false;
   if (S.gameId === gid) showLive();
 }
+
+// ---- Game-script price (Dec 2 2026): what a live bet is worth if the game just follows the pregame close. Mirrors agent/script.py.
+const SC_SD_M = 12, SC_SD_T = 17;
+const phiN = x => { const t = 1 / (1 + 0.2316419 * Math.abs(x)), d = 0.3989423 * Math.exp(-x * x / 2), p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return x > 0 ? 1 - p : p; };
+function scriptFair(n, base, L) {
+  if (!base || base.sp == null || n.period > 4) return null;
+  const el = (n.period - 1) * 720 + (720 - n.clock), f = (2880 - el) / 2880; if (f < 0.02) return null;
+  const mu = (n.score[1] - n.score[0]) + (-base.sp) * f, sd = SC_SD_M * Math.sqrt(f), out = {f, mu, win: phiN(mu / sd)};
+  if (L && L.sp != null) out.cover = phiN((mu + L.sp) / sd);
+  if (L && L.tot != null && base.tot != null) out.over = 1 - phiN((L.tot - ((n.score[0] + n.score[1]) + base.tot * f)) / (SC_SD_T * Math.sqrt(f)));
+  return out;
+}
+// sharp.json (live looks at Circa/Pinnacle/...) and live_track.json (graded records): fetched at most once a minute while a game is open
+async function loadLiveRefs() {
+  if (S.refsAt && Date.now() - S.refsAt < 60000) return; S.refsAt = Date.now();
+  const [sh, lt] = await Promise.all([get("sharp.json", null), get("live_track.json", null)]);
+  const before = JSON.stringify(S.sharpd && S.sharpd.updated) + (S.ltd && S.ltd.updated);
+  S.sharpd = sh; S.ltd = lt;
+  if (before !== JSON.stringify(sh && sh.updated) + (lt && lt.updated)) showLive();
+}
+function scriptBoxHtml(n, c, A, H, L, sf) {
+  const sg = S.sharpd && S.sharpd.games && S.sharpd.games[S.gameId], sc = sg && sg.close && sg.close.sp != null ? sg.close : null, base = sc || c;
+  if (!sf || !base) return "";
+  const fav = base.sp < 0 ? H : A, favSp = Math.abs(base.sp), favWin = base.sp < 0 ? sf.win : 1 - sf.win, margin = n.score[1] - n.score[0], favMargin = base.sp < 0 ? margin : -margin;
+  const dkMl = L.ml_h && L.ml_a ? (1 / L.ml_h) / (1 / L.ml_h + 1 / L.ml_a) : null;
+  const left = Math.round(sf.f * 100), srcTxt = sc ? "sharp-book close (Circa, Pinnacle & co.)" : "DraftKings close";
+  const shNow = sg && sg.live && sg.cons && sg.cons.win != null ? sg : null;
+  const age = shNow && sg.t ? Math.max(0, Math.round((Date.now() - new Date(sg.t)) / 60000)) : null;
+  // the spot, with its graded record at DraftKings' live prices
+  let spot = "";
+  const deficit = -favMargin;
+  if (favSp >= 3.5 && deficit >= 1 && deficit <= 9) {
+    const half = (n.detail && /half/i.test(n.detail)) || (n.period === 2 && n.clock <= 60) || (n.period === 3 && n.clock >= 660);
+    const cp = half ? "half" : (n.period === 1 && n.clock <= 60) || (n.period === 2 && n.clock >= 660) ? "q1" : (n.period === 3 && n.clock <= 60) || (n.period === 4 && n.clock >= 660) ? "q3" : "q" + Math.min(n.period, 4);
+    const R = S.ltd && S.ltd.script && S.ltd.script.fav || {}, rows = ["spread", "ml"].map(mk => R[cp + "|" + mk] ? [mk, R[cp + "|" + mk]] : null).filter(Boolean);
+    const rt = rows.map(([mk, r]) => `${mk === "ml" ? "moneyline" : "spread"} ${r.w}-${r.l} (${r.units / (r.w + r.l) > 0 ? "+" : ""}${Math.round(r.units / Math.max(1, r.w + r.l) * 100)}% ROI)`).join(", ");
+    spot = `<div class="desc" style="margin-top:4px"><b style="color:var(--gold)">Spot: pregame favorite trailing small.</b> ${esc(fav)} is down ${deficit} after being a ${favSp.toFixed(1)}-point favorite. ${rt ? `Graded at DraftKings' live price from this point in the game: ${rt}. ` : ""}Backing a favorite just because it was one has not paid yet: the live price already counts the time left, so look for a gap between the script chance and what the price needs.</div>`;
+  }
+  return `<div class="ownt" style="margin-bottom:6px"><div><span class="lbl" style="margin:0">Game script</span> <b>${esc(fav)} ${pcS(favWin)} to win</b> <span class="dim">if the game follows the pregame close</span></div>
+    <div class="desc">${esc(fav)} closed ${favSp.toFixed(1)}-point favorites (${srcTxt}). With ${left}% of the game left and ${esc(fav)} ${favMargin >= 0 ? "up " + favMargin : "down " + (-favMargin)}, that pregame edge still adds ${f1(Math.abs(base.sp) * sf.f)} points of expected margin by the end. ${dkMl != null ? `DraftKings' moneyline implies ${esc(H)} ${pcS(dkMl)}${Math.abs(dkMl - sf.win) >= 0.03 ? ` vs the script's ${pcS(sf.win)} <b class="${dkMl < sf.win ? "gold" : "m"}">(${dkMl < sf.win ? esc(H) + " cheaper" : esc(H) + " pricier"} than the script)</b>` : " (agrees with the script)"}.` : ""}${shNow ? ` Sharp books right now: ${esc(H)} <b style="color:var(--text)">${pcS(shNow.cons.win)}</b>${shNow.cons.sp != null ? `, fair spread ${esc(H)} ${spS(shNow.cons.sp)}` : ""}${shNow.cons.tot != null ? `, fair total ${f1(shNow.cons.tot)}` : ""} <span class="dim">(${age != null ? age + " min ago, " : ""}${shNow.cons.n} books)</span>.` : ""}</div>${spot}
+    <div class="desc" style="margin-top:4px">The <b>Script</b> column prices each bet this way. A big gap to <b>Need</b> is worth a closer look; it does not know about this game's matchup, injuries or foul trouble, so treat it as a cross-check on the sim, not a replacement.</div></div>`;
+}
+S.scriptFair = scriptFair; S.scriptBoxHtml = scriptBoxHtml;   // exposed for tools/check.js
 const am_ = d => d == null ? "—" : d >= 2 ? "+" + Math.round((d - 1) * 100) : "−" + Math.round(100 / (d - 1));
 const spS = v => v == null ? "—" : (v > 0 ? "+" : "") + f1(v);
 const pcS = p => p == null ? "—" : Math.round(p * 100) + "%";
@@ -1330,7 +1373,10 @@ function liveValueHtml(n, c, A, H) {
   const L = n.line || {}, m = S.nowSim && S.nowSim.key === liveKey(n) ? S.nowSim : null;
   const reg = n.period <= 4, el = reg ? (n.period - 1) * 720 + (720 - n.clock) : 2880;
   const pts = n.score[0] + n.score[1], pace = reg && el >= 180 ? pts / el * 2880 : null;
-  const rows = [], add = (label, vs, p, price, kind, side, point) => { const need = price ? 1 / price : null, ev = p != null && price ? p * price - 1 : null; rows.push({label, vs, p, price, need, ev, kind, side, point}); };
+  const sgm = S.sharpd && S.sharpd.games && S.sharpd.games[S.gameId], sf = scriptFair(n, sgm && sgm.close && sgm.close.sp != null ? sgm.close : c, L); loadLiveRefs();
+  const rows = [], add = (label, vs, p, price, kind, side, point) => { const need = price ? 1 / price : null, ev = p != null && price ? p * price - 1 : null;
+    let sp = null; if (sf) { const q = kind === "ml" ? sf.win : kind === "sp" ? sf.cover : sf.over; if (q != null) sp = side === "home" || side === "over" ? q : 1 - q; }
+    rows.push({label, vs, p, price, need, ev, kind, side, point, sc: sp}); };
   const has = v => v != null && c && c[v] != null && L[v] != null;
   add(`Over ${f1(L.tot)}`, has("tot") ? c.tot - L.tot : null, m && m.p_over, L.ov, "tot", "over", L.tot);
   add(`Under ${f1(L.tot)}`, has("tot") ? L.tot - c.tot : null, m && m.p_over != null ? 1 - m.p_over : null, L.un, "tot", "under", L.tot);
@@ -1359,11 +1405,12 @@ function liveValueHtml(n, c, A, H) {
     <div class="desc" style="display:flex;flex-wrap:wrap;gap:4px 12px;margin-bottom:2px">${lineRow("Total", c && c.tot, L.tot, f1)}${lineRow(H + " spread", c && c.sp, L.sp, spS)}</div>
     <div class="desc" style="margin-bottom:4px">Line source: <b style="color:var(--text)">${esc(asOf)}</b>${u && u.expired ? ' · <span class="m">your entered line expired (3+ minutes of game time), enter the current one</span>' : ""}</div>
     ${proj ? `<div class="desc" style="margin-bottom:4px">${proj}</div>` : ""}
+    ${scriptBoxHtml(n, c, A, H, L, sf)}
     ${ft ? `<div class="ownt"><div><span class="lbl" style="margin:0">Our live total</span> <b>${f1(ft.fair)}</b>${L.tot != null ? ` <span class="${Math.abs(ft.fair - L.tot) >= 3 ? "gold" : "dim"}">(${ft.fair > L.tot ? "+" : ""}${f1(ft.fair - L.tot)} vs DK ${f1(L.tot)})</span>` : ""}</div>
       <div class="desc">From the box score alone, no feed: ${f1(ft.livePace)} possessions per 48 so far vs ${f1(ft.prePace)} expected (blended to ${f1(ft.pace)}); ${f1(ft.pppObs)} points per 100 after taking out shooting luck vs ${f1(ft.pppPre)} expected${ft.p3 != null ? `; threes falling at ${Math.round(ft.p3 * 100)}%${Math.abs(ft.luck) >= 4 ? `, worth ${ft.luck > 0 ? "+" : ""}${Math.round(ft.luck)} points of luck the model doesn't expect to repeat` : ""}` : ""}. The further into the game, the more it trusts what it has seen. It doesn't know about late-game fouling.</div></div>` : ""}
-    <div class="scroll"><table class="tbl"><tr><th>Live bet${stale ? ' <span class="m">(stale)</span>' : ""}</th><th>DK</th><th>Move vs pregame</th><th>Sim</th><th>Need</th><th>EV</th><th></th></tr>
+    <div class="scroll"><table class="tbl"><tr><th>Live bet${stale ? ' <span class="m">(stale)</span>' : ""}</th><th>DK</th><th>Move vs pregame</th><th>Sim</th>${sf ? "<th>Script</th>" : ""}<th>Need</th><th>EV</th><th></th></tr>
       ${rows.map(r => `<tr${r.ev != null && r.ev >= 0.05 ? ' class="hl"' : ""}><td class="t">${esc(r.label)}${r.ev != null && r.ev >= 0.02 ? " " + verdict(r.ev) : ""}</td><td>${am_(r.price)}</td><td class="${r.vs == null || r.vs === 0 ? "dim" : r.vs > 0 ? "h" : "m"}">${r.vs == null ? "—" : (r.vs > 0 ? "+" : "") + f1(r.vs)}</td>
-        <td><b>${pcS(r.p)}</b></td><td class="dim">${pcS(r.need)}</td><td class="${r.ev == null ? "dim" : r.ev >= 0.05 ? "gold" : r.ev > 0 ? "h" : "dim"}">${r.ev == null ? "—" : (r.ev > 0 ? "+" : "") + Math.round(r.ev * 100) + "%"}</td><td>${r.price ? `<button class="lbtn sm" data-lbet="${esc(lbetKey(r.kind, r.side, r.point, r.price, true))}" aria-label="Log this bet">+</button>` : ""}</td></tr>`).join("")}</table></div>
+        <td><b>${pcS(r.p)}</b></td>${sf ? `<td class="${r.sc != null && r.need != null && r.sc - r.need >= 0.03 ? "gold" : "dim"}">${pcS(r.sc)}</td>` : ""}<td class="dim">${pcS(r.need)}</td><td class="${r.ev == null ? "dim" : r.ev >= 0.05 ? "gold" : r.ev > 0 ? "h" : "dim"}">${r.ev == null ? "—" : (r.ev > 0 ? "+" : "") + Math.round(r.ev * 100) + "%"}</td><td>${r.price ? `<button class="lbtn sm" data-lbet="${esc(lbetKey(r.kind, r.side, r.point, r.price, true))}" aria-label="Log this bet">+</button>` : ""}</td></tr>`).join("")}</table></div>
     ${m && m.mg ? priceForm(H, A) : ""}
     ${useLineForm(H, A, L)}
     <div class="desc" style="margin-top:6px"><b>+</b> logs the bet in your book at DraftKings' live price. <b>Move vs pregame</b>: how many points the number for that side has moved since pregame (+ = better for that side). It is not value: the score changed too, so judge a bet by the Sim and EV columns. <b>Confident</b> means the sim's chance from this exact score and clock beats what DraftKings' price needs by 5%+ EV; <b>Consider</b> is 2-5%; <b>Pass</b> is below that. The sim knows the score, clock and each player's rates but not foul trouble or in-game injuries, so trust your read of the flow on those. Its live calls are graded every morning in Trends.</div>
