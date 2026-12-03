@@ -1742,6 +1742,22 @@
     "sharp/*",
     "sharp_state.json"
    ]
+  },
+  {
+   "id": "script",
+   "company": "audit",
+   "title": "Game Script",
+   "code": [
+    "agent/script.py"
+   ],
+   "job": "Prices every live bet as if the game just follows the pregame close (expected margin x time left, plus the score), grades that price against the sim on the same snapshots, and tracks how pregame favorites trailing small have done. Research only.",
+   "reads": [
+    "dk/*",
+    "live_track.json"
+   ],
+   "writes": [
+    "live_track.json"
+   ]
   }
  ],
  "reason_desks": {

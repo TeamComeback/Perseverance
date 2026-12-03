@@ -219,7 +219,8 @@ def view(day, f):
                       "ev": g.get("ev"), "live": bool(g.get("live")), "kalshi": (g.get("close") or g.get("pre") or {}).get("kalshi"),
                       "books": {k: {"win": v.get("win"), "sp": v.get("sp"), "tot": v.get("tot"), "fsp": fair_sp(v), "ftot": fair_tot(v)}
                                 for k, v in (last.get("books") or {}).items()},
-                      "open": {k: g["pre"]["cons"].get(k) for k in ("win", "sp", "tot")} if g.get("pre") else None}
+                      "open": {k: g["pre"]["cons"].get(k) for k in ("win", "sp", "tot")} if g.get("pre") else None,
+                      "close": {k: g["close"]["cons"].get(k) for k in ("win", "sp", "tot")} if g.get("close") else None}
     return {"date": day, "updated": f.get("updated"), "names": config.SHARP_NAMES, "games": games}
 
 

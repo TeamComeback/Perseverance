@@ -3514,14 +3514,26 @@ function calibHtml() {
       <tr><td class="t">Raw sim says so</td><td>${rs(sh.raw)}</td></tr><tr><td class="t">Calibrated says so</td><td>${rs(sh.cal)}</td></tr></table></div>` : ""}`;
 }
 // live record by size of the sim's edge: do bigger edges really hit more often than their price needs?
-function edgeHtml() {
-  const E = D.livetrack && D.livetrack.edge, A = E && E.all; if (!A) return "";
-  const N = [["neg", "Sim saw no edge"], ["small", "Under 5%"], ["medium", "5-10%"], ["large", "10-20%"], ["huge", "20%+"]];
+function edgeHtml(src) {
+  const script = src === "script", E = script ? D.livetrack && D.livetrack.script && D.livetrack.script.edge : D.livetrack && D.livetrack.edge, A = E && E.all; if (!A) return "";
+  const who = script ? "Script" : "Sim";
+  const N = [["neg", who + " saw no edge"], ["small", "Under 5%"], ["medium", "5-10%"], ["large", "10-20%"], ["huge", "20%+"]];
   const rows = N.filter(([k]) => A[k]).map(([k, t]) => { const r = A[k], d = r.w + r.l, roi = d ? r.units / d : 0;
     return `<tr><td class="t">${t}</td><td>${r.n}</td><td>${r.w}-${r.l}-${r.push}</td><td><b>${d ? Math.round(r.w / d * 100) : 0}%</b></td><td class="dim">${d ? Math.round(r.p / d * 100) : 0}%</td><td class="dim">${d ? Math.round(r.need / d * 100) : 0}%</td><td class="${roi > 0 ? "h" : roi < 0 ? "m" : ""}">${(roi > 0 ? "+" : "") + Math.round(roi * 100)}%</td></tr>`; }).join("");
-  return `<div class="lbl">Live record by sim edge size</div>
-    <div class="scroll"><table class="tbl"><tr><th>Sim edge (EV)</th><th>Bets</th><th>W-L-P</th><th>Hit</th><th>Sim said</th><th>Price needs</th><th>ROI</th></tr>${rows}</table></div>
-    <div class="desc">Every live snapshot prices the spread, total and moneyline both ways. Each bet counts once per game, the first time it had that much edge. <b>Hit</b> is how often it won; if the sim is right, Hit should match <b>Sim said</b> and beat <b>Price needs</b> as the edge grows. Flat $1.</div>`;
+  return `<div class="lbl">${script ? "Live record by game-script edge size (pregame close x time left)" : "Live record by sim edge size"}</div>
+    <div class="scroll"><table class="tbl"><tr><th>${who} edge (EV)</th><th>Bets</th><th>W-L-P</th><th>Hit</th><th>${who} said</th><th>Price needs</th><th>ROI</th></tr>${rows}</table></div>
+    <div class="desc">${script ? "The same live snapshots, priced by the game-script chance (pregame close plus score and clock, no player model) instead of the sim, so the two can be compared head to head. " : "Every live snapshot prices the spread, total and moneyline both ways. "}Each bet counts once per game, the first time it had that much edge. <b>Hit</b> is how often it won; if the chance is right, Hit should match <b>${who} said</b> and beat <b>Price needs</b> as the edge grows. Flat $1.</div>`;
+}
+function favTrailHtml() {
+  const F = D.livetrack && D.livetrack.script && D.livetrack.script.fav; if (!F || !Object.keys(F).length) return "";
+  const CP = {q1: "Q1 / after Q1", q2: "During Q2", half: "Halftime", q3: "After Q3", q4: "During Q4"}, MK = {spread: "Spread", ml: "Moneyline"}, tot = {n: 0, w: 0, l: 0, units: 0};
+  const rows = Object.keys(CP).flatMap(cp => ["spread", "ml"].filter(mk => F[cp + "|" + mk]).map(mk => { const r = F[cp + "|" + mk], d = r.w + r.l, roi = d ? r.units / d : 0; tot.n += d; tot.w += r.w; tot.l += r.l; tot.units += r.units;
+    return `<tr><td class="t">${CP[cp]} · ${MK[mk]}</td><td>${r.n}</td><td>${r.w}-${r.l}</td><td><b>${d ? Math.round(r.w / d * 100) : 0}%</b></td><td class="dim">${d ? Math.round(r.need / d * 100) : 0}%</td><td class="${roi > 0 ? "h" : roi < 0 ? "m" : ""}">${(roi > 0 ? "+" : "") + Math.round(roi * 100)}%</td></tr>`; })).join("");
+  const troi = tot.n ? tot.units / tot.n : 0;
+  return `<div class="lbl">Pregame favorite trailing by 1-9 · buy the favorite live</div>
+    <div class="scroll"><table class="tbl"><tr><th>When</th><th>Bets</th><th>W-L</th><th>Hit</th><th>Price needs</th><th>ROI</th></tr>${rows}
+    <tr><td class="t"><b>All</b></td><td>${tot.n}</td><td>${tot.w}-${tot.l}</td><td><b>${tot.n ? Math.round(tot.w / tot.n * 100) : 0}%</b></td><td></td><td class="${troi > 0 ? "h" : "m"}"><b>${(troi > 0 ? "+" : "") + Math.round(troi * 100)}%</b></td></tr></table></div>
+    <div class="desc">Favorite = closed at -3.5 or more. Once per game per spot, at DraftKings' live price, flat $1. If live books underpriced a favorite that is only a little behind, this would be green. It tests that idea directly.</div>`;
 }
 function liveTrackHtml() {
   const A = (D.livetrack && D.livetrack.agg) || {};
@@ -3532,7 +3544,7 @@ function liveTrackHtml() {
   const MK = {spread: "spread", ml: "moneyline", over: "over", under: "under"};
   const rows = keys.map(k => { const [st, cp, mk] = k.split("|"), a = A[k]; return {st, cp, mk, a}; })
     .sort((x, y) => (x.st + x.cp + x.mk).localeCompare(y.st + y.cp + y.mk));
-  return calibHtml() + edgeHtml() + `<div class="desc">Flat $1 on each live bet that fit the situation. <b>ROI</b> = profit per $1 bet; <b>sim EV</b> = what the sim expected. These need hundreds of bets before they mean much.</div>
+  return calibHtml() + edgeHtml() + edgeHtml("script") + favTrailHtml() + `<div class="desc">Flat $1 on each live bet that fit the situation. <b>ROI</b> = profit per $1 bet; <b>sim EV</b> = what the sim expected. These need hundreds of bets before they mean much.</div>
     <div class="scroll"><table class="tbl"><tr><th>Situation</th><th>Bets</th><th>W-L-P</th><th>ROI</th><th>Sim EV</th></tr>
     ${rows.map(r => { const [n, w, l, p, u, ev] = r.a, roi = n - p ? u / n : 0;
       return `<tr><td class="t">${ST[r.st] || r.st} · ${CP[r.cp] || r.cp} · ${MK[r.mk] || r.mk}</td><td>${n}</td><td>${w}-${l}-${p}</td><td class="${roi > 0 ? "h" : roi < 0 ? "m" : ""}">${(roi > 0 ? "+" : "") + Math.round(roi * 100)}%</td><td class="dim">${(ev / n > 0 ? "+" : "") + Math.round(ev / n * 100)}%</td></tr>`; }).join("")}</table></div>

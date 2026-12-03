@@ -225,13 +225,14 @@ def recent_live_bets(days=KEEP_DAYS, keep=400):
 EDGE_BUCKETS = (("neg", None, 0.0), ("small", 0.0, 0.05), ("medium", 0.05, 0.10), ("large", 0.10, 0.20), ("huge", 0.20, 9.0))
 
 
-def edge_record(days=KEEP_DAYS):
+def edge_record(days=KEEP_DAYS, source="sim"):
     """Live bets by size of the sim's edge (Nov 27 2026). Every graded live snapshot prices six bets (two spreads, over,
     under, two moneylines) with the sim's chance; the edge is sim chance x DraftKings' price - 1. A bet counts ONCE per
     game per bucket, at the first snapshot where it had that much edge, because snapshots 15 minutes apart are the same
     bet. Flat $1: units = price - 1 on a win, -1 on a loss. 'p' is what the sim said, 'need' the break-even rate, so
     sim vs hit vs need shows whether bigger sim edges really hit more than their price needs.
-    Returns {"all": {bucket: row}, "mk": {"bucket|spread": row, ...}}."""
+    source="script" prices the same bets with the pregame-close game-script chance (agent/script.py) instead of the sim, so the
+    two can be compared on the same snapshots. Returns {"all": {bucket: row}, "mk": {"bucket|spread": row, ...}}."""
     root = config.DATA / DIR
     out = {"all": {}, "mk": {}}
     if not root.exists():
@@ -262,6 +263,12 @@ def edge_record(days=KEEP_DAYS):
                 if not res or res.get("stale"):
                     continue
                 ph, po, pw = sim.get("p_home_cover"), sim.get("p_over"), sim.get("p_home_win")
+                if source == "script":
+                    from . import script
+                    fr = script.fair(G.get("close"), s["score"][0], s["score"][1], s["period"], s["clock"], L.get("sp"), L.get("tot"))
+                    if not fr:
+                        continue
+                    ph, po, pw = fr.get("cover"), fr.get("over"), fr["win"]
                 cand = [("spread_home", L.get("sp_h"), ph), ("spread_away", L.get("sp_a"), None if ph is None else 1 - ph),
                         ("over", L.get("ov"), po), ("under", L.get("un"), None if po is None else 1 - po),
                         ("ml_home", L.get("ml_h"), pw), ("ml_away", L.get("ml_a"), None if pw is None else 1 - pw)]
@@ -276,6 +283,52 @@ def edge_record(days=KEEP_DAYS):
                     seen.add(key)
                     add(b, res[name], price, pr)
                     add(f"{b}|{name.split('_')[0]}", res[name], price, pr)
+    return out
+
+
+FAV_MIN = 3.5          # pregame close spread at least this big counts as a real favorite
+
+
+def fav_record(days=KEEP_DAYS):
+    """Pregame favorite trailing by 1-9 (Dec 2 2026): did buying the favorite (spread or moneyline) at DraftKings' live price
+    pay? Once per game per checkpoint per market (the first snapshot in that spot). Returns {"cp|mk": row} like edge_record."""
+    root = config.DATA / DIR
+    out, seen = {}, set()
+    if not root.exists():
+        return out
+    for f in sorted(root.glob("*.json"), reverse=True)[:days]:
+        try:
+            db = json.loads(f.read_text())
+        except Exception:
+            continue
+        for eid, G in (db.get("games") or {}).items():
+            cl = G.get("close") or {}
+            if not G.get("final") or cl.get("sp") is None or abs(cl["sp"]) < FAV_MIN:
+                continue
+            fav = "home" if cl["sp"] < 0 else "away"
+            for s in sorted(G.get("live", []), key=lambda x: x.get("ts") or ""):
+                L, res = s.get("line") or {}, s.get("res") or {}
+                if not res or res.get("stale") or s["period"] > 4:
+                    continue
+                a, h = s["score"]
+                deficit = (a - h) if fav == "home" else (h - a)
+                if not 1 <= deficit <= 9:
+                    continue
+                for mk, name, price in (("spread", f"spread_{fav}", L.get(f"sp_{fav[0]}")), ("ml", f"ml_{fav}", L.get(f"ml_{fav[0]}"))):
+                    if name not in res or not price:
+                        continue
+                    key = (f.stem, eid, checkpoint(s), mk)
+                    if key in seen:
+                        continue
+                    seen.add(key)
+                    r = out.setdefault(f"{checkpoint(s)}|{mk}", {"n": 0, "w": 0, "l": 0, "push": 0, "units": 0.0, "need": 0.0})
+                    r["n"] += 1
+                    if res[name] == "push":
+                        r["push"] += 1
+                        continue
+                    r["w" if res[name] == "won" else "l"] += 1
+                    r["units"] = round(r["units"] + ((price - 1) if res[name] == "won" else -1), 3)
+                    r["need"] = round(r["need"] + 1 / price, 4)
     return out
 
 
@@ -368,6 +421,10 @@ def grade(log=print):
         lt["edge"] = edge_record()
     except Exception as e:
         log(f"[dk] live edge record failed: {e}")
+    try:                                    # game-script price (pregame close x time left) on the same snapshots, and favorites trailing small
+        lt["script"] = {"edge": edge_record(source="script"), "fav": fav_record()}
+    except Exception as e:
+        log(f"[dk] live script record failed: {e}")
     try:                                    # calibration shadow: learns how far to trust the sim vs the market (calib.py)
         from . import calib
         calib.run(log)
