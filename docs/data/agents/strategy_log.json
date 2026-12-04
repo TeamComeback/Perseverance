@@ -184,5 +184,16 @@
    }
   ],
   "summary": "The record is 123 bets, 37-83-3, -$176.42 on $698.54 (-25.3% ROI) with equity at $79.57; the only new settlement was a longshot loss (Leeds United +410, -$5, lost the closing line), and overall CLV eased to +1.09% on 122 closes but stays positive. Longshot is 23 bets, -$46.26 with clv_sum +1.76 over 23 closes (about +7.6% each; Backtester +4.9% on 12) and arb holds at 20 bets, +$2.03, +3.3% CLV, but every playbook except matchup_under is under 30 bets, so none of them move tonight. Props still show no CLV gradient by edge (10%+ -3.9%, under 3% -3.8%) and the anchor governs them, so prop_min_edge and prop_model_weight stay put and kelly_mult is already at its 0.05 floor."
+ },
+ {
+  "at": "2026-12-04T10:13:41Z",
+  "proposals": [
+   {
+    "param": "prop_max_bets",
+    "value": 3,
+    "why": "Seventeenth night, same direction and the numbers have not turned: matchup_under is still the only playbook past 30 bets (48 bets, -$106.65 on $240, clv_sum -0.796 over 41 closes, Backtester -1.94% average CLV), about two-thirds of the total -$158.12 loss, and stays paused; the scoreboard lets the model move prop prices in no stat (model log-loss above market everywhere, e.g. pra 0.7576 vs 0.6929, only reb on watch at w 0.15 with +0.0006 gain), so trimming prop volume from 4 to 3 per run remains a cheap backstop if the pause lifts."
+   }
+  ],
+  "summary": "The record is 128 bets, 39-85-4, -$158.12 on $723.54 (-21.9% ROI) with equity up to $97.87, helped by Brooklyn +475 (+$23.75) on the longshot book; overall CLV is +1.07% on 126 closes, still positive. Longshot is 26 bets, -$27.51 with clv_sum +1.44 over 26 closes (about +5.5% each; Backtester +4.9% on 12) and arb holds at 20 bets, +$2.03, +3.3% CLV, but every playbook except matchup_under is under 30 bets, so none of them move tonight. Props still show no CLV gradient by edge (10%+ -3.9%, under 3% -3.8%) and the anchor governs them, so prop_min_edge and prop_model_weight stay put and kelly_mult is already at its 0.05 floor."
  }
 ]
