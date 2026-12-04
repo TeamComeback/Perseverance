@@ -101,6 +101,62 @@
    "source": "VSiN, Steve Makinen NBA trends, 2025-12-03 (https://vsin.com/nba/steve-makinens-nba-betting-trends-and-best-bets-for-wednesday-december-3/); the prior-game-away condition is not enforced",
    "why": "The host played the night before and travelled home, which can offset home court against a visitor with a day to recover.",
    "added": "2026-12-03"
+  },
+  {
+   "id": "side:lead:off_30pt_win_close",
+   "mkt": "side",
+   "bet": "team",
+   "when": [
+    [
+     "last_margin",
+     "ge",
+     30
+    ],
+    [
+     "sp",
+     "ge",
+     -4.5
+    ],
+    [
+     "sp",
+     "le",
+     4.5
+    ]
+   ],
+   "label": "Team off a 30+ point win, now lined between -4.5 and +4.5",
+   "mech": "form",
+   "fam": "lead",
+   "source": "VSiN, Steve Makinen NBA trends, 2026-11-20 (https://vsin.com/nba/steve-makinens-nba-betting-trends-and-best-bets-for-friday-november-20/)",
+   "why": "Form from a rout may carry into a closely lined game",
+   "added": "2026-12-04"
+  },
+  {
+   "id": "side:lead:home_2d_rest_vs_3in4",
+   "mkt": "side",
+   "bet": "team",
+   "when": [
+    [
+     "home",
+     "eq",
+     1
+    ],
+    [
+     "rest",
+     "eq",
+     3
+    ],
+    [
+     "opp_g4",
+     "ge",
+     2
+    ]
+   ],
+   "label": "Home team on exactly 2 days off against an opponent on its third game in four nights",
+   "mech": "fatigue",
+   "fam": "lead",
+   "source": "VSiN, Steve Makinen NBA trends, 2026-11-13 (https://vsin.com/nba/steve-makinens-nba-betting-trends-and-best-bets-friday-november-13/)",
+   "why": "Rested home team against a compressed road schedule",
+   "added": "2026-12-04"
   }
  ]
 }
