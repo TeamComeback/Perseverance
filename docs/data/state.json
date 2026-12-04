@@ -2,10 +2,10 @@
  "book": {
   "name": "Perseverance",
   "run": 3,
-  "cash": 57.87,
+  "cash": 117.64,
   "start": 100.0,
   "goal": 1000.0,
-  "peak": 104.57,
+  "peak": 142.64,
   "status": "racing",
   "started": "2026-11-24T07:03:20Z",
   "bets": [
@@ -26755,14 +26755,18 @@
       "book": "polymarket_us",
       "fair_p": 0.1378,
       "close_p": 0.1374,
-      "result": null,
+      "result": "win",
       "shop": {
        "median": 7.0,
        "gain": 0.121,
        "n": 9
       },
       "close_at": "2026-12-04T03:15:29Z",
-      "close_mins": 14
+      "close_mins": 14,
+      "final": {
+       "home": 77.0,
+       "away": 83.0
+      }
      }
     ],
     "dec": 7.847,
@@ -26772,10 +26776,10 @@
     "note": "8.1% edge vs 9-book consensus",
     "group": null,
     "issue": null,
-    "status": "open",
-    "payout": null,
-    "profit": null,
-    "settled": null,
+    "status": "won",
+    "payout": 39.23,
+    "profit": 34.23,
+    "settled": "2026-12-04T11:38:53Z",
     "shadow": {
      "newsroom": {
       "hold": false,
@@ -26785,7 +26789,33 @@
       "hold": false,
       "final": true
      }
-    }
+    },
+    "review": {
+     "headline": "WON: Cal Baptist Lancers won by 6",
+     "final": "Cal Baptist Lancers 83 \u2013 UC San Diego Tritons 77",
+     "legs": [
+      {
+       "outcome": "Cal Baptist Lancers",
+       "result": "win",
+       "headline": "Cal Baptist Lancers won by 6",
+       "final": "Cal Baptist Lancers 83 \u2013 UC San Diego Tritons 77",
+       "why": [
+        "Cal Baptist Lancers won by 6.",
+        "We priced it at 14% to hit vs 13% needed to break even at 7.847x (+8.1% expected edge).",
+        "Closing consensus 14% vs 13% implied by our price: we beat the closing line."
+       ],
+       "tags": [
+        "upset-hit",
+        "beat-closing-line"
+       ]
+      }
+     ],
+     "tags": [
+      "beat-closing-line",
+      "upset-hit"
+     ]
+    },
+    "recap_tried": 1
    },
    {
     "id": "74cfcd08",
@@ -26859,11 +26889,15 @@
       "book": "kalshi",
       "fair_p": 0.5026,
       "close_p": null,
-      "result": null,
+      "result": "win",
       "shop": {
        "median": 1.91,
        "gain": 0.0753,
        "n": 3
+      },
+      "final": {
+       "home": 59.0,
+       "away": 60.0
       }
      }
     ],
@@ -26874,10 +26908,10 @@
     "note": "3.2% edge vs 3-book consensus",
     "group": null,
     "issue": null,
-    "status": "open",
-    "payout": null,
-    "profit": null,
-    "settled": null,
+    "status": "won",
+    "payout": 10.27,
+    "profit": 5.27,
+    "settled": "2026-12-04T11:38:53Z",
     "shadow": {
      "newsroom": {
       "hold": false,
@@ -26887,6 +26921,117 @@
       "hold": false,
       "final": true
      }
+    },
+    "review": {
+     "headline": "WON: Total 119 vs Under 144.5",
+     "final": "Binghamton Bearcats 60 \u2013 Le Moyne Dolphins 59",
+     "legs": [
+      {
+       "outcome": "Under",
+       "result": "win",
+       "headline": "Total 119 vs Under 144.5",
+       "final": "Binghamton Bearcats 60 \u2013 Le Moyne Dolphins 59",
+       "why": [
+        "Game total was 119 against a line of 144.5: under cleared by 25.5.",
+        "We priced it at 50% to hit vs 49% needed to break even at 2.054x (+3.2% expected edge).",
+        "Consensus fair probability when placed: 50% (no closing price captured)."
+       ],
+       "tags": []
+      }
+     ],
+     "tags": [],
+     "recaps": [
+      {
+       "kind": "basketball",
+       "teams": {
+        "home": "LEM",
+        "away": "BING"
+       },
+       "final": "BING 60 \u2013 LEM 59",
+       "periods": {
+        "away": [
+         26,
+         34
+        ],
+        "home": [
+         26,
+         33
+        ]
+       },
+       "largest_lead": {
+        "BING": 6,
+        "LEM": 7
+       },
+       "largest_lead_at": {
+        "BING": "3:43 1st half",
+        "LEM": "17:16 2nd half"
+       },
+       "lead_changes": 10,
+       "ties": 15,
+       "runs": [
+        {
+         "team": "LEM",
+         "pts": 9,
+         "from": "2:45 1st half",
+         "to": "19:47 2nd half",
+         "score": "BING 26-29 LEM"
+        },
+        {
+         "team": "BING",
+         "pts": 8,
+         "from": "8:32 1st half",
+         "to": "3:43 1st half",
+         "score": "BING 26-20 LEM"
+        },
+        {
+         "team": "BING",
+         "pts": 8,
+         "from": "9:01 2nd half",
+         "to": "6:58 2nd half",
+         "score": "BING 48-46 LEM"
+        }
+       ],
+       "swings": [
+        {
+         "team": "LEM",
+         "swing": 13,
+         "from": "3:43 1st half",
+         "to": "17:16 2nd half",
+         "mins": 6.5,
+         "from_score": "BING 26-20 LEM",
+         "to_score": "BING 28-35 LEM",
+         "pts_for": 15,
+         "pts_against": 2
+        }
+       ],
+       "clutch": [
+        "2:40 2nd half: Kole Williams makes free throw 2 of 2 (BING 53-57 LEM)",
+        "1:36 2nd half: Dylan Godfrey makes 23-foot three point jumper (Jeremiah Quigley assists) (BING 56-57 LEM)",
+        "0:45 2nd half: Jeremiah Quigley makes free throw 1 of 2 (BING 57-57 LEM)",
+        "0:45 2nd half: Jeremiah Quigley makes free throw 2 of 2 (BING 58-57 LEM)",
+        "0:32 2nd half: Damien King makes free throw 1 of 2 (BING 58-58 LEM)",
+        "0:32 2nd half: Damien King makes free throw 2 of 2 (BING 58-59 LEM)",
+        "0:16 2nd half: Demetrius Lilley makes free throw 1 of 2 (BING 59-59 LEM)",
+        "0:16 2nd half: Demetrius Lilley makes free throw 2 of 2 (BING 60-59 LEM)"
+       ],
+       "leaders": [
+        "Demetrius Lilley (BING): 10 pts, 13 reb, 0 ast, 0-0 3PT in 25 min",
+        "Jeremiah Quigley (BING): 12 pts, 5 reb, 5 ast, 0-3 3PT in 35 min",
+        "Damien King (LEM): 17 pts, 5 reb, 0 ast, 0-0 3PT in 23 min",
+        "Jayden Teat (LEM): 13 pts, 3 reb, 1 ast, 2-7 3PT in 22 min"
+       ],
+       "story": [
+        "Halftime: BING 60-59 LEM, BING up 1.",
+        "Largest leads: BING 6 (3:43 1st half), LEM 7 (17:16 2nd half). 10 lead changes, 15 ties.",
+        "Momentum swing: LEM outscored them 15-2 in 6.5 minutes (3:43 1st half to 17:16 2nd half), moving it from BING 26-20 LEM to BING 28-35 LEM.",
+        "LEM went on a 9-0 run (2:45 1st half to 19:47 2nd half), making it BING 26-29 LEM.",
+        "BING went on a 8-0 run (8:32 1st half to 3:43 1st half), making it BING 26-20 LEM.",
+        "Close finish: 8 scoring plays in the last five minutes with the game within six."
+       ],
+       "espn_id": "401911281",
+       "link": "https://www.espn.com/mens-college-basketball/game/_/gameId/401911281"
+      }
+     ]
     }
    },
    {
@@ -26909,11 +27054,15 @@
       "book": "kalshi",
       "fair_p": 0.5,
       "close_p": null,
-      "result": null,
+      "result": "win",
       "shop": {
        "median": 1.91,
        "gain": 0.0753,
        "n": 3
+      },
+      "final": {
+       "home": 72.0,
+       "away": 77.0
       }
      }
     ],
@@ -26924,10 +27073,10 @@
     "note": "2.7% edge vs 3-book consensus",
     "group": null,
     "issue": null,
-    "status": "open",
-    "payout": null,
-    "profit": null,
-    "settled": null,
+    "status": "won",
+    "payout": 10.27,
+    "profit": 5.27,
+    "settled": "2026-12-04T11:38:53Z",
     "shadow": {
      "newsroom": {
       "hold": false,
@@ -26937,6 +27086,136 @@
       "hold": false,
       "final": true
      }
+    },
+    "review": {
+     "headline": "WON: Total 149 vs Over 141.5",
+     "final": "UT Rio Grande Valley Vaqueros 77 \u2013 Nicholls St Colonels 72",
+     "legs": [
+      {
+       "outcome": "Over",
+       "result": "win",
+       "headline": "Total 149 vs Over 141.5",
+       "final": "UT Rio Grande Valley Vaqueros 77 \u2013 Nicholls St Colonels 72",
+       "why": [
+        "Game total was 149 against a line of 141.5: over cleared by 7.5.",
+        "We priced it at 50% to hit vs 49% needed to break even at 2.054x (+2.7% expected edge).",
+        "Consensus fair probability when placed: 50% (no closing price captured)."
+       ],
+       "tags": []
+      }
+     ],
+     "tags": [],
+     "recaps": [
+      {
+       "kind": "basketball",
+       "teams": {
+        "home": "NICH",
+        "away": "RGV"
+       },
+       "final": "RGV 77 \u2013 NICH 72",
+       "periods": {
+        "away": [
+         44,
+         33
+        ],
+        "home": [
+         26,
+         46
+        ]
+       },
+       "largest_lead": {
+        "RGV": 21,
+        "NICH": 1
+       },
+       "largest_lead_at": {
+        "RGV": "18:03 2nd half",
+        "NICH": "17:14 1st half"
+       },
+       "lead_changes": 2,
+       "ties": 2,
+       "runs": [
+        {
+         "team": "NICH",
+         "pts": 9,
+         "from": "17:43 2nd half",
+         "to": "14:50 2nd half",
+         "score": "RGV 47-35 NICH"
+        },
+        {
+         "team": "RGV",
+         "pts": 8,
+         "from": "13:24 1st half",
+         "to": "10:15 1st half",
+         "score": "RGV 23-10 NICH"
+        },
+        {
+         "team": "RGV",
+         "pts": 8,
+         "from": "7:39 1st half",
+         "to": "6:15 1st half",
+         "score": "RGV 31-13 NICH"
+        },
+        {
+         "team": "NICH",
+         "pts": 8,
+         "from": "5:43 1st half",
+         "to": "4:27 1st half",
+         "score": "RGV 31-21 NICH"
+        }
+       ],
+       "swings": [
+        {
+         "team": "RGV",
+         "swing": 14,
+         "from": "17:14 1st half",
+         "to": "10:15 1st half",
+         "mins": 7.0,
+         "from_score": "RGV 5-6 NICH",
+         "to_score": "RGV 23-10 NICH",
+         "pts_for": 18,
+         "pts_against": 4
+        },
+        {
+         "team": "NICH",
+         "swing": 13,
+         "from": "8:57 2nd half",
+         "to": "1:53 2nd half",
+         "mins": 7.1,
+         "from_score": "RGV 61-47 NICH",
+         "to_score": "RGV 70-69 NICH",
+         "pts_for": 22,
+         "pts_against": 9
+        }
+       ],
+       "clutch": [
+        "2:18 2nd half: Caden Bell makes free throw 2 of 2 (RGV 70-66 NICH)",
+        "1:53 2nd half: Hunter Carter makes 25-foot three pointer (RGV 70-69 NICH)",
+        "1:10 2nd half: Caden Bell makes 25-foot three point jumper (Always Wright assists) (RGV 73-69 NICH)",
+        "0:53 2nd half: Caden Bell makes free throw 2 of 2 (RGV 74-69 NICH)",
+        "0:34 2nd half: Devon Pryor makes free throw 1 of 2 (RGV 75-69 NICH)",
+        "0:09 2nd half: Hunter Carter makes free throw 1 of 2 (RGV 75-70 NICH)",
+        "0:07 2nd half: Jace Posey makes free throw 1 of 2 (RGV 76-70 NICH)",
+        "0:07 2nd half: Jace Posey makes free throw 2 of 2 (RGV 77-70 NICH)"
+       ],
+       "leaders": [
+        "Devon Pryor (RGV): 18 pts, 11 reb, 2 ast, 2-3 3PT in 33 min",
+        "Jace Posey (RGV): 18 pts, 10 reb, 1 ast, 1-2 3PT in 31 min",
+        "Hunter Carter (NICH): 18 pts, 2 reb, 1 ast, 4-6 3PT in 26 min",
+        "Sheridan Sharp (NICH): 11 pts, 2 reb, 4 ast, 0-1 3PT in 24 min"
+       ],
+       "story": [
+        "Halftime: RGV 77-72 NICH, RGV up 5.",
+        "Largest leads: RGV 21 (18:03 2nd half), NICH 1 (17:14 1st half). 2 lead changes, 2 ties.",
+        "Momentum swing: RGV outscored them 18-4 in 7 minutes (17:14 1st half to 10:15 1st half), moving it from RGV 5-6 NICH to RGV 23-10 NICH.",
+        "Momentum swing: NICH outscored them 22-9 in 7.1 minutes (8:57 2nd half to 1:53 2nd half), moving it from RGV 61-47 NICH to RGV 70-69 NICH.",
+        "NICH went on a 9-0 run (17:43 2nd half to 14:50 2nd half), making it RGV 47-35 NICH.",
+        "RGV went on a 8-0 run (13:24 1st half to 10:15 1st half), making it RGV 23-10 NICH.",
+        "Close finish: 8 scoring plays in the last five minutes with the game within six."
+       ],
+       "espn_id": "401925068",
+       "link": "https://www.espn.com/mens-college-basketball/game/_/gameId/401925068"
+      }
+     ]
     }
    },
    {
@@ -26959,14 +27238,18 @@
       "book": "betrivers",
       "fair_p": 0.5426,
       "close_p": 0.4991,
-      "result": null,
+      "result": "loss",
       "shop": {
        "median": 1.825,
        "gain": 0.0301,
        "n": 2
       },
       "close_at": "2026-12-04T00:45:53Z",
-      "close_mins": 14
+      "close_mins": 14,
+      "final": {
+       "home": 89.0,
+       "away": 69.0
+      }
      }
     ],
     "dec": 1.88,
@@ -26976,10 +27259,10 @@
     "note": "2.0% edge vs 2-book consensus",
     "group": null,
     "issue": null,
-    "status": "open",
-    "payout": null,
-    "profit": null,
-    "settled": null,
+    "status": "lost",
+    "payout": 0.0,
+    "profit": -5.0,
+    "settled": "2026-12-04T11:38:53Z",
     "shadow": {
      "newsroom": {
       "hold": false,
@@ -26989,6 +27272,135 @@
       "hold": false,
       "final": true
      }
+    },
+    "review": {
+     "headline": "LOST: Total 158 vs Over 158.5",
+     "final": "Missouri St Bears 69 \u2013 Arkansas St Red Wolves 89",
+     "legs": [
+      {
+       "outcome": "Over",
+       "result": "loss",
+       "headline": "Total 158 vs Over 158.5",
+       "final": "Missouri St Bears 69 \u2013 Arkansas St Red Wolves 89",
+       "why": [
+        "Game total was 158 against a line of 158.5: over missed by 0.5.",
+        "We priced it at 54% to hit vs 53% needed to break even at 1.88x (+2.0% expected edge).",
+        "Closing consensus 50% vs 53% implied by our price: the market moved against us before the game."
+       ],
+       "tags": [
+        "near-miss",
+        "blowout",
+        "lost-closing-line"
+       ]
+      }
+     ],
+     "tags": [
+      "blowout",
+      "lost-closing-line",
+      "near-miss"
+     ],
+     "recaps": [
+      {
+       "kind": "basketball",
+       "teams": {
+        "home": "ARST",
+        "away": "MOST"
+       },
+       "final": "MOST 69 \u2013 ARST 89",
+       "periods": {
+        "away": [
+         28,
+         41
+        ],
+        "home": [
+         46,
+         43
+        ]
+       },
+       "largest_lead": {
+        "MOST": 0,
+        "ARST": 24
+       },
+       "largest_lead_at": {
+        "MOST": null,
+        "ARST": "9:17 2nd half"
+       },
+       "lead_changes": 0,
+       "ties": 0,
+       "runs": [
+        {
+         "team": "ARST",
+         "pts": 14,
+         "from": "10:00 1st half",
+         "to": "5:27 1st half",
+         "score": "MOST 19-34 ARST"
+        },
+        {
+         "team": "ARST",
+         "pts": 9,
+         "from": "19:44 1st half",
+         "to": "17:40 1st half",
+         "score": "MOST 0-9 ARST"
+        },
+        {
+         "team": "MOST",
+         "pts": 9,
+         "from": "11:38 1st half",
+         "to": "10:22 1st half",
+         "score": "MOST 19-20 ARST"
+        },
+        {
+         "team": "MOST",
+         "pts": 9,
+         "from": "16:28 2nd half",
+         "to": "14:52 2nd half",
+         "score": "MOST 43-55 ARST"
+        }
+       ],
+       "swings": [
+        {
+         "team": "ARST",
+         "swing": 16,
+         "from": "10:22 1st half",
+         "to": "3:43 1st half",
+         "mins": 6.7,
+         "from_score": "MOST 19-20 ARST",
+         "to_score": "MOST 23-40 ARST",
+         "pts_for": 20,
+         "pts_against": 4
+        },
+        {
+         "team": "MOST",
+         "swing": 10,
+         "from": "13:04 1st half",
+         "to": "10:22 1st half",
+         "mins": 2.7,
+         "from_score": "MOST 6-17 ARST",
+         "to_score": "MOST 19-20 ARST",
+         "pts_for": 13,
+         "pts_against": 3
+        }
+       ],
+       "clutch": [],
+       "leaders": [
+        "Andrej Acimovic (MOST): 18 pts, 10 reb, 2 ast, 1-3 3PT in 31 min",
+        "Melakih Cunningham (MOST): 10 pts, 8 reb, 1 ast, 0-2 3PT in 27 min",
+        "Layne Taylor (ARST): 15 pts, 5 reb, 5 ast, 5-9 3PT in 25 min",
+        "Jordan Pyke (ARST): 15 pts, 5 reb, 2 ast, 0-1 3PT in 24 min"
+       ],
+       "story": [
+        "Halftime: MOST 69-89 ARST, ARST up 20.",
+        "Largest leads: MOST 0, ARST 24 (9:17 2nd half). 0 lead changes, 0 ties.",
+        "Momentum swing: ARST outscored them 20-4 in 6.7 minutes (10:22 1st half to 3:43 1st half), moving it from MOST 19-20 ARST to MOST 23-40 ARST.",
+        "Momentum swing: MOST outscored them 13-3 in 2.7 minutes (13:04 1st half to 10:22 1st half), moving it from MOST 6-17 ARST to MOST 19-20 ARST.",
+        "ARST went on a 14-0 run (10:00 1st half to 5:27 1st half), making it MOST 19-34 ARST.",
+        "ARST went on a 9-0 run (19:44 1st half to 17:40 1st half), making it MOST 0-9 ARST.",
+        "No real closing drama: the game was decided before the last five minutes."
+       ],
+       "espn_id": "401928626",
+       "link": "https://www.espn.com/mens-college-basketball/game/_/gameId/401928626"
+      }
+     ]
     }
    },
    {
@@ -27011,14 +27423,18 @@
       "book": "espnbet",
       "fair_p": 0.5074,
       "close_p": 0.4985,
-      "result": null,
+      "result": "loss",
       "shop": {
        "median": 1.905,
        "gain": 0.0499,
        "n": 4
       },
       "close_at": "2026-12-03T21:15:23Z",
-      "close_mins": 344
+      "close_mins": 344,
+      "final": {
+       "home": 96.0,
+       "away": 92.0
+      }
      }
     ],
     "dec": 2.0,
@@ -27028,10 +27444,10 @@
     "note": "1.5% edge vs 4-book consensus",
     "group": null,
     "issue": null,
-    "status": "open",
-    "payout": null,
-    "profit": null,
-    "settled": null,
+    "status": "lost",
+    "payout": 0.0,
+    "profit": -5.0,
+    "settled": "2026-12-04T11:38:53Z",
     "shadow": {
      "newsroom": {
       "hold": false,
@@ -27041,7 +27457,33 @@
       "hold": false,
       "final": true
      }
-    }
+    },
+    "review": {
+     "headline": "LOST: CSU Northridge Matadors -4.5: missed by 0.5",
+     "final": "Cal Poly Mustangs 92 \u2013 CSU Northridge Matadors 96",
+     "legs": [
+      {
+       "outcome": "CSU Northridge Matadors",
+       "result": "loss",
+       "headline": "CSU Northridge Matadors -4.5: missed by 0.5",
+       "final": "Cal Poly Mustangs 92 \u2013 CSU Northridge Matadors 96",
+       "why": [
+        "CSU Northridge Matadors won the game by 4 and needed to win by more than 4.5: missed the spread by 0.5.",
+        "We priced it at 51% to hit vs 50% needed to break even at 2x (+1.5% expected edge).",
+        "Closing consensus 50% vs 50% implied by our price: the market moved against us before the game."
+       ],
+       "tags": [
+        "near-miss",
+        "lost-closing-line"
+       ]
+      }
+     ],
+     "tags": [
+      "lost-closing-line",
+      "near-miss"
+     ]
+    },
+    "recap_tried": 1
    }
   ],
   "runs": [
@@ -27097,21 +27539,21 @@
  },
  "arms": {
   "value_fav": {
-   "bets": 9,
-   "staked": 45.0,
-   "profit": -10.64,
-   "clv_n": 9,
-   "clv_sum": -0.028152999999999984,
+   "bets": 13,
+   "staked": 65.0,
+   "profit": -10.100000000000001,
+   "clv_n": 11,
+   "clv_sum": -0.09284500000000007,
    "tags": {
     "blowout": {
-     "n": 3,
-     "won": 2,
-     "lost": 1
-    },
-    "lost-closing-line": {
      "n": 4,
      "won": 2,
      "lost": 2
+    },
+    "lost-closing-line": {
+     "n": 6,
+     "won": 2,
+     "lost": 4
     },
     "beat-closing-line": {
      "n": 4,
@@ -27124,9 +27566,9 @@
      "lost": 1
     },
     "near-miss": {
-     "n": 1,
+     "n": 3,
      "won": 0,
-     "lost": 1
+     "lost": 3
     },
     "void": {
      "n": 1,
@@ -27178,11 +27620,11 @@
    "bench_noted": false
   },
   "longshot": {
-   "bets": 26,
-   "staked": 130.0,
-   "profit": -27.510000000000005,
-   "clv_n": 26,
-   "clv_sum": 1.4393876000000012,
+   "bets": 27,
+   "staked": 135.0,
+   "profit": 6.719999999999992,
+   "clv_n": 27,
+   "clv_sum": 1.5175654000000012,
    "tags": {
     "lost-closing-line": {
      "n": 6,
@@ -27200,8 +27642,8 @@
      "lost": 19
     },
     "beat-closing-line": {
-     "n": 19,
-     "won": 3,
+     "n": 20,
+     "won": 4,
      "lost": 16
     },
     "blowout": {
@@ -27210,8 +27652,8 @@
      "lost": 5
     },
     "upset-hit": {
-     "n": 3,
-     "won": 3,
+     "n": 4,
+     "won": 4,
      "lost": 0
     },
     "void": {
@@ -27491,9 +27933,9 @@
   },
   "basketball_ncaab": {
    "last_scanned": "2026-12-04T07:00:32Z",
-   "bets": 22.0,
-   "staked": 138.63,
-   "profit": -13.180000000000003
+   "bets": 27.0,
+   "staked": 163.63,
+   "profit": 21.589999999999993
   },
   "soccer_netherlands_eredivisie": {
    "last_scanned": "2026-12-04T05:00:34Z",
@@ -27674,36 +28116,6 @@
   }
  },
  "journal": [
-  {
-   "ts": "2026-11-27T15:30:43Z",
-   "kind": "research",
-   "text": "Research refresh for Fri Nov 27: 11 games, 247 players projected, lineups for 11 games."
-  },
-  {
-   "ts": "2026-11-27T16:00:46Z",
-   "kind": "research",
-   "text": "Research refresh for Fri Nov 27: 11 games, 247 players projected, lineups for 11 games."
-  },
-  {
-   "ts": "2026-11-27T16:30:43Z",
-   "kind": "research",
-   "text": "Research refresh for Fri Nov 27: 11 games, 243 players projected, lineups for 11 games."
-  },
-  {
-   "ts": "2026-11-27T17:00:49Z",
-   "kind": "research",
-   "text": "Research refresh for Fri Nov 27: 11 games, 243 players projected, lineups for 11 games."
-  },
-  {
-   "ts": "2026-11-27T17:30:47Z",
-   "kind": "research",
-   "text": "Research refresh for Fri Nov 27: 11 games, 244 players projected, lineups for 11 games."
-  },
-  {
-   "ts": "2026-11-27T17:45:40Z",
-   "kind": "research",
-   "text": "Research refresh for Fri Nov 27: 11 games, 244 players projected, lineups for 11 games."
-  },
   {
    "ts": "2026-11-27T18:00:44Z",
    "kind": "props",
@@ -29173,6 +29585,36 @@
    "ts": "2026-12-04T11:32:21Z",
    "kind": "research",
    "text": "Research refresh for Fri Dec 4: 2 games, 43 players projected, lineups for 2 games."
+  },
+  {
+   "ts": "2026-12-04T11:38:53Z",
+   "kind": "result",
+   "text": "WON +$34.23: Cal Baptist Lancers @ +685 (Polymarket) \u2014 WON: Cal Baptist Lancers won by 6 [beat-closing-line, upset-hit]"
+  },
+  {
+   "ts": "2026-12-04T11:38:53Z",
+   "kind": "result",
+   "text": "WON +$5.27: Under 144.5 @ +105 (Kalshi) \u2014 WON: Total 119 vs Under 144.5"
+  },
+  {
+   "ts": "2026-12-04T11:38:53Z",
+   "kind": "result",
+   "text": "WON +$5.27: Over 141.5 @ +105 (Kalshi) \u2014 WON: Total 149 vs Over 141.5"
+  },
+  {
+   "ts": "2026-12-04T11:38:53Z",
+   "kind": "result",
+   "text": "LOST -$5.00: Over 158.5 @ -114 (BetRivers) \u2014 LOST: Total 158 vs Over 158.5 [blowout, lost-closing-line, near-miss]"
+  },
+  {
+   "ts": "2026-12-04T11:38:53Z",
+   "kind": "result",
+   "text": "LOST -$5.00: CSU Northridge Matadors -4.5 @ +100 (theScore Bet) \u2014 LOST: CSU Northridge Matadors -4.5: missed by 0.5 [lost-closing-line, near-miss]"
+  },
+  {
+   "ts": "2026-12-04T11:38:55Z",
+   "kind": "scan",
+   "text": "No scan this run (allowance 0 credits, 16543 left this cycle)."
   }
  ],
  "learned_ids": [
@@ -29303,31 +29745,36 @@
   "684d33bf",
   "83e15b52",
   "a08b311d",
-  "d4f5633c"
+  "d4f5633c",
+  "9edb8ae8",
+  "c4ac03a1",
+  "26bf319e",
+  "a89016db",
+  "684f53f0"
  ],
  "strategist": null,
- "updated": "2026-12-04T11:32:38Z",
+ "updated": "2026-12-04T11:38:55Z",
  "stats": {
-  "bets": 128,
-  "won": 39,
-  "lost": 85,
+  "bets": 133,
+  "won": 42,
+  "lost": 87,
   "shop_n": 75,
   "shop_avg": 0.0746,
   "push": 4,
-  "staked": 723.54,
-  "profit": -158.12,
-  "roi": -0.2185,
+  "staked": 748.54,
+  "profit": -123.35,
+  "roi": -0.1648,
   "clv": 0.0107,
   "clv_n": 126,
-  "clv_no_close": 8,
+  "clv_no_close": 10,
   "close_mins_median": 9,
-  "open": 8,
-  "equity": 97.87
+  "open": 3,
+  "equity": 132.64
  },
  "weights": {
-  "value_fav": 0.793,
+  "value_fav": 0.824,
   "value_dog": 0.394,
-  "longshot": 0.877,
+  "longshot": 1.238,
   "arb": 1.115,
   "parlay_ev": 1.0,
   "matchup_over": 1.386,
@@ -29353,15 +29800,15 @@
     "paused": false
    },
    "longshot": {
-    "bets": 20,
-    "won": 3,
+    "bets": 21,
+    "won": 4,
     "lost": 16,
     "push": 1,
-    "staked": 100.0,
-    "profit": 2.49,
-    "roi": 0.0249,
+    "staked": 105.0,
+    "profit": 36.72,
+    "roi": 0.3497,
     "clv": 0.0606,
-    "open": 2,
+    "open": 1,
     "paused": false
    },
    "matchup_over": {
@@ -29389,15 +29836,15 @@
     "paused": false
    },
    "value_fav": {
-    "bets": 8,
-    "won": 3,
-    "lost": 4,
+    "bets": 12,
+    "won": 5,
+    "lost": 6,
     "push": 1,
-    "staked": 40.0,
-    "profit": -5.64,
-    "roi": -0.141,
+    "staked": 60.0,
+    "profit": -5.1,
+    "roi": -0.085,
     "clv": -0.0057,
-    "open": 5,
+    "open": 1,
     "paused": false
    }
   },
@@ -29415,15 +29862,15 @@
     "paused": false
    },
    "longshot": {
-    "bets": 26,
-    "won": 3,
+    "bets": 27,
+    "won": 4,
     "lost": 22,
     "push": 1,
-    "staked": 130.0,
-    "profit": -27.51,
-    "roi": -0.2116,
+    "staked": 135.0,
+    "profit": 6.72,
+    "roi": 0.0498,
     "clv": 0.0544,
-    "open": 2,
+    "open": 1,
     "paused": false
    },
    "matchup_over": {
@@ -29463,15 +29910,15 @@
     "paused": false
    },
    "value_fav": {
-    "bets": 9,
-    "won": 3,
-    "lost": 5,
+    "bets": 13,
+    "won": 5,
+    "lost": 7,
     "push": 1,
-    "staked": 45.0,
-    "profit": -10.64,
-    "roi": -0.2364,
+    "staked": 65.0,
+    "profit": -10.1,
+    "roi": -0.1554,
     "clv": -0.0078,
-    "open": 5,
+    "open": 1,
     "paused": false
    }
   }
