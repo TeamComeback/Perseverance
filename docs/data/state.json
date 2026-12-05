@@ -2,10 +2,10 @@
  "book": {
   "name": "Perseverance",
   "run": 3,
-  "cash": 111.62,
+  "cash": 110.39,
   "start": 100.0,
   "goal": 1000.0,
-  "peak": 161.62,
+  "peak": 178.12,
   "status": "racing",
   "started": "2026-11-24T07:03:20Z",
   "bets": [
@@ -27505,14 +27505,18 @@
       "book": "fanatics",
       "fair_p": 0.2382,
       "close_p": 0.2376,
-      "result": null,
+      "result": "win",
       "shop": {
        "median": 3.925,
        "gain": 0.0955,
        "n": 8
       },
       "close_at": "2026-12-05T07:00:32Z",
-      "close_mins": 449
+      "close_mins": 449,
+      "final": {
+       "home": 1.0,
+       "away": 1.0
+      }
      }
     ],
     "dec": 4.3,
@@ -27522,10 +27526,10 @@
     "note": "2.4% edge vs 8-book consensus",
     "group": null,
     "issue": null,
-    "status": "open",
-    "payout": null,
-    "profit": null,
-    "settled": null,
+    "status": "won",
+    "payout": 21.5,
+    "profit": 16.5,
+    "settled": "2026-12-05T18:05:33Z",
     "shadow": {
      "newsroom": {
       "hold": false,
@@ -27535,6 +27539,59 @@
       "hold": false,
       "final": true
      }
+    },
+    "review": {
+     "headline": "WON: Draw",
+     "final": "TSG Hoffenheim 1 \u2013 SC Freiburg 1",
+     "legs": [
+      {
+       "outcome": "Draw",
+       "result": "win",
+       "headline": "Draw",
+       "final": "TSG Hoffenheim 1 \u2013 SC Freiburg 1",
+       "why": [
+        "Match finished level.",
+        "We priced it at 24% to hit vs 23% needed to break even at 4.3x (+2.4% expected edge).",
+        "Closing consensus 24% vs 23% implied by our price: we beat the closing line."
+       ],
+       "tags": [
+        "beat-closing-line"
+       ]
+      }
+     ],
+     "tags": [
+      "beat-closing-line"
+     ],
+     "recaps": [
+      {
+       "kind": "generic",
+       "final": "TSG 1 \u2013 SCF 1",
+       "periods": {
+        "away": [
+         "1",
+         "0"
+        ],
+        "home": [
+         "1",
+         "0"
+        ]
+       },
+       "scoring": [],
+       "leaders": [
+        "SCF Total Shots: Cyriaque Iri\u00e9 3",
+        "SCF Accurate Passes: Matthias Ginter 52",
+        "SCF Defensive Interventions: Philipp Lienhart 14",
+        "TSG Total Shots: Adam Daghim 2",
+        "TSG Accurate Passes: Leon Avdullahu 61",
+        "TSG Defensive Interventions: Koki Machida 22"
+       ],
+       "story": [
+        "By period: P1 1-1, P2 0-0 (TSG-SCF)."
+       ],
+       "espn_id": "401884715",
+       "link": "https://www.espn.com/soccer/match/_/gameId/401884715"
+      }
+     ]
     }
    },
    {
@@ -28601,6 +28658,88 @@
       "final": true
      }
     }
+   },
+   {
+    "id": "a2ceedfe",
+    "placed": "2026-12-05T18:05:24Z",
+    "run": 3,
+    "source": "agent",
+    "playbook": "arb",
+    "legs": [
+     {
+      "event_id": "c328211f2e5dc8bf62ec48ca2c125add",
+      "sport": "basketball_ncaab",
+      "commence": "2026-12-05T19:00:00Z",
+      "home": "Marquette Golden Eagles",
+      "away": "Wisconsin Badgers",
+      "market": "h2h",
+      "outcome": "Marquette Golden Eagles",
+      "point": null,
+      "price": 1.41,
+      "book": "fanduel",
+      "fair_p": 0.7082,
+      "close_p": null,
+      "result": null,
+      "shop": {
+       "median": 1.36,
+       "gain": 0.0368,
+       "n": 10
+      }
+     }
+    ],
+    "dec": 1.41,
+    "stake": 16.2,
+    "ev": 0.0051,
+    "p": 0.7128,
+    "note": "Arb: 0.51% locked across 2 books",
+    "group": "arb-c328211f2e",
+    "issue": null,
+    "status": "open",
+    "payout": null,
+    "profit": null,
+    "settled": null,
+    "shadow": {}
+   },
+   {
+    "id": "bc6a1bc6",
+    "placed": "2026-12-05T18:05:24Z",
+    "run": 3,
+    "source": "agent",
+    "playbook": "arb",
+    "legs": [
+     {
+      "event_id": "c328211f2e5dc8bf62ec48ca2c125add",
+      "sport": "basketball_ncaab",
+      "commence": "2026-12-05T19:00:00Z",
+      "home": "Marquette Golden Eagles",
+      "away": "Wisconsin Badgers",
+      "market": "h2h",
+      "outcome": "Wisconsin Badgers",
+      "point": null,
+      "price": 3.5,
+      "book": "betrivers",
+      "fair_p": 0.297,
+      "close_p": null,
+      "result": null,
+      "shop": {
+       "median": 3.25,
+       "gain": 0.0769,
+       "n": 10
+      }
+     }
+    ],
+    "dec": 3.5,
+    "stake": 6.53,
+    "ev": 0.0051,
+    "p": 0.2872,
+    "note": "Arb: 0.51% locked across 2 books",
+    "group": "arb-c328211f2e",
+    "issue": null,
+    "status": "open",
+    "payout": null,
+    "profit": null,
+    "settled": null,
+    "shadow": {}
    }
   ],
   "runs": [
@@ -28696,11 +28835,11 @@
    "clv_gate": false
   },
   "value_dog": {
-   "bets": 14,
-   "staked": 70.0,
-   "profit": -45.1,
-   "clv_n": 14,
-   "clv_sum": 0.24787800000000004,
+   "bets": 15,
+   "staked": 75.0,
+   "profit": -28.6,
+   "clv_n": 15,
+   "clv_sum": 0.26955799999999996,
    "tags": {
     "blowout": {
      "n": 4,
@@ -28718,8 +28857,8 @@
      "lost": 9
     },
     "beat-closing-line": {
-     "n": 7,
-     "won": 1,
+     "n": 8,
+     "won": 2,
      "lost": 6
     },
     "near-miss": {
@@ -28953,19 +29092,19 @@
  },
  "sports": {
   "basketball_nba": {
-   "last_scanned": "2026-12-05T17:00:32Z",
+   "last_scanned": "2026-12-05T18:05:23Z",
    "bets": 78.0,
    "staked": 411.16999999999996,
    "profit": -66.57000000000001
   },
   "icehockey_nhl": {
-   "last_scanned": "2026-12-05T17:00:32Z",
+   "last_scanned": "2026-12-05T18:05:23Z",
    "bets": 6.0,
    "staked": 39.01,
    "profit": -8.98
   },
   "americanfootball_nfl": {
-   "last_scanned": "2026-12-05T17:00:31Z",
+   "last_scanned": "2026-12-05T18:05:23Z",
    "bets": 1.0,
    "staked": 5.0,
    "profit": -5.0
@@ -29025,7 +29164,7 @@
    "last_scanned": "2026-12-05T05:00:34Z"
   },
   "mma_mixed_martial_arts": {
-   "last_scanned": "2026-12-05T17:00:32Z"
+   "last_scanned": "2026-12-05T18:05:23Z"
   },
   "soccer_spain_la_liga": {
    "last_scanned": "2026-12-05T17:15:23Z",
@@ -29037,7 +29176,10 @@
    "last_scanned": "2026-12-05T17:30:27Z"
   },
   "soccer_germany_bundesliga": {
-   "last_scanned": "2026-12-05T17:30:26Z"
+   "last_scanned": "2026-12-05T17:30:26Z",
+   "bets": 1.0,
+   "staked": 5.0,
+   "profit": 16.5
   },
   "basketball_euroleague": {
    "last_scanned": "2026-12-04T16:30:29Z"
@@ -29052,7 +29194,7 @@
    "profit": -5.0
   },
   "basketball_ncaab": {
-   "last_scanned": "2026-12-05T17:00:31Z",
+   "last_scanned": "2026-12-05T18:05:23Z",
    "bets": 29.0,
    "staked": 173.63,
    "profit": 21.339999999999993
@@ -29133,7 +29275,7 @@
    "last_scanned": "2026-12-05T17:15:24Z"
   },
   "soccer_germany_liga3": {
-   "last_scanned": "2026-12-05T03:15:28Z"
+   "last_scanned": "2026-12-05T18:05:23Z"
   },
   "soccer_poland_ekstraklasa": {
    "last_scanned": "2026-12-05T07:30:26Z"
@@ -29181,7 +29323,7 @@
    "last_scanned": "2026-11-27T07:45:21Z"
   },
   "soccer_turkey_super_league": {
-   "last_scanned": "2026-12-05T06:30:34Z"
+   "last_scanned": "2026-12-05T18:05:23Z"
   },
   "soccer_chile_campeonato": {
    "last_scanned": "2026-12-05T17:30:27Z"
@@ -29202,7 +29344,7 @@
    "last_scanned": "2026-12-05T16:15:21Z"
   },
   "soccer_austria_bundesliga": {
-   "last_scanned": "2026-12-05T07:30:26Z"
+   "last_scanned": "2026-12-05T18:05:24Z"
   },
   "soccer_brazil_serie_b": {
    "last_scanned": "2026-11-27T06:30:25Z"
@@ -29239,21 +29381,6 @@
   }
  },
  "journal": [
-  {
-   "ts": "2026-11-28T04:44:31Z",
-   "kind": "research",
-   "text": "Research refresh for Fri Nov 27: 11 games, 256 players projected, lineups for 11 games."
-  },
-  {
-   "ts": "2026-11-28T04:53:53Z",
-   "kind": "result",
-   "text": "WON +$5.55: Jalen Brunson Over 6.5 @ +111 (DraftKings) \u2014 WON: 8 assists vs Over 6.5 [matchup-read-right, ordinary-variance]"
-  },
-  {
-   "ts": "2026-11-28T04:53:57Z",
-   "kind": "scan",
-   "text": "No scan this run (allowance 0 credits, 12972 left this cycle)."
-  },
   {
    "ts": "2026-11-28T05:00:35Z",
    "kind": "scan",
@@ -30738,6 +30865,21 @@
    "ts": "2026-12-05T18:04:27Z",
    "kind": "daily",
    "text": "Day close \u2014 equity $161.62 (run #3), 44-89-4, ROI -12.3%, CLV +1.1%."
+  },
+  {
+   "ts": "2026-12-05T18:05:24Z",
+   "kind": "scan",
+   "text": "Scout: basketball_ncaab (122), icehockey_nhl (18), americanfootball_nfl (12), basketball_nba (9), mma_mixed_martial_arts (17), soccer_germany_liga3 (3), soccer_turkey_super_league (4), soccer_austria_bundesliga (4) for 19 credits. Placed 2: Marquette Golden Eagles @ -244 (FanDuel); Wisconsin Badgers @ +250 (BetRivers). Equity $161.62."
+  },
+  {
+   "ts": "2026-12-05T18:05:33Z",
+   "kind": "result",
+   "text": "WON +$16.50: Draw @ +330 (Fanatics) \u2014 WON: Draw [beat-closing-line]"
+  },
+  {
+   "ts": "2026-12-05T18:05:38Z",
+   "kind": "props",
+   "text": "NBA matchups: 2 games, strongest spots: Neemias Queta pra -10% vs DET; Paul George ast -10% vs DET; Payton Pritchard ast -8% vs DET. Bought prop odds for BOS@DET (pra, ast, ra, team totals) (10 credits). Nothing cleared the bar."
   }
  ],
  "learned_ids": [
@@ -30877,30 +31019,31 @@
   "0468accf",
   "57ad8e3b",
   "71bbde21",
-  "5f2361b1"
+  "5f2361b1",
+  "f3fec0d8"
  ],
  "strategist": null,
- "updated": "2026-12-05T18:04:27Z",
+ "updated": "2026-12-05T18:05:50Z",
  "stats": {
-  "bets": 137,
-  "won": 44,
+  "bets": 138,
+  "won": 45,
   "lost": 89,
-  "shop_n": 86,
-  "shop_avg": 0.0788,
+  "shop_n": 88,
+  "shop_avg": 0.0783,
   "push": 4,
-  "staked": 768.54,
-  "profit": -94.37,
-  "roi": -0.1228,
+  "staked": 773.54,
+  "profit": -77.87,
+  "roi": -0.1007,
   "clv": 0.0114,
   "clv_n": 135,
   "clv_no_close": 12,
   "close_mins_median": 11,
-  "open": 10,
-  "equity": 161.62
+  "open": 11,
+  "equity": 178.12
  },
  "weights": {
   "value_fav": 0.904,
-  "value_dog": 0.343,
+  "value_dog": 0.617,
   "longshot": 1.586,
   "arb": 1.115,
   "parlay_ev": 1.0,
@@ -30910,7 +31053,7 @@
  "paused": [
   "matchup_under"
  ],
- "dry_scans": 10,
+ "dry_scans": 0,
  "scorecard": {
   "run": 3,
   "current": {
@@ -30923,7 +31066,7 @@
     "profit": 0.47,
     "roi": 0.0115,
     "clv": 0.0146,
-    "open": 0,
+    "open": 2,
     "paused": false
    },
    "longshot": {
@@ -30951,15 +31094,15 @@
     "paused": false
    },
    "value_dog": {
-    "bets": 2,
-    "won": 0,
+    "bets": 3,
+    "won": 1,
     "lost": 2,
     "push": 0,
-    "staked": 10.0,
-    "profit": -10.0,
-    "roi": -1.0,
+    "staked": 15.0,
+    "profit": 6.5,
+    "roi": 0.4333,
     "clv": 0.0818,
-    "open": 3,
+    "open": 2,
     "paused": false
    },
    "value_fav": {
@@ -30985,7 +31128,7 @@
     "profit": 2.03,
     "roi": 0.0111,
     "clv": 0.0329,
-    "open": 0,
+    "open": 2,
     "paused": false
    },
    "longshot": {
@@ -31025,15 +31168,15 @@
     "paused": true
    },
    "value_dog": {
-    "bets": 14,
-    "won": 2,
+    "bets": 15,
+    "won": 3,
     "lost": 12,
     "push": 0,
-    "staked": 70.0,
-    "profit": -45.1,
-    "roi": -0.6443,
+    "staked": 75.0,
+    "profit": -28.6,
+    "roi": -0.3813,
     "clv": 0.0166,
-    "open": 3,
+    "open": 2,
     "paused": false
    },
    "value_fav": {
