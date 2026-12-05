@@ -610,3 +610,14 @@ number as the Trends "Softest/Toughest matchups" lists, for the same four stats 
 - **Grading:** picks lock when their game tips and are graded the next day from the saved DraftKings day files, with a flat
   1-unit W-L record per card (`matchtop_state.json`), to learn whether matchup alone beats the market.
 - Runs in every research refresh (after the sims) and nightly. Tests: `python -m pytest tests/test_matchtop.py -q`.
+
+## The Overseer (Dec 5 2026)
+
+`agent/overseer.py`: one agent that watches the whole model and every agent inside it. It runs a pulse at the end of every agent run (local files, 0 Odds API credits) and writes `docs/data/overseer.json` (state, issues, every agent's status, holds, approvals, the morning report) and `overseer_log.json` (events, 14 days of metrics).
+
+- **Every agent reports to it.** Each of the 25 registered agents and data files is checked against its own timestamp; every `[agent] ... failed` line a run prints is captured and filed under the agent that wrote it; agents can call `overseer.report(id, status, detail)` themselves.
+- **Five check families:** A pipeline (timer gaps, GitHub failures, repeated errors), B data integrity (the Inspector's 15 self-checks, the $5 minimum, the ten books, sharp books never bettable, the ledger adding up, last night's games graded), C performance against the market, D credits (forecast and per-job spikes), E the learning loop (calibration, backtest, Edge Lab, agents on time).
+- **Automatic, inside hard limits.** Tier 1: re-dispatch a missed nightly/research/auto run (once per mode per 6 hours, 3 a day, logged). Tier 2: hold Sharp Watch's flags while its data is clearly wrong (consensus far from DraftKings on many games) and hold the research credit jobs `sharp` and `backtest` for the rest of the ET day when they burn credits at over twice their normal rate; bet-placing jobs (Scout, Prop Pricer) are alert-only. Tracking and learning continue while held, and holds release on their own. Tier 3: promotions, credit moves and code changes become `approvals` and go to the phone.
+- **Phone alerts** (agent/alerts.py): a new red issue, a fix, a hold, an approval needed, a big change (a tracked edge moving 15 points or more), a new discovery, and one morning report a day (first pulse after 6:30am ET).
+- **Where to look:** Model > Health, top card. City desk: Overseer (ops).
+- Tests: `tests/test_overseer.py`.

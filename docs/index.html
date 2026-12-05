@@ -1664,7 +1664,7 @@ async function renderHealth() {
   $("v-health").innerHTML = '<div class="empty">Checking…</div>';
   const date = D.players.date;
   const [ck, sims, team, dk, sb, cw] = await Promise.all([get("checks.json", null), get("sims.json", {}), get("team_model.json", {}), get(`dk/${date}.json`, {}), D.sb ? D.sb : get("scoreboard.json", {}), get("conv_switch.json", null)]);
-  const [btr, agx, shs] = await Promise.all([get("backtest.json", null), get("agents.json", null), get("sharp_state.json", null)]);
+  const [btr, agx, shs, ovr] = await Promise.all([get("backtest.json", null), get("agents.json", null), get("sharp_state.json", null), get("overseer.json", null)]);
   D.convsw = cw;
   const pre = (D.players.games || []).some(g => g.state === "pre");
   const age = ts => ts ? (Date.now() - new Date(ts)) / 3600e3 : null;
@@ -1677,7 +1677,7 @@ async function renderHealth() {
   const stOf = (ts, lim) => { const a = age(ts); return a == null ? "fail" : a <= lim ? "ok" : a <= lim * 2 ? "warn" : "fail"; };
   const badSrc = src.filter(([n, ts, lim]) => stOf(ts, lim) !== "ok").map(x => x[0]), badChk = C.filter(c => c.status !== "ok").map(c => c.name), allOk = !badSrc.length && !badChk.length;
   const fold = (title, tag, body, open) => `<details class="hfold"${open ? " open" : ""}><summary><h2 style="display:inline">${title}</h2> ${tag}</summary>${body}</details>`;
-  $("v-health").innerHTML = `<div class="card"><div class="ti"><span>${dot(allOk ? "ok" : badSrc.length && stOf(0, 0) ? "warn" : "warn")}<b style="color:var(--text)">${allOk ? "Everything is current and every self-check passes" : "Needs a look"}</b><br><span class="dim" style="font-size:12px">${src.length - badSrc.length} of ${src.length} sources fresh · ${C.length - badChk.length} of ${C.length} self-checks passing${badSrc.length ? " · late: " + esc(badSrc.join(", ")) : ""}${badChk.length ? " · failing: " + esc(badChk.join(", ")) : ""}</span></span></div></div>
+  $("v-health").innerHTML = `${overseerHtml(ovr)}<div class="card"><div class="ti"><span>${dot(allOk ? "ok" : badSrc.length && stOf(0, 0) ? "warn" : "warn")}<b style="color:var(--text)">${allOk ? "Everything is current and every self-check passes" : "Needs a look"}</b><br><span class="dim" style="font-size:12px">${src.length - badSrc.length} of ${src.length} sources fresh · ${C.length - badChk.length} of ${C.length} self-checks passing${badSrc.length ? " · late: " + esc(badSrc.join(", ")) : ""}${badChk.length ? " · failing: " + esc(badChk.join(", ")) : ""}</span></span></div></div>
     ${fold("Data freshness", "", `<div class="card">${rows}<div class="desc" style="margin-top:6px">Green within the normal refresh window (4.5 hours on game days), gold late, red missing or very late. The timer runs every 15 minutes, so red usually means a source failed.</div></div>`, !!badSrc.length)}
     ${fold("Self-checks", ck ? `<span class="tag">${ago(ck.updated)}</span>` : "", `<div class="card">${C.length ? C.map(c => `<div class="ti"><span>${dot(c.status)}<b style="color:var(--text)">${esc(c.name)}</b><br><span class="dim" style="font-size:12px">${esc(c.detail)}</span></span><b class="${c.status === "ok" ? "dim" : c.status === "warn" ? "gold" : "neg"}">${c.status.toUpperCase()}</b></div>`).join("")
       : '<div class="empty">The first self-check runs with the next agent run.</div>'}
@@ -1686,6 +1686,29 @@ async function renderHealth() {
     ${backtestHtml(btr)}
     ${convSwitchHtml(cw)}
     ${fold("Glossary", "", `<div class="card">${Object.entries(GL).map(([k, v]) => `<div class="ti"><span><b style="color:var(--text)">${k}</b> · ${esc(v)}</span></div>`).join("")}</div>`, false)}`;
+}
+
+// Overseer (agent/overseer.py): every agent reports to it; this is its status card at the top of Health.
+function overseerHtml(o) {
+  if (!o) return `<div class="card"><div class="ti"><span><b style="color:var(--text)">Overseer</b><br><span class="dim" style="font-size:12px">The first report arrives with the next agent run.</span></span></div></div>`;
+  const dotc = {ok: "ok", warn: "warn", red: "fail", info: "ok"}, cls = {ok: "dim", warn: "gold", red: "neg", info: "good"};
+  const dot = st => `<span class="hdot ${dotc[st] || "ok"}"></span>`;
+  const I = (o.issues || []).slice().sort((a, b) => ({red: 0, warn: 1, info: 2}[a.sev] - {red: 0, warn: 1, info: 2}[b.sev]));
+  const apps = (o.approvals || []).map(a => `<div class="ti"><span><b class="gold">Needs your approval</b> · ${esc(a.title)}<br><span class="dim" style="font-size:12px">${esc(a.detail || "")}</span></span></div>`).join("");
+  const holds = Object.entries(o.holds || {}).map(([k, h]) => `<div class="ti"><span>${dot("red")}<b style="color:var(--text)">Holding ${esc(k)} (${esc(h.kind)})</b><br><span class="dim" style="font-size:12px">${esc(h.why || "")} · since ${ago(h.since)}. Tracking and learning continue.</span></span></div>`).join("");
+  const iss = I.length ? I.map(i => `<div class="ti"><span>${dot(i.sev)}<b style="color:var(--text)">${esc(i.title)}</b> <span class="tag">${esc(i.family)}</span><br><span class="dim" style="font-size:12px">${esc(i.detail || "")}</span></span><b class="${cls[i.sev]}">${i.sev === "info" ? "new" : i.sev}</b></div>`).join("") : '<div class="desc">No open issues.</div>';
+  const C = Object.entries(o.components || {}), nOk = C.filter(([, x]) => x.status === "ok").length;
+  const board = C.map(([k, x]) => `<div class="ti"><span>${dot(x.status)}${esc(x.name)}${x.perf ? `<br><span class="dim" style="font-size:12px">${esc(x.perf.text)}</span>` : ""}</span><b class="${cls[x.status]}">${x.status === "ok" ? (x.age_h == null ? "reporting" : x.age_h < 1 ? Math.round(x.age_h * 60) + "m" : x.age_h.toFixed(1) + "h") : esc(x.detail.slice(0, 60))}</b></div>`).join("");
+  const fx = (o.fixes || []).slice(-3).reverse().map(f => `<div class="ti"><span>Re-ran <b style="color:var(--text)">${esc(f.mode)}</b> <span class="dim">${esc(f.why)}</span></span><b class="dim">${ago(f.at)}</b></div>`).join("");
+  const m = o.morning;
+  const fold = (title, tag, body, open) => `<details class="hfold"${open ? " open" : ""}><summary><h2 style="display:inline">${title}</h2> ${tag}</summary>${body}</details>`;
+  return `<div class="card"><div class="ti"><span>${dot(o.status)}<b style="color:var(--text)">Overseer</b> <span class="tag">${ago(o.updated)}</span><br><span class="dim" style="font-size:12px">${esc(o.headline || "")} · ${nOk} of ${C.length} agents reporting on time${o.credit_per_day ? ` · credits ${o.credit_per_day}/day` : ""}</span></span></div>
+    ${apps}${holds}
+    ${fold("Issues", `<span class="tag">${I.filter(i => i.sev !== "info").length} open</span>`, `<div class="card">${iss}</div>`, I.some(i => i.sev === "red"))}
+    ${fold("Every agent's report", `<span class="tag">${nOk}/${C.length}</span>`, `<div class="card">${board}</div>`, false)}
+    ${fx ? fold("Fixed on its own", "", `<div class="card">${fx}</div>`, false) : ""}
+    ${m ? fold("Morning report", `<span class="tag">${esc(m.day)}</span>`, `<div class="card">${m.lines.map(l => `<div class="ti"><span>${esc(l)}</span></div>`).join("")}</div>`, false) : ""}
+    <div class="desc" style="margin-top:6px">The Overseer reads every agent's own timestamp and error lines on each run, fixes what is safe (re-runs a missed job), holds a research feed that is clearly wrong, and tells your phone when something needs your approval, changes a lot or is new. It never bets, never touches your ten books, and costs no credits.</div></div>`;
 }
 
 // Backtester (agent/backtest.py): closing lines from the paid plan's historical odds.

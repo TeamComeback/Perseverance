@@ -166,6 +166,13 @@ class Budget:
             return False
         if self.job == "sharp" and (cost > self.sharp_left() or cost > self.sharp_day_left()):
             return False
+        if self.job in ("sharp", "backtest"):                 # research jobs the Overseer holds when credits spike
+            try:
+                from . import overseer
+                if overseer.credit_held(self.job):
+                    return False
+            except Exception:
+                pass
         return essential or self.spent_this_run + cost <= self.allowance
 
     def record(self, endpoint, cost, remaining, used):
