@@ -3,10 +3,10 @@
   {
    "param": "prop_max_bets",
    "value": 3,
-   "why": "Seventeenth night, same direction and the numbers have not turned: matchup_under is still the only playbook past 30 bets (48 bets, -$106.65 on $240, clv_sum -0.796 over 41 closes, Backtester -1.94% average CLV), about two-thirds of the total -$158.12 loss, and stays paused; the scoreboard lets the model move prop prices in no stat (model log-loss above market everywhere, e.g. pra 0.7576 vs 0.6929, only reb on watch at w 0.15 with +0.0006 gain), so trimming prop volume from 4 to 3 per run remains a cheap backstop if the pause lifts."
+   "why": "Eighteenth night, same direction and the numbers have not turned: matchup_under is still the only playbook past 30 bets (48 bets, -$106.65 on $240, clv_sum -0.796 over 41 closes, Backtester -1.94% average CLV) and stays paused, while the scoreboard has model log-loss above market in every stat (e.g. pra 0.7566 vs 0.6930) with only reb on watch (w 0.15, gain +0.0005), so trimming prop volume from 4 to 3 per run remains a cheap backstop if the pause lifts."
   }
  ],
- "summary": "The record is 128 bets, 39-85-4, -$158.12 on $723.54 (-21.9% ROI) with equity up to $97.87, helped by Brooklyn +475 (+$23.75) on the longshot book; overall CLV is +1.07% on 126 closes, still positive. Longshot is 26 bets, -$27.51 with clv_sum +1.44 over 26 closes (about +5.5% each; Backtester +4.9% on 12) and arb holds at 20 bets, +$2.03, +3.3% CLV, but every playbook except matchup_under is under 30 bets, so none of them move tonight. Props still show no CLV gradient by edge (10%+ -3.9%, under 3% -3.8%) and the anchor governs them, so prop_min_edge and prop_model_weight stay put and kelly_mult is already at its 0.05 floor.",
- "updated": "2026-12-04T10:13:41Z",
+ "summary": "The record is 135 bets, 43-88-4, -$123.60 on $758.54 (-16.3% ROI) with equity up to $132.39, and overall CLV holds at +1.06% on 133 closes. Longshot (27 bets, +$6.72, clv_sum +1.52 or about +5.6% per close; Backtester +4.9% on 12) and arb (20 bets, +$2.03, +3.3% CLV) carry the positive closing-line value, but every playbook except matchup_under is still under 30 bets, so none of them move tonight. Props show no CLV gradient by edge (10%+ -3.9% vs under 3% -3.8%) and the anchor governs them, so prop_min_edge and prop_model_weight stay put and kelly_mult is already at its 0.05 floor.",
+ "updated": "2026-12-05T10:13:25Z",
  "by": "strategist"
 }
