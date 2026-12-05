@@ -27811,7 +27811,16 @@
     "payout": null,
     "profit": null,
     "settled": null,
-    "shadow": {}
+    "shadow": {
+     "newsroom": {
+      "hold": false,
+      "final": true
+     },
+     "skeptic": {
+      "hold": false,
+      "final": true
+     }
+    }
    },
    {
     "id": "35a218d2",
@@ -28056,7 +28065,16 @@
     "payout": null,
     "profit": null,
     "settled": null,
-    "shadow": {}
+    "shadow": {
+     "newsroom": {
+      "hold": false,
+      "final": true
+     },
+     "skeptic": {
+      "hold": false,
+      "final": true
+     }
+    }
    },
    {
     "id": "71bbde21",
@@ -28083,7 +28101,7 @@
       "book": "fanduel",
       "fair_p": 0.5584,
       "close_p": null,
-      "result": null,
+      "result": "loss",
       "shop": {
        "median": 1.685,
        "gain": 0.003,
@@ -28120,7 +28138,23 @@
         }
        ]
       },
-      "close_line": 6.5
+      "close_line": 6.5,
+      "final": {
+       "home": 122.0,
+       "away": 129.0
+      },
+      "actual": 4.0,
+      "box": {
+       "min": 34.0,
+       "pts": 14.0,
+       "reb": 9.0,
+       "ast": 4.0,
+       "tpm": 3.0,
+       "tpa": 4.0,
+       "fga": 10.0,
+       "fta": 6.0,
+       "tov": 2.0
+      }
      }
     ],
     "dec": 1.69,
@@ -28130,10 +28164,10 @@
     "note": "Proj 7.7 vs line 5.5 (norm 7.0, 33 min). Model 70% vs market 56%. DAL gives point guards +10% assists vs their norm (#10 softest of 30) \u00b7 Players with his profile: +10% assists vs DAL (134 close comps) \u00b7 His history vs DAL: 7.0 assists/g in 5 games (-0%)",
     "group": null,
     "issue": null,
-    "status": "open",
-    "payout": null,
-    "profit": null,
-    "settled": null,
+    "status": "lost",
+    "payout": 0.0,
+    "profit": -5.0,
+    "settled": "2026-12-05T15:00:44Z",
     "shadow": {
      "newsroom": {
       "hold": false,
@@ -28143,6 +28177,223 @@
       "hold": false,
       "final": true
      }
+    },
+    "review": {
+     "headline": "LOST: 4 assists vs Over 5.5",
+     "final": "San Antonio Spurs 129 \u2013 Dallas Mavericks 122",
+     "legs": [
+      {
+       "outcome": "Stephon Castle Over",
+       "result": "loss",
+       "headline": "4 assists vs Over 5.5",
+       "final": "San Antonio Spurs 129 \u2013 Dallas Mavericks 122",
+       "why": [
+        "Stephon Castle finished with 4 assists against a line of 5.5: over missed by 1.5.",
+        "Minutes: played 34 vs 32.6 projected.",
+        "Box score: 4 ast, 2 TO.",
+        "Model projected 7.7 (7 norm \u00d7 1.11 matchup); actual was -3.7 off (-1.7 standard deviations).",
+        "Matchup read was wrong: he fell short of his own norm for the minutes played (7.3) in a matchup the model rated soft.",
+        "Signal: DAL gives point guards +10% assists vs their norm (#10 softest of 30)",
+        "Signal: Players with his profile: +10% assists vs DAL (134 close comps)",
+        "Signal: His history vs DAL: 7.0 assists/g in 5 games (-0%)",
+        "We priced it at 61% to hit vs 59% needed to break even at 1.69x (+3.0% expected edge).",
+        "Consensus fair probability when placed: 56% (no closing price captured)."
+       ],
+       "tags": [
+        "model-miss",
+        "matchup-read-wrong"
+       ]
+      }
+     ],
+     "tags": [
+      "matchup-read-wrong",
+      "model-miss"
+     ],
+     "recaps": [
+      {
+       "kind": "basketball",
+       "teams": {
+        "home": "DAL",
+        "away": "SA"
+       },
+       "final": "SA 129 \u2013 DAL 122",
+       "periods": {
+        "away": [
+         34,
+         29,
+         37,
+         29
+        ],
+        "home": [
+         33,
+         15,
+         38,
+         36
+        ]
+       },
+       "largest_lead": {
+        "SA": 15,
+        "DAL": 3
+       },
+       "largest_lead_at": {
+        "SA": "14.1 2nd Q",
+        "DAL": "4:26 1st Q"
+       },
+       "lead_changes": 6,
+       "ties": 8,
+       "runs": [
+        {
+         "team": "SA",
+         "pts": 11,
+         "from": "3:59 4th Q",
+         "to": "2:39 4th Q",
+         "score": "SA 122-112 DAL"
+        },
+        {
+         "team": "SA",
+         "pts": 8,
+         "from": "4:05 2nd Q",
+         "to": "2:38 2nd Q",
+         "score": "SA 56-44 DAL"
+        },
+        {
+         "team": "DAL",
+         "pts": 8,
+         "from": "11:16 4th Q",
+         "to": "9:48 4th Q",
+         "score": "SA 102-96 DAL"
+        },
+        {
+         "team": "DAL",
+         "pts": 8,
+         "from": "6:33 4th Q",
+         "to": "4:47 4th Q",
+         "score": "SA 108-110 DAL"
+        }
+       ],
+       "swings": [
+        {
+         "team": "DAL",
+         "swing": 16,
+         "from": "11:31 4th Q",
+         "to": "4:47 4th Q",
+         "mins": 6.7,
+         "from_score": "SA 102-88 DAL",
+         "to_score": "SA 108-110 DAL",
+         "pts_for": 22,
+         "pts_against": 6
+        },
+        {
+         "team": "SA",
+         "swing": 13,
+         "from": "4:47 4th Q",
+         "to": "2:10 4th Q",
+         "mins": 2.6,
+         "from_score": "SA 108-110 DAL",
+         "to_score": "SA 125-114 DAL",
+         "pts_for": 17,
+         "pts_against": 4
+        }
+       ],
+       "clutch": [
+        "3:16 4th Q: Dylan Harper makes 26-foot three point jumper (Victor Wembanyama assists) (SA 117-112 DAL)",
+        "2:56 4th Q: Dylan Harper makes two point shot (SA 119-112 DAL)",
+        "19.6 4th Q: De'Aaron Fox makes free throw 2 of 2 (SA 126-120 DAL)",
+        "16.4 4th Q: Daniel Gafford makes tip in dunk (SA 126-122 DAL)",
+        "14.9 4th Q: De'Aaron Fox makes free throw 1 of 2 (SA 127-122 DAL)",
+        "14.9 4th Q: De'Aaron Fox makes free throw 2 of 2 (SA 128-122 DAL)",
+        "6.6 4th Q: Daniel Gafford makes two point shot (SA 128-124 DAL)",
+        "5.7 4th Q: Victor Wembanyama makes free throw 1 of 2 (SA 129-124 DAL)"
+       ],
+       "leaders": [
+        "Victor Wembanyama (SA): 40 pts, 6 reb, 2 ast, 3-7 3PT in 36 min",
+        "Dylan Harper (SA): 31 pts, 3 reb, 4 ast, 2-6 3PT in 36 min",
+        "Cooper Flagg (DAL): 38 pts, 7 reb, 8 ast, 2-7 3PT in 41 min",
+        "Daniel Gafford (DAL): 32 pts, 11 reb, 5 ast, 3-3 3PT in 33 min"
+       ],
+       "player": {
+        "by_period": [
+         {
+          "per": 1,
+          "label": "Q1",
+          "pts": 3,
+          "reb": 4,
+          "ast": 3,
+          "tpm": 0,
+          "pf": 0,
+          "fga": 3,
+          "fgm": 1
+         },
+         {
+          "per": 2,
+          "label": "Q2",
+          "pts": 4,
+          "reb": 3,
+          "ast": 0,
+          "tpm": 1,
+          "pf": 0,
+          "fga": 5,
+          "fgm": 1
+         },
+         {
+          "per": 3,
+          "label": "Q3",
+          "pts": 1,
+          "reb": 1,
+          "ast": 1,
+          "tpm": 0,
+          "pf": 1,
+          "fga": 1,
+          "fgm": 0
+         },
+         {
+          "per": 4,
+          "label": "Q4",
+          "pts": 6,
+          "reb": 1,
+          "ast": 0,
+          "tpm": 2,
+          "pf": 1,
+          "fga": 2,
+          "fgm": 2
+         }
+        ],
+        "threes_at": [
+         "7:41 2nd Q",
+         "4:25 4th Q",
+         "3:59 4th Q"
+        ],
+        "box": {
+         "id": "4845367",
+         "name": "Stephon Castle",
+         "team": "SA",
+         "min": "34",
+         "pts": 14,
+         "reb": 9,
+         "ast": 4,
+         "3pt": "3-4",
+         "fg": "4-10",
+         "pf": "2",
+         "starter": true
+        }
+       },
+       "story": [
+        "Halftime: SA 63-48 DAL, SA up 15.",
+        "The 2nd quarter decided the most: SA won it 29-15.",
+        "Largest leads: SA 15 (14.1 2nd Q), DAL 3 (4:26 1st Q). 6 lead changes, 8 ties.",
+        "Momentum swing: DAL outscored them 22-6 in 6.7 minutes (11:31 4th Q to 4:47 4th Q), moving it from SA 102-88 DAL to SA 108-110 DAL.",
+        "Momentum swing: SA outscored them 17-4 in 2.6 minutes (4:47 4th Q to 2:10 4th Q), moving it from SA 108-110 DAL to SA 125-114 DAL.",
+        "SA went on a 11-0 run (3:59 4th Q to 2:39 4th Q), making it SA 122-112 DAL.",
+        "SA went on a 8-0 run (4:05 2nd Q to 2:38 2nd Q), making it SA 56-44 DAL.",
+        "Close finish: 8 scoring plays in the last five minutes with the game within six.",
+        "Stephon Castle by period (AST): Q1 3, Q2 0, Q3 1, Q4 0.",
+        "He never got past 5.5.",
+        "Threes made at: 7:41 2nd Q, 4:25 4th Q, 3:59 4th Q."
+       ],
+       "espn_id": "401909451",
+       "link": "https://www.espn.com/nba/game/_/gameId/401909451"
+      }
+     ]
     }
    },
    {
@@ -28457,9 +28708,9 @@
    "clv_gate": false
   },
   "matchup_over": {
-   "bets": 12,
-   "staked": 60.0,
-   "profit": 24.750000000000004,
+   "bets": 13,
+   "staked": 65.0,
+   "profit": 19.750000000000004,
    "clv_n": 11,
    "clv_sum": -0.1771299999999998,
    "tags": {
@@ -28484,14 +28735,14 @@
      "lost": 2
     },
     "matchup-read-wrong": {
-     "n": 1,
+     "n": 2,
      "won": 0,
-     "lost": 1
+     "lost": 2
     },
     "model-miss": {
-     "n": 1,
+     "n": 2,
      "won": 0,
-     "lost": 1
+     "lost": 2
     },
     "model-beat": {
      "n": 1,
@@ -28580,19 +28831,19 @@
  },
  "sports": {
   "basketball_nba": {
-   "last_scanned": "2026-12-05T07:00:32Z",
-   "bets": 77.0,
-   "staked": 406.16999999999996,
-   "profit": -61.57000000000001
+   "last_scanned": "2026-12-05T15:00:30Z",
+   "bets": 78.0,
+   "staked": 411.16999999999996,
+   "profit": -66.57000000000001
   },
   "icehockey_nhl": {
-   "last_scanned": "2026-12-05T07:00:31Z",
+   "last_scanned": "2026-12-05T15:00:30Z",
    "bets": 6.0,
    "staked": 39.01,
    "profit": -8.98
   },
   "americanfootball_nfl": {
-   "last_scanned": "2026-12-05T07:00:31Z",
+   "last_scanned": "2026-12-05T15:00:30Z",
    "bets": 1.0,
    "staked": 5.0,
    "profit": -5.0
@@ -28634,7 +28885,7 @@
    "profit": -5.0
   },
   "boxing_boxing": {
-   "last_scanned": "2026-12-05T07:45:22Z",
+   "last_scanned": "2026-12-05T15:00:31Z",
    "bets": 1.0,
    "staked": 5.0,
    "profit": 0.0
@@ -28649,7 +28900,7 @@
    "last_scanned": "2026-12-05T05:00:34Z"
   },
   "mma_mixed_martial_arts": {
-   "last_scanned": "2026-12-05T07:00:32Z"
+   "last_scanned": "2026-12-05T15:00:30Z"
   },
   "soccer_spain_la_liga": {
    "last_scanned": "2026-12-05T07:00:32Z",
@@ -28676,7 +28927,7 @@
    "profit": -5.0
   },
   "basketball_ncaab": {
-   "last_scanned": "2026-12-05T07:00:31Z",
+   "last_scanned": "2026-12-05T15:00:30Z",
    "bets": 29.0,
    "staked": 173.63,
    "profit": 21.339999999999993
@@ -28860,16 +29111,6 @@
   }
  },
  "journal": [
-  {
-   "ts": "2026-11-28T00:45:34Z",
-   "kind": "research",
-   "text": "Research refresh for Fri Nov 27: 11 games, 245 players projected, lineups for 11 games."
-  },
-  {
-   "ts": "2026-11-28T01:01:25Z",
-   "kind": "research",
-   "text": "Research refresh for Fri Nov 27: 11 games, 246 players projected, lineups for 11 games."
-  },
   {
    "ts": "2026-11-28T01:02:17Z",
    "kind": "props",
@@ -30359,6 +30600,16 @@
    "ts": "2026-12-05T14:45:31Z",
    "kind": "research",
    "text": "Research refresh for Sat Dec 5: 2 games, 49 players projected, lineups for 2 games."
+  },
+  {
+   "ts": "2026-12-05T15:00:44Z",
+   "kind": "result",
+   "text": "LOST -$5.00: Stephon Castle Over 5.5 @ -145 (FanDuel) \u2014 LOST: 4 assists vs Over 5.5 [matchup-read-wrong, model-miss]"
+  },
+  {
+   "ts": "2026-12-05T15:00:51Z",
+   "kind": "props",
+   "text": "NBA matchups: 2 games, strongest spots: Neemias Queta pra -10% vs DET; Paul George ast -10% vs DET; Payton Pritchard ast -8% vs DET. Bought prop odds for BOS@DET (pra, ast, ra, team totals) (8 credits). Nothing cleared the bar."
   }
  ],
  "learned_ids": [
@@ -30496,26 +30747,27 @@
   "a89016db",
   "684f53f0",
   "0468accf",
-  "57ad8e3b"
+  "57ad8e3b",
+  "71bbde21"
  ],
  "strategist": null,
- "updated": "2026-12-05T14:45:44Z",
+ "updated": "2026-12-05T15:01:05Z",
  "stats": {
-  "bets": 135,
+  "bets": 136,
   "won": 43,
-  "lost": 88,
+  "lost": 89,
   "shop_n": 85,
   "shop_avg": 0.0789,
   "push": 4,
-  "staked": 758.54,
-  "profit": -123.6,
-  "roi": -0.1629,
+  "staked": 763.54,
+  "profit": -128.6,
+  "roi": -0.1684,
   "clv": 0.0106,
   "clv_n": 133,
-  "clv_no_close": 11,
+  "clv_no_close": 12,
   "close_mins_median": 9,
-  "open": 11,
-  "equity": 132.39
+  "open": 10,
+  "equity": 127.39
  },
  "weights": {
   "value_fav": 0.904,
@@ -30523,13 +30775,13 @@
   "longshot": 1.238,
   "arb": 1.115,
   "parlay_ev": 1.0,
-  "matchup_over": 1.386,
+  "matchup_over": 1.289,
   "matchup_under": 0.3
  },
  "paused": [
   "matchup_under"
  ],
- "dry_scans": 11,
+ "dry_scans": 12,
  "scorecard": {
   "run": 3,
   "current": {
@@ -30558,15 +30810,15 @@
     "paused": false
    },
    "matchup_over": {
-    "bets": 1,
+    "bets": 2,
     "won": 1,
-    "lost": 0,
+    "lost": 1,
     "push": 0,
-    "staked": 5.0,
-    "profit": 5.55,
-    "roi": 1.11,
+    "staked": 10.0,
+    "profit": 0.55,
+    "roi": 0.055,
     "clv": -0.0218,
-    "open": 1,
+    "open": 0,
     "paused": false
    },
    "value_dog": {
@@ -30620,15 +30872,15 @@
     "paused": false
    },
    "matchup_over": {
-    "bets": 12,
+    "bets": 13,
     "won": 8,
-    "lost": 4,
+    "lost": 5,
     "push": 0,
-    "staked": 60.0,
-    "profit": 24.75,
-    "roi": 0.4125,
+    "staked": 65.0,
+    "profit": 19.75,
+    "roi": 0.3038,
     "clv": -0.0161,
-    "open": 1,
+    "open": 0,
     "paused": false
    },
    "matchup_under": {
