@@ -2,7 +2,7 @@
  "book": {
   "name": "Perseverance",
   "run": 3,
-  "cash": 102.39,
+  "cash": 125.23,
   "start": 100.0,
   "goal": 1000.0,
   "peak": 190.12,
@@ -28751,7 +28751,14 @@
     "payout": null,
     "profit": null,
     "settled": null,
-    "shadow": {}
+    "shadow": {
+     "skeptic": {
+      "hold": true,
+      "why": "Gulls ML was bet at 1.87 (betrivers) on a 15.9% EV read, but the 23:15Z board now has San Diego's no-vig fair at 0.487 (best price 1.97 kalshi), which makes the",
+      "at": "2026-12-05T23:18:55Z",
+      "final": false
+     }
+    }
    },
    {
     "id": "2892dc60",
@@ -28884,14 +28891,18 @@
       "book": "fanduel",
       "fair_p": 0.7082,
       "close_p": 0.7053,
-      "result": null,
+      "result": "win",
       "shop": {
        "median": 1.36,
        "gain": 0.0368,
        "n": 10
       },
       "close_at": "2026-12-05T18:45:23Z",
-      "close_mins": 14
+      "close_mins": 14,
+      "final": {
+       "home": 85.0,
+       "away": 52.0
+      }
      }
     ],
     "dec": 1.41,
@@ -28901,10 +28912,10 @@
     "note": "Arb: 0.51% locked across 2 books",
     "group": "arb-c328211f2e",
     "issue": null,
-    "status": "open",
-    "payout": null,
-    "profit": null,
-    "settled": null,
+    "status": "won",
+    "payout": 22.84,
+    "profit": 6.64,
+    "settled": "2026-12-05T23:30:45Z",
     "shadow": {
      "newsroom": {
       "hold": false,
@@ -28914,6 +28925,107 @@
       "hold": false,
       "final": true
      }
+    },
+    "review": {
+     "headline": "WON: Marquette Golden Eagles won by 33",
+     "final": "Wisconsin Badgers 52 \u2013 Marquette Golden Eagles 85",
+     "legs": [
+      {
+       "outcome": "Marquette Golden Eagles",
+       "result": "win",
+       "headline": "Marquette Golden Eagles won by 33",
+       "final": "Wisconsin Badgers 52 \u2013 Marquette Golden Eagles 85",
+       "why": [
+        "Marquette Golden Eagles won by 33.",
+        "We priced it at 71% to hit vs 71% needed to break even at 1.41x (+0.5% expected edge).",
+        "Closing consensus 71% vs 71% implied by our price: the market moved against us before the game."
+       ],
+       "tags": [
+        "blowout",
+        "lost-closing-line"
+       ]
+      }
+     ],
+     "tags": [
+      "blowout",
+      "lost-closing-line"
+     ],
+     "recaps": [
+      {
+       "kind": "basketball",
+       "teams": {
+        "home": "MARQ",
+        "away": "WIS"
+       },
+       "final": "WIS 52 \u2013 MARQ 85",
+       "periods": {
+        "away": [
+         17,
+         35
+        ],
+        "home": [
+         43,
+         42
+        ]
+       },
+       "largest_lead": {
+        "WIS": 0,
+        "MARQ": 36
+       },
+       "largest_lead_at": {
+        "WIS": null,
+        "MARQ": "0:39 2nd half"
+       },
+       "lead_changes": 0,
+       "ties": 0,
+       "runs": [
+        {
+         "team": "MARQ",
+         "pts": 16,
+         "from": "18:28 1st half",
+         "to": "13:29 1st half",
+         "score": "WIS 0-16 MARQ"
+        },
+        {
+         "team": "MARQ",
+         "pts": 10,
+         "from": "5:20 1st half",
+         "to": "3:08 1st half",
+         "score": "WIS 11-33 MARQ"
+        }
+       ],
+       "swings": [
+        {
+         "team": "MARQ",
+         "swing": 16,
+         "from": "7:00 1st half",
+         "to": "19:49 2nd half",
+         "mins": 7.2,
+         "from_score": "WIS 11-23 MARQ",
+         "to_score": "WIS 17-45 MARQ",
+         "pts_for": 22,
+         "pts_against": 6
+        }
+       ],
+       "clutch": [],
+       "leaders": [
+        "Nolan Winter (WIS): 10 pts, 6 reb, 0 ast, 0-2 3PT in 26 min",
+        "Hayden Jones (WIS): 8 pts, 5 reb, 1 ast, 1-1 3PT in 25 min",
+        "Adrien Stevens (MARQ): 14 pts, 6 reb, 7 ast, 4-7 3PT in 32 min",
+        "Royce Parham (MARQ): 14 pts, 9 reb, 2 ast, 1-4 3PT in 32 min"
+       ],
+       "story": [
+        "Halftime: WIS 52-85 MARQ, MARQ up 33.",
+        "Largest leads: WIS 0, MARQ 36 (0:39 2nd half). 0 lead changes, 0 ties.",
+        "Momentum swing: MARQ outscored them 22-6 in 7.2 minutes (7:00 1st half to 19:49 2nd half), moving it from WIS 11-23 MARQ to WIS 17-45 MARQ.",
+        "MARQ went on a 16-0 run (18:28 1st half to 13:29 1st half), making it WIS 0-16 MARQ.",
+        "MARQ went on a 10-0 run (5:20 1st half to 3:08 1st half), making it WIS 11-33 MARQ.",
+        "No real closing drama: the game was decided before the last five minutes."
+       ],
+       "espn_id": "401909529",
+       "link": "https://www.espn.com/mens-college-basketball/game/_/gameId/401909529"
+      }
+     ]
     }
    },
    {
@@ -28936,14 +29048,18 @@
       "book": "betrivers",
       "fair_p": 0.297,
       "close_p": 0.2947,
-      "result": null,
+      "result": "loss",
       "shop": {
        "median": 3.25,
        "gain": 0.0769,
        "n": 10
       },
       "close_at": "2026-12-05T18:45:23Z",
-      "close_mins": 14
+      "close_mins": 14,
+      "final": {
+       "home": 85.0,
+       "away": 52.0
+      }
      }
     ],
     "dec": 3.5,
@@ -28953,10 +29069,10 @@
     "note": "Arb: 0.51% locked across 2 books",
     "group": "arb-c328211f2e",
     "issue": null,
-    "status": "open",
-    "payout": null,
-    "profit": null,
-    "settled": null,
+    "status": "lost",
+    "payout": 0.0,
+    "profit": -6.53,
+    "settled": "2026-12-05T23:30:45Z",
     "shadow": {
      "newsroom": {
       "hold": false,
@@ -28966,6 +29082,109 @@
       "hold": false,
       "final": true
      }
+    },
+    "review": {
+     "headline": "LOST: Wisconsin Badgers lost by 33",
+     "final": "Wisconsin Badgers 52 \u2013 Marquette Golden Eagles 85",
+     "legs": [
+      {
+       "outcome": "Wisconsin Badgers",
+       "result": "loss",
+       "headline": "Wisconsin Badgers lost by 33",
+       "final": "Wisconsin Badgers 52 \u2013 Marquette Golden Eagles 85",
+       "why": [
+        "Wisconsin Badgers lost by 33.",
+        "We priced it at 29% to hit vs 29% needed to break even at 3.5x (+0.5% expected edge).",
+        "Closing consensus 29% vs 29% implied by our price: we beat the closing line."
+       ],
+       "tags": [
+        "underdog-lost",
+        "blowout",
+        "beat-closing-line"
+       ]
+      }
+     ],
+     "tags": [
+      "beat-closing-line",
+      "blowout",
+      "underdog-lost"
+     ],
+     "recaps": [
+      {
+       "kind": "basketball",
+       "teams": {
+        "home": "MARQ",
+        "away": "WIS"
+       },
+       "final": "WIS 52 \u2013 MARQ 85",
+       "periods": {
+        "away": [
+         17,
+         35
+        ],
+        "home": [
+         43,
+         42
+        ]
+       },
+       "largest_lead": {
+        "WIS": 0,
+        "MARQ": 36
+       },
+       "largest_lead_at": {
+        "WIS": null,
+        "MARQ": "0:39 2nd half"
+       },
+       "lead_changes": 0,
+       "ties": 0,
+       "runs": [
+        {
+         "team": "MARQ",
+         "pts": 16,
+         "from": "18:28 1st half",
+         "to": "13:29 1st half",
+         "score": "WIS 0-16 MARQ"
+        },
+        {
+         "team": "MARQ",
+         "pts": 10,
+         "from": "5:20 1st half",
+         "to": "3:08 1st half",
+         "score": "WIS 11-33 MARQ"
+        }
+       ],
+       "swings": [
+        {
+         "team": "MARQ",
+         "swing": 16,
+         "from": "7:00 1st half",
+         "to": "19:49 2nd half",
+         "mins": 7.2,
+         "from_score": "WIS 11-23 MARQ",
+         "to_score": "WIS 17-45 MARQ",
+         "pts_for": 22,
+         "pts_against": 6
+        }
+       ],
+       "clutch": [],
+       "leaders": [
+        "Nolan Winter (WIS): 10 pts, 6 reb, 0 ast, 0-2 3PT in 26 min",
+        "Hayden Jones (WIS): 8 pts, 5 reb, 1 ast, 1-1 3PT in 25 min",
+        "Adrien Stevens (MARQ): 14 pts, 6 reb, 7 ast, 4-7 3PT in 32 min",
+        "Royce Parham (MARQ): 14 pts, 9 reb, 2 ast, 1-4 3PT in 32 min"
+       ],
+       "story": [
+        "Halftime: WIS 52-85 MARQ, MARQ up 33.",
+        "Largest leads: WIS 0, MARQ 36 (0:39 2nd half). 0 lead changes, 0 ties.",
+        "Momentum swing: MARQ outscored them 22-6 in 7.2 minutes (7:00 1st half to 19:49 2nd half), moving it from WIS 11-23 MARQ to WIS 17-45 MARQ.",
+        "MARQ went on a 16-0 run (18:28 1st half to 13:29 1st half), making it WIS 0-16 MARQ.",
+        "MARQ went on a 10-0 run (5:20 1st half to 3:08 1st half), making it WIS 11-33 MARQ.",
+        "No real closing drama: the game was decided before the last five minutes."
+       ],
+       "espn_id": "401909529",
+       "link": "https://www.espn.com/mens-college-basketball/game/_/gameId/401909529"
+      }
+     ]
     }
    },
    {
@@ -28987,15 +29206,15 @@
       "price": 5.258,
       "book": "kalshi",
       "fair_p": 0.1937,
-      "close_p": 0.1912,
+      "close_p": 0.1906,
       "result": null,
       "shop": {
        "median": 4.95,
        "gain": 0.0622,
        "n": 8
       },
-      "close_at": "2026-12-05T22:30:25Z",
-      "close_mins": 1289
+      "close_at": "2026-12-05T23:30:31Z",
+      "close_mins": 1229
      }
     ],
     "dec": 5.258,
@@ -29073,15 +29292,15 @@
       "price": 7.0,
       "book": "betmgm",
       "fair_p": 0.149,
-      "close_p": 0.1492,
+      "close_p": 0.1448,
       "result": null,
       "shop": {
        "median": 6.5,
        "gain": 0.0769,
        "n": 10
       },
-      "close_at": "2026-12-05T23:15:22Z",
-      "close_mins": 1614
+      "close_at": "2026-12-05T23:30:31Z",
+      "close_mins": 1599
      }
     ],
     "dec": 7.0,
@@ -29116,15 +29335,15 @@
       "price": 5.5,
       "book": "betmgm",
       "fair_p": 0.1886,
-      "close_p": 0.1859,
+      "close_p": 0.191,
       "result": null,
       "shop": {
        "median": 5.225,
        "gain": 0.0526,
        "n": 10
       },
-      "close_at": "2026-12-05T23:15:22Z",
-      "close_mins": 1434
+      "close_at": "2026-12-05T23:30:31Z",
+      "close_mins": 1419
      }
     ],
     "dec": 5.5,
@@ -29200,13 +29419,15 @@
       "price": 5.6,
       "book": "betrivers",
       "fair_p": 0.1809,
-      "close_p": null,
+      "close_p": 0.1798,
       "result": null,
       "shop": {
        "median": 5.375,
        "gain": 0.0419,
        "n": 8
-      }
+      },
+      "close_at": "2026-12-05T23:30:31Z",
+      "close_mins": 944
      }
     ],
     "dec": 5.6,
@@ -29402,31 +29623,31 @@
    "clv_gate": false
   },
   "arb": {
-   "bets": 20,
-   "staked": 183.53999999999996,
-   "profit": 2.0299999999999985,
-   "clv_n": 20,
-   "clv_sum": 0.658123599999999,
+   "bets": 22,
+   "staked": 206.26999999999995,
+   "profit": 2.139999999999998,
+   "clv_n": 22,
+   "clv_sum": 0.6840465999999991,
    "tags": {
     "underdog-lost": {
-     "n": 7,
+     "n": 8,
      "won": 0,
-     "lost": 7
+     "lost": 8
     },
     "lost-closing-line": {
-     "n": 8,
-     "won": 4,
+     "n": 9,
+     "won": 5,
      "lost": 4
     },
     "beat-closing-line": {
-     "n": 8,
+     "n": 9,
      "won": 4,
-     "lost": 4
+     "lost": 5
     },
     "blowout": {
-     "n": 2,
-     "won": 1,
-     "lost": 1
+     "n": 4,
+     "won": 2,
+     "lost": 2
     },
     "favorite-upset": {
      "n": 2,
@@ -29573,7 +29794,7 @@
  },
  "sports": {
   "basketball_nba": {
-   "last_scanned": "2026-12-05T23:15:21Z",
+   "last_scanned": "2026-12-05T23:30:31Z",
    "bets": 78.0,
    "staked": 411.16999999999996,
    "profit": -66.57000000000001
@@ -29648,7 +29869,7 @@
    "last_scanned": "2026-12-05T22:00:28Z"
   },
   "soccer_spain_la_liga": {
-   "last_scanned": "2026-12-05T22:30:25Z",
+   "last_scanned": "2026-12-05T23:30:31Z",
    "bets": 1.0,
    "staked": 5.0,
    "profit": -5.0
@@ -29657,7 +29878,7 @@
    "last_scanned": "2026-12-05T19:45:22Z"
   },
   "soccer_germany_bundesliga": {
-   "last_scanned": "2026-12-05T22:30:25Z",
+   "last_scanned": "2026-12-05T23:30:31Z",
    "bets": 1.0,
    "staked": 5.0,
    "profit": 16.5
@@ -29676,9 +29897,9 @@
   },
   "basketball_ncaab": {
    "last_scanned": "2026-12-05T22:45:32Z",
-   "bets": 29.0,
-   "staked": 173.63,
-   "profit": 21.339999999999993
+   "bets": 31.0,
+   "staked": 196.35999999999999,
+   "profit": 21.449999999999992
   },
   "soccer_netherlands_eredivisie": {
    "last_scanned": "2026-12-05T23:15:22Z",
@@ -29720,7 +29941,7 @@
    "last_scanned": "2026-12-05T22:45:33Z"
   },
   "cricket_odi": {
-   "last_scanned": "2026-12-04T06:00:39Z"
+   "last_scanned": "2026-12-05T23:30:31Z"
   },
   "cricket_test_match": {
    "last_scanned": "2026-11-30T07:00:29Z"
@@ -29765,7 +29986,7 @@
    "last_scanned": "2026-12-05T20:30:25Z"
   },
   "soccer_russia_premier_league": {
-   "last_scanned": "2026-12-05T19:15:23Z"
+   "last_scanned": "2026-12-05T23:30:31Z"
   },
   "soccer_france_ligue_two": {
    "last_scanned": "2026-12-05T18:30:25Z"
@@ -29789,7 +30010,7 @@
    "last_scanned": "2026-12-05T20:00:33Z"
   },
   "soccer_denmark_superliga": {
-   "last_scanned": "2026-12-05T20:30:25Z"
+   "last_scanned": "2026-12-05T23:30:31Z"
   },
   "soccer_england_league2": {
    "last_scanned": "2026-12-05T05:30:32Z"
@@ -29862,21 +30083,6 @@
   }
  },
  "journal": [
-  {
-   "ts": "2026-11-28T17:36:14Z",
-   "kind": "adapt",
-   "text": "Learning loop: PTS raw projections ran +5.3% vs actual over 3520 player-games: level x0.957 (was x0.966); AST raw projections ran +3.8% vs actual over 3520 player-games: level x0.969 (was x0.979); TPM raw projections ran +1.7% vs actual over 3520 player-games: level x0.985 (was x1.001); PRA raw projections ran +4.1% vs actual over 3520 player-games: level x0.967 (was x0.971); starter minutes (raw) were off by +1.3 on average over 1824 player-games: correction -1.1 min (was -1.0); bench minutes (raw) were off by +1.8 on average over 1696 player-games: correction -1.4 min (was -1.3)."
-  },
-  {
-   "ts": "2026-11-28T17:36:14Z",
-   "kind": "daily",
-   "text": "Day close \u2014 equity $85.83 (run #3), 35-70-2, ROI -27.5%, CLV +0.2%."
-  },
-  {
-   "ts": "2026-11-28T17:37:01Z",
-   "kind": "research",
-   "text": "Research refresh for Sat Nov 28: 5 games, 116 players projected, lineups for 5 games."
-  },
   {
    "ts": "2026-11-28T18:00:44Z",
    "kind": "research",
@@ -31361,6 +31567,21 @@
    "ts": "2026-12-05T23:15:29Z",
    "kind": "research",
    "text": "Research refresh for Sat Dec 5: 2 games, 50 players projected, lineups for 2 games."
+  },
+  {
+   "ts": "2026-12-05T23:30:45Z",
+   "kind": "result",
+   "text": "WON +$6.64: Marquette Golden Eagles @ -244 (FanDuel) \u2014 WON: Marquette Golden Eagles won by 33 [blowout, lost-closing-line]"
+  },
+  {
+   "ts": "2026-12-05T23:30:45Z",
+   "kind": "result",
+   "text": "LOST -$6.53: Wisconsin Badgers @ +250 (BetRivers) \u2014 LOST: Wisconsin Badgers lost by 33 [beat-closing-line, blowout, underdog-lost]"
+  },
+  {
+   "ts": "2026-12-05T23:30:51Z",
+   "kind": "props",
+   "text": "NBA matchups: 2 games, strongest spots: Neemias Queta pra -10% vs DET; Paul George ast -10% vs DET; Payton Pritchard ast -8% vs DET. Bought prop odds for BOS@DET (pra, ast, ra, team totals) (10 credits). Nothing cleared the bar."
   }
  ],
  "learned_ids": [
@@ -31505,32 +31726,34 @@
   "eff373a3",
   "b24ee7f5",
   "2892dc60",
-  "35a218d2"
+  "35a218d2",
+  "a2ceedfe",
+  "bc6a1bc6"
  ],
  "strategist": null,
- "updated": "2026-12-05T23:15:42Z",
+ "updated": "2026-12-05T23:31:04Z",
  "stats": {
-  "bets": 142,
-  "won": 46,
-  "lost": 92,
+  "bets": 144,
+  "won": 47,
+  "lost": 93,
   "shop_n": 94,
   "shop_avg": 0.0786,
   "push": 4,
-  "staked": 793.54,
-  "profit": -75.87,
-  "roi": -0.0956,
+  "staked": 816.27,
+  "profit": -75.76,
+  "roi": -0.0928,
   "clv": 0.0122,
-  "clv_n": 141,
+  "clv_n": 142,
   "clv_no_close": 12,
   "close_mins_median": 14,
-  "open": 13,
-  "equity": 180.12
+  "open": 11,
+  "equity": 180.23
  },
  "weights": {
   "value_fav": 0.904,
   "value_dog": 0.878,
   "longshot": 1.394,
-  "arb": 1.115,
+  "arb": 1.109,
   "parlay_ev": 1.0,
   "matchup_over": 1.289,
   "matchup_under": 0.3
@@ -31538,20 +31761,20 @@
  "paused": [
   "matchup_under"
  ],
- "dry_scans": 3,
+ "dry_scans": 4,
  "scorecard": {
   "run": 3,
   "current": {
    "arb": {
-    "bets": 4,
-    "won": 2,
-    "lost": 2,
+    "bets": 6,
+    "won": 3,
+    "lost": 3,
     "push": 0,
-    "staked": 40.97,
-    "profit": 0.47,
-    "roi": 0.0115,
+    "staked": 63.7,
+    "profit": 0.58,
+    "roi": 0.0091,
     "clv": 0.014,
-    "open": 2,
+    "open": 0,
     "paused": false
    },
    "longshot": {
@@ -31562,7 +31785,7 @@
     "staked": 125.0,
     "profit": 55.95,
     "roi": 0.4476,
-    "clv": 0.0515,
+    "clv": 0.0499,
     "open": 7,
     "paused": false
    },
@@ -31605,15 +31828,15 @@
   },
   "all": {
    "arb": {
-    "bets": 20,
-    "won": 10,
-    "lost": 10,
+    "bets": 22,
+    "won": 11,
+    "lost": 11,
     "push": 0,
-    "staked": 183.54,
-    "profit": 2.03,
-    "roi": 0.0111,
+    "staked": 206.27,
+    "profit": 2.14,
+    "roi": 0.0104,
     "clv": 0.0311,
-    "open": 2,
+    "open": 0,
     "paused": false
    },
    "longshot": {
@@ -31624,7 +31847,7 @@
     "staked": 155.0,
     "profit": 25.95,
     "roi": 0.1674,
-    "clv": 0.0483,
+    "clv": 0.047,
     "open": 7,
     "paused": false
    },
