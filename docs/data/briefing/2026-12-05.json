@@ -171,9 +171,9 @@
    "conv": 31,
    "tier": "Pass",
    "p": 0.615,
-   "p_sim": 0.704,
+   "p_sim": 0.686,
    "p_mkt": 0.588,
-   "p_kalshi": 0.595,
+   "p_kalshi": 0.6,
    "ev": -0.023,
    "verdict": "Pass: simulation and projection agree; the main risk is recent form.",
    "home": "POR",
@@ -184,14 +184,14 @@
    "opp": "POR",
    "stat": "reb",
    "proj": 2.8,
-   "sim": 2.8,
+   "sim": 2.9,
    "ob_ind": 2.5,
    "avg10": 3.8,
    "minutes": 24.5,
    "for": [
     {
      "tag": "simulation",
-     "t": "Goes under in 70% of 10,000 simulated games (sim average 2.8).",
+     "t": "Goes under in 69% of 10,000 simulated games (sim average 2.9).",
      "rec": [
       2631,
       2343
@@ -297,7 +297,7 @@
    "market": {
     "open": 3.5,
     "now": 3.5,
-    "kalshi": 0.595
+    "kalshi": 0.6
    },
    "started": false,
    "published": {
@@ -448,8 +448,11 @@
     }
    },
    "first_seen": "2026-12-05T11:45:24Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-12-05T16:00:57Z",
+    "why": "no longer +EV at tonight's line (3.5 at -161)"
+   },
+   "status": "Removed"
   },
   "p|4278562|reb|Under": {
    "key": "p|4278562|reb|Under",
@@ -721,6 +724,177 @@
    "first_seen": "2026-12-05T14:00:55Z",
    "removed": null,
    "status": "Past play-to"
+  },
+  "p|4594326|reb|Under": {
+   "key": "p|4594326|reb|Under",
+   "kind": "prop",
+   "label": "Kris Murray Under 4.5 rebounds",
+   "espn_id": "401909453",
+   "game": "MEM @ POR",
+   "start": "2026-12-06T03:00Z",
+   "side": "Under",
+   "point": 4.5,
+   "dec": 1.64,
+   "am": -156,
+   "conv": 31,
+   "tier": "Pass",
+   "p": 0.595,
+   "p_sim": 0.628,
+   "p_mkt": 0.571,
+   "p_kalshi": 0.552,
+   "ev": -0.024,
+   "verdict": "Pass: recent form and simulation agree; the main risk is tonight's spot.",
+   "home": "POR",
+   "away": "MEM",
+   "pid": "4594326",
+   "name": "Kris Murray",
+   "team": "MEM",
+   "opp": "POR",
+   "stat": "reb",
+   "proj": 4,
+   "sim": 4.1,
+   "ob_ind": 3.5,
+   "avg10": 3,
+   "minutes": 28.1,
+   "for": [
+    {
+     "tag": "average",
+     "t": "Averaging 3 rebounds over his last 10; the line is 4.5.",
+     "rec": [
+      1106,
+      975
+     ]
+    },
+    {
+     "tag": "simulation",
+     "t": "Goes under in 63% of 10,000 simulated games (sim average 4.1).",
+     "rec": [
+      2631,
+      2343
+     ]
+    },
+    {
+     "tag": "projection",
+     "t": "Model projects 4 rebounds against a line of 4.5.",
+     "rec": [
+      2698,
+      2427
+     ]
+    },
+    {
+     "tag": "recent form",
+     "t": "Stayed under 4.5 in 7 of his last 10 (2 of the last 5).",
+     "rec": [
+      2427,
+      2210
+     ]
+    },
+    {
+     "tag": "cushion",
+     "t": "Room to spare: he stayed under even 3.5 in 6 of his last 10.",
+     "rec": [
+      653,
+      597
+     ]
+    }
+   ],
+   "against": [
+    {
+     "tag": "vs his lines",
+     "t": "Has gone under his posted line in only 1 of 4 tracked games.",
+     "rec": [
+      240,
+      198
+     ]
+    },
+    {
+     "tag": "minutes",
+     "t": "It misses when he plays long: 29.7 minutes in the games he went over vs 13.6 otherwise. He's projected for 28.1 tonight.",
+     "rec": [
+      2612,
+      2426
+     ]
+    },
+    {
+     "tag": "matchup",
+     "t": "POR gives small forwards +4% rebounds vs their norm (#8 softest of 30).",
+     "rec": [
+      1812,
+      1735
+     ]
+    },
+    {
+     "tag": "tonight's spot",
+     "t": "Without Cameron Boozer: 4 of 7 under 4.5 (57% vs 85% lately).",
+     "rec": [
+      1496,
+      1454
+     ]
+    }
+   ],
+   "play_to": {
+    "floor_dec": 1.681,
+    "floor_am": -147,
+    "line": 4.5,
+    "next": 3.5
+   },
+   "watch": [
+    {
+     "pid": "6606",
+     "name": "Damian Lillard",
+     "team": "POR",
+     "status": "Out",
+     "self": false,
+     "min": 31.9
+    },
+    {
+     "pid": "3995",
+     "name": "Jrue Holiday",
+     "team": "POR",
+     "status": "Questionable",
+     "self": false,
+     "min": 29.4
+    },
+    {
+     "pid": "5041935",
+     "name": "Cameron Boozer",
+     "team": "MEM",
+     "status": "Out",
+     "self": false,
+     "min": 28.4
+    }
+   ],
+   "kill": [
+    "The line reaching 3.5",
+    "The price at 4.5 going past \u2212147",
+    "A change in Jrue Holiday (questionable): the model re-prices on the next run",
+    "His minutes projection falling 15% or more"
+   ],
+   "market": {
+    "open": 4.5,
+    "now": 4.5,
+    "kalshi": 0.552
+   },
+   "started": false,
+   "published": {
+    "at": "2026-12-05T16:00:57Z",
+    "edition": "update",
+    "point": 4.5,
+    "dec": 1.64,
+    "am": -156,
+    "conv": 31,
+    "tier": "Pass",
+    "p": 0.595,
+    "play_to": {
+     "floor_dec": 1.681,
+     "floor_am": -147,
+     "line": 4.5,
+     "next": 3.5
+    }
+   },
+   "first_seen": "2026-12-05T16:00:57Z",
+   "removed": null,
+   "status": "Past play-to"
   }
  },
  "leans": {
@@ -834,19 +1008,19 @@
    "start": "2026-12-06T03:00Z",
    "side": "home",
    "point": -4.5,
-   "dec": 1.98,
-   "am": -102,
-   "conv": 29,
+   "dec": 1.93,
+   "am": -108,
+   "conv": 27,
    "tier": "Pass",
-   "p": 0.486,
-   "p_sim": 0.528,
-   "p_mkt": 0.482,
+   "p": 0.496,
+   "p_sim": 0.516,
+   "p_mkt": 0.493,
    "p_kalshi": null,
-   "ev": -0.037,
+   "ev": -0.043,
    "verdict": "Pass: line move carries it; the main risk is who's out.",
    "home": "POR",
    "away": "MEM",
-   "why": "Sim: POR by 5.3 on average (MEM 110.0, POR 115.3) \u00b7 POR -4.5 covers in 53% of sims vs 48% DraftKings",
+   "why": "Sim: POR by 5.0 on average (MEM 109.8, POR 114.8) \u00b7 POR -4.5 covers in 52% of sims vs 49% DraftKings",
    "for": [
     {
      "tag": "line move",
@@ -873,8 +1047,8 @@
     }
    ],
    "play_to": {
-    "floor_dec": 2.058,
-    "floor_am": 106,
+    "floor_dec": 2.016,
+    "floor_am": 102,
     "line": null,
     "next": -5.5
    },
@@ -906,7 +1080,7 @@
    ],
    "kill": [
     "The line reaching -5.5",
-    "The price at -4.5 going past +106",
+    "The price at -4.5 going past +102",
     "A change in Jrue Holiday (questionable): the model re-prices on the next run"
    ],
    "market": {
@@ -1242,6 +1416,27 @@
    "kind": "removed",
    "text": "Removed: MEM @ POR Over 224.5 \u2014 confidence fell 27 \u2192 26",
    "alert": false
+  },
+  {
+   "at": "2026-12-05T16:00:57Z",
+   "key": "p|4594326|reb|Under",
+   "kind": "added",
+   "text": "Added: Kris Murray Under 4.5 rebounds at \u2212156, conviction 31",
+   "alert": true
+  },
+  {
+   "at": "2026-12-05T16:00:57Z",
+   "key": "p|4433083|reb|Under",
+   "kind": "removed",
+   "text": "Removed: Cam Spencer Under 3.5 rebounds \u2014 no longer +EV at tonight's line (3.5 at -161)",
+   "alert": true
+  },
+  {
+   "at": "2026-12-05T16:00:57Z",
+   "key": "g|401909453|spread|home",
+   "kind": "line",
+   "text": "POR -4.5 (MEM @ POR): line -4.5 at \u2212102 \u2192 -4.5 at \u2212108",
+   "alert": false
   }
  ],
  "narratives": [
@@ -1281,7 +1476,7 @@
   }
  ],
  "overrides": [],
- "alerts": 3,
+ "alerts": 5,
  "slate": {
   "games": 2,
   "to_tip": 2,
@@ -1293,7 +1488,7 @@
     "status": "Questionable"
    }
   ],
-  "picks": 5
+  "picks": 6
  },
  "leans_record": {
   "w": 45,
@@ -1315,5 +1510,5 @@
   "stacks": []
  },
  "patterns_n": 9589,
- "updated": "2026-12-05T15:45:25Z"
+ "updated": "2026-12-05T16:00:57Z"
 }
