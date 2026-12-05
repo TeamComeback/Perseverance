@@ -917,15 +917,15 @@
    "start": "2026-12-06T00:30Z",
    "side": "Under",
    "point": 9.5,
-   "dec": 1.8,
-   "am": -125,
-   "conv": 35,
+   "dec": 1.81,
+   "am": -123,
+   "conv": 34,
    "tier": "Pass",
-   "p": 0.547,
+   "p": 0.542,
    "p_sim": 0.483,
-   "p_mkt": 0.524,
+   "p_mkt": 0.52,
    "p_kalshi": 0.525,
-   "ev": -0.016,
+   "ev": -0.018,
    "verdict": "Pass: history and matchup strength agree; the main risk is recent form.",
    "home": "DET",
    "away": "BOS",
@@ -1016,8 +1016,8 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.828,
-    "floor_am": -121,
+    "floor_dec": 1.845,
+    "floor_am": -118,
     "line": 9.5,
     "next": 8.5
    },
@@ -1033,7 +1033,7 @@
    ],
    "kill": [
     "The line reaching 8.5",
-    "The price at 9.5 going past \u2212121",
+    "The price at 9.5 going past \u2212118",
     "His minutes projection falling 15% or more"
    ],
    "market": {
@@ -1230,8 +1230,11 @@
     }
    },
    "first_seen": "2026-12-05T18:05:50Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-12-05T21:03:05Z",
+    "why": "no longer +EV at tonight's line (6.5 at +102)"
+   },
+   "status": "Removed"
   },
   "p|4066354|pts|Under": {
    "key": "p|4066354|pts|Under",
@@ -1368,8 +1371,11 @@
     }
    },
    "first_seen": "2026-12-05T18:05:50Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-12-05T21:03:05Z",
+    "why": "no longer +EV at tonight's line (12.5 at -125)"
+   },
+   "status": "Removed"
   },
   "p|4065733|pts|Under": {
    "key": "p|4065733|pts|Under",
@@ -1531,6 +1537,479 @@
     }
    },
    "first_seen": "2026-12-05T18:05:50Z",
+   "removed": {
+    "at": "2026-12-05T21:03:05Z",
+    "why": "no longer +EV at tonight's line (20.5 at -104)"
+   },
+   "status": "Removed"
+  },
+  "p|5107199|pts|Under": {
+   "key": "p|5107199|pts|Under",
+   "kind": "prop",
+   "label": "Daniss Jenkins Under 14.5 points",
+   "espn_id": "401909452",
+   "game": "BOS @ DET",
+   "start": "2026-12-06T00:30Z",
+   "side": "Under",
+   "point": 14.5,
+   "dec": 1.81,
+   "am": -123,
+   "conv": 34,
+   "tier": "Pass",
+   "p": 0.542,
+   "p_sim": 0.593,
+   "p_mkt": 0.52,
+   "p_kalshi": 0.525,
+   "ev": -0.018,
+   "verdict": "Pass: recent form and matchup strength agree; the main risk is minutes.",
+   "home": "DET",
+   "away": "BOS",
+   "pid": "5107199",
+   "name": "Daniss Jenkins",
+   "team": "DET",
+   "opp": "BOS",
+   "stat": "pts",
+   "proj": 13.2,
+   "sim": 13.3,
+   "ob_ind": 13.5,
+   "avg10": 14.2,
+   "minutes": 32.7,
+   "for": [
+    {
+     "tag": "simulation",
+     "t": "Goes under in 59% of 10,000 simulated games (sim average 13.3).",
+     "rec": [
+      2631,
+      2343
+     ]
+    },
+    {
+     "tag": "recent form",
+     "t": "Stayed under 14.5 in 6 of his last 10 (3 of the last 5).",
+     "rec": [
+      2427,
+      2210
+     ]
+    },
+    {
+     "tag": "matchup strength",
+     "t": "Matchup strength 5 of 5, and the matchup points under.",
+     "rec": [
+      504,
+      471
+     ]
+    },
+    {
+     "tag": "matchup",
+     "t": "BOS gives point guards -10% points vs their norm (#1 toughest of 30).",
+     "rec": [
+      1877,
+      1771
+     ]
+    },
+    {
+     "tag": "history",
+     "t": "His history vs BOS: 0.8 points/g in 4 games (-9%).",
+     "rec": [
+      858,
+      814
+     ]
+    }
+   ],
+   "against": [
+    {
+     "tag": "usage",
+     "t": "+97% without Cunningham.",
+     "rec": [
+      269,
+      237
+     ]
+    },
+    {
+     "tag": "minutes",
+     "t": "It misses when he plays long: 34.9 minutes in the games he went over vs 29.4 otherwise. He's projected for 32.7 tonight.",
+     "rec": [
+      2612,
+      2426
+     ]
+    },
+    {
+     "tag": "matchup",
+     "t": "Cunningham out: points +4% tonight. With him off the floor (2,022 possessions) his usage goes 18% \u2192 22%; 66% of his recent games were next to Cunningham.",
+     "rec": [
+      1812,
+      1735
+     ]
+    },
+    {
+     "tag": "model record",
+     "t": "The market has out-predicted the model on points this season, so lean on the price here.",
+     "rec": [
+      1086,
+      1074
+     ]
+    }
+   ],
+   "play_to": {
+    "floor_dec": 1.845,
+    "floor_am": -118,
+    "line": 14.5,
+    "next": 13.5
+   },
+   "watch": [
+    {
+     "pid": "4432166",
+     "name": "Cade Cunningham",
+     "team": "DET",
+     "status": "Out",
+     "self": false,
+     "min": 36.2
+    }
+   ],
+   "kill": [
+    "The line reaching 13.5",
+    "The price at 14.5 going past \u2212118",
+    "His minutes projection falling 15% or more"
+   ],
+   "market": {
+    "open": 13.5,
+    "now": 14.5,
+    "kalshi": 0.525
+   },
+   "started": false,
+   "published": {
+    "at": "2026-12-05T21:03:05Z",
+    "edition": "update",
+    "point": 14.5,
+    "dec": 1.81,
+    "am": -123,
+    "conv": 34,
+    "tier": "Pass",
+    "p": 0.542,
+    "play_to": {
+     "floor_dec": 1.845,
+     "floor_am": -118,
+     "line": 14.5,
+     "next": 13.5
+    }
+   },
+   "first_seen": "2026-12-05T21:03:05Z",
+   "removed": null,
+   "status": "Past play-to"
+  },
+  "p|4903027|pts|Under": {
+   "key": "p|4903027|pts|Under",
+   "kind": "prop",
+   "label": "Cedric Coward Under 17.5 points",
+   "espn_id": "401909453",
+   "game": "MEM @ POR",
+   "start": "2026-12-06T03:00Z",
+   "side": "Under",
+   "point": 17.5,
+   "dec": 1.81,
+   "am": -123,
+   "conv": 34,
+   "tier": "Pass",
+   "p": 0.542,
+   "p_sim": 0.581,
+   "p_mkt": 0.52,
+   "p_kalshi": 0.552,
+   "ev": -0.02,
+   "verdict": "Pass: tonight's spot and simulation agree; the main risk is recent form.",
+   "home": "POR",
+   "away": "MEM",
+   "pid": "4903027",
+   "name": "Cedric Coward",
+   "team": "MEM",
+   "opp": "POR",
+   "stat": "pts",
+   "proj": 16.2,
+   "sim": 16.5,
+   "ob_ind": 16.5,
+   "avg10": 18.2,
+   "minutes": 29.0,
+   "for": [
+    {
+     "tag": "simulation",
+     "t": "Goes under in 58% of 10,000 simulated games (sim average 16.5).",
+     "rec": [
+      2631,
+      2343
+     ]
+    },
+    {
+     "tag": "projection",
+     "t": "Model projects 16.2 points against a line of 17.5.",
+     "rec": [
+      2698,
+      2427
+     ]
+    },
+    {
+     "tag": "tonight's spot",
+     "t": "Without Cameron Boozer: 55 of 67 under 17.5 (82% vs 60% lately).",
+     "rec": [
+      1116,
+      1056
+     ]
+    },
+    {
+     "tag": "blowout",
+     "t": "Blowout risk: 39% of sims end 15+ points apart, when starters sit late.",
+     "rec": [
+      1682,
+      1605
+     ]
+    },
+    {
+     "tag": "season",
+     "t": "Season: 14 of 22 under this number.",
+     "rec": [
+      13,
+      14
+     ]
+    }
+   ],
+   "against": [
+    {
+     "tag": "vs his lines",
+     "t": "Has gone under his posted line in only 4 of 14 tracked games.",
+     "rec": [
+      240,
+      198
+     ]
+    },
+    {
+     "tag": "thin margin",
+     "t": "Thin margin: 5 of his last 10 finished within 2 of this number, so it often comes down to one play.",
+     "rec": [
+      1167,
+      1105
+     ]
+    },
+    {
+     "tag": "matchup",
+     "t": "Boozer out: points +5% tonight. With him off the floor (663 possessions) his usage goes 18% \u2192 26%; 50% of his recent games were next to Boozer.",
+     "rec": [
+      1812,
+      1735
+     ]
+    },
+    {
+     "tag": "recent form",
+     "t": "Only 4 of his last 10 went under 17.5 (3 of the last 5).",
+     "rec": [
+      1303,
+      1357
+     ]
+    }
+   ],
+   "play_to": {
+    "floor_dec": 1.845,
+    "floor_am": -118,
+    "line": 17.5,
+    "next": 16.5
+   },
+   "watch": [
+    {
+     "pid": "6606",
+     "name": "Damian Lillard",
+     "team": "POR",
+     "status": "Out",
+     "self": false,
+     "min": 31.9
+    },
+    {
+     "pid": "3995",
+     "name": "Jrue Holiday",
+     "team": "POR",
+     "status": "Out",
+     "self": false,
+     "min": 30.4
+    },
+    {
+     "pid": "5041935",
+     "name": "Cameron Boozer",
+     "team": "MEM",
+     "status": "Out",
+     "self": false,
+     "min": 28.4
+    }
+   ],
+   "kill": [
+    "The line reaching 16.5",
+    "The price at 17.5 going past \u2212118",
+    "His minutes projection falling 15% or more"
+   ],
+   "market": {
+    "open": 16.5,
+    "now": 17.5,
+    "kalshi": 0.552
+   },
+   "started": false,
+   "published": {
+    "at": "2026-12-05T21:03:05Z",
+    "edition": "update",
+    "point": 17.5,
+    "dec": 1.81,
+    "am": -123,
+    "conv": 34,
+    "tier": "Pass",
+    "p": 0.542,
+    "play_to": {
+     "floor_dec": 1.845,
+     "floor_am": -118,
+     "line": 17.5,
+     "next": 16.5
+    }
+   },
+   "first_seen": "2026-12-05T21:03:05Z",
+   "removed": null,
+   "status": "Past play-to"
+  },
+  "p|4600663|pts|Under": {
+   "key": "p|4600663|pts|Under",
+   "kind": "prop",
+   "label": "Zach Edey Under 8.5 points",
+   "espn_id": "401909453",
+   "game": "MEM @ POR",
+   "start": "2026-12-06T03:00Z",
+   "side": "Under",
+   "point": 8.5,
+   "dec": 1.87,
+   "am": -115,
+   "conv": 34,
+   "tier": "Pass",
+   "p": 0.524,
+   "p_sim": 0.544,
+   "p_mkt": 0.504,
+   "p_kalshi": 0.512,
+   "ev": -0.02,
+   "verdict": "Pass: recent form and trend agree; the main risk is matchup.",
+   "home": "POR",
+   "away": "MEM",
+   "pid": "4600663",
+   "name": "Zach Edey",
+   "team": "MEM",
+   "opp": "POR",
+   "stat": "pts",
+   "proj": 8.4,
+   "sim": 8.3,
+   "ob_ind": 8.5,
+   "avg10": 9.4,
+   "minutes": 17.8,
+   "for": [
+    {
+     "tag": "recent form",
+     "t": "Stayed under 8.5 in 7 of his last 10 (5 of the last 5).",
+     "rec": [
+      2427,
+      2210
+     ]
+    },
+    {
+     "tag": "trend",
+     "t": "Trending the right way: 5 of his last 5, better than his last 10.",
+     "rec": [
+      229,
+      230
+     ]
+    }
+   ],
+   "against": [
+    {
+     "tag": "similar players",
+     "t": "Players with his profile: +7% points vs POR (155 close comps).",
+     "rec": [
+      1105,
+      973
+     ]
+    },
+    {
+     "tag": "thin margin",
+     "t": "Thin margin: 5 of his last 10 finished within 2 of this number, so it often comes down to one play.",
+     "rec": [
+      1167,
+      1105
+     ]
+    },
+    {
+     "tag": "matchup",
+     "t": "POR gives centers +14% points vs their norm (#2 softest of 30).",
+     "rec": [
+      1812,
+      1735
+     ]
+    },
+    {
+     "tag": "history",
+     "t": "His history vs POR: 12.5 points/g in 2 games (+6%).",
+     "rec": [
+      787,
+      766
+     ]
+    }
+   ],
+   "play_to": {
+    "floor_dec": 1.908,
+    "floor_am": -110,
+    "line": null,
+    "next": 7.5
+   },
+   "watch": [
+    {
+     "pid": "6606",
+     "name": "Damian Lillard",
+     "team": "POR",
+     "status": "Out",
+     "self": false,
+     "min": 31.9
+    },
+    {
+     "pid": "3995",
+     "name": "Jrue Holiday",
+     "team": "POR",
+     "status": "Out",
+     "self": false,
+     "min": 30.4
+    },
+    {
+     "pid": "5041935",
+     "name": "Cameron Boozer",
+     "team": "MEM",
+     "status": "Out",
+     "self": false,
+     "min": 28.4
+    }
+   ],
+   "kill": [
+    "The line reaching 7.5",
+    "The price at 8.5 going past \u2212110",
+    "His minutes projection falling 15% or more"
+   ],
+   "market": {
+    "open": 7.5,
+    "now": 8.5,
+    "kalshi": 0.512
+   },
+   "started": false,
+   "published": {
+    "at": "2026-12-05T21:03:05Z",
+    "edition": "update",
+    "point": 8.5,
+    "dec": 1.87,
+    "am": -115,
+    "conv": 34,
+    "tier": "Pass",
+    "p": 0.524,
+    "play_to": {
+     "floor_dec": 1.908,
+     "floor_am": -110,
+     "line": null,
+     "next": 7.5
+    }
+   },
+   "first_seen": "2026-12-05T21:03:05Z",
    "removed": null,
    "status": "Past play-to"
   }
@@ -1539,29 +2018,29 @@
   "g|401909452|total|Under": {
    "key": "g|401909452|total|Under",
    "kind": "total",
-   "label": "BOS @ DET Under 207.5",
+   "label": "BOS @ DET Under 206.5",
    "espn_id": "401909452",
    "game": "BOS @ DET",
    "start": "2026-12-06T00:30Z",
    "side": "Under",
-   "point": 207.5,
-   "dec": 1.9,
-   "am": -111,
-   "conv": 29,
+   "point": 206.5,
+   "dec": 1.89,
+   "am": -112,
+   "conv": 28,
    "tier": "Pass",
-   "p": 0.508,
-   "p_sim": 0.577,
-   "p_mkt": 0.5,
+   "p": 0.509,
+   "p_sim": 0.552,
+   "p_mkt": 0.504,
    "p_kalshi": null,
-   "ev": -0.035,
+   "ev": -0.038,
    "verdict": "Pass: simulation and line move agree; the main risk is team model.",
    "home": "DET",
    "away": "BOS",
-   "why": "Sim total 204.8 vs 207.5 \u00b7 under in 58% of sims vs 50% DraftKings",
+   "why": "Sim total 204.8 vs 206.5 \u00b7 under in 55% of sims vs 50% DraftKings",
    "for": [
     {
      "tag": "simulation",
-     "t": "Goes under in 58% of 10,000 simulated games.",
+     "t": "Goes under in 55% of 10,000 simulated games.",
      "rec": [
       2631,
       2343
@@ -1569,7 +2048,7 @@
     },
     {
      "tag": "line move",
-     "t": "The line has moved this way since it opened (212.5 to 207.5): you're with the money, at a worse number.",
+     "t": "The line has moved this way since it opened (212.5 to 206.5): you're with the money, at a worse number.",
      "rec": [
       379,
       432
@@ -1587,15 +2066,15 @@
     },
     {
      "tag": "team model",
-     "t": "Team ratings project 212.3 points, 4.8 the wrong side of 207.5.",
+     "t": "Team ratings project 212.3 points, 5.8 the wrong side of 206.5.",
      "rec": null
     }
    ],
    "play_to": {
-    "floor_dec": 1.969,
-    "floor_am": -103,
+    "floor_dec": 1.965,
+    "floor_am": -104,
     "line": null,
-    "next": 206.5
+    "next": 205.5
    },
    "watch": [
     {
@@ -1608,12 +2087,12 @@
     }
    ],
    "kill": [
-    "The line reaching 206.5",
-    "The price at 207.5 going past \u2212103"
+    "The line reaching 205.5",
+    "The price at 206.5 going past \u2212104"
    ],
    "market": {
     "open": null,
-    "now": 207.5,
+    "now": 206.5,
     "kalshi": null
    },
    "started": false,
@@ -1635,7 +2114,7 @@
    },
    "first_seen": "2026-12-05T11:45:24Z",
    "removed": null,
-   "status": "Holding"
+   "status": "Past play-to"
   },
   "g|401909453|spread|home": {
    "key": "g|401909453|spread|home",
@@ -1744,8 +2223,11 @@
     }
    },
    "first_seen": "2026-12-05T11:45:24Z",
-   "removed": null,
-   "status": "Holding"
+   "removed": {
+    "at": "2026-12-05T21:03:05Z",
+    "why": "line moved -3.5 \u2192 -4.5"
+   },
+   "status": "Removed"
   },
   "g|401909452|spread|home": {
    "key": "g|401909452|spread|home",
@@ -1851,49 +2333,55 @@
   "g|401909453|total|Over": {
    "key": "g|401909453|total|Over",
    "kind": "total",
-   "label": "MEM @ POR Over 224.5",
+   "label": "MEM @ POR Over 223.5",
    "espn_id": "401909453",
    "game": "MEM @ POR",
    "start": "2026-12-06T03:00Z",
    "side": "Over",
-   "point": 224.5,
-   "dec": 1.94,
-   "am": -106,
+   "point": 223.5,
+   "dec": 1.92,
+   "am": -109,
    "conv": 27,
    "tier": "Pass",
-   "p": 0.494,
-   "p_sim": 0.532,
-   "p_mkt": 0.489,
+   "p": 0.499,
+   "p_sim": 0.529,
+   "p_mkt": 0.496,
    "p_kalshi": null,
-   "ev": -0.042,
-   "verdict": "Pass: the price is the case; the main risk is line move.",
+   "ev": -0.041,
+   "verdict": "Pass: team model carries it; the main risk is line move.",
    "home": "POR",
    "away": "MEM",
-   "why": "Sim total 226.2 vs 224.5 \u00b7 over in 53% of sims vs 49% DraftKings",
-   "for": [],
+   "why": "Sim total 225.2 vs 223.5 \u00b7 over in 53% of sims vs 50% DraftKings",
+   "for": [
+    {
+     "tag": "team model",
+     "t": "Team ratings project 226.8 points, 3.3 on your side of 223.5.",
+     "rec": null
+    }
+   ],
    "against": [
     {
      "tag": "line move",
-     "t": "The line has moved against this side since it opened (226.5 to 224.5).",
+     "t": "The line has moved against this side since it opened (226.5 to 223.5).",
      "rec": [
-      309,
-      276
+      315,
+      281
      ]
     },
     {
      "tag": "model record",
-     "t": "Game lines are the hardest market to beat: in the backtest our team ratings went 666-718 against DraftKings' totals. Treat this as a lean.",
+     "t": "Game lines are the hardest market to beat: in the backtest our team ratings went 666-720 against DraftKings' totals. Treat this as a lean.",
      "rec": [
-      1047,
-      1036
+      1086,
+      1074
      ]
     }
    ],
    "play_to": {
-    "floor_dec": 2.024,
-    "floor_am": 102,
+    "floor_dec": 2.004,
+    "floor_am": 100,
     "line": null,
-    "next": 225.5
+    "next": 224.5
    },
    "watch": [
     {
@@ -1908,9 +2396,9 @@
      "pid": "3995",
      "name": "Jrue Holiday",
      "team": "POR",
-     "status": "Questionable",
+     "status": "Out",
      "self": false,
-     "min": 29.4
+     "min": 30.4
     },
     {
      "pid": "5041935",
@@ -1922,13 +2410,12 @@
     }
    ],
    "kill": [
-    "The line reaching 225.5",
-    "The price at 224.5 going past +102",
-    "A change in Jrue Holiday (questionable): the model re-prices on the next run"
+    "The line reaching 224.5",
+    "The price at 223.5 going past +100"
    ],
    "market": {
     "open": null,
-    "now": 224.5,
+    "now": 223.5,
     "kalshi": null
    },
    "started": false,
@@ -1949,11 +2436,8 @@
     }
    },
    "first_seen": "2026-12-05T14:00:55Z",
-   "removed": {
-    "at": "2026-12-05T15:01:05Z",
-    "why": "confidence fell 27 \u2192 26"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "New"
   }
  },
  "changes": [
@@ -2138,6 +2622,90 @@
    "kind": "line",
    "text": "BOS @ DET Under 207.5: line 207.5 at \u2212116 \u2192 207.5 at \u2212111",
    "alert": false
+  },
+  {
+   "at": "2026-12-05T21:03:05Z",
+   "key": "p|4397424|pts|Under",
+   "kind": "line",
+   "text": "Neemias Queta: line 9.5 at \u2212125 \u2192 9.5 at \u2212123",
+   "alert": false
+  },
+  {
+   "at": "2026-12-05T21:03:05Z",
+   "key": "p|5107199|pts|Under",
+   "kind": "added",
+   "text": "Added: Daniss Jenkins Under 14.5 points at \u2212123, conviction 34",
+   "alert": true
+  },
+  {
+   "at": "2026-12-05T21:03:05Z",
+   "key": "p|4903027|pts|Under",
+   "kind": "added",
+   "text": "Added: Cedric Coward Under 17.5 points at \u2212123, conviction 34",
+   "alert": true
+  },
+  {
+   "at": "2026-12-05T21:03:05Z",
+   "key": "p|4600663|pts|Under",
+   "kind": "added",
+   "text": "Added: Zach Edey Under 8.5 points at \u2212115, conviction 34",
+   "alert": true
+  },
+  {
+   "at": "2026-12-05T21:03:05Z",
+   "key": "p|4594326|pts|Under",
+   "kind": "removed",
+   "text": "Removed: Kris Murray Under 7.5 points \u2014 no longer +EV at tonight's line (6.5 at +102)",
+   "alert": true
+  },
+  {
+   "at": "2026-12-05T21:03:05Z",
+   "key": "p|4066354|pts|Under",
+   "kind": "removed",
+   "text": "Removed: Payton Pritchard Under 12.5 points \u2014 no longer +EV at tonight's line (12.5 at -125)",
+   "alert": true
+  },
+  {
+   "at": "2026-12-05T21:03:05Z",
+   "key": "p|4065733|pts|Under",
+   "kind": "removed",
+   "text": "Removed: Ty Jerome Under 20.5 points \u2014 no longer +EV at tonight's line (20.5 at -104)",
+   "alert": true
+  },
+  {
+   "at": "2026-12-05T21:03:05Z",
+   "key": "g|401909452|total|Under",
+   "kind": "line",
+   "text": "BOS @ DET Under 206.5: line 207.5 at \u2212111 \u2192 206.5 at \u2212112 \u2014 past the play-to line; don't add at this number",
+   "alert": false
+  },
+  {
+   "at": "2026-12-05T21:03:05Z",
+   "key": "g|401909453|total|Over",
+   "kind": "back",
+   "text": "Back on the board: MEM @ POR Over 223.5 at \u2212109",
+   "alert": false
+  },
+  {
+   "at": "2026-12-05T21:03:05Z",
+   "key": "g|401909453|total|Over",
+   "kind": "line",
+   "text": "MEM @ POR Over 223.5: line 224.5 at \u2212106 \u2192 223.5 at \u2212109",
+   "alert": false
+  },
+  {
+   "at": "2026-12-05T21:03:05Z",
+   "key": "g|401909453|total|Over",
+   "kind": "injury",
+   "text": "Jrue Holiday questionable \u2192 out (MEM @ POR Over 223.5 re-priced: 223.5 at \u2212109, conviction 27)",
+   "alert": false
+  },
+  {
+   "at": "2026-12-05T21:03:05Z",
+   "key": "g|401909453|spread|home",
+   "kind": "removed",
+   "text": "Removed: POR -4.5 (MEM @ POR) \u2014 line moved -3.5 \u2192 -4.5",
+   "alert": false
   }
  ],
  "narratives": [
@@ -2208,14 +2776,8 @@
   "games": 2,
   "to_tip": 2,
   "first": "2026-12-06T00:30Z",
-  "questionable": [
-   {
-    "name": "Jrue Holiday",
-    "team": "POR",
-    "status": "Questionable"
-   }
-  ],
-  "picks": 10
+  "questionable": [],
+  "picks": 13
  },
  "leans_record": {
   "w": 45,
@@ -2276,5 +2838,5 @@
   ]
  },
  "patterns_n": 9589,
- "updated": "2026-12-05T20:45:23Z"
+ "updated": "2026-12-05T21:03:05Z"
 }
