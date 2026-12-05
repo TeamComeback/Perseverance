@@ -157,6 +157,62 @@
    "source": "VSiN, Steve Makinen NBA trends, 2026-11-13 (https://vsin.com/nba/steve-makinens-nba-betting-trends-and-best-bets-friday-november-13/)",
    "why": "Rested home team against a compressed road schedule",
    "added": "2026-12-04"
+  },
+  {
+   "id": "side:lead:home_3plus_rest_vs_road_1d",
+   "mkt": "side",
+   "bet": "team",
+   "when": [
+    [
+     "home",
+     "eq",
+     1
+    ],
+    [
+     "rest",
+     "ge",
+     4
+    ],
+    [
+     "opp_rest",
+     "eq",
+     2
+    ]
+   ],
+   "label": "Home team with 3+ days off against a road team with exactly 1 day off",
+   "mech": "fatigue",
+   "fam": "lead",
+   "source": "VSiN, Steve Makinen NBA top scheduling opportunities 2026-27, 2026-10-20 (https://vsin.com/nba/nba-top-scheduling-betting-opportunities-for-2026-2027/)",
+   "why": "A host with several days to recover and practise meets a traveling team with only one day off.",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "side:lead:home_3plus_rest_vs_3in4",
+   "mkt": "side",
+   "bet": "team",
+   "when": [
+    [
+     "home",
+     "eq",
+     1
+    ],
+    [
+     "rest",
+     "ge",
+     4
+    ],
+    [
+     "opp_g4",
+     "ge",
+     2
+    ]
+   ],
+   "label": "Home team with 3+ days off against an opponent on its third game in four nights",
+   "mech": "fatigue",
+   "fam": "lead",
+   "source": "VSiN, Steve Makinen NBA top scheduling opportunities 2026-27, 2026-10-20 (https://vsin.com/nba/nba-top-scheduling-betting-opportunities-for-2026-2027/)",
+   "why": "A long break against a compressed schedule widens the recovery gap.",
+   "added": "2026-12-05"
   }
  ]
 }
