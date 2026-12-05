@@ -28,15 +28,15 @@
    "start": "2026-12-06T00:30Z",
    "side": "Under",
    "point": 2.5,
-   "dec": 1.53,
-   "am": -189,
-   "conv": 32,
+   "dec": 1.54,
+   "am": -185,
+   "conv": 33,
    "tier": "Pass",
-   "p": 0.64,
+   "p": 0.638,
    "p_sim": 0.72,
-   "p_mkt": 0.611,
-   "p_kalshi": 0.627,
-   "ev": -0.021,
+   "p_mkt": 0.609,
+   "p_kalshi": 0.631,
+   "ev": -0.017,
    "verdict": "Pass: simulation and recent form agree; the main risk is thin margin.",
    "home": "DET",
    "away": "BOS",
@@ -111,8 +111,8 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.562,
-    "floor_am": -178,
+    "floor_dec": 1.567,
+    "floor_am": -176,
     "line": 2.5,
     "next": 1.5
    },
@@ -128,13 +128,13 @@
    ],
    "kill": [
     "The line reaching 1.5",
-    "The price at 2.5 going past \u2212178",
+    "The price at 2.5 going past \u2212176",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 2.5,
     "now": 2.5,
-    "kalshi": 0.627
+    "kalshi": 0.631
    },
    "started": false,
    "published": {
@@ -166,14 +166,14 @@
    "start": "2026-12-06T03:00Z",
    "side": "Under",
    "point": 3.5,
-   "dec": 1.6,
-   "am": -167,
+   "dec": 1.59,
+   "am": -169,
    "conv": 31,
    "tier": "Pass",
-   "p": 0.61,
+   "p": 0.615,
    "p_sim": 0.683,
-   "p_mkt": 0.584,
-   "p_kalshi": 0.605,
+   "p_mkt": 0.588,
+   "p_kalshi": 0.61,
    "ev": -0.023,
    "verdict": "Pass: simulation and projection agree; the main risk is recent form.",
    "home": "POR",
@@ -257,8 +257,8 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.639,
-    "floor_am": -156,
+    "floor_dec": 1.626,
+    "floor_am": -160,
     "line": 3.5,
     "next": 2.5
    },
@@ -290,14 +290,14 @@
    ],
    "kill": [
     "The line reaching 2.5",
-    "The price at 3.5 going past \u2212156",
+    "The price at 3.5 going past \u2212160",
     "A change in Jrue Holiday (questionable): the model re-prices on the next run",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 3.5,
     "now": 3.5,
-    "kalshi": 0.605
+    "kalshi": 0.61
    },
    "started": false,
    "published": {
@@ -570,6 +570,155 @@
     }
    },
    "first_seen": "2026-12-05T11:45:24Z",
+   "removed": {
+    "at": "2026-12-05T14:00:55Z",
+    "why": "no longer +EV at tonight's line (6.5 at -145)"
+   },
+   "status": "Removed"
+  },
+  "p|4395702|reb|Under": {
+   "key": "p|4395702|reb|Under",
+   "kind": "prop",
+   "label": "Isaiah Joe Under 3.5 rebounds",
+   "espn_id": "401909452",
+   "game": "BOS @ DET",
+   "start": "2026-12-06T00:30Z",
+   "side": "Under",
+   "point": 3.5,
+   "dec": 1.63,
+   "am": -159,
+   "conv": 32,
+   "tier": "Pass",
+   "p": 0.6,
+   "p_sim": 0.628,
+   "p_mkt": 0.573,
+   "p_kalshi": 0.58,
+   "ev": -0.023,
+   "verdict": "Pass: recent form and simulation agree; the main risk is minutes.",
+   "home": "DET",
+   "away": "BOS",
+   "pid": "4395702",
+   "name": "Isaiah Joe",
+   "team": "DET",
+   "opp": "BOS",
+   "stat": "reb",
+   "proj": 2.8,
+   "sim": 3.2,
+   "ob_ind": null,
+   "avg10": 2.3,
+   "minutes": 30.3,
+   "for": [
+    {
+     "tag": "simulation",
+     "t": "Goes under in 63% of 10,000 simulated games (sim average 3.2).",
+     "rec": [
+      2586,
+      2308
+     ]
+    },
+    {
+     "tag": "projection",
+     "t": "Model projects 2.8 rebounds against a line of 3.5.",
+     "rec": [
+      2655,
+      2388
+     ]
+    },
+    {
+     "tag": "recent form",
+     "t": "Stayed under 3.5 in 8 of his last 10 (3 of the last 5).",
+     "rec": [
+      2393,
+      2167
+     ]
+    },
+    {
+     "tag": "cushion",
+     "t": "Room to spare: he stayed under even 2.5 in 7 of his last 10.",
+     "rec": [
+      645,
+      588
+     ]
+    },
+    {
+     "tag": "tonight's spot",
+     "t": "Against BOS: 5 of 5 under 3.5 (100% vs 75% lately).",
+     "rec": [
+      1099,
+      1037
+     ]
+    }
+   ],
+   "against": [
+    {
+     "tag": "usage",
+     "t": "+77% without Cunningham.",
+     "rec": [
+      269,
+      232
+     ]
+    },
+    {
+     "tag": "role tonight",
+     "t": "Minutes up tonight: +1.0 min starting tonight.",
+     "rec": [
+      347,
+      303
+     ]
+    },
+    {
+     "tag": "minutes",
+     "t": "It misses when he plays long: 22.8 minutes in the games he went over vs 16.3 otherwise. He's projected for 30.3 tonight.",
+     "rec": [
+      2579,
+      2394
+     ]
+    }
+   ],
+   "play_to": {
+    "floor_dec": 1.667,
+    "floor_am": -150,
+    "line": 3.5,
+    "next": 2.5
+   },
+   "watch": [
+    {
+     "pid": "4432166",
+     "name": "Cade Cunningham",
+     "team": "DET",
+     "status": "Out",
+     "self": false,
+     "min": 36.2
+    }
+   ],
+   "kill": [
+    "The line reaching 2.5",
+    "The price at 3.5 going past \u2212150",
+    "His minutes projection falling 15% or more"
+   ],
+   "market": {
+    "open": 3.5,
+    "now": 3.5,
+    "kalshi": 0.58
+   },
+   "started": false,
+   "published": {
+    "at": "2026-12-05T14:00:55Z",
+    "edition": "update",
+    "point": 3.5,
+    "dec": 1.63,
+    "am": -159,
+    "conv": 32,
+    "tier": "Pass",
+    "p": 0.6,
+    "play_to": {
+     "floor_dec": 1.667,
+     "floor_am": -150,
+     "line": 3.5,
+     "next": 2.5
+    }
+   },
+   "first_seen": "2026-12-05T14:00:55Z",
    "removed": null,
    "status": "Past play-to"
   }
@@ -665,8 +814,11 @@
     }
    },
    "first_seen": "2026-12-05T11:45:24Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-12-05T14:00:55Z",
+    "why": "line moved 206.5 \u2192 207.5"
+   },
+   "status": "Removed"
   },
   "g|401909453|spread|home": {
    "key": "g|401909453|spread|home",
@@ -775,11 +927,273 @@
     }
    },
    "first_seen": "2026-12-05T11:45:24Z",
+   "removed": {
+    "at": "2026-12-05T14:00:55Z",
+    "why": "line moved -3.5 \u2192 -4.5"
+   },
+   "status": "Removed"
+  },
+  "g|401909452|spread|home": {
+   "key": "g|401909452|spread|home",
+   "kind": "spread",
+   "label": "DET +5.5 (BOS @ DET)",
+   "espn_id": "401909452",
+   "game": "BOS @ DET",
+   "start": "2026-12-06T00:30Z",
+   "side": "home",
+   "point": 5.5,
+   "dec": 1.91,
+   "am": -110,
+   "conv": 28,
+   "tier": "Pass",
+   "p": 0.503,
+   "p_sim": 0.546,
+   "p_mkt": 0.499,
+   "p_kalshi": null,
+   "ev": -0.038,
+   "verdict": "Pass: team model carries it; the main risk is who's out.",
+   "home": "DET",
+   "away": "BOS",
+   "why": "Sim: BOS by 3.8 on average (BOS 104.4, DET 100.7) \u00b7 DET +5.5 covers in 55% of sims vs 50% DraftKings",
+   "for": [
+    {
+     "tag": "team model",
+     "t": "Team ratings with tonight's lineups make it BOS by 1.0, 4.5 better than this number.",
+     "rec": null
+    }
+   ],
+   "against": [
+    {
+     "tag": "line move",
+     "t": "The line has moved against this side since it opened (1.5 to 5.5).",
+     "rec": [
+      309,
+      276
+     ]
+    },
+    {
+     "tag": "model record",
+     "t": "Game lines are the hardest market to beat: in the backtest our team ratings went 687-697 against DraftKings' spreads. Treat this as a lean.",
+     "rec": [
+      1047,
+      1036
+     ]
+    },
+    {
+     "tag": "who's out",
+     "t": "DET without Cade Cunningham: worth about 1.3 points.",
+     "rec": null
+    }
+   ],
+   "play_to": {
+    "floor_dec": 1.988,
+    "floor_am": -101,
+    "line": null,
+    "next": 4.5
+   },
+   "watch": [
+    {
+     "pid": "4432166",
+     "name": "Cade Cunningham",
+     "team": "DET",
+     "status": "Out",
+     "self": false,
+     "min": 36.2
+    }
+   ],
+   "kill": [
+    "The line reaching 4.5",
+    "The price at 5.5 going past \u2212101"
+   ],
+   "market": {
+    "open": null,
+    "now": 5.5,
+    "kalshi": null
+   },
+   "started": false,
+   "published": {
+    "at": "2026-12-05T14:00:55Z",
+    "edition": "update",
+    "point": 5.5,
+    "dec": 1.91,
+    "am": -110,
+    "conv": 28,
+    "tier": "Pass",
+    "p": 0.503,
+    "play_to": {
+     "floor_dec": 1.988,
+     "floor_am": -101,
+     "line": null,
+     "next": 4.5
+    }
+   },
+   "first_seen": "2026-12-05T14:00:55Z",
+   "removed": null,
+   "status": "Past play-to"
+  },
+  "g|401909453|total|Over": {
+   "key": "g|401909453|total|Over",
+   "kind": "total",
+   "label": "MEM @ POR Over 224.5",
+   "espn_id": "401909453",
+   "game": "MEM @ POR",
+   "start": "2026-12-06T03:00Z",
+   "side": "Over",
+   "point": 224.5,
+   "dec": 1.94,
+   "am": -106,
+   "conv": 27,
+   "tier": "Pass",
+   "p": 0.494,
+   "p_sim": 0.532,
+   "p_mkt": 0.489,
+   "p_kalshi": null,
+   "ev": -0.042,
+   "verdict": "Pass: the price is the case; the main risk is line move.",
+   "home": "POR",
+   "away": "MEM",
+   "why": "Sim total 226.2 vs 224.5 \u00b7 over in 53% of sims vs 49% DraftKings",
+   "for": [],
+   "against": [
+    {
+     "tag": "line move",
+     "t": "The line has moved against this side since it opened (226.5 to 224.5).",
+     "rec": [
+      309,
+      276
+     ]
+    },
+    {
+     "tag": "model record",
+     "t": "Game lines are the hardest market to beat: in the backtest our team ratings went 666-718 against DraftKings' totals. Treat this as a lean.",
+     "rec": [
+      1047,
+      1036
+     ]
+    }
+   ],
+   "play_to": {
+    "floor_dec": 2.024,
+    "floor_am": 102,
+    "line": null,
+    "next": 225.5
+   },
+   "watch": [
+    {
+     "pid": "6606",
+     "name": "Damian Lillard",
+     "team": "POR",
+     "status": "Out",
+     "self": false,
+     "min": 31.9
+    },
+    {
+     "pid": "3995",
+     "name": "Jrue Holiday",
+     "team": "POR",
+     "status": "Questionable",
+     "self": false,
+     "min": 29.4
+    },
+    {
+     "pid": "5041935",
+     "name": "Cameron Boozer",
+     "team": "MEM",
+     "status": "Out",
+     "self": false,
+     "min": 28.4
+    }
+   ],
+   "kill": [
+    "The line reaching 225.5",
+    "The price at 224.5 going past +102",
+    "A change in Jrue Holiday (questionable): the model re-prices on the next run"
+   ],
+   "market": {
+    "open": null,
+    "now": 224.5,
+    "kalshi": null
+   },
+   "started": false,
+   "published": {
+    "at": "2026-12-05T14:00:55Z",
+    "edition": "update",
+    "point": 224.5,
+    "dec": 1.94,
+    "am": -106,
+    "conv": 27,
+    "tier": "Pass",
+    "p": 0.494,
+    "play_to": {
+     "floor_dec": 2.024,
+     "floor_am": 102,
+     "line": null,
+     "next": 225.5
+    }
+   },
+   "first_seen": "2026-12-05T14:00:55Z",
    "removed": null,
    "status": "Past play-to"
   }
  },
- "changes": [],
+ "changes": [
+  {
+   "at": "2026-12-05T14:00:55Z",
+   "key": "p|3157465|reb|Under",
+   "kind": "line",
+   "text": "Duncan Robinson: line 2.5 at \u2212189 \u2192 2.5 at \u2212185",
+   "alert": false
+  },
+  {
+   "at": "2026-12-05T14:00:55Z",
+   "key": "p|4395702|reb|Under",
+   "kind": "added",
+   "text": "Added: Isaiah Joe Under 3.5 rebounds at \u2212159, conviction 32",
+   "alert": true
+  },
+  {
+   "at": "2026-12-05T14:00:55Z",
+   "key": "p|5112087|reb|Under",
+   "kind": "line",
+   "text": "Jaylen Wells: line 3.5 at \u2212167 \u2192 3.5 at \u2212169",
+   "alert": false
+  },
+  {
+   "at": "2026-12-05T14:00:55Z",
+   "key": "p|4278562|reb|Under",
+   "kind": "removed",
+   "text": "Removed: Paul Reed Under 6.5 rebounds \u2014 no longer +EV at tonight's line (6.5 at -145)",
+   "alert": true
+  },
+  {
+   "at": "2026-12-05T14:00:55Z",
+   "key": "g|401909452|spread|home",
+   "kind": "added",
+   "text": "Added: DET +5.5 (BOS @ DET) at \u2212110, conviction 28",
+   "alert": false
+  },
+  {
+   "at": "2026-12-05T14:00:55Z",
+   "key": "g|401909453|total|Over",
+   "kind": "added",
+   "text": "Added: MEM @ POR Over 224.5 at \u2212106, conviction 27",
+   "alert": false
+  },
+  {
+   "at": "2026-12-05T14:00:55Z",
+   "key": "g|401909452|total|Under",
+   "kind": "removed",
+   "text": "Removed: BOS @ DET Under 206.5 \u2014 line moved 206.5 \u2192 207.5",
+   "alert": false
+  },
+  {
+   "at": "2026-12-05T14:00:55Z",
+   "key": "g|401909453|spread|home",
+   "kind": "removed",
+   "text": "Removed: POR -3.5 (MEM @ POR) \u2014 line moved -3.5 \u2192 -4.5",
+   "alert": false
+  }
+ ],
  "narratives": [
   {
    "edition": "morning",
@@ -817,7 +1231,7 @@
   }
  ],
  "overrides": [],
- "alerts": 1,
+ "alerts": 3,
  "slate": {
   "games": 2,
   "to_tip": 2,
@@ -829,7 +1243,7 @@
     "status": "Questionable"
    }
   ],
-  "picks": 4
+  "picks": 5
  },
  "leans_record": {
   "w": 45,
@@ -851,5 +1265,5 @@
   "stacks": []
  },
  "patterns_n": 9449,
- "updated": "2026-12-05T13:45:20Z"
+ "updated": "2026-12-05T14:00:55Z"
 }
