@@ -2804,6 +2804,20 @@
    "kind": "line",
    "text": "Kris Murray: line 6.5 at \u2212102 \u2192 6.5 at \u2212101",
    "alert": false
+  },
+  {
+   "at": "2026-12-05T23:35:44Z",
+   "key": "p|4397424|pts|Under",
+   "kind": "override",
+   "text": "Writer flags Neemias Queta Under 9.5 points: Detroit has ruled out center Jalen Duren (hamstring and ankle) along with Cunningham, which changes the frontcourt Queta faces.",
+   "alert": false
+  },
+  {
+   "at": "2026-12-05T23:35:44Z",
+   "key": "p|4594326|pts|Under",
+   "kind": "override",
+   "text": "Writer flags Kris Murray Under 6.5 points: Portland's report lists Lillard out and Holiday with shoulder soreness; the agent's feed moved Holiday to out, which raises the Murray minutes risk the card already names.",
+   "alert": false
   }
  ],
  "narratives": [
@@ -2866,9 +2880,60 @@
     }
    ],
    "changes_at_write": 26
+  },
+  {
+   "edition": "final",
+   "at": "2026-12-05T23:35:44Z",
+   "author": "claude",
+   "headline": "Final: a thin two-game NBA Cup night, and every prop still standing is past its play-to price. Nothing to add at tonight's numbers.",
+   "briefing": "Two NBA Cup quarterfinals, Celtics at Pistons and Grizzlies at Trail Blazers, and the late news did not change who plays: Cade Cunningham is out again for Detroit, Damian Lillard and Cameron Boozer are out, and the agent's feed has Jrue Holiday moved from questionable to out. The bigger story is price: Queta, Kris Murray, Coward and Pritchard are all still on the card, but each is now past its play-to line, so anyone not already in should pass at tonight's numbers. Today's churn was heavy, with Ty Jerome, Zach Edey, Daniss Jenkins and four rebound unders removed because they were no longer +EV at the current price. Be honest about the record: the final edition is 40-44-0 (-8.12u) and the morning edition 32-48-0 (-20.18u), so there is no reason to press on a Pass-level card. The one useful signal is closing-line movement, which has run 53 toward and 23 against on morning picks.",
+   "cards": {
+    "p|4397424|pts|Under": "The case is the matchup: DET gives centers -9% points vs their norm and he has gone under 9.5 in 5 of 6 against them. What argues against it is real: only 2 of his last 10 went under, and the price has moved to \u2212128, past the \u2212123 play-to, so this is a hold for anyone already in, not an add. Detroit is also missing Jalen Duren, which thins the Pistons' own frontcourt and could open more room for Queta.",
+    "p|4594326|pts|Under": "With Holiday out alongside Lillard, the sim still has him under in 57% and projects 6.1 against 6.5. The risk is minutes: he is projected for 28.1, and he misses when he plays long, and without Boozer he has gone under in only 2 of 7. At \u2212101 it is past the +103 play-to, so it stands only for anyone who took the earlier number.",
+    "p|4903027|pts|Under": "Projection 16.2 against 17.5 and a 57% sim under are the support, with blowout risk in 40% of sims. The worry is that Boozer being out raises his usage and he has gone under only 4 of his last 10; at \u2212123 it is past the \u2212118 play-to, so do not add.",
+    "p|4066354|pts|Under": "Back on the board late with a projection of 11.8 against 12.5 and DET giving point guards -5% points. Boston reportedly enters at full strength, and on the road he has gone under only 7 of 20; at \u2212128 it is past the \u2212122 play-to, so it is a hold, not a new bet."
+   },
+   "leans_note": "Game lines are 45-61 (-20.56u) since 2026-11-11, so treat BOS @ DET Under 205.5 (holding) and the new MEM @ POR Over 223.5 as leans only.",
+   "patterns_note": "Patterns has 0 Confident trends; its Consider-tier names (Derrick White, Sam Hauser and Jrue Holiday under 1.5 TPM) sit at a 50% hit rate on 148 old bets, which is a coin flip, and Holiday's listing matters less with the feed showing him out. Nothing there is a play.",
+   "sources": [
+    {
+     "title": "Athlon: Grizzlies vs. Trail Blazers injury report (Dec 5)",
+     "url": "https://athlonsports.com/nba/portland-trail-blazers/memphis-grizzlies-vs-portland-trail-blazers-injury-report-december-5-2026"
+    },
+    {
+     "title": "BasketNews: NBA Cup injury report, Trail Blazers and Grizzlies",
+     "url": "https://basketnews.com/news-260769-nba-cup-injury-report-who-is-absent-for-trail-blazers-and-grizzlies.html"
+    },
+    {
+     "title": "Yahoo/HEAVY: Pistons announce loaded injury report vs. Celtics",
+     "url": "https://sports.yahoo.com/nba/articles/pistons-announce-loaded-injury-report-033515424.html"
+    },
+    {
+     "title": "Yahoo: NBA Cup Pistons vs. Celtics injury report",
+     "url": "https://sports.yahoo.com/nba/articles/nba-cup-detroit-pistons-vs-223019148.html"
+    }
+   ],
+   "changes_at_write": 51
   }
  ],
- "overrides": [],
+ "overrides": [
+  {
+   "at": "2026-12-05T23:35:44Z",
+   "edition": "final",
+   "key": "p|4397424|pts|Under",
+   "action": "flag",
+   "reason": "Detroit has ruled out center Jalen Duren (hamstring and ankle) along with Cunningham, which changes the frontcourt Queta faces.",
+   "source": "https://sports.yahoo.com/nba/articles/pistons-announce-loaded-injury-report-033515424.html"
+  },
+  {
+   "at": "2026-12-05T23:35:44Z",
+   "edition": "final",
+   "key": "p|4594326|pts|Under",
+   "action": "flag",
+   "reason": "Portland's report lists Lillard out and Holiday with shoulder soreness; the agent's feed moved Holiday to out, which raises the Murray minutes risk the card already names.",
+   "source": "https://basketnews.com/news-260769-nba-cup-injury-report-who-is-absent-for-trail-blazers-and-grizzlies.html"
+  }
+ ],
  "alerts": 6,
  "slate": {
   "games": 2,
@@ -2936,5 +3001,5 @@
   ]
  },
  "patterns_n": 9589,
- "updated": "2026-12-05T23:31:05Z"
+ "updated": "2026-12-05T23:35:44Z"
 }
