@@ -196,6 +196,18 @@ catch (e) { bad("city map: " + ((e.stderr || "") + (e.stdout || "")).trim().repl
         r.fresh && r.waited ? ok("soft refresh: pulls new data and redraws the tab, waits while a card is open") : bad("soft refresh: " + JSON.stringify(r));
         r.tap && r.label ? ok("the updated tag is tappable and shows the age again") : bad("updated tag: " + JSON.stringify(r));
       } catch (e) { bad("soft refresh: " + e.message); }
+      console.log("5m. Overseer card");
+      try {
+        const r = await p.evaluate(() => {
+          const o = {updated: new Date().toISOString(), status: "red", headline: "1 red: Sharp Watch flags held", credit_per_day: 900,
+            issues: [{id: "x", family: "B", component: "sharp", sev: "red", title: "Sharp Watch flags held", detail: "data looks wrong"}, {id: "y", family: "C", component: "sim", sev: "info", title: "New: live sim edges clear zero", detail: "n 100"}],
+            components: {sharp: {name: "Sharp Watch", status: "red", detail: "sharp.json is stale", age_h: 9}, dk: {name: "DraftKings lines", status: "ok", age_h: 0.2, detail: "on time"}},
+            holds: {sharp: {kind: "flags", since: new Date().toISOString(), why: "bad data"}}, approvals: [{id: "a", title: "Conviction model is ready", detail: "d"}],
+            fixes: [{mode: "research", why: "stale", at: new Date().toISOString()}], morning: {day: "2026-12-06", lines: ["25 of 25 agents on time"]}};
+          const h = overseerHtml(o);
+          return {card: /Overseer/.test(h) && /Needs your approval/.test(h) && /Holding sharp/.test(h) && /Morning report/.test(h) && /1 of 2 agents reporting/.test(h), empty: /first report arrives/.test(overseerHtml(null))}; });
+        r.card && r.empty ? ok("Overseer card shows approvals, holds, issues, every agent's report, fixes and the morning report") : bad("overseer card: " + JSON.stringify(r));
+      } catch (e) { bad("overseer card: " + e.message); }
       // simulation box on the player card: shown with avg, typical range, over/under at the card's line; moves with the line; shown for every player with a saved sim
       console.log("5c. simulation box on the player card");
       try {

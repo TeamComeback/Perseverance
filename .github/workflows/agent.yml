@@ -18,14 +18,15 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "cycle, props, research, nightly, live, injwatch, probe, briefing, backtest, sharp, sharp-probe, scoreprobe, or auto (for an outside timer: works out what is due)"
+        description: "cycle, props, research, nightly, live, injwatch, probe, briefing, backtest, sharp, sharp-probe, scoreprobe, overseer, or auto (for an outside timer: works out what is due)"
         default: cycle
         type: choice
-        options: [cycle, props, research, nightly, live, injwatch, probe, briefing, backtest, sharp, sharp-probe, scoreprobe, auto]
+        options: [cycle, props, research, nightly, live, injwatch, probe, briefing, backtest, sharp, sharp-probe, scoreprobe, overseer, auto]
 
 permissions:
   contents: write
   issues: write
+  actions: write          # the Overseer re-runs a missed run (workflow_dispatch) when something is overdue
 
 concurrency:
   group: perseverance-data

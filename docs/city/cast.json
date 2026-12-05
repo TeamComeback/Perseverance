@@ -532,6 +532,14 @@
   "sharp/*": {
    "name": "Sharp-book snapshots by day",
    "fresh_h": 30
+  },
+  "overseer.json": {
+   "name": "Overseer report",
+   "fresh_h": 6
+  },
+  "overseer_log.json": {
+   "name": "Overseer event log",
+   "fresh_h": 6
   }
  },
  "desks": [
@@ -1757,6 +1765,31 @@
    ],
    "writes": [
     "live_track.json"
+   ]
+  },
+  {
+   "id": "overseer",
+   "company": "ops",
+   "title": "Overseer",
+   "code": [
+    "agent/overseer.py"
+   ],
+   "job": "Every agent reports to it. After every run it checks the pipeline, data integrity, performance against the market, credits and the learning loop; re-runs what is overdue, holds a research feed that is clearly wrong, and alerts the owner to approvals, big changes and new discoveries. Never bets; costs no credits.",
+   "reads": [
+    "checks.json",
+    "budget.json",
+    "state.json",
+    "city_log.json",
+    "players.json",
+    "sharp.json",
+    "conv_switch.json",
+    "calibration.json",
+    "agents.json",
+    "dk/*"
+   ],
+   "writes": [
+    "overseer.json",
+    "overseer_log.json"
    ]
   }
  ],

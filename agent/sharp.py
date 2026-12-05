@@ -212,10 +212,15 @@ def record(day, rows, now):
 def view(day, f):
     """docs/data/sharp.json: just what the dashboard needs for today."""
     games = {}
+    try:
+        from . import overseer
+        hold = overseer.held("sharp")                   # the Overseer holds the flags while this feed's data looks wrong
+    except Exception:
+        hold = False
     for eid, g in (f.get("games") or {}).items():
         last = g["live"][-1] if g.get("live") else (g.get("close") or {})
         games[eid] = {"home": g["home"], "away": g["away"], "start": g["start"], "t": last.get("t"),
-                      "cons": last.get("cons"), "dk": last.get("dk"), "vs_dk": last.get("vs_dk"), "flags": g.get("flags", []),
+                      "cons": last.get("cons"), "dk": last.get("dk"), "vs_dk": last.get("vs_dk"), "flags": [] if hold else g.get("flags", []), "held": hold,
                       "ev": g.get("ev"), "live": bool(g.get("live")), "kalshi": (g.get("close") or g.get("pre") or {}).get("kalshi"),
                       "books": {k: {"win": v.get("win"), "sp": v.get("sp"), "tot": v.get("tot"), "fsp": fair_sp(v), "ftot": fair_tot(v)}
                                 for k, v in (last.get("books") or {}).items()},

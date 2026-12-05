@@ -1214,11 +1214,18 @@ def nd_et():
 if __name__ == "__main__":
     _mode = sys.argv[1]
     citynow.start(_mode)
-    {"cycle": cycle, "nightly": nightly, "props": props_run, "props-backup": lambda: props_run(backup=True),
+    from . import overseer
+    overseer.capture_start()                        # the Overseer files every "[agent] ... failed" line under that agent
+    try:
+      {"cycle": cycle, "nightly": nightly, "props": props_run, "props-backup": lambda: props_run(backup=True),
      "research": research_run, "live": live_run, "injwatch": injwatch_run, "auto": auto_run, "manual-issue": manual_issue, "backtest": backtest_run,
      "sharp": lambda: sharp_run("snap"), "sharp-probe": lambda: sharp_run("probe"),
      "briefing": briefing_run, "scoreprobe": score_probe,
+     "overseer": lambda: None,
      "probe": lambda: __import__("agent.probe", fromlist=["run"]).run()}[_mode]()
+    except Exception as _e:
+        overseer.crash(_mode, _e)
+        raise
     catch_up(_mode)
     if _mode not in ("manual-issue", "probe", "briefing", "sharp-probe"):
         try:                                        # Daily Briefing: publish when due, keep current, grade (local files only)
@@ -1229,4 +1236,7 @@ if __name__ == "__main__":
             print(f"[briefing] failed: {e}")
     if _mode in ("research", "auto", "nightly", "injwatch", "props", "props-backup", "cycle", "manual-issue", "briefing", "backtest"):
         run_checks()
+    if _mode not in ("probe", "sharp-probe", "scoreprobe"):          # the Overseer: a pulse after every run (local files only, 0 credits)
+        citynow.mark("overseer", "Overseer: checking every agent's report", quiet=True)
+        overseer.tick(_mode)
     citynow.finish()
