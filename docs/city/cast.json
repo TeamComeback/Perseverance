@@ -556,6 +556,14 @@
   "overseer_review.json": {
    "name": "Overseer weekly review",
    "fresh_h": 200
+  },
+  "professor_lab.json": {
+   "name": "Professor's lab",
+   "fresh_h": 30
+  },
+  "agents/professor.json": {
+   "name": "Professor's file",
+   "fresh_h": 30
   }
  },
  "desks": [
@@ -1813,6 +1821,24 @@
     "overseer_series.json",
     "overseer_ledger.json",
     "overseer_experiments.json"
+   ]
+  },
+  {
+   "id": "professor",
+   "company": "audit",
+   "title": "Professor",
+   "code": [
+    "agent/professor.py"
+   ],
+   "job": "The model's research director, above the Strategist, Patterns and the Trend agent. Always tries something new: idea cards are backtested out of sample against a bar that rises with every try, scored in shadow on days they have never seen, and only ideas that stick reach the owner. Free data only.",
+   "reads": [
+    "dk/*",
+    "agents/professor.json",
+    "agents/strategy.json",
+    "overseer_experiments.json"
+   ],
+   "writes": [
+    "professor_lab.json"
    ]
   }
  ],

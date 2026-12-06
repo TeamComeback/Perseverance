@@ -654,7 +654,7 @@ details.sec>summary .meta{color:var(--dim2)}
   <section class="view" id="v-games"></section>
   <section class="view" id="v-sim"></section>
   <section class="view" id="v-bets"></section>
-  <section class="view" id="v-model"><div class="seg mseg" id="mSeg"></div><div class="mview" id="v-health"></div><div class="mview" id="v-book"></div><div class="mview" id="v-trends"></div><div class="mview" id="v-agent"></div><div class="mview" id="v-edge"></div><div class="mview" id="v-patterns"></div></section>
+  <section class="view" id="v-model"><div class="seg mseg" id="mSeg"></div><div class="mview" id="v-health"></div><div class="mview" id="v-book"></div><div class="mview" id="v-trends"></div><div class="mview" id="v-agent"></div><div class="mview" id="v-edge"></div><div class="mview" id="v-patterns"></div><div class="mview" id="v-professor"></div></section>
   <p class="note">Paper money only. A good paper run is not a reason to bet real money: small samples lie.</p>
 </div>
 
@@ -1565,10 +1565,10 @@ document.addEventListener("click", e => { const g = e.target.closest && e.target
 // ===================================================== Model tab: health, trends, agent
 function renderModel() {
   const sub = store.get("msub", "health");
-  $("mSeg").innerHTML = [["health", "Health"], ["book", "Our book"], ["trends", "Trends"], ["edge", "Edge Lab"], ["patterns", "Patterns"], ["agent", "Agent"]].map(([k, l]) => `<button data-m="${k}" class="${k === sub ? "on" : ""}">${l}</button>`).join("");
+  $("mSeg").innerHTML = [["health", "Health"], ["book", "Our book"], ["trends", "Trends"], ["edge", "Edge Lab"], ["patterns", "Patterns"], ["professor", "Professor"], ["agent", "Agent"]].map(([k, l]) => `<button data-m="${k}" class="${k === sub ? "on" : ""}">${l}</button>`).join("");
   $("mSeg").querySelectorAll("button").forEach(b => b.onclick = () => { store.set("msub", b.dataset.m); renderModel(); });
   document.querySelectorAll("#v-model .mview").forEach(el => el.style.display = el.id === "v-" + sub ? "" : "none");
-  ({health: renderHealth, book: renderBook, trends: renderTrends, agent: renderAgent, edge: renderEdge, patterns: renderPatterns})[sub]();
+  ({health: renderHealth, book: renderBook, trends: renderTrends, agent: renderAgent, edge: renderEdge, patterns: renderPatterns, professor: renderProfessor})[sub]();
 }
 // ---------- Our Book: the lines we post ourselves, frozen at 9am, noon, 3pm, 6pm and each tip, graded nightly ----------
 const OB_ORDER = ["9am", "noon", "3pm", "6pm", "tip"], OB_LBL = {"9am": "9 AM", noon: "Noon", "3pm": "3 PM", "6pm": "6 PM", tip: "Tip"};
@@ -4111,6 +4111,39 @@ function ptFitsHtml(P) {
     ${multi.length ? `<div class="eld" style="margin:6px 0"><b>Most fits:</b> ${multi.map(([n, c]) => `<a href="#" onclick="PTF.q='${esc(n).replace(/'/g, "\\'")}';renderPatterns();return false">${esc(n)} (${c})</a>`).join(" · ")}</div>` : ""}${rows || '<div class="empty">Nothing matches those filters.</div>'}`;
 }
 let PTD = null;
+// The Professor (agent/professor.py): the model's research director. Ideas are backtested out of sample, scored in shadow, and only ideas that stick reach you.
+function professorHtml(lab, doc) {
+  const C = Object.entries((lab && lab.cards) || {}), by = st => C.filter(([, c]) => st.includes(c.status));
+  const pct = x => x == null ? "—" : (x * 100).toFixed(1) + "%", num = (x, d = 4) => x == null ? "—" : (x >= 0 ? "+" : "") + x.toFixed(d);
+  const tag = st => `<span class="tag">${esc(st)}</span>`;
+  const card = ([id, c], showShadow) => {
+    const b = c.backtest || {}, sh = c.shadow || {};
+    const bt = b.reason ? esc(b.reason) : "waiting for its first test";
+    const shd = c.status === "shadow" || c.status === "proposed" ? `<br><span style="font-size:12px" class="${(sh.gain || 0) > 0 ? "good" : "dim"}">shadow: ${Object.keys(sh.days || {}).length} new days · ${sh.rows || 0} rows · ${c.card.metric === "roi" ? `ROI ${pct((sh.bets || {}).roi)} on ${(sh.bets || {}).n || 0} bets` : `gain ${num(sh.gain)} (z ${sh.z_ll == null ? "—" : sh.z_ll})`}</span>` : "";
+    const next = c.retest_at ? `<br><span class="dim" style="font-size:12px">promising but under the bar: retest ${new Date(c.retest_at) <= Date.now() ? "now" : "in " + Math.max(1, Math.ceil((new Date(c.retest_at) - Date.now()) / 864e5)) + "d"}</span>` : "";
+    return `<div class="ti"><span><b style="color:var(--text)">${esc(c.card.title)}</b> ${tag(c.by)}<br><span class="dim" style="font-size:12px">${esc(c.card.why || "")}</span><br><span style="font-size:12px">${bt}</span>${shd}${next}</span><b class="${c.status === "proposed" ? "gold" : c.status === "rejected" ? "neg" : "dim"}">${esc(c.status)}</b></div>`;
+  };
+  const sticks = by(["proposed"]), flight = by(["idea", "shadow"]), hall = by(["rejected", "shelved"]), done = by(["promoted"]);
+  const notes = {}; ((doc && doc.hall_notes) || []).forEach(h => notes[h.id] = h.lesson);
+  const tried = Object.values((lab && lab.tries) || {}).reduce((a, b) => a + b, 0);
+  const tested = C.filter(([, c]) => c.backtest && !c.backtest.insufficient).length, toShadow = C.filter(([, c]) => c.shadow).length;
+  const fold = (title, tg, body, open) => `<details class="hfold"${open ? " open" : ""}><summary><h2 style="display:inline">${title}</h2> ${tg}</summary>${body}</details>`;
+  return `<div class="card"><div class="ti"><span><b style="color:var(--text)">Professor</b> ${doc ? `<span class="tag">${ago(doc.updated)}</span>` : ""}<br><span class="dim" style="font-size:12px">${doc && doc.summary ? esc(doc.summary) : "The research director is always trying something new, and is hard on its own ideas. Its first written report arrives with its next daily run (about 5:33am ET)."}</span></span></div>
+    <div class="desc">${C.length} ideas on the ladder · ${tested} tested · ${toShadow} passed to shadow · ${sticks.length + done.length} stuck · ${tried} tries counted, so the bar to pass is now ${(1.64 + 0.5 * Math.log(1 + Math.max(0, ...Object.values((lab && lab.tries) || {0: 0})))).toFixed(2)} on the busiest ground (it rises with every try, so luck cannot pass). Free data only.</div></div>
+    ${sticks.length ? `<div class="card"><div class="ti"><span><b class="gold">It sticks: needs your approval</b></span></div>${sticks.map(x => card(x)).join("")}<div class="desc">Backtested out of sample and then scored on days it never saw. Tell Claude "please build" to put one into the model.</div></div>` : ""}
+    ${fold("In flight", `<span class="tag">${flight.length}</span>`, `<div class="card">${flight.length ? flight.map(x => card(x)).join("") : '<div class="desc">Nothing waiting.</div>'}</div>`, true)}
+    ${doc && doc.strategist_notes ? fold("Guidance to the Strategist", "", `<div class="card"><div class="desc">${esc(doc.strategist_notes)}</div><div class="desc">The Strategist tunes the settings; the Professor decides what new things the model should be tested on.</div></div>`, false) : ""}
+    ${doc && doc.patterns_notes ? fold("On Patterns and Trends", "", `<div class="card"><div class="desc">${esc(doc.patterns_notes)}</div></div>`, false) : ""}
+    ${fold("Hall of Rejects", `<span class="tag">${hall.length}</span>`, `<div class="card">${hall.length ? hall.map(([id, c]) => card([id, c]) + (notes[id] ? `<div class="desc">Lesson: ${esc(notes[id])}</div>` : "")).join("") : '<div class="desc">Nothing rejected yet. Most ideas should end up here: a good record is a pass rate of 10 to 20% that survives its 14-day review.</div>'}</div>`, false)}
+    ${done.length ? fold("Promoted", `<span class="tag">${done.length}</span>`, `<div class="card">${done.map(x => card(x)).join("")}</div>`, false) : ""}
+    ${fold("Activity", "", `<div class="card">${((lab && lab.log) || []).slice(-12).reverse().map(e => `<div class="ti"><span>${esc(e.text)}<br><span class="dim" style="font-size:12px">${esc(e.card)} · ${ago(e.at)}</span></span></div>`).join("") || '<div class="desc">No activity yet.</div>'}</div>`, false)}`;
+}
+async function renderProfessor() {
+  $("v-professor") && ($("v-professor").innerHTML = '<div class="empty">Loading…</div>');
+  const [lab, doc] = await Promise.all([get("professor_lab.json", null), get("agents/professor.json", null)]);
+  $("v-professor").innerHTML = professorHtml(lab, doc);
+}
+
 async function renderPatterns() {
   const el = $("v-patterns");
   el.innerHTML = '<div class="empty">Loading Patterns…</div>';

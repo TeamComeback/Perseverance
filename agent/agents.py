@@ -31,6 +31,7 @@ ROLES = {
     "skeptic": ("holds.json", "Skeptic", "~5:45pm and ~9:15pm ET"),
     "strategist": ("strategy.json", "Strategist", "nightly ~3:10am ET"),
     "auditor": ("audit.json", "Auditor", "Sundays ~9:20am ET"),
+    "professor": ("professor.json", "Professor", "daily ~5:33am ET, deep Sundays ~2:07pm ET"),
 }
 LIVE = set()               # Claude agents whose calls the agent acts on (owner approval only); empty = all in shadow
 PROMOTE_MIN = 150          # graded calls before an agent can be considered for promotion
@@ -161,7 +162,7 @@ def scorecard(state, budget=None):
     for role, (fname, name, when) in ROLES.items():
         doc = _load(role)
         a = _age_h((doc or {}).get("updated"))
-        limit = 26 if role in ("newsroom", "skeptic", "strategist") else 8 * 24
+        limit = 26 if role in ("newsroom", "skeptic", "strategist", "professor") else 8 * 24
         status = ("live" if role in LIVE else "shadow") if doc else "off"
         if doc and a is not None and a > limit:
             status = "stale"
@@ -245,8 +246,12 @@ def brief(role):
                 "paused": state.get("paused"), "backtest": {k: bt.get(k) for k in ("verdict", "bets", "props")},
                 "scoreboard_focus": sb.get("focus"), "recent_journal": jr[-40:], "shadow": scores(state) if state else None,
                 "last": _load("strategist"),
+                "professor_notes": (_load("professor") or {}).get("strategist_notes"),    # the Professor reviews you: read its guidance
                 "schema": {"proposals": [{"param": "a key of bounds", "value": "number inside its bounds", "why": "one sentence with the numbers"}],
                            "summary": "two or three sentences"}}
+    if role == "professor":
+        from . import professor
+        return professor.brief()
     if role == "auditor":
         return {"agents": store.load("agents.json", {}), "backtest": store.load("backtest.json", {}),
                 "budget": {k: (store.load("budget.json", {}) or {}).get(k) for k in ("remaining", "plan", "jobs_cycle", "cycle_end", "backtest_used")},
@@ -284,15 +289,19 @@ def save(role, path):
         hist = store.load(f"{DIR}/strategy_log.json", []) or []
         hist = (hist + [{"at": doc["updated"], "proposals": ok, "summary": doc.get("summary", "")}])[-120:]
         store.save(f"{DIR}/strategy_log.json", hist)
+    elif role == "professor":
+        from . import professor
+        doc = professor.save(path)
     elif role == "auditor":
         doc["recommendations"] = [r for r in doc.get("recommendations", []) if isinstance(r, dict) and r.get("agent")][:20]
     (config.DATA / DIR).mkdir(parents=True, exist_ok=True)
     store.save(f"{DIR}/{ROLES[role][0]}", doc)
     n = {"newsroom": len(doc.get("items", [])), "skeptic": len(doc.get("holds", [])),
-         "strategist": len(doc.get("proposals", [])), "auditor": len(doc.get("recommendations", []))}[role]
+         "strategist": len(doc.get("proposals", [])), "auditor": len(doc.get("recommendations", [])), "professor": len(doc.get("cards", []))}[role]
     shift(role, done=True, summary={"newsroom": f"{n} news item(s), {sum(1 for i in doc.get('items', []) if i.get('flag'))} flagged",
                                     "skeptic": f"{n} hold(s)", "strategist": f"{n} proposal(s) (shadow)",
-                                    "auditor": doc.get("summary", "")[:160] or f"{n} recommendation(s)"}[role])
+                                    "auditor": doc.get("summary", "")[:160] or f"{n} recommendation(s)",
+                                    "professor": f"{n} new card(s): " + (doc.get("summary", "")[:120])}[role])
     print(f"saved {DIR}/{ROLES[role][0]}: " + ", ".join(f"{k} {len(v)}" for k, v in doc.items() if isinstance(v, list)))
 
 
