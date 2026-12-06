@@ -39,7 +39,7 @@
    "p": 0.546,
    "p_sim": 0.668,
    "p_mkt": 0.524,
-   "p_kalshi": 0.532,
+   "p_kalshi": 0.535,
    "ev": -0.017,
    "verdict": "Pass: recent form and simulation agree; the main risk is minutes.",
    "home": "OKC",
@@ -129,7 +129,7 @@
    "market": {
     "open": 6.5,
     "now": 6.5,
-    "kalshi": 0.532
+    "kalshi": 0.535
    },
    "started": false,
    "published": {
@@ -453,8 +453,11 @@
     }
    },
    "first_seen": "2026-12-06T11:45:23Z",
-   "removed": null,
-   "status": "Holding"
+   "removed": {
+    "at": "2026-12-06T22:31:20Z",
+    "why": "no longer +EV at tonight's line (9.5 at -125)"
+   },
+   "status": "Removed"
   },
   "p|3155526|pts|Under": {
    "key": "p|3155526|pts|Under",
@@ -2681,11 +2684,11 @@
    "am": -141,
    "conv": 34,
    "tier": "Pass",
-   "p": 0.576,
-   "p_sim": 0.711,
-   "p_mkt": 0.548,
-   "p_kalshi": 0.547,
-   "ev": -0.016,
+   "p": 0.574,
+   "p_sim": 0.71,
+   "p_mkt": 0.546,
+   "p_kalshi": 0.54,
+   "ev": -0.018,
    "verdict": "Pass: simulation and matchup agree; the main risk is similar players.",
    "home": "MIN",
    "away": "LAC",
@@ -2734,7 +2737,7 @@
     },
     {
      "tag": "blowout",
-     "t": "Blowout risk: 43% of sims end 15+ points apart, when starters sit late.",
+     "t": "Blowout risk: 44% of sims end 15+ points apart, when starters sit late.",
      "rec": [
       1709,
       1621
@@ -2760,8 +2763,8 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.736,
-    "floor_am": -136,
+    "floor_dec": 1.742,
+    "floor_am": -135,
     "line": 2.5,
     "next": 1.5
    },
@@ -2770,9 +2773,9 @@
      "pid": "4431671",
      "name": "Jaden McDaniels",
      "team": "MIN",
-     "status": "Questionable",
+     "status": "Out",
      "self": false,
-     "min": 32.4
+     "min": 33.2
     },
     {
      "pid": "4432816",
@@ -2785,14 +2788,13 @@
    ],
    "kill": [
     "The line reaching 1.5",
-    "The price at 2.5 going past \u2212136",
-    "A change in Jaden McDaniels (questionable): the model re-prices on the next run",
+    "The price at 2.5 going past \u2212135",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 2.5,
     "now": 2.5,
-    "kalshi": 0.547
+    "kalshi": 0.54
    },
    "started": false,
    "published": {
@@ -2812,11 +2814,8 @@
     }
    },
    "first_seen": "2026-12-06T18:01:41Z",
-   "removed": {
-    "at": "2026-12-06T20:46:14Z",
-    "why": "no longer +EV at tonight's line (2.5 at -141)"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "Past play-to"
   },
   "p|3136193|reb|Under": {
    "key": "p|3136193|reb|Under",
@@ -3646,19 +3645,19 @@
    "start": "2026-12-06T23:00Z",
    "side": "home",
    "point": -1.5,
-   "dec": 1.97,
-   "am": -103,
+   "dec": 1.94,
+   "am": -106,
    "conv": 30,
    "tier": "Pass",
-   "p": 0.491,
+   "p": 0.498,
    "p_sim": 0.565,
-   "p_mkt": 0.483,
+   "p_mkt": 0.491,
    "p_kalshi": null,
    "ev": -0.033,
    "verdict": "Pass: simulation carries it; the main risk is line move.",
    "home": "CLE",
    "away": "ORL",
-   "why": "Sim: CLE by 3.7 on average (ORL 109.6, CLE 113.3) \u00b7 CLE -1.5 covers in 56% of sims vs 48% DraftKings",
+   "why": "Sim: CLE by 3.7 on average (ORL 109.6, CLE 113.3) \u00b7 CLE -1.5 covers in 56% of sims vs 49% DraftKings",
    "for": [
     {
      "tag": "simulation",
@@ -3688,8 +3687,8 @@
     }
    ],
    "play_to": {
-    "floor_dec": 2.037,
-    "floor_am": 104,
+    "floor_dec": 2.008,
+    "floor_am": 101,
     "line": null,
     "next": -2.5
    },
@@ -3713,7 +3712,7 @@
    ],
    "kill": [
     "The line reaching -2.5",
-    "The price at -1.5 going past +104"
+    "The price at -1.5 going past +101"
    ],
    "market": {
     "open": null,
@@ -5377,6 +5376,34 @@
    "kind": "injury",
    "text": "Meleek Thomas ruled out (CLE -1.5 (ORL @ CLE) re-priced: -1.5 at \u2212103, conviction 30)",
    "alert": false
+  },
+  {
+   "at": "2026-12-06T22:31:20Z",
+   "key": "p|4396907|reb|Under",
+   "kind": "back",
+   "text": "Back on the board: Darius Garland Under 2.5 rebounds at \u2212141",
+   "alert": false
+  },
+  {
+   "at": "2026-12-06T22:31:20Z",
+   "key": "p|4396907|reb|Under",
+   "kind": "injury",
+   "text": "Jaden McDaniels questionable \u2192 out (Darius Garland Under 2.5 rebounds re-priced: 2.5 at \u2212141, conviction 34)",
+   "alert": false
+  },
+  {
+   "at": "2026-12-06T22:31:20Z",
+   "key": "p|3062679|pts|Under",
+   "kind": "removed",
+   "text": "Removed: Josh Hart Under 10.5 points \u2014 no longer +EV at tonight's line (9.5 at -125)",
+   "alert": true
+  },
+  {
+   "at": "2026-12-06T22:31:20Z",
+   "key": "g|401937098|spread|home",
+   "kind": "line",
+   "text": "CLE -1.5 (ORL @ CLE): line -1.5 at \u2212103 \u2192 -1.5 at \u2212106",
+   "alert": false
   }
  ],
  "narratives": [
@@ -5448,11 +5475,6 @@
   "first": "2026-12-06T20:30Z",
   "questionable": [
    {
-    "name": "Jaden McDaniels",
-    "team": "MIN",
-    "status": "Questionable"
-   },
-   {
     "name": "Jalen Green",
     "team": "PHX",
     "status": "Day-To-Day"
@@ -5468,7 +5490,7 @@
  },
  "patterns_agent": {
   "day": "2026-12-06",
-  "updated": "2026-12-06T19:28:00Z",
+  "updated": "2026-12-06T22:27:56Z",
   "counts": {
    "Confident": 0,
    "Consider": 1,
@@ -5487,17 +5509,6 @@
     "hit": 0.5,
     "live_n": 13,
     "mech": "regression"
-   },
-   {
-    "text": "Mikal Bridges under 6.5 RA",
-    "tier": "Consider",
-    "mkt": "ra",
-    "label": "Game total of 216 or less",
-    "score": 58.2,
-    "n": 171,
-    "hit": 0.5614035087719298,
-    "live_n": 33,
-    "mech": "environment"
    },
    {
     "text": "Jalen Brunson under 9.5 RA",
@@ -5542,6 +5553,17 @@
     "hit": 0.5614035087719298,
     "live_n": 33,
     "mech": "environment"
+   },
+   {
+    "text": "Mikal Bridges under 6.5 RA",
+    "tier": "Consider",
+    "mkt": "ra",
+    "label": "Game total of 216 or less",
+    "score": 56.0,
+    "n": 171,
+    "hit": 0.5614035087719298,
+    "live_n": 33,
+    "mech": "environment"
    }
   ],
   "stacks": [
@@ -5552,5 +5574,5 @@
   ]
  },
  "patterns_n": 9730,
- "updated": "2026-12-06T22:20:37Z"
+ "updated": "2026-12-06T22:31:20Z"
 }
