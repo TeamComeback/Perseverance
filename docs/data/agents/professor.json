@@ -1,23 +1,10 @@
 {
- "updated": "2026-12-06T10:34:32Z",
+ "updated": "2026-12-06T19:09:13Z",
  "by": "professor",
- "summary": "No new card today: I have no hypothesis that is independent of the three failed backtests, and a dry run would only raise the bar (now 1.987 on totals and spreads, 2.189 on moneylines). The one live idea, live-stack-total, backtested at +0.0072 log-loss gain (z 1.12) against a bar of 1.64 and has not passed, though its 97 policy bets at +13.7% ROI (z 1.47) are suggestive only. The three stack cards use only 25 days of data, so none of this counts as evidence either way; only a shadow result would. Conviction-line passes 3 of 4 checks with a streak of 0 of 3, and the Newsroom and Skeptic shadows sit at 83 of 150 graded calls. The conviction gap to market narrowed from 0.0012 to 0.0001 over 7 days; agent ROI is -9.3% with CLV at +0.94%. Nothing needs owner approval today.",
+ "summary": "Sunday deep run: no new card, because every live idea I have sits on ground already tried (totals and spreads bar 1.987, moneylines 2.189) and the lab has only 26 days and 3,908 live rows, so a dry run would raise the bar without adding evidence. Cards: live-stack-total is still an idea (+0.0072 log-loss gain, z 1.12 vs bar 1.64; 97 policy bets at +13.7% ROI, z 1.47, suggestive only); the three rejected cards already have Hall notes, and nothing new was rejected or shelved this week. Counter-idea exercise: the strongest belief is live edges priced by the sim (+8.1% ROI) and by game script (+10.1% ROI), but the best reason they could be fake is that the log-loss gain is tiny while ROI is large, and the 4 period rows per game are correlated, so a few games could carry the ROI; test it next week with a totals card limited to period==1 (one row per game) once more days exist, and treat any l",
  "cards": [],
  "retire": [],
- "strategist_notes": "Longshot (31 bets, Backtester +5.08% CLV) and arb (22 bets, +3.11% CLV) are the only playbooks beating the close, but ROI is still -9.3% overall; keep ranges as measured until they have more closes. The Skeptic's 0-8 shadow holds (CLV -4.4% vs +4.1% on the rest) deserve a look at how correlated holds are scored before any setting changes.",
- "patterns_notes": "The top Patterns leads are three TPM under_after_hit8 cards in the Consider tier. Two are in the same BOS@DET game (a stack, so one script rather than two edges). Jrue Holiday is flagged out. None is Confident, so treat them as watch items only.",
- "hall_notes": [
-  {
-   "id": "live-stack-ml",
-   "lesson": "Blending sim and script on moneylines gained nothing in log-loss (-0.0015, z -0.03), so the earlier live moneyline edge does not come from a combined fit."
-  },
-  {
-   "id": "live-stack-spread",
-   "lesson": "A blend did not fix the sim's overconfidence on spreads (gain -0.0024, z -0.21); the problem is in the sim's own probabilities, not in how they are combined."
-  },
-  {
-   "id": "live-ml-dogs",
-   "lesson": "Narrowing to +120 to +250 dogs left only 26 bets (ROI +8.7%, z 0.34) against a bar of 1.987; a slice that small cannot clear a rising bar."
-  }
- ]
+ "strategist_notes": "Longshot (31 bets, Backtester +5.08% CLV) and arb (22 bets, +3.11% CLV) are the only playbooks beating the close; overall ROI is -9.7%, so keep ranges as measured until they have more closes. The Skeptic's 0-8 shadow holds (CLV -4.4% vs +4.1% on the rest) need a look at how correlated holds are scored before any setting changes. Props show no CLV gradient by edge, so leave prop_min_edge alone.",
+ "patterns_notes": "The two top Patterns leads (Alex Sarr under 0.5 TPM, Kyle Kuzma under 1.5 TPM) are the same under_after_hit8 trend with identical stats (n 148, hit 0.50, ROI +11.0%) and only 11 live bets against the 25 needed for Confident, so they are one idea shown twice. They are prop leads while the prop model sits 0.0319 log-loss behind the market and props average -3.95% CLV, so the market contradicts them. Treat both as watch items only; none is Confident.",
+ "hall_notes": []
 }
