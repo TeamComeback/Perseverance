@@ -776,6 +776,12 @@ def nightly():
     except Exception as e:
         brain.note(state, "error", f"Matchup history failed: {e}")
     try:
+        citynow.mark("h2h", "Filing every meeting between every pair of teams with its opening and closing lines")
+        from . import h2h
+        h2h.build(log=print)
+    except Exception as e:
+        brain.note(state, "error", f"Head to head failed: {e}")
+    try:
         citynow.mark("teacher", "Night school: learning from the graded bets")
         from . import learn
         learn.run(state, brain.note)

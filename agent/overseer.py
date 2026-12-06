@@ -69,6 +69,7 @@ REGISTRY = [
     ("skeptic", "Skeptic", "claude", "skeptic", [("agents/holds.json", 26, 26)], None),
     ("strategist", "Strategist", "claude", "strategist", [("agents/strategy.json", 26, 26)], None),
     ("auditor", "Auditor", "claude", "auditor", [("agents/audit.json", 192, 192)], None),
+    ("h2h", "Head to head history", "program", "h2h", [("h2h.json", 30, 30)], None),
     ("professor", "Professor (research director)", "claude", "professor", [("agents/professor.json", 26, 26)], None),
     ("lab", "Professor's lab (backtests and shadows)", "program", "professor", [("professor_lab.json", 30, 30)], None),
     ("chief", "Chief of Staff (scorecard)", "program", "chief", [("agents.json", 6, 30)], None),
