@@ -1535,8 +1535,11 @@
     }
    },
    "first_seen": "2026-12-05T18:05:50Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-12-06T01:15:51Z",
+    "why": "no longer +EV at tonight's line (20.5 at -104)"
+   },
+   "status": "Removed"
   },
   "p|5107199|pts|Under": {
    "key": "p|5107199|pts|Under",
@@ -1704,15 +1707,15 @@
    "start": "2026-12-06T03:00Z",
    "side": "Under",
    "point": 17.5,
-   "dec": 1.86,
-   "am": -116,
-   "conv": 33,
+   "dec": 1.83,
+   "am": -120,
+   "conv": 34,
    "tier": "Pass",
-   "p": 0.526,
+   "p": 0.536,
    "p_sim": 0.567,
-   "p_mkt": 0.505,
-   "p_kalshi": 0.536,
-   "ev": -0.022,
+   "p_mkt": 0.515,
+   "p_kalshi": 0.541,
+   "ev": -0.019,
    "verdict": "Pass: tonight's spot and simulation agree; the main risk is recent form.",
    "home": "POR",
    "away": "MEM",
@@ -1803,9 +1806,9 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.901,
-    "floor_am": -111,
-    "line": null,
+    "floor_dec": 1.866,
+    "floor_am": -116,
+    "line": 17.5,
     "next": 16.5
    },
    "watch": [
@@ -1836,13 +1839,13 @@
    ],
    "kill": [
     "The line reaching 16.5",
-    "The price at 17.5 going past \u2212111",
+    "The price at 17.5 going past \u2212116",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 16.5,
     "now": 17.5,
-    "kalshi": 0.536
+    "kalshi": 0.541
    },
    "started": false,
    "published": {
@@ -1863,7 +1866,7 @@
    },
    "first_seen": "2026-12-05T21:03:05Z",
    "removed": null,
-   "status": "New"
+   "status": "Past play-to"
   },
   "p|4600663|pts|Under": {
    "key": "p|4600663|pts|Under",
@@ -1874,14 +1877,14 @@
    "start": "2026-12-06T03:00Z",
    "side": "Under",
    "point": 8.5,
-   "dec": 1.87,
-   "am": -115,
+   "dec": 1.84,
+   "am": -119,
    "conv": 34,
    "tier": "Pass",
-   "p": 0.524,
-   "p_sim": 0.544,
-   "p_mkt": 0.504,
-   "p_kalshi": 0.512,
+   "p": 0.533,
+   "p_sim": 0.548,
+   "p_mkt": 0.512,
+   "p_kalshi": 0.501,
    "ev": -0.02,
    "verdict": "Pass: recent form and trend agree; the main risk is matchup.",
    "home": "POR",
@@ -1949,8 +1952,8 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.908,
-    "floor_am": -110,
+    "floor_dec": 1.876,
+    "floor_am": -114,
     "line": null,
     "next": 7.5
    },
@@ -1982,13 +1985,13 @@
    ],
    "kill": [
     "The line reaching 7.5",
-    "The price at 8.5 going past \u2212110",
+    "The price at 8.5 going past \u2212114",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 7.5,
     "now": 8.5,
-    "kalshi": 0.512
+    "kalshi": 0.501
    },
    "started": false,
    "published": {
@@ -2008,11 +2011,8 @@
     }
    },
    "first_seen": "2026-12-05T21:03:05Z",
-   "removed": {
-    "at": "2026-12-05T21:30:14Z",
-    "why": "no longer +EV at tonight's line (8.5 at -115)"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "Past play-to"
   },
   "p|4684742|pts|Under": {
    "key": "p|4684742|pts|Under",
@@ -3214,6 +3214,34 @@
    "kind": "removed",
    "text": "Removed: Cam Spencer Under 13.5 points \u2014 no longer +EV at tonight's line (12.5 at +100)",
    "alert": true
+  },
+  {
+   "at": "2026-12-06T01:15:51Z",
+   "key": "p|4903027|pts|Under",
+   "kind": "line",
+   "text": "Cedric Coward: line 17.5 at \u2212116 \u2192 17.5 at \u2212120 \u2014 past the play-to line; don't add at this number",
+   "alert": true
+  },
+  {
+   "at": "2026-12-06T01:15:51Z",
+   "key": "p|4600663|pts|Under",
+   "kind": "back",
+   "text": "Back on the board: Zach Edey Under 8.5 points at \u2212119",
+   "alert": false
+  },
+  {
+   "at": "2026-12-06T01:15:51Z",
+   "key": "p|4600663|pts|Under",
+   "kind": "line",
+   "text": "Zach Edey: line 8.5 at \u2212115 \u2192 8.5 at \u2212119",
+   "alert": false
+  },
+  {
+   "at": "2026-12-06T01:15:51Z",
+   "key": "p|4065733|pts|Under",
+   "kind": "removed",
+   "text": "Removed: Ty Jerome Under 20.5 points \u2014 no longer +EV at tonight's line (20.5 at -104)",
+   "alert": true
   }
  ],
  "narratives": [
@@ -3397,5 +3425,5 @@
   ]
  },
  "patterns_n": 9589,
- "updated": "2026-12-06T01:00:32Z"
+ "updated": "2026-12-06T01:15:51Z"
 }
