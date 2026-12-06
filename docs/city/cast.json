@@ -525,6 +525,14 @@
    "name": "Matchup history (graded props on the Props tab's matchup filters)",
    "fresh_h": 30
   },
+  "h2h.json": {
+   "name": "Head to head history (every meeting of every pair, with DraftKings open and close)",
+   "fresh_h": 30
+  },
+  "h2h_lines.json": {
+   "name": "ESPN's free DraftKings open and close lines, cached per game",
+   "fresh_h": 72
+  },
   "agents/gaps.json": {
    "name": "Model gaps for the Newsroom and Skeptic to check",
    "fresh_h": 30
@@ -1289,6 +1297,26 @@
    ],
    "writes": [
     "matchup_hist.json"
+   ]
+  },
+  {
+   "id": "h2h",
+   "company": "audit",
+   "title": "Head-to-Head Archivist",
+   "code": [
+    "agent/h2h.py"
+   ],
+   "sources": [
+    "espn"
+   ],
+   "job": "Files every meeting between every pair of teams with the score, DraftKings' opening and closing spread and total, and any key player missing, then tests whether a pair's record against the spread predicts anything the closing line misses. Costs no Odds API credits.",
+   "reads": [
+    "nba/games",
+    "dk/*"
+   ],
+   "writes": [
+    "h2h.json",
+    "h2h_lines.json"
    ]
   },
   {

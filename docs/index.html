@@ -2627,6 +2627,7 @@ function ensureResearch(redraw) {
   if (D._rs) return; D._rs = 1;
   Promise.all([get("sharp.json", null).then(x => D.sharp = x || {games: {}}), get("edgelab.json", null).then(x => D.elfits = x),
     get("patterns/patterns.json", null).then(x => { D.ptd = x; D.ptfits = {}; ((x && x.today && x.today.fits || {}).games || []).forEach(g => g.fits.forEach(f => { if (f.p) (D.ptfits[f.p] = D.ptfits[f.p] || []).push({...f, eid: g.eid}); })); }),
+    get("h2h.json", null).then(x => D.h2h = x),
     D.trends ? 0 : get("trends.json", {sections: [], teams: []}).then(x => D.trends = x)]).catch(() => {}).then(() => { D._rs = 2; redraw && redraw(); });
 }
 const sgn1 = x => (x > 0 ? "+" : "") + x.toFixed(1);
@@ -2660,11 +2661,51 @@ function gameFits(g) {
   if (P) (E ? E.patterns || [] : []).filter(x => x.game && x.game.split("@").some(t => t === g.home || t === g.away) && (x.team === g.home || x.team === g.away)).forEach(x => out.push({name: x.name, side: x.side, line: x.line, stat: x.stat, src: `Patterns · ${x.status}`}));
   return out;
 }
+// ===================================================== HEAD TO HEAD (Dec 6): every meeting on record, with scores and DraftKings' open and close
+// Context only. A pair meets 2 to 4 times a season and rosters change, so the record is shown with its size and the honest test of
+// whether it ever predicted anything the closing line missed (agent/h2h.py).
+function h2hCover(r) { return r[6] == null ? null : (r[3] - r[4]) + r[6]; }           // home cover margin of one meeting
+function h2hSum(rows, team) {
+  const o = {n: 0, su: [0, 0], ln: 0, ats: [0, 0, 0], om: 0, ou: [0, 0, 0], tm: 0, tn: 0, season: 0, cur: null};
+  rows.forEach(r => {
+    const home = r[1] === team, my = home ? r[3] : r[4], th = home ? r[4] : r[3];
+    o.n++; o.su[my > th ? 0 : 1]++;
+    const c = h2hCover(r);
+    if (c != null) { o.ln++; const mine = home ? c : -c; if (mine > 0) o.ats[0]++; else if (mine < 0) o.ats[1]++; else o.ats[2]++; o.om += mine; }
+    if (r[8] != null) { const t = r[3] + r[4]; if (t > r[8]) o.ou[0]++; else if (t < r[8]) o.ou[1]++; else o.ou[2]++; o.tm += t - r[8]; o.tn++; }
+  });
+  return o;
+}
+function h2hRow(r, team) {
+  const home = r[1] === team, c = h2hCover(r), sc = `${esc(r[1])} ${r[3]} · ${esc(r[2])} ${r[4]}`;
+  const winner = r[3] > r[4] ? r[1] : r[2];
+  const sp = r[6] == null ? '<span class="dim">no line saved</span>' : `${esc(r[1])} ${r[6] > 0 ? "+" : ""}${r[6]}${r[5] != null && r[5] !== r[6] ? ` <span class="dim">(open ${r[5] > 0 ? "+" : ""}${r[5]})</span>` : ""}`;
+  const cv = c == null ? "" : c === 0 ? "push" : `<b class="${((c > 0) === home) ? "pos" : "neg"}">${esc(c > 0 ? r[1] : r[2])} covered</b>`;
+  const tot = r[8] == null ? "" : `${r[8]}${r[7] != null && r[7] !== r[8] ? ` <span class="dim">(open ${r[7]})</span>` : ""} · ${r[3] + r[4] > r[8] ? "Over" : r[3] + r[4] < r[8] ? "Under" : "push"} by ${Math.abs(r[3] + r[4] - r[8]).toFixed(1)}`;
+  const miss = Object.entries(r[10] || {}).map(([t, n]) => `${esc(t)} without ${esc(n.join(", "))}`).join("; ");
+  return `<div class="eld" style="margin-top:8px"><b>${esc(r[0])}</b>${r[9] ? ' <span class="dim">playoffs</span>' : ""} · ${sc} <span class="dim">(${esc(winner)} won)</span><br>${sp} ${cv ? "· " + cv : ""}${tot ? `<br>Total ${tot}` : ""}${miss ? `<br><span class="dim">Missing: ${miss}</span>` : ""}</div>`;
+}
+function h2hHtml(g) {
+  const H = D.h2h; if (!H || !H.pairs) return "";
+  const rows = H.pairs[[g.home, g.away].sort().join("|")] || [];
+  if (!rows.length) return "";
+  const all = rows.slice().sort((a, b) => b[0].localeCompare(a[0])), S = h2hSum(all, g.home), cur = H.seasons[H.seasons.length - 1];
+  const thisS = all.filter(r => r[0] >= (cur ? "20" + cur.slice(0, 2) + "-08" : "9"));
+  const pr = (a, b, c) => `${a}-${b}${c ? "-" + c : ""}`, T = S.ats[0] + S.ats[1];
+  const sg = H.signal && H.signal.spread, st = sg && sg.verdict ? `<div class="desc" style="margin-top:6px">Does a pair's record against the spread predict anything the line misses? Tested on <b>${sg.n}</b> past games with 3+ earlier meetings: <b>${esc(sg.verdict)}</b> (correlation ${sg.corr}, ${sg.hit == null ? "" : pl(sg.hit, 0) + " would have hit"}). Shown for context, not as a pick.</div>` : "";
+  return `<div class="card" style="margin-top:10px"><div class="lbl" style="margin-top:0">Head to head <span class="dim">${esc(g.home)} vs ${esc(g.away)} · ${S.n} meetings on record (${esc(H.seasons[0])} to ${esc(cur)})</span></div>
+    <div class="row2"><span>${esc(g.home)} straight up</span><span><b>${pr(S.su[0], S.su[1])}</b>${thisS.length ? ` · this season ${thisS.length}` : ""}</span></div>
+    <div class="row2"><span>${esc(g.home)} against the closing spread</span><span>${T ? `<b>${pr(...S.ats)}</b> · avg <b class="${S.om >= 0 ? "pos" : "neg"}">${sgn1(S.om / S.ln)}</b> pts per game (${S.ln} with a line)` : '<span class="dim">no lined meetings yet</span>'}</span></div>
+    <div class="row2"><span>Totals</span><span>${S.tn ? `<b>${pr(...S.ou)}</b> over-under-push · avg <b>${sgn1(S.tm / S.tn)}</b> vs the line` : '<span class="dim">no lined meetings yet</span>'}</span></div>
+    ${all.slice(0, 5).map(r => h2hRow(r, g.home)).join("")}
+    ${all.length > 5 ? `<details class="hfold" style="margin-top:8px"><summary>All ${all.length} meetings</summary>${all.slice(5).map(r => h2hRow(r, g.home)).join("")}</details>` : ""}
+    <div class="desc" style="margin-top:6px">Lines are DraftKings. Opening lines exist for games since Dec 5 2025 (ESPN's free feed); earlier games show the score only. A team missing one of its top two minutes players is noted. ${T && T < 6 ? "Under six lined meetings is too few to read anything into." : ""}</div>${st}</div>`;
+}
 function researchHtml(g, st) {
   ensureResearch(() => { if (typeof fillGame === "function" && GV.view === g.espn_id) fillGame(true); });
   if (D._rs !== 2) return "";
   const STN = {pts: "PTS", tpm: "3PM", ra: "R+A", reb: "REB", ast: "AST", pra: "PRA"}, fits = gameFits(g);
-  return sharpHtml(g.espn_id, g) + (st === "pre" ? atsHtml(g) : "") + (st === "pre" && fits.length ? `<div class="card" style="margin-top:10px"><div class="lbl" style="margin-top:0">Trends tonight <span class="dim">props that fit a tracked trend at -130 or better</span></div>${fitRows(fits.slice(0, 8), STN)}${fits.length > 8 ? `<div class="desc">+${fits.length - 8} more in Model → Edge Lab</div>` : ""}<div class="desc"><b>Research only</b>: trends are being tested, not proven.</div></div>` : "");
+  return sharpHtml(g.espn_id, g) + (st === "pre" ? atsHtml(g) : "") + h2hHtml(g) + (st === "pre" && fits.length ? `<div class="card" style="margin-top:10px"><div class="lbl" style="margin-top:0">Trends tonight <span class="dim">props that fit a tracked trend at -130 or better</span></div>${fitRows(fits.slice(0, 8), STN)}${fits.length > 8 ? `<div class="desc">+${fits.length - 8} more in Model → Edge Lab</div>` : ""}<div class="desc"><b>Research only</b>: trends are being tested, not proven.</div></div>` : "");
 }
 function cardResearchHtml(p, s, side) {
   ensureResearch(() => { if (D.pc && D.pc.p === p && $("sheet").classList.contains("on")) renderCard(); });
@@ -3531,9 +3572,18 @@ function timeLog(state, manual) {
 }
 
 // ===================================================== TRENDS
+function h2hTrendsHtml() {
+  const H = D.h2h; if (!H || !H.lopsided) return '<div class="empty">The head-to-head file is built at night.</div>';
+  const L = H.lopsided, sg = H.signal || {}, V = k => sg[k] && sg[k].verdict ? `${k === "spread" ? "Spread" : "Total"}: <b>${esc(sg[k].verdict)}</b> (${sg[k].n} games, correlation ${sg[k].corr}, z ${sg[k].z})` : "";
+  const rows = L.list.map(x => { const lead = x.z > 0 ? [x.a, x.a_cover, x.b_cover] : [x.b, x.b_cover, x.a_cover];
+    return `<div class="ti"><span><b style="color:var(--text)">${esc(lead[0])}</b> vs ${esc(lead[0] === x.a ? x.b : x.a)}<br><span class="dim" style="font-size:12px">${lead[1]}-${lead[2]} against the spread in ${x.n} lined meetings · avg ${sgn1(Math.abs(x.avg_margin))} pts · totals ${x.over}-${x.under}</span></span><b class="${Math.abs(x.z) >= 2 ? "gold" : "dim"}">z ${Math.abs(x.z).toFixed(1)}</b></div>`; }).join("");
+  return `<div class="desc" style="margin-bottom:6px">Pairs with ${L.min_n}+ meetings that have a DraftKings closing line since ${esc(L.since)}, ranked by how far their record against the spread sits from 50%. <b>${L.pairs_tested}</b> pairs qualify and <b>${L.flagged}</b> look lopsided; luck alone would produce about <b>${L.expected_by_luck}</b>.</div>${rows || '<div class="empty">Nothing looks lopsided.</div>'}
+    <div class="desc" style="margin-top:6px">Does it predict? ${V("spread")}. ${V("total")}. Lines exist only since Dec 2025, so each pair has a handful of meetings. Context, not picks. Tap a game on the Games tab to see the full history.</div>`;
+}
 async function renderTrends() {
   if (!D.trends) { $("v-trends").innerHTML = '<div class="empty">Loading trends…</div>'; D.trends = await get("trends.json", {sections: [], teams: []}); }
   if (!D.dvp) D.dvp = await get("dvp.json", null);
+  if (!D.h2h) D.h2h = await get("h2h.json", null);
   if (!D.track) D.track = await get("track.json", {agg: {}, graded_games: 0});
   if (!D.sb) D.sb = await get("scoreboard.json", {});
   if (!D.simlog) D.simlog = await get("sims_log.json", {agg: {}, graded: {}});
@@ -3545,6 +3595,7 @@ async function renderTrends() {
   const secs = (T.sections || []).map((s, i) => sec("tr-" + s.id, esc(s.title), s.items.length + "",
     s.items.map(it => `<div class="ti"><span>${esc(it.txt)}</span><b class="${it.tone || ""}">${esc(it.val)}</b></div>`).join("") || '<div class="empty">Nothing yet.</div>', i < 1)).join("");
   $("v-trends").innerHTML = `<div class="desc" style="margin:0 2px 4px">League trends, refreshed every morning${T.updated ? " · " + ago(T.updated) : ""}. Records use ESPN's pregame lines where available.</div>` + allCtl("trends") +
+    sec("tr-h2h", "Head to head · lopsided matchups", D.h2h && D.h2h.lopsided ? D.h2h.lopsided.flagged + " of " + D.h2h.lopsided.pairs_tested + " pairs" : "", h2hTrendsHtml(), false) +
     sec("tr-min", "Minutes accuracy · the biggest driver of prop misses", minMeta(), minutesHtml(), false) +
     sec("tr-focus", "Where the model has an edge", (() => { const F = focusMap(), e = Object.keys(F).filter(k => F[k].status === "edge"); return e.length ? e.map(k => STATN[k]).join(" · ") : ""; })(), focusHtml(), false) +
     sec("tr-sb", "Model vs market", D.sb.all ? D.sb.all.n + " lines" : "", sbHtml(), false) +

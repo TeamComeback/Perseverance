@@ -227,6 +227,17 @@ catch (e) { bad("city map: " + ((e.stderr || "") + (e.stdout || "")).trim().repl
         const r = await p.evaluate(() => ({pt: typeof ptGo === "function", el: typeof elGo === "function", css: !!Array.from(document.querySelectorAll("style")).some(st => /\.elc\.tap/.test(st.textContent))}));
         r.pt && r.el && r.css ? ok("Pattern and Edge Lab boxes are tappable") : bad("tappable boxes: " + JSON.stringify(r));
       } catch (e) { bad("tappable boxes: " + e.message); }
+      console.log("5p. Head to head");
+      try {
+        const r = await p.evaluate(() => {
+          D.h2h = {seasons: ["25-26", "26-27"], signal: {spread: {n: 249, corr: 0.002, z: 0.04, hit: 0.498, verdict: "no sign it predicts anything the line misses"}}, lopsided: {list: [{a: "NY", b: "TOR", n: 7, a_cover: 6, b_cover: 1, z: 1.89, avg_margin: 11.6, over: 1, under: 6}], pairs_tested: 37, flagged: 5, expected_by_luck: 5, since: "2023-12-01", min_n: 6},
+            pairs: {"BOS|NY": [["2026-11-20", "NY", "BOS", 110, 100, -2.5, -3.5, 214, 215.5, 0, {NY: ["Star"]}], ["2026-01-05", "BOS", "NY", 99, 101, null, null, null, null, 0, {}]]}};
+          const h = h2hHtml({home: "NY", away: "BOS", state: "pre"});
+          const t = h2hTrendsHtml();
+          return {head: /Head to head/.test(h) && /2 meetings on record/.test(h), su: /NY straight up/.test(h) && /<b>2-0<\/b>/.test(h), cover: /NY covered/.test(h) && /open -2\.5/.test(h), miss: /NY without Star/.test(h), none: h2hHtml({home: "LAL", away: "UTA", state: "pre"}) === "", lop: /NY<\/b> vs TOR/.test(t) && /37<\/b> pairs qualify/.test(t) && /luck alone/.test(t)};
+        });
+        Object.values(r).every(Boolean) ? ok("Head to head: record, open and close lines, missing players, Trends list with the luck count") : bad("head to head: " + JSON.stringify(r));
+      } catch (e) { bad("head to head: " + e.message); }
       // simulation box on the player card: shown with avg, typical range, over/under at the card's line; moves with the line; shown for every player with a saved sim
       console.log("5c. simulation box on the player card");
       try {
