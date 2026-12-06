@@ -1665,6 +1665,7 @@ async function renderHealth() {
   const date = D.players.date;
   const [ck, sims, team, dk, sb, cw] = await Promise.all([get("checks.json", null), get("sims.json", {}), get("team_model.json", {}), get(`dk/${date}.json`, {}), D.sb ? D.sb : get("scoreboard.json", {}), get("conv_switch.json", null)]);
   const [btr, agx, shs, ovr] = await Promise.all([get("backtest.json", null), get("agents.json", null), get("sharp_state.json", null), get("overseer.json", null)]);
+  const [ovS, ovL, ovE] = await Promise.all([get("overseer_series.json", null), get("overseer_ledger.json", null), get("overseer_experiments.json", null)]);
   D.convsw = cw;
   const pre = (D.players.games || []).some(g => g.state === "pre");
   const age = ts => ts ? (Date.now() - new Date(ts)) / 3600e3 : null;
@@ -1677,7 +1678,7 @@ async function renderHealth() {
   const stOf = (ts, lim) => { const a = age(ts); return a == null ? "fail" : a <= lim ? "ok" : a <= lim * 2 ? "warn" : "fail"; };
   const badSrc = src.filter(([n, ts, lim]) => stOf(ts, lim) !== "ok").map(x => x[0]), badChk = C.filter(c => c.status !== "ok").map(c => c.name), allOk = !badSrc.length && !badChk.length;
   const fold = (title, tag, body, open) => `<details class="hfold"${open ? " open" : ""}><summary><h2 style="display:inline">${title}</h2> ${tag}</summary>${body}</details>`;
-  $("v-health").innerHTML = `${overseerHtml(ovr)}<div class="card"><div class="ti"><span>${dot(allOk ? "ok" : badSrc.length && stOf(0, 0) ? "warn" : "warn")}<b style="color:var(--text)">${allOk ? "Everything is current and every self-check passes" : "Needs a look"}</b><br><span class="dim" style="font-size:12px">${src.length - badSrc.length} of ${src.length} sources fresh · ${C.length - badChk.length} of ${C.length} self-checks passing${badSrc.length ? " · late: " + esc(badSrc.join(", ")) : ""}${badChk.length ? " · failing: " + esc(badChk.join(", ")) : ""}</span></span></div></div>
+  $("v-health").innerHTML = `${overseerHtml(ovr, {ser: ovS, led: ovL, exp: ovE})}<div class="card"><div class="ti"><span>${dot(allOk ? "ok" : badSrc.length && stOf(0, 0) ? "warn" : "warn")}<b style="color:var(--text)">${allOk ? "Everything is current and every self-check passes" : "Needs a look"}</b><br><span class="dim" style="font-size:12px">${src.length - badSrc.length} of ${src.length} sources fresh · ${C.length - badChk.length} of ${C.length} self-checks passing${badSrc.length ? " · late: " + esc(badSrc.join(", ")) : ""}${badChk.length ? " · failing: " + esc(badChk.join(", ")) : ""}</span></span></div></div>
     ${fold("Data freshness", "", `<div class="card">${rows}<div class="desc" style="margin-top:6px">Green within the normal refresh window (4.5 hours on game days), gold late, red missing or very late. The timer runs every 15 minutes, so red usually means a source failed.</div></div>`, !!badSrc.length)}
     ${fold("Self-checks", ck ? `<span class="tag">${ago(ck.updated)}</span>` : "", `<div class="card">${C.length ? C.map(c => `<div class="ti"><span>${dot(c.status)}<b style="color:var(--text)">${esc(c.name)}</b><br><span class="dim" style="font-size:12px">${esc(c.detail)}</span></span><b class="${c.status === "ok" ? "dim" : c.status === "warn" ? "gold" : "neg"}">${c.status.toUpperCase()}</b></div>`).join("")
       : '<div class="empty">The first self-check runs with the next agent run.</div>'}
@@ -1689,7 +1690,8 @@ async function renderHealth() {
 }
 
 // Overseer (agent/overseer.py): every agent reports to it; this is its status card at the top of Health.
-function overseerHtml(o) {
+function overseerHtml(o, X) {
+  X = X || {};
   if (!o) return `<div class="card"><div class="ti"><span><b style="color:var(--text)">Overseer</b><br><span class="dim" style="font-size:12px">The first report arrives with the next agent run.</span></span></div></div>`;
   const dotc = {ok: "ok", warn: "warn", red: "fail", info: "ok"}, cls = {ok: "dim", warn: "gold", red: "neg", info: "good"};
   const dot = st => `<span class="hdot ${dotc[st] || "ok"}"></span>`;
@@ -1706,9 +1708,57 @@ function overseerHtml(o) {
     ${apps}${holds}
     ${fold("Issues", `<span class="tag">${I.filter(i => i.sev !== "info").length} open</span>`, `<div class="card">${iss}</div>`, I.some(i => i.sev === "red"))}
     ${fold("Every agent's report", `<span class="tag">${nOk}/${C.length}</span>`, `<div class="card">${board}</div>`, false)}
+    ${improveHtml(o, X, fold)}
     ${fx ? fold("Fixed on its own", "", `<div class="card">${fx}</div>`, false) : ""}
     ${m ? fold("Morning report", `<span class="tag">${esc(m.day)}</span>`, `<div class="card">${m.lines.map(l => `<div class="ti"><span>${esc(l)}</span></div>`).join("")}</div>`, false) : ""}
     <div class="desc" style="margin-top:6px">The Overseer reads every agent's own timestamp and error lines on each run, fixes what is safe (re-runs a missed job), holds a research feed that is clearly wrong, and tells your phone when something needs your approval, changes a lot or is new. It never bets, never touches your ten books, and costs no credits.</div></div>`;
+}
+
+// Overseer learning layer (agent/overlearn.py): how the model is improving itself, over time.
+function improveHtml(o, X, fold) {
+  const ser = X.ser, led = X.led, exp = X.exp;
+  if (!ser && !led && !exp) return "";
+  const META = (ser && ser.meta) || {}, days = (ser && ser.days) || [], pulses = (ser && ser.pulses) || [];
+  const FMT = {cal_gap: v => (v >= 0 ? "+" : "") + v.toFixed(4), model_gap: v => (v >= 0 ? "+" : "") + v.toFixed(4), conv_gap: v => (v >= 0 ? "+" : "") + v.toFixed(4),
+    book_clv: v => (v * 100).toFixed(1) + "%", book_roi: v => (v * 100).toFixed(1) + "%", live_sim_roi: v => (v * 100).toFixed(1) + "%", live_script_roi: v => (v * 100).toFixed(1) + "%",
+    equity: v => "$" + v.toFixed(0), agents_ok: v => Math.round(v * 100) + "%"};
+  const marks = (led && led.entries || []).map(e => ({d: e.at.slice(0, 10), kind: e.kind}));
+  const spark = (k) => {
+    const pts = days.map((r, i) => r[k] == null ? null : {i, v: r[k], d: r.d}).filter(Boolean);
+    if (pts.length < 2) return '<span class="dim" style="font-size:12px">collecting</span>';
+    const W = 150, H = 34, lo = Math.min(...pts.map(p => p.v)), hi = Math.max(...pts.map(p => p.v)), span = (hi - lo) || 1, n = days.length - 1 || 1;
+    const x = i => 2 + (W - 4) * i / n, y = v => H - 3 - (H - 6) * (v - lo) / span;
+    const [, better, tol] = META[k] || ["", "higher", 0];
+    const ref = pts[Math.max(0, pts.length - 8)], last = pts[pts.length - 1], dl = (better === "lower" ? -1 : 1) * (last.v - ref.v);
+    const col = dl > (tol || 0) ? "var(--good,#4ade80)" : dl < -(tol || 0) ? "var(--neg,#f87171)" : "var(--dim,#8b93a1)";
+    const ticks = marks.map(m => days.findIndex(r => r.d === m.d)).filter(i => i >= 0).map(i => `<line x1="${x(i)}" x2="${x(i)}" y1="2" y2="${H - 2}" stroke="var(--gold,#e5c158)" stroke-width="1" opacity=".55"/>`).join("");
+    return `<svg width="${W}" height="${H}" style="vertical-align:middle">${ticks}<polyline fill="none" stroke="${col}" stroke-width="1.8" points="${pts.map(p => x(p.i).toFixed(1) + "," + y(p.v).toFixed(1)).join(" ")}"/><circle cx="${x(last.i)}" cy="${y(last.v)}" r="2.6" fill="${col}"/></svg>`;
+  };
+  const trend = (k) => {
+    const pts = days.filter(r => r[k] != null); if (pts.length < 2) return ["", "dim"];
+    const [, better, tol] = META[k] || ["", "higher", 0], ref = pts[Math.max(0, pts.length - 8)][k], d = (better === "lower" ? -1 : 1) * (pts[pts.length - 1][k] - ref);
+    return d > (tol || 0) ? ["improving", "good"] : d < -(tol || 0) ? ["slipping", "neg"] : ["steady", "dim"];
+  };
+  const rows = Object.keys(META).map(k => {
+    const last = [...days].reverse().find(r => r[k] != null); if (!last) return "";
+    const [t, c] = trend(k), lab = META[k][0];
+    return `<div class="ti"><span><b style="color:var(--text)">${esc(lab)}</b><br><span style="font-size:12px" class="${c}">${last.d === days[days.length - 1].d ? "now" : last.d} ${FMT[k] ? FMT[k](last[k]) : last[k]}${t ? " · " + t + " vs a week ago" : ""}</span></span>${spark(k)}</div>`;
+  }).join("");
+  const live = `<div class="desc">Live: refreshed ${ago(ser ? ser.updated : o.updated)}; ${pulses.length} pulses kept (the last 48 hours). Gold ticks mark days a change was made to the model. Lower is better for the three log-loss gaps.</div>`;
+  const E = (led && led.entries || []).slice(-10).reverse();
+  const vcls = {improved: "good", worse: "neg", "no clear change": "dim"};
+  const left = e => Math.max(0, Math.ceil((new Date(e.review_at) - Date.now()) / 864e5));
+  const ledger = E.length ? E.map(e => `<div class="ti"><span><span class="tag">${esc(e.kind)}</span> ${esc(e.what)}<br><span class="dim" style="font-size:12px">${ago(e.at)}${e.note ? " · " + esc(e.note) : ""}${e.verdict && e.overlap ? ` · ${e.overlap} other change(s) in the same window` : ""}</span></span><b class="${e.verdict ? vcls[e.verdict] : "dim"}">${e.verdict ? esc(e.verdict) : "review in " + left(e) + "d"}</b></div>`).join("") : '<div class="desc">Nothing recorded yet. Each change to the model is written here with the numbers from before it, then graded 14 days later (7 for the Overseer\'s own settings).</div>';
+  const X2 = (exp && exp.items || []).slice().sort((a, b) => ({shadow: 0, backtest: 1, idea: 2, promoted: 3, shelved: 4, rejected: 5}[a.status] - {shadow: 0, backtest: 1, idea: 2, promoted: 3, shelved: 4, rejected: 5}[b.status]) || (b.prio - a.prio));
+  const scol = {shadow: "gold", backtest: "gold", idea: "dim", promoted: "good", shelved: "dim", rejected: "neg"};
+  const experiments = X2.length ? X2.map(x => `<div class="ti"><span>${o.next_up === x.id ? '<b class="gold">Next up · </b>' : ""}<b style="color:var(--text)">${esc(x.title)}</b><br><span class="dim" style="font-size:12px">${x.progress ? esc(x.progress.text || "") + " · " : ""}gate: ${esc(x.gate || "")}</span></span><b class="${scol[x.status] || "dim"}">${esc(x.status)}</b></div>`).join("") : "";
+  const A = Object.entries(o.alarm_stats || {}), T = o.tune || {};
+  const alarms = A.length ? A.map(([c, v]) => `<div class="ti"><span>${esc((o.components[c] || {}).name || c)}<br><span class="dim" style="font-size:12px">${v.real} real, ${v.blip} blip${(T[c] && T[c].mult > 1) ? ` · leash x${T[c].mult}` : ""}</span></span></div>`).join("") : '<div class="desc">No alarms have cleared yet. Each one is graded real or blip when it clears, and a part that keeps crying wolf gets a longer leash (never beyond 2.5x).</div>';
+  return fold("Improvement over time", `<span class="tag">${E.length} changes logged</span>`, `<div class="card">${rows || '<div class="desc">The first points arrive with the next runs.</div>'}${live}</div>
+    ${o.review_summary ? `<div class="card"><div class="desc"><b style="color:var(--text)">Weekly review</b> · ${esc(o.review_summary)}</div></div>` : ""}`, true)
+    + fold("Change ledger", "", `<div class="card">${ledger}</div>`, false)
+    + (experiments ? fold("Experiment queue", `<span class="tag">${X2.filter(x => x.status === "idea").length} ideas waiting</span>`, `<div class="card">${experiments}</div>`, false) : "")
+    + fold("Alarm accuracy", "", `<div class="card">${alarms}</div>`, false);
 }
 
 // Backtester (agent/backtest.py): closing lines from the paid plan's historical odds.

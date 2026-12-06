@@ -204,8 +204,12 @@ catch (e) { bad("city map: " + ((e.stderr || "") + (e.stdout || "")).trim().repl
             components: {sharp: {name: "Sharp Watch", status: "red", detail: "sharp.json is stale", age_h: 9}, dk: {name: "DraftKings lines", status: "ok", age_h: 0.2, detail: "on time"}},
             holds: {sharp: {kind: "flags", since: new Date().toISOString(), why: "bad data"}}, approvals: [{id: "a", title: "Conviction model is ready", detail: "d"}],
             fixes: [{mode: "research", why: "stale", at: new Date().toISOString()}], morning: {day: "2026-12-06", lines: ["25 of 25 agents on time"]}};
-          const h = overseerHtml(o);
-          return {card: /Overseer/.test(h) && /Needs your approval/.test(h) && /Holding sharp/.test(h) && /Morning report/.test(h) && /1 of 2 agents reporting/.test(h), empty: /first report arrives/.test(overseerHtml(null))}; });
+          const X = {ser: {updated: new Date().toISOString(), meta: {cal_gap: ["Calibrated sim vs market", "lower", 0.001], equity: ["Agent bankroll", "higher", 0]}, pulses: [{}], days: [{d: "2026-12-01", cal_gap: -0.001, equity: 100}, {d: "2026-12-02", cal_gap: -0.002, equity: 110}, {d: "2026-12-03", cal_gap: -0.0026, equity: 120}]},
+            led: {entries: [{id: "a", at: "2026-12-02T10:00:00Z", kind: "code", what: "Added a thing", review_at: "2026-12-16T10:00:00Z", verdict: null}, {id: "b", at: "2026-11-20T10:00:00Z", kind: "tuning", what: "Moved settings", review_at: "2026-12-01T10:00:00Z", verdict: "improved", overlap: 1}]},
+            exp: {items: [{id: "live-stack", title: "Live stack learner", status: "idea", prio: 5, gate: "beats each part"}]}};
+          o.next_up = "live-stack"; o.alarm_stats = {sharp: {real: 3, blip: 7}}; o.tune = {sharp: {mult: 1.25}}; o.review_summary = "All good";
+          const h = overseerHtml(o, X);
+          return {card: /Overseer/.test(h) && /Needs your approval/.test(h) && /Holding sharp/.test(h) && /Morning report/.test(h) && /1 of 2 agents reporting/.test(h) && /Improvement over time/.test(h) && /improving vs a week ago/.test(h) && /Next up/.test(h) && /leash x1.25/.test(h) && /<span class="tag">code/.test(h) && />improved</.test(h), empty: /first report arrives/.test(overseerHtml(null))}; });
         r.card && r.empty ? ok("Overseer card shows approvals, holds, issues, every agent's report, fixes and the morning report") : bad("overseer card: " + JSON.stringify(r));
       } catch (e) { bad("overseer card: " + e.message); }
       // simulation box on the player card: shown with avg, typical range, over/under at the card's line; moves with the line; shown for every player with a saved sim
