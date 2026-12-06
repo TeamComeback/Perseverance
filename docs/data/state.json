@@ -2,7 +2,7 @@
  "book": {
   "name": "Perseverance",
   "run": 3,
-  "cash": 100.23,
+  "cash": 110.23,
   "start": 100.0,
   "goal": 1000.0,
   "peak": 190.12,
@@ -26351,7 +26351,7 @@
       "book": "draftkings",
       "fair_p": 0.6027,
       "close_p": 0.5949,
-      "result": null,
+      "result": "void",
       "shop": {
        "median": 1.58,
        "gain": 0.0633,
@@ -26368,10 +26368,10 @@
     "note": "1.3% edge vs 4-book consensus",
     "group": null,
     "issue": null,
-    "status": "open",
-    "payout": null,
-    "profit": null,
-    "settled": null,
+    "status": "push",
+    "payout": 5.0,
+    "profit": 0.0,
+    "settled": "2026-12-06T17:50:14Z",
     "shadow": {
      "newsroom": {
       "hold": false,
@@ -26381,7 +26381,33 @@
       "hold": false,
       "final": true
      }
-    }
+    },
+    "review": {
+     "headline": "PUSH: Voided (no final score)",
+     "final": null,
+     "legs": [
+      {
+       "outcome": "Sport",
+       "result": "void",
+       "headline": "Voided (no final score)",
+       "final": null,
+       "why": [
+        "No final score was found within the grading window, so the stake was returned.",
+        "We priced it at 60% to hit vs 60% needed to break even at 1.68x (+1.2% expected edge).",
+        "Closing consensus 59% vs 60% implied by our price: the market moved against us before the game."
+       ],
+       "tags": [
+        "void",
+        "lost-closing-line"
+       ]
+      }
+     ],
+     "tags": [
+      "lost-closing-line",
+      "void"
+     ]
+    },
+    "recap_tried": 1
    },
    {
     "id": "28f4a6a3",
@@ -26403,7 +26429,7 @@
       "book": "draftkings",
       "fair_p": 0.4324,
       "close_p": 0.4196,
-      "result": null,
+      "result": "void",
       "shop": {
        "median": 2.215,
        "gain": 0.0655,
@@ -26420,10 +26446,10 @@
     "note": "2.0% edge vs 4-book consensus",
     "group": null,
     "issue": null,
-    "status": "open",
-    "payout": null,
-    "profit": null,
-    "settled": null,
+    "status": "push",
+    "payout": 5.0,
+    "profit": 0.0,
+    "settled": "2026-12-06T17:50:14Z",
     "shadow": {
      "newsroom": {
       "hold": false,
@@ -26433,7 +26459,33 @@
       "hold": false,
       "final": true
      }
-    }
+    },
+    "review": {
+     "headline": "PUSH: Voided (no final score)",
+     "final": null,
+     "legs": [
+      {
+       "outcome": "Lukko",
+       "result": "void",
+       "headline": "Voided (no final score)",
+       "final": null,
+       "why": [
+        "No final score was found within the grading window, so the stake was returned.",
+        "We priced it at 43% to hit vs 42% needed to break even at 2.36x (+2.0% expected edge).",
+        "Closing consensus 42% vs 42% implied by our price: the market moved against us before the game."
+       ],
+       "tags": [
+        "void",
+        "lost-closing-line"
+       ]
+      }
+     ],
+     "tags": [
+      "lost-closing-line",
+      "void"
+     ]
+    },
+    "recap_tried": 1
    },
    {
     "id": "7d3e36f0",
@@ -29831,11 +29883,11 @@
  },
  "arms": {
   "value_fav": {
-   "bets": 14,
-   "staked": 70.0,
+   "bets": 15,
+   "staked": 75.0,
    "profit": -5.350000000000001,
-   "clv_n": 11,
-   "clv_sum": -0.09284500000000007,
+   "clv_n": 12,
+   "clv_sum": -0.09341300000000008,
    "tags": {
     "blowout": {
      "n": 4,
@@ -29843,7 +29895,7 @@
      "lost": 2
     },
     "lost-closing-line": {
-     "n": 6,
+     "n": 7,
      "won": 2,
      "lost": 4
     },
@@ -29863,7 +29915,7 @@
      "lost": 3
     },
     "void": {
-     "n": 1,
+     "n": 2,
      "won": 0,
      "lost": 0
     }
@@ -29871,11 +29923,11 @@
    "clv_gate": false
   },
   "value_dog": {
-   "bets": 16,
-   "staked": 80.0,
+   "bets": 17,
+   "staked": 85.0,
    "profit": -11.600000000000001,
-   "clv_n": 16,
-   "clv_sum": 0.2912380000000001,
+   "clv_n": 17,
+   "clv_sum": 0.281494,
    "tags": {
     "blowout": {
      "n": 4,
@@ -29883,7 +29935,7 @@
      "lost": 4
     },
     "lost-closing-line": {
-     "n": 5,
+     "n": 6,
      "won": 1,
      "lost": 4
     },
@@ -29905,6 +29957,11 @@
     "upset-hit": {
      "n": 1,
      "won": 1,
+     "lost": 0
+    },
+    "void": {
+     "n": 1,
+     "won": 0,
      "lost": 0
     }
    },
@@ -30288,8 +30345,8 @@
   },
   "icehockey_liiga": {
    "last_scanned": "2026-12-05T07:30:26Z",
-   "bets": 1.0,
-   "staked": 5.0,
+   "bets": 3.0,
+   "staked": 15.0,
    "profit": 0.0
   },
   "soccer_uefa_champs_league_women": {
@@ -30417,31 +30474,6 @@
   }
  },
  "journal": [
-  {
-   "ts": "2026-11-29T02:00:42Z",
-   "kind": "scan",
-   "text": "Scout: americanfootball_nfl (10), boxing_boxing (3) for 4 credits. Placed 2: Jassiel Amador @ +650 (DraftKings); New Orleans Saints @ +456 (Kalshi). Equity $65.83."
-  },
-  {
-   "ts": "2026-11-29T03:45:23Z",
-   "kind": "research",
-   "text": "Research refresh for Sun Nov 29: 10 games, 229 players projected, lineups for 5 games."
-  },
-  {
-   "ts": "2026-11-29T03:46:00Z",
-   "kind": "error",
-   "text": "Self-check failed: Slate date (players.json is for 2026-11-29, today is 2026-11-28); Sims for every game (missing: MIA@CLE, LAL@MEM, BOS@SA, PHX@UTAH, ORL@DET, ATL@NY, DEN@TOR, NO@POR, LAC@GS, MIN@SAC); Best bets (5 props, 5 game lines; ruled out or low minutes since picked: VJ Edgecombe, Isaiah Hartenstein, Michael Porter Jr., Andrew Nembhard, Coby White)"
-  },
-  {
-   "ts": "2026-11-29T03:54:10Z",
-   "kind": "scan",
-   "text": "No scan this run (allowance 0 credits, 9524 left this cycle)."
-  },
-  {
-   "ts": "2026-11-29T05:00:29Z",
-   "kind": "research",
-   "text": "Self-checks pass again: Best bets, Sims for every game, Slate date recovered."
-  },
   {
    "ts": "2026-11-29T07:16:27Z",
    "kind": "research",
@@ -31916,6 +31948,31 @@
    "ts": "2026-12-06T17:30:40Z",
    "kind": "research",
    "text": "Research refresh for Sun Dec 6: 7 games, 160 players projected, lineups for 7 games."
+  },
+  {
+   "ts": "2026-12-06T17:50:14Z",
+   "kind": "result",
+   "text": "PUSH $0.00: Sport +1.5 @ -147 (DraftKings) \u2014 PUSH: Voided (no final score) [lost-closing-line, void]"
+  },
+  {
+   "ts": "2026-12-06T17:50:14Z",
+   "kind": "result",
+   "text": "PUSH $0.00: Lukko -1.5 @ +136 (DraftKings) \u2014 PUSH: Voided (no final score) [lost-closing-line, void]"
+  },
+  {
+   "ts": "2026-12-06T17:55:42Z",
+   "kind": "focus",
+   "text": "Prop prices start from the market; the model moves them in reb, ast (walk-forward test, 14,594 graded props)."
+  },
+  {
+   "ts": "2026-12-06T17:55:43Z",
+   "kind": "adapt",
+   "text": "Learning loop: bench minutes (raw) were off by +1.9 on average over 1898 player-games: correction -1.6 min (was -1.4)."
+  },
+  {
+   "ts": "2026-12-06T17:55:43Z",
+   "kind": "daily",
+   "text": "Day close \u2014 equity $175.23 (run #3), 47-94-6, ROI -9.7%, CLV +0.9%."
   }
  ],
  "learned_ids": [
@@ -32063,30 +32120,32 @@
   "35a218d2",
   "a2ceedfe",
   "bc6a1bc6",
-  "1c248f21"
+  "1c248f21",
+  "4aa5f266",
+  "28f4a6a3"
  ],
  "strategist": null,
- "updated": "2026-12-06T17:45:26Z",
+ "updated": "2026-12-06T17:55:43Z",
  "stats": {
-  "bets": 145,
+  "bets": 147,
   "won": 47,
   "lost": 94,
   "shop_n": 99,
   "shop_avg": 0.0788,
-  "push": 4,
-  "staked": 821.27,
+  "push": 6,
+  "staked": 831.27,
   "profit": -80.76,
-  "roi": -0.0983,
+  "roi": -0.0972,
   "clv": 0.0095,
   "clv_n": 148,
   "clv_no_close": 12,
   "close_mins_median": 14,
-  "open": 15,
+  "open": 13,
   "equity": 175.23
  },
  "weights": {
-  "value_fav": 0.904,
-  "value_dog": 0.878,
+  "value_fav": 0.907,
+  "value_dog": 0.882,
   "longshot": 1.35,
   "arb": 1.109,
   "parlay_ev": 1.0,
@@ -32137,27 +32196,27 @@
     "paused": false
    },
    "value_dog": {
-    "bets": 4,
+    "bets": 5,
     "won": 2,
     "lost": 2,
-    "push": 0,
-    "staked": 20.0,
+    "push": 1,
+    "staked": 25.0,
     "profit": 23.5,
-    "roi": 1.175,
+    "roi": 0.94,
     "clv": 0.0818,
-    "open": 1,
+    "open": 0,
     "paused": false
    },
    "value_fav": {
-    "bets": 13,
+    "bets": 14,
     "won": 6,
     "lost": 6,
-    "push": 1,
-    "staked": 65.0,
+    "push": 2,
+    "staked": 70.0,
     "profit": -0.35,
-    "roi": -0.0054,
+    "roi": -0.005,
     "clv": -0.0055,
-    "open": 4,
+    "open": 3,
     "paused": false
    }
   },
@@ -32211,27 +32270,27 @@
     "paused": true
    },
    "value_dog": {
-    "bets": 16,
+    "bets": 17,
     "won": 4,
     "lost": 12,
-    "push": 0,
-    "staked": 80.0,
+    "push": 1,
+    "staked": 85.0,
     "profit": -11.6,
-    "roi": -0.145,
+    "roi": -0.1365,
     "clv": 0.0166,
-    "open": 1,
+    "open": 0,
     "paused": false
    },
    "value_fav": {
-    "bets": 14,
+    "bets": 15,
     "won": 6,
     "lost": 7,
-    "push": 1,
-    "staked": 70.0,
+    "push": 2,
+    "staked": 75.0,
     "profit": -5.35,
-    "roi": -0.0764,
+    "roi": -0.0713,
     "clv": -0.0072,
-    "open": 4,
+    "open": 3,
     "paused": false
    }
   }

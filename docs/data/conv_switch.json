@@ -201,6 +201,16 @@
     "current": 0.6866,
     "line": 0.6864
    }
+  },
+  {
+   "d": "2026-12-06",
+   "pass": false,
+   "n": 13916,
+   "ll": {
+    "market": 0.6863,
+    "current": 0.6865,
+    "line": 0.6863
+   }
   }
  ],
  "switched": {
@@ -211,47 +221,40 @@
   "note": "Conviction is scored on the side vs the line, not the matchup direction. Test at switch: log loss line 0.6872 vs current 0.6871 on 8061 props (equal within noise)."
  },
  "latest": {
-  "n": 13776,
-  "days": 29,
+  "n": 13916,
+  "days": 30,
   "from": "2026-11-05",
-  "to": "2026-12-04",
+  "to": "2026-12-05",
   "ll": {
-   "market": 0.6865,
-   "current": 0.6866,
-   "line": 0.6864
+   "market": 0.6863,
+   "current": 0.6865,
+   "line": 0.6863
   },
   "top": {
    "current": {
-    "n": 2163,
-    "w": 1319
+    "n": 2215,
+    "w": 1358
    },
    "line": {
-    "n": 2846,
-    "w": 1727
+    "n": 2908,
+    "w": 1764
    }
   },
   "days_better": 18,
   "by_day": [
    {
-    "d": "2026-11-13",
-    "n": 677,
-    "market": 0.6939,
-    "current": 0.694,
-    "line": 0.6966
-   },
-   {
     "d": "2026-11-14",
     "n": 325,
     "market": 0.6865,
-    "current": 0.6884,
-    "line": 0.686
+    "current": 0.6886,
+    "line": 0.6859
    },
    {
     "d": "2026-11-15",
     "n": 562,
     "market": 0.6886,
-    "current": 0.6914,
-    "line": 0.6908
+    "current": 0.6916,
+    "line": 0.6909
    },
    {
     "d": "2026-11-16",
@@ -271,29 +274,29 @@
     "d": "2026-11-18",
     "n": 821,
     "market": 0.6834,
-    "current": 0.6831,
-    "line": 0.6822
+    "current": 0.6834,
+    "line": 0.6823
    },
    {
     "d": "2026-11-19",
     "n": 279,
     "market": 0.688,
-    "current": 0.6883,
+    "current": 0.6884,
     "line": 0.6877
    },
    {
     "d": "2026-11-20",
     "n": 623,
     "market": 0.6798,
-    "current": 0.6799,
-    "line": 0.6816
+    "current": 0.6798,
+    "line": 0.6814
    },
    {
     "d": "2026-11-21",
     "n": 393,
     "market": 0.6835,
-    "current": 0.6824,
-    "line": 0.6826
+    "current": 0.6823,
+    "line": 0.6825
    },
    {
     "d": "2026-11-22",
@@ -307,27 +310,27 @@
     "n": 657,
     "market": 0.6899,
     "current": 0.6905,
-    "line": 0.6908
+    "line": 0.6909
    },
    {
     "d": "2026-11-24",
     "n": 187,
     "market": 0.6875,
-    "current": 0.6887,
+    "current": 0.689,
     "line": 0.6862
    },
    {
     "d": "2026-11-25",
     "n": 577,
     "market": 0.6873,
-    "current": 0.6879,
-    "line": 0.6889
+    "current": 0.688,
+    "line": 0.689
    },
    {
     "d": "2026-11-27",
     "n": 814,
     "market": 0.6839,
-    "current": 0.6833,
+    "current": 0.6834,
     "line": 0.6838
    },
    {
@@ -335,7 +338,7 @@
     "n": 317,
     "market": 0.6831,
     "current": 0.6822,
-    "line": 0.679
+    "line": 0.6791
    },
    {
     "d": "2026-11-29",
@@ -348,14 +351,14 @@
     "d": "2026-11-30",
     "n": 440,
     "market": 0.68,
-    "current": 0.6784,
+    "current": 0.6785,
     "line": 0.6772
    },
    {
     "d": "2026-12-01",
     "n": 556,
     "market": 0.6903,
-    "current": 0.6906,
+    "current": 0.6907,
     "line": 0.6892
    },
    {
@@ -369,43 +372,50 @@
     "d": "2026-12-03",
     "n": 212,
     "market": 0.6864,
-    "current": 0.6889,
-    "line": 0.6863
+    "current": 0.6891,
+    "line": 0.6865
    },
    {
     "d": "2026-12-04",
     "n": 139,
     "market": 0.6906,
-    "current": 0.69,
-    "line": 0.691
+    "current": 0.6904,
+    "line": 0.6912
+   },
+   {
+    "d": "2026-12-05",
+    "n": 140,
+    "market": 0.6746,
+    "current": 0.6726,
+    "line": 0.6721
    }
   ],
   "coef_line": {
-   "b0": 0.0492,
-   "cv2a": -0.0205,
-   "cv3a": -0.019,
-   "cv4a": 0.0421,
-   "split": -0.0105,
-   "under": 0.0583,
-   "agree": 0.003,
-   "edge": -0.0571
+   "b0": 0.0455,
+   "cv2a": -0.0087,
+   "cv3a": -0.0367,
+   "cv4a": 0.0455,
+   "split": -0.0078,
+   "under": 0.0589,
+   "agree": 0.0086,
+   "edge": -0.0617
   },
   "checks": [
    {
     "ok": true,
-    "t": "13,776 graded props (needs 3,000)"
+    "t": "13,916 graded props (needs 3,000)"
    },
    {
     "ok": true,
-    "t": "29 days (needs 14)"
+    "t": "30 days (needs 14)"
    },
    {
     "ok": false,
-    "t": "log loss 0.6864 vs current 0.6866 (needs 0.001 better)"
+    "t": "log loss 0.6863 vs current 0.6865 (needs 0.001 better)"
    },
    {
-    "ok": true,
-    "t": "beats the market alone (0.6865)"
+    "ok": false,
+    "t": "beats the market alone (0.6863)"
    }
   ],
   "pass": false,
@@ -416,6 +426,6 @@
    "streak": 3
   }
  },
- "updated": "2026-12-05T18:04:22Z",
+ "updated": "2026-12-06T17:55:40Z",
  "ready": false
 }
