@@ -305,21 +305,21 @@
   "p|3062679|pts|Under": {
    "key": "p|3062679|pts|Under",
    "kind": "prop",
-   "label": "Josh Hart Under 9.5 points",
+   "label": "Josh Hart Under 10.5 points",
    "espn_id": "401937099",
    "game": "WSH @ NY",
    "start": "2026-12-06T23:00Z",
    "side": "Under",
-   "point": 9.5,
-   "dec": 1.77,
-   "am": -130,
+   "point": 10.5,
+   "dec": 1.8,
+   "am": -125,
    "conv": 34,
    "tier": "Pass",
-   "p": 0.554,
-   "p_sim": 0.607,
-   "p_mkt": 0.532,
-   "p_kalshi": 0.515,
-   "ev": -0.019,
+   "p": 0.546,
+   "p_sim": 0.588,
+   "p_mkt": 0.524,
+   "p_kalshi": 0.54,
+   "ev": -0.017,
    "verdict": "Pass: recent form and simulation agree; the main risk is tonight's spot.",
    "home": "NY",
    "away": "WSH",
@@ -328,15 +328,15 @@
    "team": "NY",
    "opp": "WSH",
    "stat": "pts",
-   "proj": 8.2,
-   "sim": 8.5,
+   "proj": 9.8,
+   "sim": 9.5,
    "ob_ind": 8.5,
    "avg10": 7,
-   "minutes": 31.9,
+   "minutes": 36.0,
    "for": [
     {
      "tag": "average",
-     "t": "Averaging 7 points over his last 10; the line is 9.5.",
+     "t": "Averaging 7 points over his last 10; the line is 10.5.",
      "rec": [
       1128,
       983
@@ -344,7 +344,7 @@
     },
     {
      "tag": "simulation",
-     "t": "Goes under in 61% of 10,000 simulated games (sim average 8.5).",
+     "t": "Goes under in 59% of 10,000 simulated games (sim average 9.5).",
      "rec": [
       2671,
       2370
@@ -352,7 +352,7 @@
     },
     {
      "tag": "projection",
-     "t": "Model projects 8.2 points against a line of 9.5.",
+     "t": "Model projects 9.8 points against a line of 10.5.",
      "rec": [
       2750,
       2459
@@ -360,7 +360,7 @@
     },
     {
      "tag": "cushion",
-     "t": "Room to spare: he stayed under even 7.5 in 6 of his last 10.",
+     "t": "Room to spare: he stayed under even 8.5 in 6 of his last 10.",
      "rec": [
       667,
       601
@@ -368,7 +368,7 @@
     },
     {
      "tag": "recent form",
-     "t": "Stayed under 9.5 in 6 of his last 10 (2 of the last 5).",
+     "t": "Stayed under 10.5 in 7 of his last 10 (3 of the last 5).",
      "rec": [
       2469,
       2231
@@ -386,55 +386,54 @@
     },
     {
      "tag": "minutes",
-     "t": "It misses when he plays long: 34.8 minutes in the games he went over vs 29.7 otherwise. He's projected for 31.9 tonight.",
+     "t": "It misses when he plays long: 34 minutes in the games he went over vs 30.9 otherwise. He's projected for 36 tonight.",
      "rec": [
       2651,
       2460
      ]
     },
     {
+     "tag": "matchup",
+     "t": "Anunoby out: points +5% tonight. With him off the floor (1,586 possessions) his usage goes 15% \u2192 17%; 75% of his recent games were next to Anunoby.",
+     "rec": [
+      1839,
+      1753
+     ]
+    },
+    {
      "tag": "tonight's spot",
-     "t": "Against WSH: 2 of 7 under 9.5 (29% vs 55% lately).",
+     "t": "Against WSH: 2 of 7 under 10.5 (29% vs 65% lately).",
      "rec": [
       1517,
       1475
      ]
-    },
-    {
-     "tag": "model record",
-     "t": "The market has out-predicted the model on points this season, so lean on the price here.",
-     "rec": [
-      1112,
-      1094
-     ]
     }
    ],
    "play_to": {
-    "floor_dec": 1.805,
-    "floor_am": -124,
-    "line": 9.5,
-    "next": 8.5
+    "floor_dec": 1.832,
+    "floor_am": -120,
+    "line": 10.5,
+    "next": 9.5
    },
    "watch": [
     {
      "pid": "3934719",
      "name": "OG Anunoby",
      "team": "NY",
-     "status": "Questionable",
+     "status": "Out",
      "self": false,
-     "min": 33.6
+     "min": 35.7
     }
    ],
    "kill": [
-    "The line reaching 8.5",
-    "The price at 9.5 going past \u2212124",
-    "A change in OG Anunoby (questionable): the model re-prices on the next run",
+    "The line reaching 9.5",
+    "The price at 10.5 going past \u2212120",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 9.5,
-    "now": 9.5,
-    "kalshi": 0.515
+    "now": 10.5,
+    "kalshi": 0.54
    },
    "started": false,
    "published": {
@@ -454,11 +453,8 @@
     }
    },
    "first_seen": "2026-12-06T11:45:23Z",
-   "removed": {
-    "at": "2026-12-06T19:31:39Z",
-    "why": "no longer +EV at tonight's line (9.5 at -125)"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "Holding"
   },
   "p|3155526|pts|Under": {
    "key": "p|3155526|pts|Under",
@@ -3359,8 +3355,11 @@
     }
    },
    "first_seen": "2026-12-06T21:29:50Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-12-06T22:16:11Z",
+    "why": "no longer +EV at tonight's line (11.5 at -119)"
+   },
+   "status": "Removed"
   },
   "p|4277905|reb|Under": {
    "key": "p|4277905|reb|Under",
@@ -3617,7 +3616,7 @@
     "now": 229.5,
     "kalshi": null
    },
-   "started": false,
+   "started": true,
    "published": {
     "at": "2026-12-06T11:45:23Z",
     "edition": "morning",
@@ -3636,7 +3635,7 @@
    },
    "first_seen": "2026-12-06T11:45:23Z",
    "removed": null,
-   "status": "Past play-to"
+   "status": "Started"
   },
   "g|401937098|spread|home": {
    "key": "g|401937098|spread|home",
@@ -3647,20 +3646,29 @@
    "start": "2026-12-06T23:00Z",
    "side": "home",
    "point": -1.5,
-   "dec": 2,
-   "am": 100,
+   "dec": 1.97,
+   "am": -103,
    "conv": 30,
    "tier": "Pass",
-   "p": 0.483,
-   "p_sim": 0.539,
-   "p_mkt": 0.476,
+   "p": 0.491,
+   "p_sim": 0.565,
+   "p_mkt": 0.483,
    "p_kalshi": null,
-   "ev": -0.035,
-   "verdict": "Pass: the price is the case; the main risk is line move.",
+   "ev": -0.033,
+   "verdict": "Pass: simulation carries it; the main risk is line move.",
    "home": "CLE",
    "away": "ORL",
-   "why": "Sim: CLE by 2.9 on average (ORL 109.8, CLE 112.8) \u00b7 CLE -1.5 covers in 54% of sims vs 48% DraftKings",
-   "for": [],
+   "why": "Sim: CLE by 3.7 on average (ORL 109.6, CLE 113.3) \u00b7 CLE -1.5 covers in 56% of sims vs 48% DraftKings",
+   "for": [
+    {
+     "tag": "simulation",
+     "t": "Covers in 56% of 10,000 simulated games.",
+     "rec": [
+      2671,
+      2370
+     ]
+    }
+   ],
    "against": [
     {
      "tag": "line move",
@@ -3680,8 +3688,8 @@
     }
    ],
    "play_to": {
-    "floor_dec": 2.07,
-    "floor_am": 107,
+    "floor_dec": 2.037,
+    "floor_am": 104,
     "line": null,
     "next": -2.5
    },
@@ -3695,18 +3703,17 @@
      "min": 30.6
     },
     {
-     "pid": "4066328",
-     "name": "Jarrett Allen",
+     "pid": "5041951",
+     "name": "Meleek Thomas",
      "team": "CLE",
-     "status": "Questionable",
+     "status": "Out",
      "self": false,
-     "min": 30.3
+     "min": 20.9
     }
    ],
    "kill": [
     "The line reaching -2.5",
-    "The price at -1.5 going past +107",
-    "A change in Jarrett Allen (questionable): the model re-prices on the next run"
+    "The price at -1.5 going past +104"
    ],
    "market": {
     "open": null,
@@ -5328,6 +5335,48 @@
    "kind": "line",
    "text": "MIL @ UTAH Over 229.5: line 231.5 at \u2212111 \u2192 229.5 at \u2212114 \u2014 past the play-to line; don't add at this number",
    "alert": false
+  },
+  {
+   "at": "2026-12-06T22:16:11Z",
+   "key": "p|3062679|pts|Under",
+   "kind": "back",
+   "text": "Back on the board: Josh Hart Under 10.5 points at \u2212125",
+   "alert": false
+  },
+  {
+   "at": "2026-12-06T22:16:11Z",
+   "key": "p|3062679|pts|Under",
+   "kind": "line",
+   "text": "Josh Hart: line 9.5 at \u2212130 \u2192 10.5 at \u2212125",
+   "alert": false
+  },
+  {
+   "at": "2026-12-06T22:16:11Z",
+   "key": "p|3062679|pts|Under",
+   "kind": "injury",
+   "text": "OG Anunoby questionable \u2192 out (Josh Hart Under 10.5 points re-priced: 10.5 at \u2212125, conviction 34)",
+   "alert": false
+  },
+  {
+   "at": "2026-12-06T22:16:11Z",
+   "key": "p|4277847|pts|Under",
+   "kind": "removed",
+   "text": "Removed: Wendell Carter Jr. Under 11.5 points \u2014 no longer +EV at tonight's line (11.5 at -119)",
+   "alert": true
+  },
+  {
+   "at": "2026-12-06T22:16:11Z",
+   "key": "g|401937098|spread|home",
+   "kind": "line",
+   "text": "CLE -1.5 (ORL @ CLE): line -1.5 at +100 \u2192 -1.5 at \u2212103",
+   "alert": false
+  },
+  {
+   "at": "2026-12-06T22:16:11Z",
+   "key": "g|401937098|spread|home",
+   "kind": "injury",
+   "text": "Meleek Thomas ruled out (CLE -1.5 (ORL @ CLE) re-priced: -1.5 at \u2212103, conviction 30)",
+   "alert": false
   }
  ],
  "narratives": [
@@ -5395,17 +5444,12 @@
  "alerts": 6,
  "slate": {
   "games": 7,
-  "to_tip": 6,
+  "to_tip": 5,
   "first": "2026-12-06T20:30Z",
   "questionable": [
    {
     "name": "Jaden McDaniels",
     "team": "MIN",
-    "status": "Questionable"
-   },
-   {
-    "name": "Jarrett Allen",
-    "team": "CLE",
     "status": "Questionable"
    },
    {
@@ -5508,5 +5552,5 @@
   ]
  },
  "patterns_n": 9730,
- "updated": "2026-12-06T22:01:30Z"
+ "updated": "2026-12-06T22:16:11Z"
 }
