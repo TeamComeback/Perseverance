@@ -1,77 +1,77 @@
 {
- "summary": "Only barely: placed bets average +0.1% CLV on 103 of 111 settled legs (positive on 42.7%), up from -0.73% last week, which is matching the close rather than beating it, and the prop model side is still -3.9% CLV on 2,812 lines, beating the close only 7.5% of the time. The record is 111 bets, 35-74-2, -$190.16 on $638.54 staked (-29.8% ROI) with equity at $65.83, so the week added 25 bets and lost $44.67, of which only $10 came from the paused matchup_under (46 to 48 bets). Spending is the new risk: 8,239 of 20,000 credits remain with the cycle ending Dec 17, the week used about 6,989 (Scout +1,847, Prop Pricer +1,023, Backtester +2,622), and at that pace the plan runs dry around Dec 6-7. Both shadow agents' held bets did worse than the rest (Newsroom 1-1 at -4.9% CLV vs +2.6%; Skeptic 0-6 at -0.5% CLV vs +2.7%), a good sign at 50 graded calls each but well short of ~150. Most important: cut credit burn now, starting with a smaller Sunday backtest and fewer prop-pricing slots, so the system does not go dark before Dec 17.",
+ "summary": "Yes, modestly: placed bets now average +1.2% CLV on 133 of 145 settled legs (positive on 48.1%), up from +0.1% last week, but the prop model side is still -3.95% CLV on 3,732 lines and beats the close only 7.1% of the time. The record is 145 bets, 47-94-4, -$80.76 on $821.27 staked (-9.8% ROI) with equity at $175.23, so the week added 34 bets and gained $109.40, most of it from longshot (12 to 32 bets, -$60.00 to +$20.95, +5.32% CLV). The CLV edge is concentrated in longshot (+5.32%) and arb (+3.11%), while matchup_under (-1.94%, still paused at 48 bets), matchup_over (-1.61%) and value_fav (-0.84%) trail the close. Budget pressure eased on paper (13,401 credits left vs 8,239 last week, cycle ends Dec 17), but budget.json shows 6,599 used while the job tallies sum to 14,947, so the owner should confirm whether the key changed, and Scout's scan spend jumped from 3,616 to 8,187 this cycle in one week. Most important: keep matchup_under benched and cut prop pricing volume, because the prop side is the one persistent leak and costs about 1,000 credits a week.",
  "recommendations": [
-  {
-   "agent": "Backtester",
-   "action": "tune",
-   "why": "Its run used 2,622 credits this week (3,587 total, up from 965 last week) against 8,239 left for the cycle, so another two Sunday runs at that size would eat most of what remains; cap it well below the 5,000 limit."
-  },
   {
    "agent": "Prop Pricer",
    "action": "tune",
-   "why": "1,023 credits this week (1,876 this cycle) for prop prices that average -3.9% CLV on 2,812 lines, positive on 7.5%, with no edge gradient (10%+ at -3.9% vs under 3% at -3.8%), so fewer slots cost little information."
+   "why": "2,853 credits this cycle (+977 this week) for prop lines averaging -3.95% CLV on 3,732 lines, positive on 7.1%, with no edge gradient (10%+ at -3.98% vs under 3% at -3.86%), so fewer slots lose little information."
   },
   {
    "agent": "Scout",
    "action": "tune",
-   "why": "Largest steady spender at 3,616 credits this cycle (+1,847 this week, ~264 a day), and its game-side playbooks average only about +0.1% CLV, so slowing non-NBA hourly scans would help the budget reach Dec 17."
+   "why": "Scan spend rose from 3,616 to 8,187 credits this cycle in one week (about 650 a day, 272 today) while scanning NFL, NCAAB, soccer and MMA hourly; game-side CLV did improve to +1.2%, but trimming non-NBA scans is the cheapest saving on the team."
+  },
+  {
+   "agent": "Backtester",
+   "action": "keep",
+   "why": "Used 4,593 credits this cycle (+1,006 this week, down from +2,622 the week before) against a 5,000 cap, and its report is what shows placed bets at +1.2% CLV and props at -3.95%; keep the run at this smaller size."
   },
   {
    "agent": "Closer",
    "action": "keep",
-   "why": "Closing-price coverage rose to 103 of 111 settled legs (from 64 of 86 last week) on 1 credit this cycle, fixing last week's gap."
+   "why": "Closing prices on 133 of 145 settled legs (up from 103 of 111) for 2 credits this cycle."
   },
   {
    "agent": "Shopper",
    "action": "keep",
-   "why": "Best-of-ten-books pricing averages +7.3% over the typical book on 55 legs, still the clearest positive number on the team."
+   "why": "Best of ten books averages +7.88% over the typical book on 99 legs, still the clearest positive number on the team."
   },
   {
    "agent": "Newsroom",
    "action": "keep",
-   "why": "50 graded calls; its 2 held bets went 1-1 (-$0.95, -4.85% CLV) while the other 48 averaged +2.61% CLV, pointing the right way but a third of the ~150 calls needed."
+   "why": "84 graded calls; its 2 held bets went 1-1 (-$0.95, -4.85% CLV) versus +3.53% CLV on the other 82, pointing the right way but well short of ~150 calls and only 2 holds."
   },
   {
    "agent": "Skeptic",
    "action": "keep",
-   "why": "50 graded calls; its 6 held bets went 0-6 (would have saved $30.00, -0.54% CLV) versus +2.71% CLV on the other 44, the best shadow record so far but short of ~150 calls."
+   "why": "84 graded calls; its 8 held bets went 0-8 (would have saved $40.00, -4.38% CLV) versus +4.19% CLV on the other 76, the strongest shadow record so far but still short of ~150 calls."
   },
   {
    "agent": "Strategist",
    "action": "keep",
-   "why": "Twelve straight nights asking to trim prop_max_bets from 4 to 3 while prop CLV stayed near -3.9% and model log-loss stayed above market (pra 0.7684 vs 0.6930), so the direction held up, though with matchup_under paused the change is now only a backstop."
+   "why": "Asked every night this week to trim prop_max_bets from 4 to 3 while prop CLV held near -3.95% on 3,732 lines, which pointed the right way, and its Dec 6 summary correctly flagged longshot (+5.08% CLV then) and arb (+3.11%) as the playbooks beating the close, though with matchup_under paused the prop change is only a backstop."
   },
   {
    "agent": "matchup_under",
    "action": "bench",
-   "why": "48 bets, -$106.65 on $240 staked with -1.94% average CLV on 41 closes, still about 56% of the total loss; keep it paused."
-  },
-  {
-   "agent": "value_dog",
-   "action": "bench",
-   "why": "12 bets with -1.06% average CLV on 12 closes (improved from -3.3% last week but still negative); keep it paused."
+   "why": "48 bets, -$106.65 on $240 staked (-44% ROI) with -1.94% average CLV on 41 closes, larger than the whole book's -$80.76 loss; keep it paused."
   },
   {
    "agent": "longshot",
    "action": "keep",
-   "why": "12 bets at -$60 with no wins per the Strategist, but +4.92% average CLV on 12 closes, the best by CLV, so the losses look like long-odds variance at a small sample."
+   "why": "32 bets, +$20.95 on $160 staked with +5.32% average CLV on 32 closes, the best playbook on both measures, and this week's swing from -$60.00 matches what its CLV predicted; keep stakes as measured rather than scale on one good week."
   },
   {
    "agent": "arb",
    "action": "keep",
-   "why": "20 bets at +$2.03 per the Strategist with +3.29% average CLV on 20 closes, small but positive on both measures."
+   "why": "22 bets, +$2.14 on $206.27 staked with +3.11% average CLV on 22 closes, small but positive on both measures."
+  },
+  {
+   "agent": "value_dog",
+   "action": "keep",
+   "why": "Unpaused this week, now 16 bets at -$11.60 on $80 but +1.82% average CLV on 16 closes (up from -1.06% on 12), so the close supports leaving it running."
   },
   {
    "agent": "matchup_over",
    "action": "keep",
-   "why": "12 bets at +$24.75 per the Strategist but -1.61% average CLV on 11 closes, so the profit is not backed by the close; watch rather than scale."
+   "why": "13 bets, +$19.75 on $65 staked but -1.61% average CLV on 11 closes, so the profit is not backed by the close; watch rather than scale."
   },
   {
    "agent": "value_fav",
    "action": "keep",
-   "why": "7 closes averaging -0.42% CLV, near flat and too few to judge."
+   "why": "14 bets, -$5.35 on $70 with -0.84% average CLV on 11 closes, near flat and too few to judge."
   }
  ],
- "updated": "2026-11-29T17:25:45Z",
+ "updated": "2026-12-06T17:25:47Z",
  "by": "auditor"
 }
