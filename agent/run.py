@@ -505,6 +505,16 @@ def simtop_run(state):
         brain.note(state, "error", f"Sim top 5 failed: {e}")
 
 
+def carpet_run(state):
+    """Carpet Bombs (shadow test of ladder plays): flags ladders from the sims and Kalshi's rung prices, grades earlier days. Paper only, no credits."""
+    try:
+        citynow.mark("carpet", "Looking for ladder plays where the sim and the rung prices disagree", quiet=True)
+        from . import carpet
+        carpet.run()
+    except Exception as e:
+        brain.note(state, "error", f"Carpet Bombs failed: {e}")
+
+
 def matchtop_run(state):
     """Matchup top 5 (research only): the softest and toughest defense-vs-position spots tonight at -120 or better; grades earlier days."""
     try:
@@ -545,6 +555,7 @@ def research_run():
     edgelab_run(state)                      # locks today's paper picks from rules past the first stage (local files, no credits)
     run_sims()
     simtop_run(state)                       # after the sims: today's top 5 props from them (local files, no credits)
+    carpet_run(state)                       # ladder plays from the same sims and Kalshi's rung prices (shadow test, local files, no credits)
     matchtop_run(state)                     # softest and toughest matchup picks at -120 or better (local files, no credits)
     save_all(state, manual)
     print(state["journal"][-1]["text"])
@@ -731,6 +742,7 @@ def nightly():
         brain.note(state, "error", f"NBA box-score refresh failed: {e}")
     edgelab_run(state)                      # after grading and box scores: the points-prop search reads both
     simtop_run(state)                       # grades earlier days' top 5 and the logged props, refits the calibration weight
+    carpet_run(state)                       # grades earlier days' ladders from the saved day files
     matchtop_run(state)                     # grades earlier days' matchup picks
     try:
         citynow.mark("team", "Rating the teams and re-running the walk-forward backtest")

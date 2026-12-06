@@ -407,6 +407,14 @@
    "name": "Sim top 5 props",
    "fresh_h": 30
   },
+  "carpet.json": {
+   "name": "Carpet Bombs (ladder shadow test)",
+   "fresh_h": 30
+  },
+  "carpet_state.json": {
+   "name": "Carpet Bombs history",
+   "fresh_h": 30
+  },
   "matchtop.json": {
    "name": "Matchup top 5 (softest and toughest)",
    "fresh_h": 30
@@ -1328,6 +1336,25 @@
    ],
    "writes": [
     "simtop.json"
+   ]
+  },
+  {
+   "id": "carpet",
+   "company": "audit",
+   "title": "Ladder Scout",
+   "code": [
+    "agent/carpet.py"
+   ],
+   "job": "Looks for ladder plays (the same prop or game line at three or more rungs in a row) where the sims beat Kalshi's rung prices, freezes them at first sight, grades them next day and compares laddering with betting the first rung alone. Shadow test, paper only.",
+   "reads": [
+    "sims.json",
+    "kalshi/*",
+    "dk/*",
+    "simtop.json"
+   ],
+   "writes": [
+    "carpet.json",
+    "carpet_state.json"
    ]
   },
   {
