@@ -1367,8 +1367,11 @@
     }
    },
    "first_seen": "2026-12-05T18:05:50Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-12-06T00:00:56Z",
+    "why": "no longer +EV at tonight's line (12.5 at -125)"
+   },
+   "status": "Removed"
   },
   "p|4065733|pts|Under": {
    "key": "p|4065733|pts|Under",
@@ -1709,7 +1712,7 @@
    "p": 0.542,
    "p_sim": 0.567,
    "p_mkt": 0.52,
-   "p_kalshi": 0.539,
+   "p_kalshi": 0.536,
    "ev": -0.02,
    "verdict": "Pass: tonight's spot and simulation agree; the main risk is recent form.",
    "home": "POR",
@@ -1840,7 +1843,7 @@
    "market": {
     "open": 16.5,
     "now": 17.5,
-    "kalshi": 0.539
+    "kalshi": 0.536
    },
    "started": false,
    "published": {
@@ -2011,6 +2014,160 @@
     "why": "no longer +EV at tonight's line (8.5 at -115)"
    },
    "status": "Removed"
+  },
+  "p|4684742|pts|Under": {
+   "key": "p|4684742|pts|Under",
+   "kind": "prop",
+   "label": "Ausar Thompson Under 10.5 points",
+   "espn_id": "401909452",
+   "game": "BOS @ DET",
+   "start": "2026-12-06T00:30Z",
+   "side": "Under",
+   "point": 10.5,
+   "dec": 1.74,
+   "am": -135,
+   "conv": 34,
+   "tier": "Pass",
+   "p": 0.564,
+   "p_sim": 0.617,
+   "p_mkt": 0.541,
+   "p_kalshi": 0.551,
+   "ev": -0.018,
+   "verdict": "Pass: similar players and simulation agree; the main risk is recent form.",
+   "home": "DET",
+   "away": "BOS",
+   "pid": "4684742",
+   "name": "Ausar Thompson",
+   "team": "DET",
+   "opp": "BOS",
+   "stat": "pts",
+   "proj": 9.6,
+   "sim": 9.5,
+   "ob_ind": 10.5,
+   "avg10": 11.5,
+   "minutes": 30.6,
+   "for": [
+    {
+     "tag": "simulation",
+     "t": "Goes under in 62% of 10,000 simulated games (sim average 9.5).",
+     "rec": [
+      2631,
+      2343
+     ]
+    },
+    {
+     "tag": "matchup strength",
+     "t": "Matchup strength 4 of 5, and the matchup points under.",
+     "rec": [
+      504,
+      471
+     ]
+    },
+    {
+     "tag": "matchup",
+     "t": "BOS gives shooting guards -8% points vs their norm (#3 toughest of 30).",
+     "rec": [
+      1877,
+      1771
+     ]
+    },
+    {
+     "tag": "tonight's spot",
+     "t": "Against BOS: 5 of 7 under 10.5 (71% vs 40% lately).",
+     "rec": [
+      1116,
+      1056
+     ]
+    },
+    {
+     "tag": "similar players",
+     "t": "Players with his profile: -12% points vs BOS (93 close comps).",
+     "rec": [
+      1089,
+      1064
+     ]
+    }
+   ],
+   "against": [
+    {
+     "tag": "minutes",
+     "t": "It misses when he plays long: 31.8 minutes in the games he went over vs 26.5 otherwise. He's projected for 30.6 tonight.",
+     "rec": [
+      2612,
+      2426
+     ]
+    },
+    {
+     "tag": "thin margin",
+     "t": "Thin margin: 6 of his last 10 finished within 2 of this number, so it often comes down to one play.",
+     "rec": [
+      1167,
+      1105
+     ]
+    },
+    {
+     "tag": "model record",
+     "t": "The market has out-predicted the model on points this season, so lean on the price here.",
+     "rec": [
+      1086,
+      1074
+     ]
+    },
+    {
+     "tag": "recent form",
+     "t": "Only 4 of his last 10 went under 10.5 (2 of the last 5).",
+     "rec": [
+      1303,
+      1357
+     ]
+    }
+   ],
+   "play_to": {
+    "floor_dec": 1.773,
+    "floor_am": -129,
+    "line": 10.5,
+    "next": 9.5
+   },
+   "watch": [
+    {
+     "pid": "4432166",
+     "name": "Cade Cunningham",
+     "team": "DET",
+     "status": "Out",
+     "self": false,
+     "min": 36.2
+    }
+   ],
+   "kill": [
+    "The line reaching 9.5",
+    "The price at 10.5 going past \u2212129",
+    "His minutes projection falling 15% or more"
+   ],
+   "market": {
+    "open": 11.5,
+    "now": 10.5,
+    "kalshi": 0.551
+   },
+   "started": false,
+   "published": {
+    "at": "2026-12-06T00:00:56Z",
+    "edition": "update",
+    "point": 10.5,
+    "dec": 1.74,
+    "am": -135,
+    "conv": 34,
+    "tier": "Pass",
+    "p": 0.564,
+    "play_to": {
+     "floor_dec": 1.773,
+     "floor_am": -129,
+     "line": 10.5,
+     "next": 9.5
+    }
+   },
+   "first_seen": "2026-12-06T00:00:56Z",
+   "removed": null,
+   "status": "Past play-to"
   }
  },
  "leans": {
@@ -2818,6 +2975,20 @@
    "kind": "override",
    "text": "Writer flags Kris Murray Under 6.5 points: Portland's report lists Lillard out and Holiday with shoulder soreness; the agent's feed moved Holiday to out, which raises the Murray minutes risk the card already names.",
    "alert": false
+  },
+  {
+   "at": "2026-12-06T00:00:56Z",
+   "key": "p|4684742|pts|Under",
+   "kind": "added",
+   "text": "Added: Ausar Thompson Under 10.5 points at \u2212135, conviction 34",
+   "alert": true
+  },
+  {
+   "at": "2026-12-06T00:00:56Z",
+   "key": "p|4066354|pts|Under",
+   "kind": "removed",
+   "text": "Removed: Payton Pritchard Under 12.5 points \u2014 no longer +EV at tonight's line (12.5 at -125)",
+   "alert": true
   }
  ],
  "narratives": [
@@ -2940,7 +3111,7 @@
   "to_tip": 2,
   "first": "2026-12-06T00:30Z",
   "questionable": [],
-  "picks": 13
+  "picks": 14
  },
  "leans_record": {
   "w": 45,
@@ -3001,5 +3172,5 @@
   ]
  },
  "patterns_n": 9589,
- "updated": "2026-12-05T23:55:44Z"
+ "updated": "2026-12-06T00:00:56Z"
 }
