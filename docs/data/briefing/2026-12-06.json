@@ -1807,13 +1807,13 @@
    "point": 8.5,
    "dec": 1.75,
    "am": -133,
-   "conv": 35,
+   "conv": 34,
    "tier": "Pass",
-   "p": 0.563,
-   "p_sim": 0.65,
-   "p_mkt": 0.539,
-   "p_kalshi": 0.576,
-   "ev": -0.014,
+   "p": 0.562,
+   "p_sim": 0.655,
+   "p_mkt": 0.538,
+   "p_kalshi": 0.574,
+   "ev": -0.017,
    "verdict": "Pass: simulation and recent form agree; the main risk is model record.",
    "home": "MIN",
    "away": "LAC",
@@ -1823,14 +1823,14 @@
    "opp": "MIN",
    "stat": "pts",
    "proj": 7.1,
-   "sim": 7.1,
+   "sim": 7,
    "ob_ind": 7.5,
    "avg10": 7.5,
    "minutes": 25.3,
    "for": [
     {
      "tag": "simulation",
-     "t": "Goes under in 65% of 10,000 simulated games (sim average 7.1).",
+     "t": "Goes under in 65% of 10,000 simulated games (sim average 7).",
      "rec": [
       2671,
       2370
@@ -1888,8 +1888,8 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.776,
-    "floor_am": -129,
+    "floor_dec": 1.779,
+    "floor_am": -128,
     "line": 8.5,
     "next": 7.5
    },
@@ -1913,14 +1913,14 @@
    ],
    "kill": [
     "The line reaching 7.5",
-    "The price at 8.5 going past \u2212129",
+    "The price at 8.5 going past \u2212128",
     "A change in Jaden McDaniels (questionable): the model re-prices on the next run",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 8.5,
     "now": 8.5,
-    "kalshi": 0.576
+    "kalshi": 0.574
    },
    "started": false,
    "published": {
@@ -3637,11 +3637,8 @@
     }
    },
    "first_seen": "2026-12-06T11:45:23Z",
-   "removed": {
-    "at": "2026-12-06T20:46:14Z",
-    "why": "line moved -2.5 \u2192 -1.5"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "Holding"
   },
   "g|401937096|total|Under": {
    "key": "g|401937096|total|Under",
@@ -4147,8 +4144,11 @@
     }
    },
    "first_seen": "2026-12-06T16:16:22Z",
-   "removed": null,
-   "status": "New"
+   "removed": {
+    "at": "2026-12-06T21:01:35Z",
+    "why": "line moved 9.5 \u2192 10.5"
+   },
+   "status": "Removed"
   }
  },
  "changes": [
@@ -4991,6 +4991,20 @@
    "kind": "removed",
    "text": "Removed: LAL +1.5 (LAL @ OKC) \u2014 line moved -2.5 \u2192 -1.5",
    "alert": false
+  },
+  {
+   "at": "2026-12-06T21:01:35Z",
+   "key": "g|401937101|spread|away",
+   "kind": "back",
+   "text": "Back on the board: LAL +1.5 (LAL @ OKC) at \u2212109",
+   "alert": false
+  },
+  {
+   "at": "2026-12-06T21:01:35Z",
+   "key": "g|401937099|spread|away",
+   "kind": "removed",
+   "text": "Removed: WSH +10.5 (WSH @ NY) \u2014 line moved 9.5 \u2192 10.5",
+   "alert": false
   }
  ],
  "narratives": [
@@ -5176,5 +5190,5 @@
   ]
  },
  "patterns_n": 9730,
- "updated": "2026-12-06T20:46:14Z"
+ "updated": "2026-12-06T21:01:35Z"
 }
