@@ -633,7 +633,7 @@ details.sec>summary .meta{color:var(--dim2)}
 #v-edge .card{margin-bottom:10px}
 #v-edge .row2{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:4px 0;border-top:1px solid var(--line)}#v-edge .row2 span:first-child{color:var(--dim)}
 .elf{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.elc{background:var(--panel2);border-radius:10px;padding:8px 2px;text-align:center}.elc b{display:block;font-size:20px;font-family:var(--mono)}.elc span{font-size:10px;color:var(--dim);letter-spacing:.04em}
-.elc.gold b{color:var(--gold)}.elc.mars b{color:var(--mars)}.elc.pos b{color:var(--win)}
+.elc.tap{cursor:pointer}.elc.tap:active{opacity:.7}.elc.gold b{color:var(--gold)}.elc.mars b{color:var(--mars)}.elc.pos b{color:var(--win)}
 .elr{border-top:1px solid var(--line);padding:10px 0}.elr:first-of-type{border-top:0}.elr.dead{opacity:.7}
 .elh{display:flex;gap:8px;align-items:flex-start}.elt{font-size:13px;font-weight:600;line-height:1.35}
 .elb{flex:none;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:99px;background:var(--panel2);color:var(--dim);margin-top:1px}
@@ -3516,15 +3516,15 @@ async function renderTrends() {
   const T = D.trends;
   const secs = (T.sections || []).map((s, i) => sec("tr-" + s.id, esc(s.title), s.items.length + "",
     s.items.map(it => `<div class="ti"><span>${esc(it.txt)}</span><b class="${it.tone || ""}">${esc(it.val)}</b></div>`).join("") || '<div class="empty">Nothing yet.</div>', i < 1)).join("");
-  $("v-trends").innerHTML = `<div class="desc" style="margin:0 2px 4px">League trends, refreshed every morning${T.updated ? " · " + ago(T.updated) : ""}. Records use ESPN's pregame lines where available.</div>` +
-    sec("tr-min", "Minutes accuracy · the biggest driver of prop misses", minMeta(), minutesHtml(), true) +
-    sec("tr-focus", "Where the model has an edge", (() => { const F = focusMap(), e = Object.keys(F).filter(k => F[k].status === "edge"); return e.length ? e.map(k => STATN[k]).join(" · ") : ""; })(), focusHtml(), true) +
-    sec("tr-sb", "Model vs market", D.sb.all ? D.sb.all.n + " lines" : "", sbHtml(), true) +
+  $("v-trends").innerHTML = `<div class="desc" style="margin:0 2px 4px">League trends, refreshed every morning${T.updated ? " · " + ago(T.updated) : ""}. Records use ESPN's pregame lines where available.</div>` + allCtl("trends") +
+    sec("tr-min", "Minutes accuracy · the biggest driver of prop misses", minMeta(), minutesHtml(), false) +
+    sec("tr-focus", "Where the model has an edge", (() => { const F = focusMap(), e = Object.keys(F).filter(k => F[k].status === "edge"); return e.length ? e.map(k => STATN[k]).join(" · ") : ""; })(), focusHtml(), false) +
+    sec("tr-sb", "Model vs market", D.sb.all ? D.sb.all.n + " lines" : "", sbHtml(), false) +
     sec("tr-book", "Our book vs the market", "", `<div class="desc">Our own lines, frozen five times a day and graded against where DraftKings closed. <button class="more" onclick="store.set('msub','book');renderModel()">Open Our book →</button></div>`, false) +
-    sec("tr-kalshi", "DraftKings vs Kalshi · which market is closer", D.kt && D.kt.props && D.kt.props.all ? D.kt.props.all.n + " props" : "", kalshiTrackHtml(), true) +
-    sec("tr-live", "Live betting · would it have paid?", (() => { const n = Object.values(D.livetrack.agg || {}).reduce((t, a) => t + a[0], 0); return n ? n + " live bets graded" : ""; })(), liveTrackHtml(), true) +
-    sec("tr-sim", "Sims vs actual results", (() => { const a = D.simlog.agg.total; return a ? a[0] + " games graded" : ""; })(), simLogHtml(), true) +
-    sec("tr-conv", "Conviction track record", (D.track.graded_games || 0) + " games graded", trackHtml(), true) +
+    sec("tr-kalshi", "DraftKings vs Kalshi · which market is closer", D.kt && D.kt.props && D.kt.props.all ? D.kt.props.all.n + " props" : "", kalshiTrackHtml(), false) +
+    sec("tr-live", "Live betting · would it have paid?", (() => { const n = Object.values(D.livetrack.agg || {}).reduce((t, a) => t + a[0], 0); return n ? n + " live bets graded" : ""; })(), liveTrackHtml(), false) +
+    sec("tr-sim", "Sims vs actual results", (() => { const a = D.simlog.agg.total; return a ? a[0] + " games graded" : ""; })(), simLogHtml(), false) +
+    sec("tr-conv", "Conviction track record", (D.track.graded_games || 0) + " games graded", trackHtml(), false) +
     secs + sec("tr-teams", "Team table", (T.teams || []).length + " teams", teamTable(), false) + sec("tr-dvp", "Defense vs position explorer", "", dvpExplorer(), false);
   bindTeamSort(); bindDvp();
 }
@@ -3988,6 +3988,8 @@ function elSpark(cum) {
   return `<svg class="elsp" viewBox="0 0 ${W} ${H}"><line x1="0" x2="${W}" y1="${z}" y2="${z}" stroke="#232c42"/><polyline points="${pts}" fill="none" stroke="${v[v.length - 1] >= 0 ? "#3ddc97" : "#ff5d73"}" stroke-width="1.6"/></svg>`;
 }
 const elPct = (v, d = 1) => v == null ? "–" : (v >= 0 ? "+" : "") + (v * 100).toFixed(d) + "%";
+const EL = {stage: null};
+function elGo(i) { EL.stage = EL.stage === i ? null : i; store.set("o-el-top", true); renderEdge(); setTimeout(() => { const d = document.querySelector('details[data-id="el-top"]'); if (d) d.scrollIntoView({behavior: "smooth", block: "start"}); }, 30); }
 function elRule(t, R) {
   const [sn, sc] = EL_STAGE[t.stage] || EL_STAGE[0];
   const half = t.roi_h1 == null ? "–" : `<b class="${t.roi_h1 > 0 ? "pos" : "neg"}">${elPct(t.roi_h1, 0)}</b> / <b class="${t.roi_h2 > 0 ? "pos" : "neg"}">${elPct(t.roi_h2, 0)}</b>`;
@@ -4042,15 +4044,18 @@ async function renderEdge() {
     <div class="desc" style="margin-top:6px">A search for points-prop edges. Every night it tests <b>${F.registered}</b> pre-registered rules (single ideas and pairs, over and under) against the market's own price, corrects for how many it tried, then makes survivors win again on games played <i>after</i> the rule was registered. It only reads data the agent already saves. It never places or changes a bet.</div></div>`;
   const labels = ["Tracking", "Candidate", "Replicated", "Confirmed", "Ready"];
   const funnel = `<div class="card"><div class="lbl" style="margin-top:0">Where the rules stand</div>
-    <div class="elf">${S.map((n, i) => `<div class="elc ${n && i ? EL_STAGE[i][1] : ""}"><b>${n}</b><span>${labels[i]}</span></div>`).join("")}</div>
+    <div class="elf">${S.map((n, i) => `<div class="elc tap ${n && i ? EL_STAGE[i][1] : ""}" onclick="elGo(${i})"><b>${n}</b><span>${labels[i]}</span></div>`).join("")}</div>
+    <div class="desc" style="margin-top:4px">Tap a box to jump to the rules at that stage.</div>
     <div class="desc" style="margin-top:6px"><b>${F.tested}</b> of ${F.registered} rules have enough bets (${R.min_n}+) to test. <b>${F.bh_pass}</b> beat the market by more than luck would give after the correction (false-discovery rate ${pl(F.fdr_q, 0)}).
     <b>Candidate</b>: ${R.cand_n}+ bets, beat the price, passed the correction. <b>Replicated</b>: also won in both halves of the data. <b>Confirmed</b>: also won on ${R.fwd_n}+ fresh bets over ${R.fwd_days}+ days. <b>Ready</b>: confirmed and still significant, needs your OK before any paper bet.</div></div>`;
   const bl = (k, n) => B[k] ? `<td>${pl(B[k].hit, 1)}</td><td class="${B[k].roi > 0 ? "pos" : "neg"}">${elPct(B[k].roi, 1)}</td>` : "<td>–</td><td>–</td>";
   const base = `<div class="card"><div class="lbl" style="margin-top:0">The market with no rule</div><div class="scroll"><table class="tbl"><tr><th>Bet every…</th><th>Morning hit</th><th>ROI</th><th>Closing hit</th><th>ROI</th></tr>
     <tr><td class="t">Over</td>${bl("over_open")}${bl("over_close")}</tr><tr><td class="t">Under</td>${bl("under_open")}${bl("under_close")}</tr></table></div>
     <div class="desc" style="margin-top:6px">The bar a rule has to clear. Every bet pays the book's cut, so blind betting loses; a rule has to beat the price it is bet at, not just win.</div></div>`;
-  const rules = E.top.length ? E.top.map(t => elRule(t, R)).join("") : '<div class="empty">No rule has enough bets yet.</div>';
-  const lead = sec("el-top", "Best rules so far", E.top.length + " shown", `<div class="desc" style="margin-bottom:6px">Ranked by stage, then by how far past luck they are. Early on, a high rank with Tracking next to it usually means luck. The <b>z</b> turns green once it passes the correction. The line under each rule shows the units it won or lost, bet after bet.</div>${rules}`, true);
+  const elTop = EL.stage == null ? E.top : E.top.filter(t => !t.dead && t.stage === EL.stage);
+  const rules = (EL.stage == null ? "" : `<div class="desc" style="margin-bottom:6px">Showing <b>${labels[EL.stage]}</b> only (${elTop.length}). <button class="more" onclick="EL.stage=null;renderEdge()">Show all</button></div>`) +
+    (elTop.length ? elTop.map(t => elRule(t, R)).join("") : '<div class="empty">No rule at this stage in the top list yet.</div>');
+  const lead = sec("el-top", "Best rules so far", elTop.length + " shown", `<div class="desc" style="margin-bottom:6px">Ranked by stage, then by how far past luck they are. Early on, a high rank with Tracking next to it usually means luck. The <b>z</b> turns green once it passes the correction. The line under each rule shows the units it won or lost, bet after bet.</div>${rules}`, true);
   const P = E.picks || {today: []};
   const pk = P.today.length ? `<div class="scroll"><table class="tbl"><tr><th>Player</th><th>Bet</th><th>Rule</th></tr>${P.today.map(p => `<tr><td class="t">${esc(p.name)}<div class="dim" style="font-size:11px">${esc(p.team)} vs ${esc(p.opp)}</div></td><td>${p.side === "over" ? "Over" : "Under"} ${p.line}<div class="dim" style="font-size:11px">${p.odds}</div></td><td class="t" style="white-space:normal;font-size:11.5px">${esc(p.label)}</td></tr>`).join("")}</table></div>`
     : '<div class="empty">No rule is past the candidate stage yet, so there are no paper picks today. That is normal this early.</div>';
@@ -4069,6 +4074,8 @@ async function renderEdge() {
 const PT_MKT = {side: "Game side", total: "Game total", tpm: "3PM", ra: "R+A", pts: "Points", ast: "Assists", reb: "Rebounds"};
 const PT_CLS = {Confident: "pos", Consider: "gold", Building: "", Watching: "", Retired: "neg", Pass: ""};
 const ptParts = p => `<div class="ptp">${Object.entries(p || {}).map(([k, v]) => `<i>${({edge: "edge", live: "live", mech: "reason", stability: "stable", market: "market", context: "context", agree: "agrees"})[k] || k} <b>${v}</b></i>`).join("")}</div>`;
+function ptGo(st) { store.set("o-pt-s-" + st, true); const d = document.querySelector('details[data-id="pt-s-' + st + '"]'); if (!d) return;
+  d.open = true; fillLazy(d); store.set("o-pt-s-" + st, true); d.scrollIntoView({behavior: "smooth", block: "start"}); }
 function ptCard(c) {
   return `<div class="elr"><div class="elh"><span class="elb ${PT_CLS[c.tier]}">${esc(c.tier)}</span><span class="elt">${esc(c.text)}<div class="eld">${esc(c.label)} · ${esc(PT_MKT[c.mkt] || c.mkt)}${c.game ? " · " + esc(c.game) : ""}</div></span><b class="num" style="margin-left:auto;font-size:18px">${Math.round(c.score)}</b></div>
     <div class="ptw"><div><span>Old bets</span><b>${c.n}</b></div><div><span>Hit</span><b>${pl(c.hit, 0)}</b></div><div><span>ROI</span><b class="${c.roi > 0 ? "pos" : "neg"}">${elPct(c.roi, 1)}</b></div><div><span>Live bets</span><b>${c.live_n}</b></div></div>
@@ -4153,7 +4160,7 @@ async function renderPatterns() {
   const c = P.counts, T = P.today, cards = (T.cards || []).filter(x => x.tier !== "Pass"), lean = (T.cards || []).filter(x => x.tier === "Pass" && x.lean);
   const dm = P.data.markets, gl = P.data.game_lines, L = P.ledger;
   const head = `<div class="card"><div class="lbl" style="margin-top:0">Patterns · named game and prop trends</div>
-    <div class="elf"><div class="elc ${c.Confident ? "pos" : ""}"><b>${c.Confident}</b><span>Confident</span></div><div class="elc ${c.Consider ? "gold" : ""}"><b>${c.Consider}</b><span>Consider</span></div><div class="elc"><b>${c.Building}</b><span>Building</span></div><div class="elc"><b>${c.Watching}</b><span>Watching</span></div><div class="elc ${c.Retired ? "mars" : ""}"><b>${c.Retired}</b><span>Retired</span></div></div>
+    <div class="elf"><div class="elc tap ${c.Confident ? "pos" : ""}" onclick="ptGo('Confident')"><b>${c.Confident}</b><span>Confident</span></div><div class="elc tap ${c.Consider ? "gold" : ""}" onclick="ptGo('Consider')"><b>${c.Consider}</b><span>Consider</span></div><div class="elc tap" onclick="ptGo('Building')"><b>${c.Building}</b><span>Building</span></div><div class="elc tap" onclick="ptGo('Watching')"><b>${c.Watching}</b><span>Watching</span></div><div class="elc tap ${c.Retired ? "mars" : ""}" onclick="ptGo('Retired')"><b>${c.Retired}</b><span>Retired</span></div></div>
     <div class="row2"><span>Updated</span><span><b>${esc(P.updated.replace("T", " ").slice(5, 16))}Z</b> · ${esc(P.mode)} run</span></div>
     <div class="row2"><span>Standing on</span><span><b>${gl.games_with_lines.toLocaleString()}</b> games with lines · <b>${dm.tpm.graded.toLocaleString()}</b> 3PM + <b>${dm.ra.graded.toLocaleString()}</b> R+A lines</span></div>
     <div class="row2"><span>Odds API credits used</span><span><b>0</b> (reads saved files)</span></div>
@@ -4170,15 +4177,15 @@ async function renderPatterns() {
     `<div class="desc" style="margin-bottom:6px">One unit each, fake money, locked the first time a Confident or Consider match shows up and graded the next run. Nothing here touches your bets.</div>` +
     (n ? ["Confident", "Consider"].map(k => `<div class="row2"><span>${k}</span><span><b>${L[k].wins}-${L[k].losses}</b> · <b class="${L[k].units >= 0 ? "pos" : "neg"}">${L[k].units >= 0 ? "+" : ""}${L[k].units}u</b> · ${L[k].picks} picks</span></div>`).join("") : '<div class="empty">No picks yet.</div>'), n > 0);
   const order = ["Confident", "Consider", "Building", "Watching", "Retired"];
-  const list = sec("pt-all", "Every trend followed", P.trends.length + "",
-    order.map(s => { const a = P.trends.filter(t => t.status === s); return a.length ? `<div class="eld" style="margin:10px 0 2px"><b>${s}</b> · ${a.length}</div>` + (s === "Building" ? a.slice(0, 14).map(ptTrend).join("") + (a.length > 14 ? `<div class="eld">…and ${a.length - 14} more on the full page</div>` : "") : a.map(ptTrend).join("")) : ""; }).join(""), false);
+  const list = order.map(st => { const a = P.trends.filter(t => t.status === st); return a.length ? sec("pt-s-" + st, st + " trends", a.length + "",
+    () => a.slice(0, st === "Building" || st === "Watching" ? 14 : 400).map(ptTrend).join("") + (a.length > 14 && (st === "Building" || st === "Watching") ? `<div class="eld">…and ${a.length - 14} more on the full page</div>` : ""), false) : ""; }).join("");
   const B = P.baselines || {};
   const base = sec("pt-base", "The market with no trend", "", `<div class="scroll"><table class="tbl"><tr><th>Bet every…</th><th>Bets</th><th>Hit</th><th>ROI</th></tr>${Object.entries(B).map(([k, v]) => `<tr><td class="t">${esc(k)}</td><td>${v.n}</td><td>${pl(v.hit, 1)}</td><td class="${v.roi > 0 ? "pos" : "neg"}">${elPct(v.roi, 1)}</td></tr>`).join("")}</table></div>
     <div class="desc" style="margin-top:6px">The bar a trend has to clear. Break-even at -110 is 52.4%. Game lines are saved without juice, so sides and totals are priced flat at -110.</div>`, false);
   const leads = sec("pt-leads", "Outside leads", P.leads.registered + " registered", `<div class="desc">Ideas from published trends, added by the scheduled research task (capped at ${P.params.intake_day} a day, ${P.params.intake_week} a week so intake cannot inflate the number of tests). A published record never counts: every lead starts its own clock the day it is added.</div>` +
     (P.leads.recent || []).map(l => `<div class="eld" style="margin-top:6px"><b>${esc(l.label)}</b> · ${esc(l.source || "owner")} · ${esc(l.added)}</div>`).join(""), false);
   const fitsS = sec("pt-fits", "Today's fits (research only)", ((P.today.fits || {}).total || 0) + " across " + (((P.today.fits || {}).games || []).length) + " games", ptFitsHtml(P), PTF.open != null || !!PTF.q);
-  el.innerHTML = head + today + fitsS + stacks + leanH + picks + list + base + leads;
+  el.innerHTML = head + allCtl("patterns") + today + fitsS + stacks + leanH + picks + list + base + leads;
 }
 
 // ===================================================== navigation + boot

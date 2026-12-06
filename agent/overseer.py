@@ -207,6 +207,9 @@ class _Ctx:
         self.issues.append({"id": iid, "family": fam, "component": comp, "sev": sev, "title": title, "detail": detail, "fix": fix})
 
 
+FIRST_REPORT_BY = {"professor": "2026-12-07T15:00:00Z"}      # a brand-new agent is not "missing" before its first scheduled run
+
+
 def check_components(c):
     """A + E: every registered agent/file reports; a stale one is an issue. The timestamp is the agent's own report."""
     for cid, name, kind, desk, files, job in REGISTRY:
@@ -221,6 +224,9 @@ def check_components(c):
                 st, d = ("warn" if kind == "claude" else "red"), f"{f} is missing"
                 if kind == "claude" or f in ("backtest.json",):
                     st = "warn"
+                due = FIRST_REPORT_BY.get(cid)
+                if due and store.iso(c.now) < due:
+                    st, d = "ok", f"{f}: first report due at its first scheduled run"
             else:
                 t = _ts(doc)
                 a = _age_h(t, c.now) if t else None

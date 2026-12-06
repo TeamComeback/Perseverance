@@ -222,6 +222,11 @@ catch (e) { bad("city map: " + ((e.stderr || "") + (e.stdout || "")).trim().repl
           return {sticks: /It sticks: needs your approval/.test(h) && /Totals blend/.test(h), flight: /In flight/.test(h) && /retest in 3d/.test(h), hall: /Hall of Rejects/.test(h) && /Lesson: sim is overconfident/.test(h), strat: /Guidance to the Strategist/.test(h), bar: /bar to pass is now 2\.4/.test(h) || /bar to pass/.test(h), empty: /first written report/.test(professorHtml(null, null))}; });
         r.sticks && r.flight && r.hall && r.strat && r.bar && r.empty ? ok("Professor tab: sticks need approval, ideas in flight with retest dates, Hall of Rejects with lessons, guidance to the Strategist") : bad("professor tab: " + JSON.stringify(r));
       } catch (e) { bad("professor tab: " + e.message); }
+      console.log("5o. Tappable boxes and collapsed groups");
+      try {
+        const r = await p.evaluate(() => ({pt: typeof ptGo === "function", el: typeof elGo === "function", css: !!Array.from(document.querySelectorAll("style")).some(st => /\.elc\.tap/.test(st.textContent))}));
+        r.pt && r.el && r.css ? ok("Pattern and Edge Lab boxes are tappable") : bad("tappable boxes: " + JSON.stringify(r));
+      } catch (e) { bad("tappable boxes: " + e.message); }
       // simulation box on the player card: shown with avg, typical range, over/under at the card's line; moves with the line; shown for every player with a saved sim
       console.log("5c. simulation box on the player card");
       try {

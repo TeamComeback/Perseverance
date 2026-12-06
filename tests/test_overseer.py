@@ -240,3 +240,9 @@ def test_experiment_queue_and_weekly_review_flow(data, tmp_path):
     assert len([a for a in st2["approvals"] if a["id"] == "review-approve-conviction"]) == 1
     b = L.brief()
     assert b["role"] == "overseer-review" and "schema" in b and "cal_gap" in b["metrics"]
+
+
+def test_new_agent_is_not_missing_before_its_first_run(data):
+    (data / "agents" / "professor.json").unlink()
+    st = run()
+    assert not any(i["component"] == "professor" for i in st["issues"]), st["issues"]
