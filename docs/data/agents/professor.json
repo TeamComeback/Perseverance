@@ -1,0 +1,23 @@
+{
+ "updated": "2026-12-06T10:34:32Z",
+ "by": "professor",
+ "summary": "No new card today: I have no hypothesis that is independent of the three failed backtests, and a dry run would only raise the bar (now 1.987 on totals and spreads, 2.189 on moneylines). The one live idea, live-stack-total, backtested at +0.0072 log-loss gain (z 1.12) against a bar of 1.64 and has not passed, though its 97 policy bets at +13.7% ROI (z 1.47) are suggestive only. The three stack cards use only 25 days of data, so none of this counts as evidence either way; only a shadow result would. Conviction-line passes 3 of 4 checks with a streak of 0 of 3, and the Newsroom and Skeptic shadows sit at 83 of 150 graded calls. The conviction gap to market narrowed from 0.0012 to 0.0001 over 7 days; agent ROI is -9.3% with CLV at +0.94%. Nothing needs owner approval today.",
+ "cards": [],
+ "retire": [],
+ "strategist_notes": "Longshot (31 bets, Backtester +5.08% CLV) and arb (22 bets, +3.11% CLV) are the only playbooks beating the close, but ROI is still -9.3% overall; keep ranges as measured until they have more closes. The Skeptic's 0-8 shadow holds (CLV -4.4% vs +4.1% on the rest) deserve a look at how correlated holds are scored before any setting changes.",
+ "patterns_notes": "The top Patterns leads are three TPM under_after_hit8 cards in the Consider tier. Two are in the same BOS@DET game (a stack, so one script rather than two edges). Jrue Holiday is flagged out. None is Confident, so treat them as watch items only.",
+ "hall_notes": [
+  {
+   "id": "live-stack-ml",
+   "lesson": "Blending sim and script on moneylines gained nothing in log-loss (-0.0015, z -0.03), so the earlier live moneyline edge does not come from a combined fit."
+  },
+  {
+   "id": "live-stack-spread",
+   "lesson": "A blend did not fix the sim's overconfidence on spreads (gain -0.0024, z -0.21); the problem is in the sim's own probabilities, not in how they are combined."
+  },
+  {
+   "id": "live-ml-dogs",
+   "lesson": "Narrowing to +120 to +250 dogs left only 26 bets (ROI +8.7%, z 0.34) against a bar of 1.987; a slice that small cannot clear a rising bar."
+  }
+ ]
+}
