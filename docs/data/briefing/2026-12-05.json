@@ -1041,7 +1041,7 @@
     "now": 9.5,
     "kalshi": 0.525
    },
-   "started": false,
+   "started": true,
    "published": {
     "at": "2026-12-05T18:05:50Z",
     "edition": "update",
@@ -1060,7 +1060,7 @@
    },
    "first_seen": "2026-12-05T18:05:50Z",
    "removed": null,
-   "status": "Past play-to"
+   "status": "Started"
   },
   "p|4594326|pts|Under": {
    "key": "p|4594326|pts|Under",
@@ -1071,15 +1071,15 @@
    "start": "2026-12-06T03:00Z",
    "side": "Under",
    "point": 6.5,
-   "dec": 1.99,
-   "am": -101,
-   "conv": 34,
+   "dec": 2.01,
+   "am": 101,
+   "conv": 33,
    "tier": "Pass",
-   "p": 0.492,
+   "p": 0.486,
    "p_sim": 0.571,
-   "p_mkt": 0.473,
-   "p_kalshi": 0.486,
-   "ev": -0.021,
+   "p_mkt": 0.468,
+   "p_kalshi": 0.482,
+   "ev": -0.023,
    "verdict": "Pass: similar players and simulation agree; the main risk is tonight's spot.",
    "home": "POR",
    "away": "MEM",
@@ -1170,8 +1170,8 @@
     }
    ],
    "play_to": {
-    "floor_dec": 2.033,
-    "floor_am": 103,
+    "floor_dec": 2.058,
+    "floor_am": 106,
     "line": null,
     "next": 5.5
    },
@@ -1203,13 +1203,13 @@
    ],
    "kill": [
     "The line reaching 5.5",
-    "The price at 6.5 going past +103",
+    "The price at 6.5 going past +106",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 6.5,
     "now": 6.5,
-    "kalshi": 0.486
+    "kalshi": 0.482
    },
    "started": false,
    "published": {
@@ -1863,8 +1863,11 @@
     }
    },
    "first_seen": "2026-12-05T21:03:05Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-12-06T00:45:37Z",
+    "why": "no longer +EV at tonight's line (17.5 at -110)"
+   },
+   "status": "Removed"
   },
   "p|4600663|pts|Under": {
    "key": "p|4600663|pts|Under",
@@ -2148,7 +2151,7 @@
     "now": 10.5,
     "kalshi": 0.551
    },
-   "started": false,
+   "started": true,
    "published": {
     "at": "2026-12-06T00:00:56Z",
     "edition": "update",
@@ -2166,6 +2169,152 @@
     }
    },
    "first_seen": "2026-12-06T00:00:56Z",
+   "removed": null,
+   "status": "Started"
+  },
+  "p|4433083|pts|Under": {
+   "key": "p|4433083|pts|Under",
+   "kind": "prop",
+   "label": "Cam Spencer Under 13.5 points",
+   "espn_id": "401909453",
+   "game": "MEM @ POR",
+   "start": "2026-12-06T03:00Z",
+   "side": "Under",
+   "point": 13.5,
+   "dec": 1.78,
+   "am": -128,
+   "conv": 34,
+   "tier": "Pass",
+   "p": 0.552,
+   "p_sim": 0.553,
+   "p_mkt": 0.529,
+   "p_kalshi": 0.571,
+   "ev": -0.018,
+   "verdict": "Pass: second market and simulation agree; the main risk is usage.",
+   "home": "POR",
+   "away": "MEM",
+   "pid": "4433083",
+   "name": "Cam Spencer",
+   "team": "MEM",
+   "opp": "POR",
+   "stat": "pts",
+   "proj": 12.9,
+   "sim": 12.9,
+   "ob_ind": 13.5,
+   "avg10": 14.9,
+   "minutes": 25.8,
+   "for": [
+    {
+     "tag": "second market",
+     "t": "Kalshi likes it more: 57% there vs 53% at DraftKings. When the two have split by 4+ points, the result went Kalshi's way 850 of 1537 times.",
+     "rec": [
+      325,
+      262
+     ]
+    },
+    {
+     "tag": "simulation",
+     "t": "Goes under in 55% of 10,000 simulated games (sim average 12.9).",
+     "rec": [
+      2631,
+      2343
+     ]
+    },
+    {
+     "tag": "tonight's spot",
+     "t": "Against POR: 4 of 5 under 13.5 (80% vs 60% lately).",
+     "rec": [
+      1116,
+      1056
+     ]
+    }
+   ],
+   "against": [
+    {
+     "tag": "usage",
+     "t": "+30% without Boozer.",
+     "rec": [
+      269,
+      237
+     ]
+    },
+    {
+     "tag": "line move",
+     "t": "The line moved against it (12.5 to 13.5), though you now get a higher number than the opener's would have been.",
+     "rec": [
+      315,
+      281
+     ]
+    },
+    {
+     "tag": "model record",
+     "t": "The market has out-predicted the model on points this season, so lean on the price here.",
+     "rec": [
+      1086,
+      1074
+     ]
+    }
+   ],
+   "play_to": {
+    "floor_dec": 1.812,
+    "floor_am": -123,
+    "line": 13.5,
+    "next": 12.5
+   },
+   "watch": [
+    {
+     "pid": "6606",
+     "name": "Damian Lillard",
+     "team": "POR",
+     "status": "Out",
+     "self": false,
+     "min": 31.9
+    },
+    {
+     "pid": "3995",
+     "name": "Jrue Holiday",
+     "team": "POR",
+     "status": "Out",
+     "self": false,
+     "min": 30.4
+    },
+    {
+     "pid": "5041935",
+     "name": "Cameron Boozer",
+     "team": "MEM",
+     "status": "Out",
+     "self": false,
+     "min": 28.4
+    }
+   ],
+   "kill": [
+    "The line reaching 12.5",
+    "The price at 13.5 going past \u2212123",
+    "His minutes projection falling 15% or more"
+   ],
+   "market": {
+    "open": 12.5,
+    "now": 13.5,
+    "kalshi": 0.571
+   },
+   "started": false,
+   "published": {
+    "at": "2026-12-06T00:45:37Z",
+    "edition": "update",
+    "point": 13.5,
+    "dec": 1.78,
+    "am": -128,
+    "conv": 34,
+    "tier": "Pass",
+    "p": 0.552,
+    "play_to": {
+     "floor_dec": 1.812,
+     "floor_am": -123,
+     "line": 13.5,
+     "next": 12.5
+    }
+   },
+   "first_seen": "2026-12-06T00:45:37Z",
    "removed": null,
    "status": "Past play-to"
   }
@@ -2243,7 +2392,7 @@
     "now": 205.5,
     "kalshi": null
    },
-   "started": false,
+   "started": true,
    "published": {
     "at": "2026-12-05T11:45:24Z",
     "edition": "morning",
@@ -2262,7 +2411,7 @@
    },
    "first_seen": "2026-12-05T11:45:24Z",
    "removed": null,
-   "status": "Holding"
+   "status": "Started"
   },
   "g|401909453|spread|home": {
    "key": "g|401909453|spread|home",
@@ -2481,29 +2630,29 @@
   "g|401909453|total|Over": {
    "key": "g|401909453|total|Over",
    "kind": "total",
-   "label": "MEM @ POR Over 223.5",
+   "label": "MEM @ POR Over 222.5",
    "espn_id": "401909453",
    "game": "MEM @ POR",
    "start": "2026-12-06T03:00Z",
    "side": "Over",
-   "point": 223.5,
-   "dec": 1.92,
-   "am": -109,
+   "point": 222.5,
+   "dec": 1.88,
+   "am": -114,
    "conv": 29,
    "tier": "Pass",
-   "p": 0.502,
-   "p_sim": 0.559,
-   "p_mkt": 0.496,
+   "p": 0.514,
+   "p_sim": 0.583,
+   "p_mkt": 0.507,
    "p_kalshi": null,
-   "ev": -0.036,
+   "ev": -0.033,
    "verdict": "Pass: simulation and team model agree; the main risk is line move.",
    "home": "POR",
    "away": "MEM",
-   "why": "Sim total 226.5 vs 223.5 \u00b7 over in 56% of sims vs 50% DraftKings",
+   "why": "Sim total 226.5 vs 222.5 \u00b7 over in 58% of sims vs 51% DraftKings",
    "for": [
     {
      "tag": "simulation",
-     "t": "Goes over in 56% of 10,000 simulated games.",
+     "t": "Goes over in 58% of 10,000 simulated games.",
      "rec": [
       2631,
       2343
@@ -2511,14 +2660,14 @@
     },
     {
      "tag": "team model",
-     "t": "Team ratings project 226.8 points, 3.3 on your side of 223.5.",
+     "t": "Team ratings project 226.8 points, 4.3 on your side of 222.5.",
      "rec": null
     }
    ],
    "against": [
     {
      "tag": "line move",
-     "t": "The line has moved against this side since it opened (226.5 to 223.5).",
+     "t": "The line has moved against this side since it opened (226.5 to 222.5).",
      "rec": [
       315,
       281
@@ -2542,10 +2691,10 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.992,
-    "floor_am": -101,
+    "floor_dec": 1.946,
+    "floor_am": -106,
     "line": null,
-    "next": 224.5
+    "next": 223.5
    },
    "watch": [
     {
@@ -2574,12 +2723,12 @@
     }
    ],
    "kill": [
-    "The line reaching 224.5",
-    "The price at 223.5 going past \u2212101"
+    "The line reaching 223.5",
+    "The price at 222.5 going past \u2212106"
    ],
    "market": {
     "open": null,
-    "now": 223.5,
+    "now": 222.5,
     "kalshi": null
    },
    "started": false,
@@ -2989,6 +3138,34 @@
    "kind": "removed",
    "text": "Removed: Payton Pritchard Under 12.5 points \u2014 no longer +EV at tonight's line (12.5 at -125)",
    "alert": true
+  },
+  {
+   "at": "2026-12-06T00:45:37Z",
+   "key": "p|4433083|pts|Under",
+   "kind": "added",
+   "text": "Added: Cam Spencer Under 13.5 points at \u2212128, conviction 34",
+   "alert": true
+  },
+  {
+   "at": "2026-12-06T00:45:37Z",
+   "key": "p|4594326|pts|Under",
+   "kind": "line",
+   "text": "Kris Murray: line 6.5 at \u2212101 \u2192 6.5 at +101",
+   "alert": false
+  },
+  {
+   "at": "2026-12-06T00:45:37Z",
+   "key": "p|4903027|pts|Under",
+   "kind": "removed",
+   "text": "Removed: Cedric Coward Under 17.5 points \u2014 no longer +EV at tonight's line (17.5 at -110)",
+   "alert": true
+  },
+  {
+   "at": "2026-12-06T00:45:37Z",
+   "key": "g|401909453|total|Over",
+   "kind": "line",
+   "text": "MEM @ POR Over 222.5: line 223.5 at \u2212109 \u2192 222.5 at \u2212114",
+   "alert": false
   }
  ],
  "narratives": [
@@ -3108,10 +3285,10 @@
  "alerts": 6,
  "slate": {
   "games": 2,
-  "to_tip": 2,
+  "to_tip": 1,
   "first": "2026-12-06T00:30Z",
   "questionable": [],
-  "picks": 14
+  "picks": 15
  },
  "leans_record": {
   "w": 45,
@@ -3172,5 +3349,5 @@
   ]
  },
  "patterns_n": 9589,
- "updated": "2026-12-06T00:30:29Z"
+ "updated": "2026-12-06T00:45:37Z"
 }
