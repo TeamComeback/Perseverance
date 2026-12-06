@@ -1940,8 +1940,11 @@
     }
    },
    "first_seen": "2026-12-06T15:01:37Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-12-06T21:29:50Z",
+    "why": "no longer +EV at tonight's line (8.5 at -119)"
+   },
+   "status": "Removed"
   },
   "p|4277905|pts|Under": {
    "key": "p|4277905|pts|Under",
@@ -2424,7 +2427,7 @@
    "p": 0.643,
    "p_sim": 0.768,
    "p_mkt": 0.608,
-   "p_kalshi": 0.634,
+   "p_kalshi": 0.638,
    "ev": -0.01,
    "verdict": "Pass: recent form and simulation agree; the main risk is minutes.",
    "home": "OKC",
@@ -2514,7 +2517,7 @@
    "market": {
     "open": 2.5,
     "now": 2.5,
-    "kalshi": 0.634
+    "kalshi": 0.638
    },
    "started": false,
    "published": {
@@ -3235,6 +3238,129 @@
    "first_seen": "2026-12-06T20:16:22Z",
    "removed": null,
    "status": "Started"
+  },
+  "p|4277847|pts|Under": {
+   "key": "p|4277847|pts|Under",
+   "kind": "prop",
+   "label": "Wendell Carter Jr. Under 11.5 points",
+   "espn_id": "401937098",
+   "game": "ORL @ CLE",
+   "start": "2026-12-06T23:00Z",
+   "side": "Under",
+   "point": 11.5,
+   "dec": 1.84,
+   "am": -119,
+   "conv": 34,
+   "tier": "Pass",
+   "p": 0.534,
+   "p_sim": 0.53,
+   "p_mkt": 0.512,
+   "p_kalshi": 0.509,
+   "ev": -0.017,
+   "verdict": "Pass: recent form and blowout agree; the main risk is model record.",
+   "home": "CLE",
+   "away": "ORL",
+   "pid": "4277847",
+   "name": "Wendell Carter Jr.",
+   "team": "ORL",
+   "opp": "CLE",
+   "stat": "pts",
+   "proj": 11.2,
+   "sim": 11.3,
+   "ob_ind": 11.5,
+   "avg10": 10.7,
+   "minutes": 32.2,
+   "for": [
+    {
+     "tag": "recent form",
+     "t": "Stayed under 11.5 in 7 of his last 10 (4 of the last 5).",
+     "rec": [
+      2469,
+      2231
+     ]
+    },
+    {
+     "tag": "blowout",
+     "t": "Blowout risk: 38% of sims end 15+ points apart, when starters sit late.",
+     "rec": [
+      1709,
+      1621
+     ]
+    }
+   ],
+   "against": [
+    {
+     "tag": "model record",
+     "t": "The market has out-predicted the model on points this season, so lean on the price here.",
+     "rec": [
+      1112,
+      1094
+     ]
+    },
+    {
+     "tag": "shot volume",
+     "t": "Depends on shot volume: 10.4 shots in the misses vs 6.3 in the hits.",
+     "rec": [
+      320,
+      322
+     ]
+    }
+   ],
+   "play_to": {
+    "floor_dec": 1.873,
+    "floor_am": -115,
+    "line": null,
+    "next": 10.5
+   },
+   "watch": [
+    {
+     "pid": "4432158",
+     "name": "Evan Mobley",
+     "team": "CLE",
+     "status": "Out",
+     "self": false,
+     "min": 30.6
+    },
+    {
+     "pid": "4066328",
+     "name": "Jarrett Allen",
+     "team": "CLE",
+     "status": "Questionable",
+     "self": false,
+     "min": 30.3
+    }
+   ],
+   "kill": [
+    "The line reaching 10.5",
+    "The price at 11.5 going past \u2212115",
+    "A change in Jarrett Allen (questionable): the model re-prices on the next run",
+    "His minutes projection falling 15% or more"
+   ],
+   "market": {
+    "open": 11.5,
+    "now": 11.5,
+    "kalshi": 0.509
+   },
+   "started": false,
+   "published": {
+    "at": "2026-12-06T21:29:50Z",
+    "edition": "update",
+    "point": 11.5,
+    "dec": 1.84,
+    "am": -119,
+    "conv": 34,
+    "tier": "Pass",
+    "p": 0.534,
+    "play_to": {
+     "floor_dec": 1.873,
+     "floor_am": -115,
+     "line": null,
+     "next": 10.5
+    }
+   },
+   "first_seen": "2026-12-06T21:29:50Z",
+   "removed": null,
+   "status": "Past play-to"
   }
  },
  "leans": {
@@ -5005,6 +5131,20 @@
    "kind": "removed",
    "text": "Removed: WSH +10.5 (WSH @ NY) \u2014 line moved 9.5 \u2192 10.5",
    "alert": false
+  },
+  {
+   "at": "2026-12-06T21:29:50Z",
+   "key": "p|4277847|pts|Under",
+   "kind": "added",
+   "text": "Added: Wendell Carter Jr. Under 11.5 points at \u2212119, conviction 34",
+   "alert": true
+  },
+  {
+   "at": "2026-12-06T21:29:50Z",
+   "key": "p|4065778|pts|Under",
+   "kind": "removed",
+   "text": "Removed: Max Strus Under 8.5 points \u2014 no longer +EV at tonight's line (8.5 at -119)",
+   "alert": true
   }
  ],
  "narratives": [
@@ -5076,13 +5216,13 @@
   "first": "2026-12-06T20:30Z",
   "questionable": [
    {
-    "name": "OG Anunoby",
-    "team": "NY",
+    "name": "Jaden McDaniels",
+    "team": "MIN",
     "status": "Questionable"
    },
    {
-    "name": "Jaden McDaniels",
-    "team": "MIN",
+    "name": "OG Anunoby",
+    "team": "NY",
     "status": "Questionable"
    },
    {
@@ -5096,7 +5236,7 @@
     "status": "Day-To-Day"
    }
   ],
-  "picks": 22
+  "picks": 23
  },
  "leans_record": {
   "w": 46,
@@ -5190,5 +5330,5 @@
   ]
  },
  "patterns_n": 9730,
- "updated": "2026-12-06T21:15:25Z"
+ "updated": "2026-12-06T21:29:50Z"
 }
