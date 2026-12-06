@@ -540,6 +540,22 @@
   "overseer_log.json": {
    "name": "Overseer event log",
    "fresh_h": 6
+  },
+  "overseer_series.json": {
+   "name": "Overseer improvement series",
+   "fresh_h": 6
+  },
+  "overseer_ledger.json": {
+   "name": "Overseer change ledger",
+   "fresh_h": 6
+  },
+  "overseer_experiments.json": {
+   "name": "Experiment queue",
+   "fresh_h": 6
+  },
+  "overseer_review.json": {
+   "name": "Overseer weekly review",
+   "fresh_h": 200
   }
  },
  "desks": [
@@ -1772,9 +1788,10 @@
    "company": "ops",
    "title": "Overseer",
    "code": [
-    "agent/overseer.py"
+    "agent/overseer.py",
+    "agent/overlearn.py"
    ],
-   "job": "Every agent reports to it. After every run it checks the pipeline, data integrity, performance against the market, credits and the learning loop; re-runs what is overdue, holds a research feed that is clearly wrong, and alerts the owner to approvals, big changes and new discoveries. Never bets; costs no credits.",
+   "job": "Every agent reports to it. After every run it checks the pipeline, data integrity, performance against the market, credits and the learning loop; re-runs what is overdue, holds a research feed that is clearly wrong, and alerts the owner to approvals, big changes and new discoveries. Never bets; costs no credits. It also grades its own alarms, keeps a ledger of every change to the model with before and after numbers, and runs the experiment queue and a weekly Claude review.",
    "reads": [
     "checks.json",
     "budget.json",
@@ -1785,11 +1802,17 @@
     "conv_switch.json",
     "calibration.json",
     "agents.json",
-    "dk/*"
+    "dk/*",
+    "scoreboard.json",
+    "history.json",
+    "overseer_review.json"
    ],
    "writes": [
     "overseer.json",
-    "overseer_log.json"
+    "overseer_log.json",
+    "overseer_series.json",
+    "overseer_ledger.json",
+    "overseer_experiments.json"
    ]
   }
  ],

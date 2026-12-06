@@ -199,6 +199,7 @@ class _Ctx:
         self.active = bool(self.pre or self.live) and self.pj.get("date") == self.today
         self.issues = []
         self.comp = {}
+        self.tune = {}
 
     def issue(self, iid, fam, comp, sev, title, detail, fix=None):
         self.issues.append({"id": iid, "family": fam, "component": comp, "sev": sev, "title": title, "detail": detail, "fix": fix})
@@ -211,7 +212,7 @@ def check_components(c):
         for f, fast, idle in files:
             f = f.format(today=c.today)
             doc = _load(f, None)
-            lim = fast if c.active else idle
+            lim = (fast if c.active else idle) * (c.tune.get(cid) or {}).get("mult", 1.0)
             if doc is None:
                 if f.startswith(("dk/", "kalshi/")) and not c.active:
                     continue
@@ -261,7 +262,7 @@ def check_pipeline(c, st):
     last = _ts(st.get("gh") or {})
     if not last or (lambda a: a is None or a * 60 >= PULSE_GITHUB_MIN)(_age_h(last, c.now)):
         r = store._gh("GET", "/actions/runs?per_page=30&status=failure")
-        if r is not None:
+        if isinstance(r, dict):
             cut = store.iso(c.now - timedelta(hours=6))
             bad = [x for x in (r.get("workflow_runs") or []) if x.get("created_at", "") >= cut]
             st["gh"] = {"at": store.iso(c.now), "failed_6h": len(bad)}
@@ -495,6 +496,7 @@ def run_pass(now=None, mode="manual"):
     st = _load(STATE, {}) or {}
     log = _load(LOG, {"events": [], "metrics": {}}) or {"events": [], "metrics": {}}
     c = _Ctx(now)
+    c.tune = st.get("tune") or {}
     events = []
     check_components(c)
     check_pipeline(c, st)
@@ -537,6 +539,26 @@ def run_pass(now=None, mode="manual"):
     big = _big_changes(m, st.get("metrics") or {})
     for k, t in big:
         alerts.append((f"ov-big-{k}-{et_day(now)}", f"BIG CHANGE {t}"))
+
+    # the learning layer: grade alarms, write down what changed in the model, draw the lines, keep the experiment queue
+    from . import overlearn as L
+    mm = L.metrics(m)
+    agents_ok = round(sum(1 for x in c.comp.values() if x["status"] == "ok") / max(1, len(c.comp)), 3)
+    try:
+        L.grade_alarms(st, log, c.issues, fixes, now, mm)
+        L.watch_changes(now, mm, st, et_day(now))
+        L.update_series(now, mm, agents_ok, et_day(now))
+        ex, _first = L.experiments(now, st)
+        for r in L.ingest_review(st, ex, now):
+            apps.append({"id": f"review-{r['kind']}-{str(r.get('target', ''))[:30]}", "title": f"{r['kind'].title()}: {r.get('target', '')}", "detail": r["why"], "since": store.iso(now), "kind": "approval", "by": "weekly review"})
+            alerts.append((f"ov-app-review-{r['kind']}-{str(r.get('target', ''))[:30]}", f"APPROVAL NEEDED (weekly review): {r['kind']} {r.get('target', '')}"))
+        store.save(L.EXPS, ex, compact=True)
+        for t in st.pop("review_events", []):
+            if t.endswith(("improved", "worse")):
+                alerts.append((f"ov-review-{t[:60]}-{et_day(now)}", f"REVIEWED a past change: {t}"))
+        st["next_up"] = (L.next_up(ex) or {}).get("id")
+    except Exception as e:
+        print(f"[overseer] learning layer failed: {type(e).__name__}: {e}")
 
     st.update(updated=store.iso(now), mode=mode, issues=[i for i in c.issues], components=c.comp, holds=holds, approvals=apps,
               metrics={**(st.get("metrics") or {}), **m})
@@ -632,6 +654,14 @@ def tick(mode="auto"):
 
 
 if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "brief":
+        from . import overlearn
+        print(json.dumps(overlearn.brief(), indent=1))
+        raise SystemExit
+    if len(sys.argv) > 2 and sys.argv[1] == "review":
+        from . import overlearn
+        overlearn.save_review(sys.argv[2])
+        raise SystemExit
     s = run_pass(mode="manual")
     print(s["headline"])
     for i in s["issues"]:

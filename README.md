@@ -621,3 +621,13 @@ number as the Trends "Softest/Toughest matchups" lists, for the same four stats 
 - **Phone alerts** (agent/alerts.py): a new red issue, a fix, a hold, an approval needed, a big change (a tracked edge moving 15 points or more), a new discovery, and one morning report a day (first pulse after 6:30am ET).
 - **Where to look:** Model > Health, top card. City desk: Overseer (ops).
 - Tests: `tests/test_overseer.py`.
+
+### The Overseer's learning layer (agent/overlearn.py)
+
+How the model's self-improvement is watched, graded and shown (Model > Health > Overseer > "Improvement over time"):
+
+- **Series:** one point a day (and one per pulse for 48 hours) for the headline numbers: calibrated sim vs market, prop model vs market, Conviction model vs market (log-loss gaps, lower is better), agent CLV and ROI, live sim and game-script edge ROI, bankroll, agents on time. Backfilled from history on day one. Gold ticks mark days something changed.
+- **Change ledger** (`overseer_ledger.json`): every merged code change (GitHub commits that are not the agent's own saves), promotion (Conviction switch, agents going live), learning-loop tuning (settings drifting 3% or more in a day), calibration refit and Overseer threshold change is written down with the headline numbers from before it, then reviewed 14 days later (7 for tuning and thresholds): improved, no clear change or worse, with how many other changes overlapped.
+- **Alarm grading:** every alarm is graded when it clears (real if it lasted past 2 pulses or a fix cleared it, otherwise a blip). A part with at least 8 graded alarms and 60%+ blips gets its lateness limit raised 0.25x per 4 further alarms (max 2.5x); one with 10% or fewer blips gets it back. Each change goes in the ledger.
+- **Experiment queue** (`overseer_experiments.json`): ideas, backtests, shadows, promotions and rejections with their gate and live progress (for example 83 of 150 graded calls). It is the backlog for a future Professor agent.
+- **Weekly review:** a scheduled Claude task (Sundays ~1:40pm ET, runbook `agent/team/OVERSEER.md`) reads `python3 -m agent.overseer brief`, writes `overseer_review.json` through `python3 -m agent.overseer review <file>`. The next run applies it: new ideas join the queue (max 3 a week), status moves apply up to shadow (never promotion), `approve` and `rollback` recommendations become approvals on your phone.
