@@ -769,6 +769,12 @@ def nightly():
         learn.run(state, brain.note)
     except Exception as e:
         brain.note(state, "error", f"Learning loop failed: {e}")
+    try:
+        citynow.mark("professor", "Professor's lab: testing new ideas on free data and scoring the shadows")
+        from . import professor
+        professor.run_engine()
+    except Exception as e:
+        brain.note(state, "error", f"Professor's lab failed: {e}")
     citynow.mark("trader", "Strategist review of the day")
     brain.strategist(state)
     citynow.mark("bookkeeper", "Closing the day's books")
@@ -1055,6 +1061,15 @@ def auto_run():
     citynow.mark("dispatcher", f"{len(live)} games live, {len(pre)} still to tip" + (", last night's games still on" if yday_live else "") + (": nothing is due" if not (live or pre or yday_live) else ""), quiet=True)
     if pre:
         _briefing_due_refresh()
+    if not live:                                    # the Professor's lab: ingest new cards, test them, score shadows (free data, a few seconds)
+        try:
+            from . import professor
+            lab_ = professor._lab()
+            if not lab_.get("updated") or (now - store.parse(lab_["updated"])).total_seconds() >= 3300:
+                citynow.mark("professor", "Professor's lab: testing ideas and scoring shadows", quiet=True)
+                professor.run_engine(max_eval=1, budget_s=90)
+        except Exception as e:
+            print(f"[professor] failed: {e}")
     if live or pre:                                 # Sharp books (research only): when a look is due, own credit ledger
         try:
             sharp_run("auto", games)
@@ -1221,7 +1236,7 @@ if __name__ == "__main__":
      "research": research_run, "live": live_run, "injwatch": injwatch_run, "auto": auto_run, "manual-issue": manual_issue, "backtest": backtest_run,
      "sharp": lambda: sharp_run("snap"), "sharp-probe": lambda: sharp_run("probe"),
      "briefing": briefing_run, "scoreprobe": score_probe,
-     "overseer": lambda: None,
+     "overseer": lambda: None, "professor": lambda: __import__("agent.professor", fromlist=["run_engine"]).run_engine(),
      "probe": lambda: __import__("agent.probe", fromlist=["run"]).run()}[_mode]()
     except Exception as _e:
         overseer.crash(_mode, _e)

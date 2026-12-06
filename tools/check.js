@@ -212,6 +212,16 @@ catch (e) { bad("city map: " + ((e.stderr || "") + (e.stdout || "")).trim().repl
           return {card: /Overseer/.test(h) && /Needs your approval/.test(h) && /Holding sharp/.test(h) && /Morning report/.test(h) && /1 of 2 agents reporting/.test(h) && /Improvement over time/.test(h) && /improving vs a week ago/.test(h) && /Next up/.test(h) && /leash x1.25/.test(h) && /<span class="tag">code/.test(h) && />improved</.test(h), empty: /first report arrives/.test(overseerHtml(null))}; });
         r.card && r.empty ? ok("Overseer card shows approvals, holds, issues, every agent's report, fixes and the morning report") : bad("overseer card: " + JSON.stringify(r));
       } catch (e) { bad("overseer card: " + e.message); }
+      console.log("5n. Professor tab");
+      try {
+        const r = await p.evaluate(() => {
+          const card = (t, st, extra) => ({card: {title: t, why: "hypothesis", metric: "ll", features: ["sim-mkt"], filter: {}}, status: st, by: "professor", added: new Date().toISOString(), history: [], ...extra});
+          const lab = {tries: {"live|total": 2}, log: [{at: new Date().toISOString(), card: "a", text: "registered"}], cards: {a: card("Totals blend", "proposed", {backtest: {reason: "gain +0.007 (z 2.1) vs bar 1.8"}, shadow: {days: {d1: {}}, rows: 200, gain: 0.004, z_ll: 1.4}}),
+            b: card("Dogs", "idea", {backtest: {reason: "waiting"}, retest_at: new Date(Date.now() + 3 * 864e5).toISOString()}), c: card("Spread blend", "rejected", {backtest: {reason: "gain -0.002"}})}};
+          const h = professorHtml(lab, {updated: new Date().toISOString(), summary: "Tried 3 ideas.", strategist_notes: "Look at max bets.", hall_notes: [{id: "c", lesson: "sim is overconfident"}]});
+          return {sticks: /It sticks: needs your approval/.test(h) && /Totals blend/.test(h), flight: /In flight/.test(h) && /retest in 3d/.test(h), hall: /Hall of Rejects/.test(h) && /Lesson: sim is overconfident/.test(h), strat: /Guidance to the Strategist/.test(h), bar: /bar to pass is now 2\.4/.test(h) || /bar to pass/.test(h), empty: /first written report/.test(professorHtml(null, null))}; });
+        r.sticks && r.flight && r.hall && r.strat && r.bar && r.empty ? ok("Professor tab: sticks need approval, ideas in flight with retest dates, Hall of Rejects with lessons, guidance to the Strategist") : bad("professor tab: " + JSON.stringify(r));
+      } catch (e) { bad("professor tab: " + e.message); }
       // simulation box on the player card: shown with avg, typical range, over/under at the card's line; moves with the line; shown for every player with a saved sim
       console.log("5c. simulation box on the player card");
       try {

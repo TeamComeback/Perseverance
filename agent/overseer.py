@@ -69,6 +69,8 @@ REGISTRY = [
     ("skeptic", "Skeptic", "claude", "skeptic", [("agents/holds.json", 26, 26)], None),
     ("strategist", "Strategist", "claude", "strategist", [("agents/strategy.json", 26, 26)], None),
     ("auditor", "Auditor", "claude", "auditor", [("agents/audit.json", 192, 192)], None),
+    ("professor", "Professor (research director)", "claude", "professor", [("agents/professor.json", 26, 26)], None),
+    ("lab", "Professor's lab (backtests and shadows)", "program", "professor", [("professor_lab.json", 30, 30)], None),
     ("chief", "Chief of Staff (scorecard)", "program", "chief", [("agents.json", 6, 30)], None),
     ("inspector", "Inspector (self-checks)", "program", "inspector", [("checks.json", 6, 30)], None),
     ("bookkeeper", "Bookkeeper (ledger)", "program", "bookkeeper", [("state.json", 3, 30)], None),
@@ -556,6 +558,16 @@ def run_pass(now=None, mode="manual"):
         for t in st.pop("review_events", []):
             if t.endswith(("improved", "worse")):
                 alerts.append((f"ov-review-{t[:60]}-{et_day(now)}", f"REVIEWED a past change: {t}"))
+        from . import professor as PR
+        sticks = PR.sync_queue(ex, PR._lab(), now)
+        keep = {f"professor-{c_[0]}" for c_ in sticks}
+        apps[:] = [a for a in apps if not a["id"].startswith("professor-") or a["id"] in keep]       # decided cards leave the list
+        for cid, status, text in sticks:                                                 # cards that stick need the owner's approval
+            aid = f"professor-{cid}"
+            if aid not in {a["id"] for a in apps} and aid not in (st.get("approved") or []):
+                apps.append({"id": aid, "title": "The Professor has an idea that sticks: " + text[:140], "detail": "Backtested out of sample and scored in shadow on days it never saw. Approving means building it in (say please build).", "since": store.iso(now), "kind": "approval", "by": "professor"})
+                alerts.append((f"ov-sticks-{cid}", f"IT STICKS (Professor): {text[:200]}"))
+        store.save(L.EXPS, ex, compact=True)
         st["next_up"] = (L.next_up(ex) or {}).get("id")
     except Exception as e:
         print(f"[overseer] learning layer failed: {type(e).__name__}: {e}")
