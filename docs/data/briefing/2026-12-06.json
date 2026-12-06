@@ -4774,6 +4774,13 @@
    "kind": "line",
    "text": "PHX @ HOU Under 219.5: line 220.5 at \u2212111 \u2192 219.5 at \u2212108",
    "alert": false
+  },
+  {
+   "at": "2026-12-06T19:42:45Z",
+   "key": "p|3136193|reb|Under",
+   "kind": "override",
+   "text": "Writer flags Devin Booker Under 3.5 rebounds: Jalen Green is listed day-to-day with an illness for tonight's game at Houston; his status is the card's named re-price trigger.",
+   "alert": false
   }
  ],
  "narratives": [
@@ -4803,9 +4810,41 @@
     }
    ],
    "changes_at_write": 0
+  },
+  {
+   "edition": "midday",
+   "at": "2026-12-06T19:42:45Z",
+   "author": "claude",
+   "headline": "Midday: board turns to rebound unders \u2014 Booker and Herro added, Hart, Trae Young and SGA pulled, all five live props past play-to",
+   "briefing": "Since the morning edition the board has churned hard: the 19:31Z run added Devin Booker Under 3.5 rebounds (conviction 36) and Tyler Herro Under 23.5 points, brought Jake LaRavia Under 6.5 points back at \u2212125, and removed Josh Hart, Trae Young and Shai Gilgeous-Alexander as no longer +EV, after the 18:01Z run had added Bennett Stirtz, SGA and Darius Garland rebound unders and dropped Reaves, Shannon, Dunn and da Silva. What is left is five props, all graded Pass (conviction 34 to 36), and every one is quoted past its play-to price right now, so the edge is thin and the honest read is that the market has caught up to most of the morning's ideas. The edge that remains is in the simulation on low rebound lines: Stirtz goes under in 77% of sims and Booker in 76%, both against matchups ranked #1 toughest of 30 for their position. The record still argues for caution: the morning report is 34-50-0 (-20.95u) and game-line leans are 46-62 (-20.70u) since 2026-11-11. Before the first tip at 20:30Z, watch Jalen Green (day-to-day, illness) for the PHX @ HOU cards and Jaden McDaniels (questionable) for Garland in LAC @ MIN.",
+   "cards": {
+    "p|5241364|reb|Under": "Stirtz has the strongest simulation case on the board, under in 77% of 10,000 sims with a 1.7 average, stayed under 2.5 in 8 of his last 10, and LAL is #1 toughest of 30 on shooting-guard rebounds. You are wrong if he plays long: his overs came at 26.7 minutes versus a 20.9 projection, and at \u2212185 he has to win 65% just to break even, already past the \u2212180 play-to.",
+    "p|3136193|reb|Under": "New since the morning: the sim has Booker under 3.5 in 76% of games (average 2.6), HOU is #1 toughest of 30 on point-guard rebounds, and he has averaged 1.8 rebounds in 5 games against them. What makes it wrong is recent form, only 4 of his last 10 under 3.5, plus Jalen Green's illness: if Green sits, the model re-prices and the \u2212149 price is already past the \u2212146 play-to.",
+    "p|4592691|pts|Under": "LaRavia is back on the board at \u2212125 after drifting to \u2212133 earlier; the model projects 5.4 and the sim 5.2 against 6.5, with 7 of his last 10 under. The risk is minutes, his overs came at 28.5 minutes against a 25 projection, and the market has out-predicted the model on points this season; \u2212125 is past the \u2212120 play-to.",
+    "p|4396907|reb|Under": "Garland projects 1.9 rebounds against 2.5, goes under in 71% of sims, and has averaged 1.4 rebounds in 5 games against MIN. It is a thin-margin number, 5 of his last 10 finished within 1 of the line, players with his profile run +7% rebounds vs MIN, and a McDaniels status change would trigger a re-price; \u2212141 is past the \u2212136 play-to.",
+    "p|4395725|pts|Under": "Herro, added at 19:31Z, goes under 23.5 in 60% of sims (average 21.9) and stayed under even 21.5 in 7 of his last 10. The matchup argues the other way: UTAH is #3 softest of 30 on shooting-guard points with Lauri Markkanen out, similar players run +13% vs UTAH, and \u2212125 is past the \u2212120 play-to."
+   },
+   "leans_note": "Four leans hold (MIL @ UTAH Over 231.5, CLE -1.5, LAL +1.5, PHX @ HOU Under 219.5) and SAC @ DEN Under 230.5 is new, but game lines are 46-62 since 2026-11-11, so they stay leans only.",
+   "patterns_note": "Patterns has 0 Confident trends, one Consider and 64 still building; the top entry, Alex Sarr under 0.5 TPM (score 61), has hit only 50% across 150 old bets, and the WSH @ NY R+A unders are a stack on a 56% hit rate, so nothing here is a play.",
+   "sources": [
+    {
+     "title": "Jalen Green day-to-day vs Rockets (illness) \u2014 FanDuel Research",
+     "url": "https://www.fanduel.com/research/nba/player-news/injuries/jalen-green-dtd-december-6-2026-against-rockets-illness"
+    }
+   ],
+   "changes_at_write": 108
   }
  ],
- "overrides": [],
+ "overrides": [
+  {
+   "at": "2026-12-06T19:42:45Z",
+   "edition": "midday",
+   "key": "p|3136193|reb|Under",
+   "action": "flag",
+   "reason": "Jalen Green is listed day-to-day with an illness for tonight's game at Houston; his status is the card's named re-price trigger.",
+   "source": "https://www.fanduel.com/research/nba/player-news/injuries/jalen-green-dtd-december-6-2026-against-rockets-illness"
+  }
+ ],
  "alerts": 6,
  "slate": {
   "games": 7,
@@ -4927,5 +4966,5 @@
   ]
  },
  "patterns_n": 9730,
- "updated": "2026-12-06T19:32:16Z"
+ "updated": "2026-12-06T19:42:45Z"
 }
