@@ -1177,9 +1177,54 @@
    "status": "Past play-to"
   }
  },
- "changes": [],
- "narratives": [],
- "overrides": [],
+ "changes": [
+  {
+   "at": "2026-12-07T12:24:15Z",
+   "key": "p|6475|reb|Under",
+   "kind": "override",
+   "text": "Writer flags Klay Thompson Under 2.5 rebounds: Pelle Larsson is listed day-to-day with an ankle issue for tonight's game at Indiana, one of the Watch names that would make the model re-price this card.",
+   "alert": false
+  }
+ ],
+ "narratives": [
+  {
+   "edition": "morning",
+   "at": "2026-12-07T12:24:15Z",
+   "author": "claude",
+   "headline": "Four-game Monday, five points/rebounds unders, all rated Pass and all already priced past their play-to numbers",
+   "briefing": "It is a light 4-game night, and the report's five props are all unders that the simulation likes far more than the market does, but every one carries a Conviction of 34 (Pass) and every current price is already past its play-to limit. The market has moved against the morning prices before we could act, so the honest read is that there is no playable edge at these numbers unless prices come back. The record argues for caution too: the morning report is 34-50-0 (-20.95u) and game lines are 49-64 (-20.00u) since 2026-11-11, though morning picks have seen closing-line moves 54 toward versus 26 against. The injury report is not final this morning: we are waiting on Giannis Antetokounmpo and Pelle Larsson (MIA, Questionable), RJ Barrett (TOR, Questionable), Coby White (CHA, Questionable) and Norman Powell (CHI, Doubtful). Any change to those names makes the model re-price the Zubac, Thompson, Walter and Murray-Boyles cards on the next run.",
+   "cards": {
+    "p|4017837|pts|Under": "Zubac is averaging 10.5 points over his last 10 against a 12.5 line, and the sim has him under in 69% of games with a 10.8-point projection. What makes this wrong: he has gone 1 of 4 under 12.5 against MIA, he goes over when he plays long, and \u2212128 is already past the \u2212123 play-to, so the price alone is a reason to wait.",
+    "p|6475|reb|Under": "Klay has averaged 2.1 rebounds over his last 10 and 1.3 per game in 3 games against IND, and the sim has him under 2.5 in 74% of games. The risk is IND games producing +6% rebounds and his minutes: he goes over at 28.7 minutes and is projected for 26.8; at \u2212143 the price is past the \u2212137 play-to.",
+    "p|6589|pts|Under": "Draymond is 13 of 18 under this number on the season, with a 4.5-point projection and a 66% sim under. Against it: only 1 of his last 5 went under, he is 9 of 20 under on the road, and 5 of his last 10 finished within 2 of the line, so one play decides it; \u2212127 is past the \u2212121 play-to.",
+    "p|4684272|pts|Under": "Walter projects for 8.9 points against 11.5, the sim has him under in 75% of games, and CHA gives shooting guards -8% points, #2 toughest of 30. He goes over when his shot volume and minutes rise (11.7 shots and 33.9 minutes in the misses), which is exactly what happens if RJ Barrett sits; \u2212123 is past the \u2212118 play-to.",
+    "p|5093267|pts|Under": "Murray-Boyles has stayed under 9.5 in 6 of his last 10, projects for 8.9, and draws a matchup strength of 5 of 5 against CHA. The main risk is availability: the model gives him only 65% to play, and he also goes over when he plays long (27.4 minutes in the misses); \u2212118 is past the \u2212113 play-to."
+   },
+   "leans_note": "The game-line leans are thin, with the BKN @ CHI Under 230.5 the widest gap (sim 55% vs DraftKings 49%) and TOR -6.5 showing no gap at all (49% vs 49%); they are leans only, and game lines are 49-64 (-20.00u) since 2026-11-11.",
+   "patterns_note": null,
+   "sources": [
+    {
+     "title": "FanDuel Research: Pelle Larsson day-to-day vs Pacers (ankle)",
+     "url": "https://fanduel.com/research/nba/player-news/injuries/pelle-larsson-dtd-december-7-2026-against-pacers-ankle"
+    },
+    {
+     "title": "RotoWire: Collin Murray-Boyles questionable",
+     "url": "https://web7.rotowire.com/basketball/headlines/collin-murray-boyles-injury-questionable-for-monday-510694"
+    }
+   ],
+   "changes_at_write": 0
+  }
+ ],
+ "overrides": [
+  {
+   "at": "2026-12-07T12:24:15Z",
+   "edition": "morning",
+   "key": "p|6475|reb|Under",
+   "action": "flag",
+   "reason": "Pelle Larsson is listed day-to-day with an ankle issue for tonight's game at Indiana, one of the Watch names that would make the model re-price this card.",
+   "source": "https://fanduel.com/research/nba/player-news/injuries/pelle-larsson-dtd-december-7-2026-against-pacers-ankle"
+  }
+ ],
  "alerts": 1,
  "slate": {
   "games": 4,
@@ -1222,5 +1267,5 @@
  },
  "patterns_agent": null,
  "patterns_n": 9730,
- "updated": "2026-12-07T12:15:36Z"
+ "updated": "2026-12-07T12:24:15Z"
 }
