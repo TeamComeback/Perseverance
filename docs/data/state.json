@@ -2,7 +2,7 @@
  "book": {
   "name": "Perseverance",
   "run": 3,
-  "cash": 115.92,
+  "cash": 110.92,
   "start": 100.0,
   "goal": 1000.0,
   "peak": 190.12,
@@ -29513,15 +29513,15 @@
       "price": 7.0,
       "book": "betmgm",
       "fair_p": 0.149,
-      "close_p": 0.134,
+      "close_p": 0.1343,
       "result": null,
       "shop": {
        "median": 6.5,
        "gain": 0.0769,
        "n": 10
       },
-      "close_at": "2026-12-07T01:45:26Z",
-      "close_mins": 24
+      "close_at": "2026-12-07T01:49:46Z",
+      "close_mins": 20
      }
     ],
     "dec": 7.0,
@@ -30409,7 +30409,7 @@
       "underdog-lost"
      ]
     },
-    "recap_tried": 2
+    "recap_tried": 3
    },
    {
     "id": "cdc0cbe8",
@@ -30437,8 +30437,8 @@
        "gain": 0.0714,
        "n": 8
       },
-      "close_at": "2026-12-07T01:45:26Z",
-      "close_mins": 1094
+      "close_at": "2026-12-07T01:49:46Z",
+      "close_mins": 1090
      }
     ],
     "dec": 7.5,
@@ -30533,7 +30533,7 @@
       "book": "fanduel",
       "fair_p": 0.4539,
       "close_p": 0.4736,
-      "result": null,
+      "result": "loss",
       "shop": {
        "median": 2.05,
        "gain": 0.0341,
@@ -30571,7 +30571,23 @@
        ]
       },
       "close_at": "2026-12-06T22:00:34Z",
-      "close_mins": 9
+      "close_mins": 9,
+      "final": {
+       "home": 136.0,
+       "away": 109.0
+      },
+      "actual": 0.0,
+      "box": {
+       "min": 34.0,
+       "pts": 19.0,
+       "reb": 4.0,
+       "ast": 0.0,
+       "tpm": 3.0,
+       "tpa": 8.0,
+       "fga": 15.0,
+       "fta": 0.0,
+       "tov": 2.0
+      }
      }
     ],
     "dec": 2.12,
@@ -30581,10 +30597,10 @@
     "note": "Proj 3.7 vs line 2.5 (norm 3.5, 30 min). Model 61% vs market 45%. MIL gives small forwards +7% assists vs their norm (#4 softest of 30) \u00b7 Players with his profile: +7% assists vs MIL (152 close comps) \u00b7 His history vs MIL: 2.0 assists/g in 1 games (+2%)",
     "group": null,
     "issue": null,
-    "status": "open",
-    "payout": null,
-    "profit": null,
-    "settled": null,
+    "status": "lost",
+    "payout": 0.0,
+    "profit": -5.0,
+    "settled": "2026-12-07T01:49:40Z",
     "shadow": {
      "newsroom": {
       "hold": false,
@@ -30594,6 +30610,220 @@
       "hold": false,
       "final": true
      }
+    },
+    "review": {
+     "headline": "LOST: 0 assists vs Over 2.5",
+     "final": "Milwaukee Bucks 109 \u2013 Utah Jazz 136",
+     "legs": [
+      {
+       "outcome": "Brice Sensabaugh Over",
+       "result": "loss",
+       "headline": "0 assists vs Over 2.5",
+       "final": "Milwaukee Bucks 109 \u2013 Utah Jazz 136",
+       "why": [
+        "Brice Sensabaugh finished with 0 assists against a line of 2.5: over missed by 2.5.",
+        "Minutes: played 34 vs 30.1 projected.",
+        "Game was a 27-point blowout, but his minutes held up.",
+        "Box score: 0 ast, 2 TO.",
+        "Model projected 3.7 (3.5 norm \u00d7 1.05 matchup); actual was -3.7 off (-1.8 standard deviations).",
+        "Matchup read was wrong: he fell short of his own norm for the minutes played (4) in a matchup the model rated soft.",
+        "Signal: MIL gives small forwards +7% assists vs their norm (#4 softest of 30)",
+        "Signal: Players with his profile: +7% assists vs MIL (152 close comps)",
+        "Signal: His history vs MIL: 2.0 assists/g in 1 games (+2%)",
+        "We priced it at 49% to hit vs 47% needed to break even at 2.12x (+3.2% expected edge).",
+        "Closing consensus 47% vs 47% implied by our price: we beat the closing line."
+       ],
+       "tags": [
+        "blowout",
+        "model-miss",
+        "matchup-read-wrong",
+        "beat-closing-line"
+       ]
+      }
+     ],
+     "tags": [
+      "beat-closing-line",
+      "blowout",
+      "matchup-read-wrong",
+      "model-miss"
+     ],
+     "recaps": [
+      {
+       "kind": "basketball",
+       "teams": {
+        "home": "UTAH",
+        "away": "MIL"
+       },
+       "final": "MIL 109 \u2013 UTAH 136",
+       "periods": {
+        "away": [
+         32,
+         27,
+         24,
+         26
+        ],
+        "home": [
+         30,
+         32,
+         30,
+         44
+        ]
+       },
+       "largest_lead": {
+        "MIL": 8,
+        "UTAH": 27
+       },
+       "largest_lead_at": {
+        "MIL": "8:27 2nd Q",
+        "UTAH": "1:08 4th Q"
+       },
+       "lead_changes": 7,
+       "ties": 2,
+       "runs": [
+        {
+         "team": "UTAH",
+         "pts": 9,
+         "from": "6:40 2nd Q",
+         "to": "4:30 2nd Q",
+         "score": "MIL 47-51 UTAH"
+        },
+        {
+         "team": "UTAH",
+         "pts": 9,
+         "from": "6:45 4th Q",
+         "to": "5:11 4th Q",
+         "score": "MIL 94-115 UTAH"
+        },
+        {
+         "team": "MIL",
+         "pts": 8,
+         "from": "5:12 1st Q",
+         "to": "4:10 1st Q",
+         "score": "MIL 22-17 UTAH"
+        },
+        {
+         "team": "MIL",
+         "pts": 8,
+         "from": "2:01 2nd Q",
+         "to": "57.8 2nd Q",
+         "score": "MIL 59-58 UTAH"
+        }
+       ],
+       "swings": [
+        {
+         "team": "UTAH",
+         "swing": 16,
+         "from": "10:07 4th Q",
+         "to": "2:24 4th Q",
+         "mins": 7.7,
+         "from_score": "MIL 88-96 UTAH",
+         "to_score": "MIL 103-127 UTAH",
+         "pts_for": 31,
+         "pts_against": 15
+        },
+        {
+         "team": "MIL",
+         "swing": 11,
+         "from": "6:36 1st Q",
+         "to": "11:17 2nd Q",
+         "mins": 7.3,
+         "from_score": "MIL 11-15 UTAH",
+         "to_score": "MIL 39-32 UTAH",
+         "pts_for": 28,
+         "pts_against": 17
+        }
+       ],
+       "clutch": [],
+       "leaders": [
+        "Jaime Jaquez Jr. (MIL): 19 pts, 8 reb, 3 ast, 1-3 3PT in 25 min",
+        "Tyler Herro (MIL): 20 pts, 4 reb, 3 ast, 4-7 3PT in 30 min",
+        "Keyonte George (UTAH): 22 pts, 5 reb, 7 ast, 1-5 3PT in 36 min",
+        "Ace Bailey (UTAH): 23 pts, 5 reb, 2 ast, 2-4 3PT in 32 min"
+       ],
+       "player": {
+        "by_period": [
+         {
+          "per": 1,
+          "label": "Q1",
+          "pts": 9,
+          "reb": 3,
+          "ast": 0,
+          "tpm": 1,
+          "pf": 2,
+          "fga": 6,
+          "fgm": 4
+         },
+         {
+          "per": 2,
+          "label": "Q2",
+          "pts": 3,
+          "reb": 0,
+          "ast": 0,
+          "tpm": 1,
+          "pf": 1,
+          "fga": 3,
+          "fgm": 1
+         },
+         {
+          "per": 3,
+          "label": "Q3",
+          "pts": 3,
+          "reb": 0,
+          "ast": 0,
+          "tpm": 1,
+          "pf": 0,
+          "fga": 3,
+          "fgm": 1
+         },
+         {
+          "per": 4,
+          "label": "Q4",
+          "pts": 4,
+          "reb": 1,
+          "ast": 0,
+          "tpm": 0,
+          "pf": 0,
+          "fga": 3,
+          "fgm": 2
+         }
+        ],
+        "threes_at": [
+         "6:36 1st Q",
+         "4:30 2nd Q",
+         "11:39 3rd Q"
+        ],
+        "box": {
+         "id": "5105839",
+         "name": "Brice Sensabaugh",
+         "team": "UTAH",
+         "min": "34",
+         "pts": 19,
+         "reb": 4,
+         "ast": 0,
+         "3pt": "3-8",
+         "fg": "8-15",
+         "pf": "3",
+         "starter": true
+        }
+       },
+       "story": [
+        "Halftime: MIL 59-62 UTAH, UTAH up 3.",
+        "The 4th quarter decided the most: UTAH won it 44-26.",
+        "Largest leads: MIL 8 (8:27 2nd Q), UTAH 27 (1:08 4th Q). 7 lead changes, 2 ties.",
+        "Momentum swing: UTAH outscored them 31-15 in 7.7 minutes (10:07 4th Q to 2:24 4th Q), moving it from MIL 88-96 UTAH to MIL 103-127 UTAH.",
+        "Momentum swing: MIL outscored them 28-17 in 7.3 minutes (6:36 1st Q to 11:17 2nd Q), moving it from MIL 11-15 UTAH to MIL 39-32 UTAH.",
+        "UTAH went on a 9-0 run (6:40 2nd Q to 4:30 2nd Q), making it MIL 47-51 UTAH.",
+        "UTAH went on a 9-0 run (6:45 4th Q to 5:11 4th Q), making it MIL 94-115 UTAH.",
+        "No real closing drama: the game was decided before the last five minutes.",
+        "Brice Sensabaugh by period (AST): Q1 0, Q2 0, Q3 0, Q4 0.",
+        "He never got past 2.5.",
+        "Foul trouble: 3 fouls by the end of Q2, which cuts minutes.",
+        "Threes made at: 6:36 1st Q, 4:30 2nd Q, 11:39 3rd Q."
+       ],
+       "espn_id": "401937097",
+       "link": "https://www.espn.com/nba/game/_/gameId/401937097"
+      }
+     ]
     }
    },
    {
@@ -30708,15 +30938,15 @@
       "price": 2.978,
       "book": "polymarket_us",
       "fair_p": 0.3446,
-      "close_p": 0.3421,
+      "close_p": 0.3428,
       "result": null,
       "shop": {
        "median": 2.76,
        "gain": 0.0791,
        "n": 5
       },
-      "close_at": "2026-12-07T01:45:26Z",
-      "close_mins": 1374
+      "close_at": "2026-12-07T01:49:46Z",
+      "close_mins": 1370
      }
     ],
     "dec": 2.978,
@@ -30724,6 +30954,47 @@
     "ev": 0.0263,
     "p": 0.3446,
     "note": "2.6% edge vs 5-book consensus",
+    "group": null,
+    "issue": null,
+    "status": "open",
+    "payout": null,
+    "profit": null,
+    "settled": null,
+    "shadow": {}
+   },
+   {
+    "id": "63ec660f",
+    "placed": "2026-12-07T01:49:46Z",
+    "run": 3,
+    "source": "agent",
+    "playbook": "value_dog",
+    "legs": [
+     {
+      "event_id": "dd6f60688fd28286733ae79557024f8d",
+      "sport": "soccer_mexico_ligamx",
+      "commence": "2026-12-07T02:07:00Z",
+      "home": "Guadalajara",
+      "away": "Monterrey",
+      "market": "h2h",
+      "outcome": "Draw",
+      "point": null,
+      "price": 3.9,
+      "book": "fanduel",
+      "fair_p": 0.2593,
+      "close_p": null,
+      "result": null,
+      "shop": {
+       "median": 3.6,
+       "gain": 0.0833,
+       "n": 5
+      }
+     }
+    ],
+    "dec": 3.9,
+    "stake": 5.0,
+    "ev": 0.0114,
+    "p": 0.2593,
+    "note": "1.1% edge vs 5-book consensus",
     "group": null,
     "issue": null,
     "status": "open",
@@ -30970,11 +31241,11 @@
    "clv_gate": false
   },
   "matchup_over": {
-   "bets": 13,
-   "staked": 65.0,
-   "profit": 19.750000000000004,
-   "clv_n": 11,
-   "clv_sum": -0.1771299999999998,
+   "bets": 14,
+   "staked": 70.0,
+   "profit": 14.750000000000004,
+   "clv_n": 12,
+   "clv_sum": -0.17309799999999975,
    "tags": {
     "ordinary-variance": {
      "n": 6,
@@ -30982,9 +31253,9 @@
      "lost": 1
     },
     "blowout": {
-     "n": 6,
+     "n": 7,
      "won": 3,
-     "lost": 3
+     "lost": 4
     },
     "matchup-read-right": {
      "n": 10,
@@ -30997,14 +31268,14 @@
      "lost": 2
     },
     "matchup-read-wrong": {
-     "n": 2,
+     "n": 3,
      "won": 0,
-     "lost": 2
+     "lost": 3
     },
     "model-miss": {
-     "n": 2,
+     "n": 3,
      "won": 0,
-     "lost": 2
+     "lost": 3
     },
     "model-beat": {
      "n": 1,
@@ -31022,6 +31293,11 @@
      "lost": 0
     },
     "minutes-long": {
+     "n": 1,
+     "won": 0,
+     "lost": 1
+    },
+    "beat-closing-line": {
      "n": 1,
      "won": 0,
      "lost": 1
@@ -31093,19 +31369,19 @@
  },
  "sports": {
   "basketball_nba": {
-   "last_scanned": "2026-12-07T01:45:26Z",
-   "bets": 78.0,
-   "staked": 411.16999999999996,
-   "profit": -66.57000000000001
+   "last_scanned": "2026-12-07T01:49:46Z",
+   "bets": 79.0,
+   "staked": 416.16999999999996,
+   "profit": -71.57000000000001
   },
   "icehockey_nhl": {
-   "last_scanned": "2026-12-07T01:01:43Z",
+   "last_scanned": "2026-12-07T01:49:45Z",
    "bets": 6.0,
    "staked": 39.01,
    "profit": -8.98
   },
   "americanfootball_nfl": {
-   "last_scanned": "2026-12-07T01:01:43Z",
+   "last_scanned": "2026-12-07T01:49:46Z",
    "bets": 1.0,
    "staked": 5.0,
    "profit": -5.0
@@ -31120,7 +31396,7 @@
    "profit": -29.89
   },
   "soccer_italy_serie_a": {
-   "last_scanned": "2026-12-07T01:30:30Z",
+   "last_scanned": "2026-12-07T01:49:45Z",
    "bets": 2.0,
    "staked": 10.0,
    "profit": 29.229999999999997
@@ -31144,7 +31420,7 @@
    "profit": -15.0
   },
   "soccer_mexico_ligamx": {
-   "last_scanned": "2026-12-06T20:30:27Z",
+   "last_scanned": "2026-12-07T01:49:46Z",
    "bets": 1.0,
    "staked": 5.0,
    "profit": -5.0
@@ -31168,7 +31444,7 @@
    "last_scanned": "2026-12-05T22:00:28Z"
   },
   "soccer_spain_la_liga": {
-   "last_scanned": "2026-12-07T01:45:26Z",
+   "last_scanned": "2026-12-07T01:49:46Z",
    "bets": 3.0,
    "staked": 15.0,
    "profit": 11.29
@@ -31195,7 +31471,7 @@
    "profit": 2.0
   },
   "basketball_ncaab": {
-   "last_scanned": "2026-12-07T01:45:26Z",
+   "last_scanned": "2026-12-07T01:49:45Z",
    "bets": 35.0,
    "staked": 216.35999999999999,
    "profit": 10.849999999999994
@@ -31240,7 +31516,7 @@
    "last_scanned": "2026-12-06T07:00:34Z"
   },
   "cricket_odi": {
-   "last_scanned": "2026-12-07T01:30:30Z"
+   "last_scanned": "2026-12-07T01:49:46Z"
   },
   "cricket_test_match": {
    "last_scanned": "2026-11-30T07:00:29Z"
@@ -31385,16 +31661,6 @@
   }
  },
  "journal": [
-  {
-   "ts": "2026-11-29T21:01:55Z",
-   "kind": "props",
-   "text": "NBA matchups: 7 games, strongest spots: Aaron Wiggins ast -14% vs NY; Luguentz Dort ra -14% vs NY; Karl-Anthony Towns ra +13% vs ATL. No credits to price props this run (allowance 0). "
-  },
-  {
-   "ts": "2026-11-29T21:02:39Z",
-   "kind": "research",
-   "text": "Self-checks pass again: Team minutes \u2248 240 recovered."
-  },
   {
    "ts": "2026-11-29T21:27:45Z",
    "kind": "research",
@@ -32884,6 +33150,16 @@
    "ts": "2026-12-07T01:30:31Z",
    "kind": "scan",
    "text": "Scout: soccer_italy_serie_a (2), basketball_nba (3), cricket_odi (1) for 8 credits. Placed 1: Charlotte Hornets @ +198 (Polymarket). Equity $175.92."
+  },
+  {
+   "ts": "2026-12-07T01:49:40Z",
+   "kind": "result",
+   "text": "LOST -$5.00: Brice Sensabaugh Over 2.5 @ +112 (FanDuel) \u2014 LOST: 0 assists vs Over 2.5 [beat-closing-line, blowout, matchup-read-wrong, model-miss]"
+  },
+  {
+   "ts": "2026-12-07T01:49:46Z",
+   "kind": "scan",
+   "text": "Scanned basketball_ncaab (11), icehockey_nhl (4), soccer_italy_serie_a (2), basketball_nba (5), americanfootball_nfl (1), soccer_spain_la_liga (1), soccer_mexico_ligamx (1), cricket_odi (1) for 25 credits. Placed 1: Draw @ +290 (FanDuel) Equity $170.92."
   }
  ],
  "learned_ids": [
@@ -33040,26 +33316,27 @@
   "dfcfd1a2",
   "8c05a021",
   "151f918f",
-  "43e48dc6"
+  "43e48dc6",
+  "d83a8ea2"
  ],
  "strategist": null,
- "updated": "2026-12-07T01:45:26Z",
+ "updated": "2026-12-07T01:49:46Z",
  "stats": {
-  "bets": 154,
+  "bets": 155,
   "won": 49,
-  "lost": 99,
-  "shop_n": 105,
+  "lost": 100,
+  "shop_n": 106,
   "shop_avg": 0.0781,
   "push": 6,
-  "staked": 866.27,
-  "profit": -80.07,
-  "roi": -0.0924,
+  "staked": 871.27,
+  "profit": -85.07,
+  "roi": -0.0976,
   "clv": 0.0107,
   "clv_n": 153,
   "clv_no_close": 12,
   "close_mins_median": 14,
   "open": 12,
-  "equity": 175.92
+  "equity": 170.92
  },
  "weights": {
   "value_fav": 0.96,
@@ -33067,13 +33344,13 @@
   "longshot": 1.256,
   "arb": 1.109,
   "parlay_ev": 1.0,
-  "matchup_over": 1.289,
+  "matchup_over": 1.201,
   "matchup_under": 0.3
  },
  "paused": [
   "matchup_under"
  ],
- "dry_scans": 1,
+ "dry_scans": 0,
  "scorecard": {
   "run": 3,
   "current": {
@@ -33097,20 +33374,20 @@
     "staked": 160.0,
     "profit": 47.24,
     "roi": 0.2952,
-    "clv": 0.0417,
+    "clv": 0.0418,
     "open": 6,
     "paused": false
    },
    "matchup_over": {
-    "bets": 2,
+    "bets": 3,
     "won": 1,
-    "lost": 1,
+    "lost": 2,
     "push": 0,
-    "staked": 10.0,
-    "profit": 0.55,
-    "roi": 0.055,
+    "staked": 15.0,
+    "profit": -4.45,
+    "roi": -0.2967,
     "clv": -0.0089,
-    "open": 1,
+    "open": 0,
     "paused": false
    },
    "value_dog": {
@@ -33121,8 +33398,8 @@
     "staked": 25.0,
     "profit": 23.5,
     "roi": 0.94,
-    "clv": 0.0528,
-    "open": 3,
+    "clv": 0.0531,
+    "open": 4,
     "paused": false
    },
    "value_fav": {
@@ -33164,15 +33441,15 @@
     "paused": false
    },
    "matchup_over": {
-    "bets": 13,
+    "bets": 14,
     "won": 8,
-    "lost": 5,
+    "lost": 6,
     "push": 0,
-    "staked": 65.0,
-    "profit": 19.75,
-    "roi": 0.3038,
+    "staked": 70.0,
+    "profit": 14.75,
+    "roi": 0.2107,
     "clv": -0.0144,
-    "open": 1,
+    "open": 0,
     "paused": false
    },
    "matchup_under": {
@@ -33195,8 +33472,8 @@
     "staked": 85.0,
     "profit": -11.6,
     "roi": -0.1365,
-    "clv": 0.0148,
-    "open": 3,
+    "clv": 0.0149,
+    "open": 4,
     "paused": false
    },
    "value_fav": {
