@@ -92,6 +92,32 @@ function trend(t) {
 }
 let D;
 
+const PB = {open: null};
+const stTxt = s => ({tpm: "3PM", ra: "R+A", pts: "PTS", reb: "REB", ast: "AST", pra: "PRA"})[s] || String(s).toUpperCase();
+const legTxt = l => `${esc(l.player)} ${l.bet} ${l.line} ${stTxt(l.stat)}`;
+const fitTxt = f => f === "fits" ? '<span class="pos">fits the script</span>' : f === "fights" ? '<span class="neg">fights the script</span>' : '<span class="dim">neutral</span>';
+function boardHtml() {
+  const B = (D.today || {}).board || [];
+  if (!B.length) return `<div class="card"><div class="empty">No game has bets with enough patterns yet today.</div></div>`;
+  let h = `<div class="note"><b>Research only, not plays.</b> A bet's pattern score counts each kind of reason once (form, minutes, matchup, fatigue, market), so two trends saying the same thing do not stack; reasons the other way subtract.</div>`;
+  h += B.map(g => {
+    const open = PB.open === g.eid;
+    return `<details class="card" ${open ? "open" : ""} ontoggle="if(this.open)PB.open='${g.eid}'"><summary><b>${esc(g.game)}</b> <span class="dim">${esc(g.script.label)}${g.bets.length ? " · top score " + g.bets[0].net : ""}${g.sgps.length ? " · " + g.sgps.length + " stack" + (g.sgps.length > 1 ? "s" : "") : ""}</span></summary>
+      <div class="note">${g.script.facts.map(esc).join(" · ")}</div>
+      ${g.total_trends.length ? `<div class="note"><b>Game total trends:</b> ${g.total_trends.map(t => esc(t.x) + " (" + t.status + ")").join(" · ")}</div>` : ""}
+      <h2 style="margin:10px 0 4px">Bets with the most patterns</h2>
+      ${g.bets.map(b => `<div style="padding:6px 0;border-top:1px solid var(--line)"><span class="badge b-${b.net >= 2 ? "Consider" : "Building"}">${b.net}</span> <b>${esc(b.player)} ${b.bet} ${b.line} ${stTxt(b.stat)}</b> <span class="dim">${b.am || ""}</span>${b.line0 != null ? ` <span class="gold">(moved from ${b.line0})</span>` : ""}
+        <div class="note">${b.mechs.length} reasons: ${b.mechs.map(esc).join(", ")} · ${fitTxt(b.fit)}${b.contested ? " · <span class='gold'>contested</span>" : ""}${b.p_sim != null ? ` · sim ${pc(b.p_sim, 0)} vs market ${b.p_mkt != null ? pc(b.p_mkt, 0) : "–"}` : ""}</div>
+        <div class="note">${b.trends.map(t => esc(t.label) + " (" + t.status + ")").join("<br>")}</div></div>`).join("")}
+      <h2 style="margin:10px 0 4px">Same-game parlay ideas (props only, max 3 legs)</h2>
+      ${g.sgps.length ? g.sgps.map(s => `<div style="padding:6px 0;border-top:1px solid var(--line)"><span class="badge b-Consider">${s.k} legs</span> ${s.legs.map(legTxt).join(" + ")}
+        <div class="note">All legs hit <b>${pc(s.joint, 0)}</b> (${pc(s.product, 0)} if independent; correlation ${s.lift >= 1 ? "adds" : "costs"} ${Math.abs(Math.round((s.lift - 1) * 100))}%) · fair odds <b>${s.fair_am}</b> · legs multiplied ${s.straight_am}. Take it only if DraftKings' SGP pays ${s.fair_am} or better.</div></div>`).join("") : '<div class="note">No prop stack clears the bar here.</div>'}</details>`;
+  }).join("");
+  const L = D.sgp_ledger || {};
+  h += `<h2>SGP paper record</h2><div class="card"><div class="note">The best 2-leg and 3-leg stack per game is locked before tip and graded: do stacks hit as the model says, does correlation add anything, would the same legs as singles have done better.</div>` +
+    ["2", "3"].map(k => { const x = L[k]; return x ? `<div class="note"><b>${k}-leg:</b> ${x.wins}-${x.graded - x.wins} graded of ${x.stacks} · expected ${x.expected} (${x.expected_indep} if independent) · units: multiplied ${x.units_straight}, fair ${x.units_fair}, singles ${x.units_singles}</div>` : ""; }).join("") + `</div>`;
+  return h;
+}
 const PF = {mkt: "all", status: "all", q: "", open: null};
 function fitsHtml() {
   const F = (D.today || {}).fits;
@@ -124,6 +150,7 @@ async function main(again) {
     <div><b>${c.Building}</b><span>Building</span></div><div><b>${c.Watching}</b><span>Watching</span></div><div><b class="neg">${c.Retired}</b><span>Retired</span></div></div>`;
   h += `<h2>Today's high-conviction trends</h2>`;
   h += cards.length ? cards.map(card).join("") : `<div class="card"><div class="empty"><b>Nothing clears the bar today, and that is the system working.</b> A trend only shows here when it beats the market's price, survives the correction for everything tested, has a reason behind it, and keeps winning on games played <i>after</i> it was registered. Trends started ${esc(D.start)}; each needs ${D.params.live_n} live bets to reach Confident.</div></div>`;
+  h += `<h2>Game stacks: most patterns + SGP ideas · ${(T.board || []).length} games</h2>` + boardHtml();
   h += `<h2>Today's fits (research only) · ${(T.fits || {}).total || 0} across ${((T.fits || {}).games || []).length} games</h2>` + fitsHtml();
   if (T.stacks && T.stacks.length) h += `<h2>Stacks and conflicts</h2>` + T.stacks.map(s => `<div class="card"><b class="${s.kind === "conflict" ? "neg" : "pos"}">${s.kind === "conflict" ? "Conflict" : "Stack"}</b> · ${esc(s.game)}<div class="sub">${s.cards.map(esc).join(" · ")}</div><div class="note">${esc(s.note)}</div></div>`).join("");
   if (lean.length) {

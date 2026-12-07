@@ -4,7 +4,7 @@ from datetime import date, timedelta
 
 from agent import config, store
 
-from . import closer, data as D, engine as E, leads as LD, registry as R
+from . import closer, data as D, engine as E, leads as LD, registry as R, stack as SK
 from .stats import PRICE
 
 VERSION = 1
@@ -24,6 +24,14 @@ def _save(name, obj, compact=False):
     with open(tmp, "w") as f:
         json.dump(obj, f, separators=(",", ":")) if compact else json.dump(obj, f, indent=1)
     tmp.replace(p)
+
+
+def _load_sims():
+    p = config.DATA / "sims.json"
+    try:
+        return json.load(open(p))
+    except Exception:
+        return None
 
 
 def inventory(H, rows_by_mkt):
@@ -136,11 +144,20 @@ def run(mode="daily", day=None, log=print):
         state["reg"].setdefault(t["id"], day if day > START else START)
     stats = E.evaluate(trends, rows, state["reg"])
     cards = closer.todays_matches(H, trends, stats, day, research=True)
-    fits = closer.fits(cards, D.latest_game_lines(day))
+    lines = D.latest_game_lines(day)
+    fits = closer.fits(cards, lines)
+    state.setdefault("sgps", [])
+    try:                                    # game stacks: bets with the most distinct reasons per game + prop SGP ideas (research only)
+        board = SK.build_board(day, cards, lines, _load_sims(), None)
+        state["sgps"] = SK.lock_sgps(SK.grade_sgps(state["sgps"]), board, day)
+    except Exception as e:                  # never let the stack builder take down the trend run
+        log(f"[patterns] stacks failed: {e}")
+        board = []
     stacks = closer.stack(cards)
     state["picks"] = grade_picks(state["picks"], H)
     state["picks"] = lock_picks(state["picks"], cards, day)
     state["picks"] = [p for p in state["picks"] if p["day"] >= (date.fromisoformat(day) - timedelta(days=KEEP_DAYS)).isoformat()]
+    state["sgps"] = [p for p in state["sgps"] if p["day"] >= (date.fromisoformat(day) - timedelta(days=KEEP_DAYS * 2)).isoformat()]
     counts = {s: sum(1 for t in trends if stats[t["id"]]["status"] == s) for s in ("Confident", "Consider", "Building", "Watching", "Retired")}
     state["days"] = [d for d in state["days"] if d["day"] != day][-KEEP_DAYS:] + [{"day": day, "counts": counts, "cards": len(cards)}]
     state["days"].sort(key=lambda d: d["day"])
@@ -158,8 +175,8 @@ def run(mode="daily", day=None, log=print):
            "markets": R.MARKETS, "data": inventory(H, rows), "baselines": E.baselines(rows),
            "params": {"fdr_q": E.FDR_Q, "min_n": E.MIN_N, "live_n": E.LIVE_N, "confident": E.CONFIDENT, "consider": E.CONSIDER,
                       "prior_n": 40, "price": PRICE, "intake_day": LD.MAX_PER_DAY, "intake_week": LD.MAX_PER_WEEK},
-           "counts": counts, "trends": rows_out, "today": {"cards": [c for c in cards if c["tier"] != "Pass" or c.get("lean")], "matches": len(cards), "stacks": stacks, "fits": fits},
-           "ledger": ledger(state["picks"]), "picks": state["picks"][-80:], "history": state["days"][-30:],
+           "counts": counts, "trends": rows_out, "today": {"cards": [c for c in cards if c["tier"] != "Pass" or c.get("lean")], "matches": len(cards), "stacks": stacks, "fits": fits, "board": board},
+           "ledger": ledger(state["picks"]), "sgp_ledger": SK.sgp_ledger(state["sgps"]), "sgp_recent": state["sgps"][-24:], "picks": state["picks"][-80:], "history": state["days"][-30:],
            "leads": {"registered": len(LD.load()["leads"]), "recent": LD.load()["leads"][-8:]}}
     _save("patterns.json", doc, compact=True)
     _save("state.json", state)

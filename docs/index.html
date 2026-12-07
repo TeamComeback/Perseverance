@@ -4230,6 +4230,40 @@ async function renderProfessor() {
   $("v-professor").innerHTML = professorHtml(lab, doc);
 }
 
+// ---- Game stacks: per game, the script, the bets with the most DISTINCT reasons, and prop-only SGP ideas. Research only.
+const PTB = {open: null};
+const ptFit = f => f === "fits" ? '<span class="pos">fits the script</span>' : f === "fights" ? '<span class="neg">fights the script</span>' : '<span class="dim">neutral to the script</span>';
+const ptStatTxt = s => ({tpm: "3PM", ra: "R+A", pts: "PTS", reb: "REB", ast: "AST", pra: "PRA"})[s] || String(s).toUpperCase();
+const ptLeg = l => `${esc(l.player)} ${l.bet} ${l.line} ${ptStatTxt(l.stat)}`;
+function ptBoardHtml(P) {
+  const B = (P.today || {}).board || [];
+  if (!B.length) return `<div class="empty">No game has bets with enough patterns yet today. Boards appear once today's slate and sims are in.</div>`;
+  const note = `<div class="desc" style="margin-bottom:6px"><b>Research only, not plays.</b> A bet's pattern score counts each <i>kind</i> of reason once (form, minutes, matchup, fatigue, market...), so two trends saying the same thing do not stack. Reasons the other way subtract. Game-wide reasons like a high total set the script; they do not make one player stand out.</div>`;
+  return note + B.map(g => {
+    const open = PTB.open === g.eid;
+    const head = `<div class="elh" style="cursor:pointer" onclick="PTB.open=${open ? "null" : `'${g.eid}'`};renderPatterns()"><span class="elt">${esc(g.game)}<div class="eld">${esc(g.script.label)}${g.started ? " · <span class='gold'>started</span>" : ""}</div></span>
+      <span class="dim" style="margin-left:auto;text-align:right">${g.bets.length ? `top ${g.bets[0].net}` : ""}<br>${g.sgps.length ? g.sgps.length + " stack" + (g.sgps.length > 1 ? "s" : "") : ""} ${open ? "▾" : "▸"}</span></div>`;
+    if (!open) return `<div class="card" style="padding:10px 12px">${head}</div>`;
+    const bets = g.bets.map(b => `<div class="elr"><div class="elh"><span class="elb ${b.net >= 2 ? "mars" : ""}">${b.net}</span><span class="elt">${esc(b.player)} ${b.bet} ${b.line} ${ptStatTxt(b.stat)} <span class="dim">${b.am || ""}</span>${b.line0 != null ? ` <span class="gold">(line moved from ${b.line0})</span>` : ""}
+        <div class="eld">${b.mechs.length} reasons: ${b.mechs.map(esc).join(", ")} · ${ptFit(b.fit)}${b.contested ? " · <span class='gold'>contested</span>" : ""}${b.p_sim != null ? ` · sim ${pl(b.p_sim, 0)} vs market ${b.p_mkt != null ? pl(b.p_mkt, 0) : "–"}` : ""}</div>
+        <div class="eld">${b.trends.map(t => `${esc(t.label)} <span class="dim">(${t.status})</span>`).join("<br>")}</div></span></div></div>`).join("");
+    const tt = g.total_trends.length ? `<div class="eld" style="margin:6px 0"><b>Game total trends:</b> ${g.total_trends.map(t => `${esc(t.x)} <span class="dim">(${t.status})</span>`).join(" · ")}</div>` : "";
+    const sg = g.sgps.length ? g.sgps.map(s => `<div class="elr"><div class="elh"><span class="elb">${s.k} legs</span><span class="elt">${s.legs.map(ptLeg).join("<br>")}
+        <div class="eld">All legs hit <b>${pl(s.joint, 0)}</b> (${pl(s.product, 0)} if independent; correlation ${s.lift >= 1 ? "adds" : "costs"} ${Math.abs(Math.round((s.lift - 1) * 100))}%) · fair odds <b>${s.fair_am}</b> · legs multiplied at their own prices ${s.straight_am}
+        <br>Take it only if DraftKings' SGP pays <b>${s.fair_am} or better</b>; it usually pays less than the multiplied price because the legs move together. Correlation from the ${s.corr_src === "sim" ? "sim" : s.corr_src === "mixed" ? "sim and a pace model" : "pace model (3PM or players outside the sim's top eight)"}.</div></span></div></div>`).join("")
+      : `<div class="eld">No prop stack clears the bar here (needs 2+ legs with different reasons that agree with the script, and a joint chance of at least 20% for two legs or 10% for three).</div>`;
+    return `<div class="card" style="padding:10px 12px">${head}<div class="eld" style="margin:6px 0">${g.script.facts.map(esc).join(" · ")}</div>${tt}
+      <div class="lbl">Bets with the most patterns</div>${bets}<div class="lbl">Same-game parlay ideas (props only, max 3 legs)</div>${sg}</div>`;
+  }).join("");
+}
+function ptSgpLedger(P) {
+  const L = P.sgp_ledger || {}, R = P.sgp_recent || [];
+  const sg = v => (v >= 0 ? "+" : "") + v;
+  const row = k => { const x = L[k]; if (!x) return ""; return `<div class="eld" style="margin-top:6px"><b>${k}-leg stacks:</b> ${x.wins}-${x.graded - x.wins} graded of ${x.stacks} · expected ${x.expected} wins (${x.expected_indep} if independent) · legs ${x.legs}<br>
+    Units, 1 staked each: multiplied price (best case) <b class="${x.units_straight >= 0 ? "pos" : "neg"}">${sg(x.units_straight)}</b> · fair odds <b class="${x.units_fair >= 0 ? "pos" : "neg"}">${sg(x.units_fair)}</b> · same legs as singles <b class="${x.units_singles >= 0 ? "pos" : "neg"}">${sg(x.units_singles)}</b></div>`; };
+  return `<div class="desc" style="margin-bottom:6px">Paper tracking: the best 2-leg and 3-leg stack per game is locked the first time it shows (before tip), then graded. Over time it answers: do stacks hit as often as the model says, does correlation add anything over independent legs, and would the same legs as singles have done better. "Multiplied price" is an upper bound; DraftKings pays less on correlated legs.</div>
+    ${row("2")}${row("3")}${R.length ? R.slice(-8).reverse().map(s => `<div class="eld" style="margin-top:6px"><b class="${s.result === "win" ? "pos" : s.result === "loss" ? "neg" : ""}">${s.result || "open"}</b> · ${esc(s.day.slice(5))} ${esc(s.game)} · ${s.legs.map(ptLeg).join(" + ")} · ${pl(s.joint, 0)} model</div>`).join("") : '<div class="empty">No stacks yet.</div>'}`;
+}
 async function renderPatterns() {
   const el = $("v-patterns");
   el.innerHTML = '<div class="empty">Loading Patterns…</div>';
@@ -4263,8 +4297,11 @@ async function renderPatterns() {
     <div class="desc" style="margin-top:6px">The bar a trend has to clear. Break-even at -110 is 52.4%. Game lines are saved without juice, so sides and totals are priced flat at -110.</div>`, false);
   const leads = sec("pt-leads", "Outside leads", P.leads.registered + " registered", `<div class="desc">Ideas from published trends, added by the scheduled research task (capped at ${P.params.intake_day} a day, ${P.params.intake_week} a week so intake cannot inflate the number of tests). A published record never counts: every lead starts its own clock the day it is added.</div>` +
     (P.leads.recent || []).map(l => `<div class="eld" style="margin-top:6px"><b>${esc(l.label)}</b> · ${esc(l.source || "owner")} · ${esc(l.added)}</div>`).join(""), false);
+  const nB = (T.board || []).length, sl = P.sgp_ledger || {};
+  const boardS = sec("pt-board", "Game stacks: most patterns + SGP ideas", nB + " games", ptBoardHtml(P), PTB.open != null);
+  const sgpS = sec("pt-sgp", "SGP paper record", (((sl["2"] || {}).graded || 0) + ((sl["3"] || {}).graded || 0)) + " graded", ptSgpLedger(P), false);
   const fitsS = sec("pt-fits", "Today's fits (research only)", ((P.today.fits || {}).total || 0) + " across " + (((P.today.fits || {}).games || []).length) + " games", ptFitsHtml(P), PTF.open != null || !!PTF.q);
-  el.innerHTML = head + allCtl("patterns") + today + fitsS + stacks + leanH + picks + list + base + leads;
+  el.innerHTML = head + allCtl("patterns") + today + boardS + fitsS + sgpS + stacks + leanH + picks + list + base + leads;
 }
 
 // ===================================================== navigation + boot

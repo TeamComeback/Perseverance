@@ -268,3 +268,62 @@ def test_patterns_run_skips_when_fresh_and_never_raises(monkeypatch):
     assert ran == []                                                     # fresh and today's: skipped
     monkeypatch.setattr(PR, "run", lambda *a, **k: (_ for _ in ()).throw(RuntimeError("boom")))
     AR.patterns_run(None)                                                # a failure is caught: it must never fail the agent run
+
+
+# ---------------------------------------------------------------- game stacks / SGP
+def _leg(pid, stat, bet, p_over, price=1.9):
+    return {"pid": pid, "stat": stat, "bet": bet, "p_over": p_over, "p_leg": p_over if bet == "over" else 1 - p_over, "price": price}
+
+
+def test_sgp_independent_legs_match_product():
+    from patterns import stack as SK
+    legs = [_leg("a", "tpm", "over", 0.5), _leg("b", "tpm", "over", 0.4)]
+    M = [[1.0, 0.0], [0.0, 1.0]]
+    m = SK.hit_masks(legs, M, 1)
+    joint = (m[0] & m[1]).bit_count() / SK.N_DRAWS
+    assert abs(joint - 0.5 * 0.4) < 0.025
+
+
+def test_sgp_correlation_raises_joint_and_under_side_flips():
+    from patterns import stack as SK
+    legs = [_leg("a", "pts", "over", 0.5), _leg("b", "pts", "over", 0.5)]
+    hi = SK.hit_masks(legs, [[1, .6], [.6, 1]], 1)
+    lo = SK.hit_masks(legs, [[1, 0], [0, 1]], 1)
+    assert (hi[0] & hi[1]).bit_count() > (lo[0] & lo[1]).bit_count() * 1.3
+    u = [_leg("a", "pts", "under", 0.5), _leg("b", "pts", "over", 0.5)]
+    mx = SK.hit_masks(u, [[1, .6], [.6, 1]], 1)
+    assert (mx[0] & mx[1]).bit_count() < (lo[0] & lo[1]).bit_count()   # an under with a correlated over fights itself
+
+
+def test_cholesky_repairs_bad_matrix_and_odds_format():
+    from patterns import stack as SK
+    L = SK.cholesky([[1, .9, -.9], [.9, 1, .9], [-.9, .9, 1]])
+    assert len(L) == 3
+    assert SK.fmt_am(2.5) == "+150" and SK.fmt_am(1.91) == "-110"
+
+
+def test_sgp_grading_void_push_and_win(tmp_path, monkeypatch):
+    from patterns import stack as SK
+    monkeypatch.setattr(SK.config, "DATA", tmp_path)
+    (tmp_path / "dk").mkdir()
+    json.dump({"props": {"k1": {"actual": 3, "res": "ok"}, "k2": {"actual": 9, "res": "ok"}, "k3": {"actual": 5, "res": "ok"}}},
+              open(tmp_path / "dk" / "2026-12-01.json", "w"))
+    mk = lambda keys, bets: {"day": "2026-12-01", "k": len(keys), "joint": .3, "product": .28, "fair": 3.3, "straight": 3.6, "result": None,
+                             "legs": [{"key": k, "line": ln, "bet": b, "price": 1.9} for (k, ln), b in zip(keys, bets)]}
+    win = mk([("k1", 1.5), ("k2", 7.5)], ["over", "over"])
+    loss = mk([("k1", 1.5), ("k2", 7.5)], ["over", "under"])
+    push = mk([("k1", 3), ("k2", 7.5)], ["over", "over"])
+    pend = mk([("k1", 1.5), ("zz", 7.5)], ["over", "over"])
+    SK.grade_sgps([win, loss, push, pend])
+    assert win["result"] == "win" and loss["result"] == "loss" and push["result"] == "void" and pend["result"] is None
+    L = SK.sgp_ledger([win, loss, push])["2"]
+    assert L["graded"] == 2 and L["wins"] == 1 and L["units_straight"] == round(2.6 - 1, 2)
+
+
+def test_script_mechanisms_do_not_stack_a_bet():
+    from patterns import stack as SK
+    mk = lambda t, m, st: {"eid": "1", "mkt": "tpm", "pid": "p", "stat": "tpm", "status": st, "lean": False, "bet": "over", "mech": m, "trend": t,
+                           "player": "X", "line": 1.5, "price": 1.9, "key": "k", "label": t, "out": False}
+    cards = [mk("a", "form", "Building"), mk("b", "form", "Building"), mk("c", "environment", "Consider"), mk("d", "minutes", "Building")]
+    b = SK.bets_of_game("1", cards, "neutral", "moderate", {}, None)[0]
+    assert b["mechs"] == ["form", "minutes"] and b["score"] == 1.2      # two form trends count once; environment sets the script, not the score

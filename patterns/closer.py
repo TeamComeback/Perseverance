@@ -115,7 +115,8 @@ def todays_matches(H, trends, stats, day, now=None, research=False):
                          "context": 0 if out else (3 if stale else 7), "agree": round(ag, 1)}
                 card(t, st, row["key"], row.get("eid"), f"{row['name']} {t['bet']} {L[0]:g} {mkt.upper()}", parts,
                      {"line": L[0], "price": odds, "game": (f"{g['away']}@{g['home']}" if g.get("home") else f"{row['opp']} vs {row['team']}"), "player": row["name"],
-                      "stale": stale, "out": out})
+                      "stale": stale, "out": out, "pid": row["pid"], "stat": mkt, "pmo": round(po, 4),
+                      "now": ((row.get("F") or {}).get("close") or {}).get("_L")})
     cards.sort(key=lambda c: (TIER_ORDER[c["tier"]], -(c["score"] or 0)))
     return cards
 
