@@ -189,16 +189,16 @@
    "start": "2026-12-08T00:00Z",
    "side": "Under",
    "point": 2.5,
-   "dec": 1.63,
-   "am": -159,
+   "dec": 1.95,
+   "am": -105,
    "conv": 34,
    "tier": "Pass",
-   "p": 0.603,
-   "p_sim": 0.765,
-   "p_mkt": 0.573,
-   "p_kalshi": 0.562,
-   "ev": -0.017,
-   "verdict": "Pass: simulation and history agree; the main risk is matchup.",
+   "p": 0.502,
+   "p_sim": 0.565,
+   "p_mkt": 0.48,
+   "p_kalshi": 0.506,
+   "ev": -0.021,
+   "verdict": "Pass: history and recent form agree; the main risk is matchup.",
    "home": "IND",
    "away": "MIA",
    "pid": "6475",
@@ -206,11 +206,11 @@
    "team": "MIA",
    "opp": "IND",
    "stat": "reb",
-   "proj": 1.9,
-   "sim": 1.7,
+   "proj": 2.3,
+   "sim": 2.5,
    "ob_ind": 1.5,
    "avg10": 2.1,
-   "minutes": 26.8,
+   "minutes": 30.0,
    "for": [
     {
      "tag": "average",
@@ -222,7 +222,7 @@
     },
     {
      "tag": "simulation",
-     "t": "Goes under in 77% of 10,000 simulated games (sim average 1.7).",
+     "t": "Goes under in 56% of 10,000 simulated games (sim average 2.5).",
      "rec": [
       2800,
       2474
@@ -230,7 +230,7 @@
     },
     {
      "tag": "projection",
-     "t": "Model projects 1.9 rebounds against a line of 2.5.",
+     "t": "Model projects 2.3 rebounds against a line of 2.5.",
      "rec": [
       2886,
       2559
@@ -255,8 +255,16 @@
    ],
    "against": [
     {
+     "tag": "role tonight",
+     "t": "Minutes up tonight: +2.7 min with Antetokounmpo out.",
+     "rec": [
+      355,
+      308
+     ]
+    },
+    {
      "tag": "minutes",
-     "t": "It misses when he plays long: 28.7 minutes in the games he went over vs 23.4 otherwise. He's projected for 26.8 tonight.",
+     "t": "It misses when he plays long: 28.7 minutes in the games he went over vs 23.4 otherwise. He's projected for 30 tonight.",
      "rec": [
       2776,
       2548
@@ -264,7 +272,7 @@
     },
     {
      "tag": "matchup",
-     "t": "IND games have +6% rebounds up for grabs vs the league (missed shots and extra possessions).",
+     "t": "Antetokounmpo out: rebounds +8% tonight. With him off the floor (204 possessions) his usage goes 22% \u2192 22%; 79% of his recent games were next to Antetokounmpo.",
      "rec": [
       1932,
       1813
@@ -272,9 +280,9 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.658,
-    "floor_am": -152,
-    "line": 2.5,
+    "floor_dec": 1.992,
+    "floor_am": -101,
+    "line": null,
     "next": 1.5
    },
    "watch": [
@@ -282,29 +290,20 @@
      "pid": "3032977",
      "name": "Giannis Antetokounmpo",
      "team": "MIA",
-     "status": "Questionable",
+     "status": "Out",
      "self": false,
-     "min": 31.9
-    },
-    {
-     "pid": "4601025",
-     "name": "Pelle Larsson",
-     "team": "MIA",
-     "status": "Probable",
-     "self": false,
-     "min": 24.9
+     "min": 32.7
     }
    ],
    "kill": [
     "The line reaching 1.5",
-    "The price at 2.5 going past \u2212152",
-    "A change in Giannis Antetokounmpo (questionable), Pelle Larsson (probable): the model re-prices on the next run",
+    "The price at 2.5 going past \u2212101",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 2.5,
     "now": 2.5,
-    "kalshi": 0.562
+    "kalshi": 0.506
    },
    "started": false,
    "published": {
@@ -324,11 +323,8 @@
     }
    },
    "first_seen": "2026-12-07T11:45:21Z",
-   "removed": {
-    "at": "2026-12-07T22:31:18Z",
-    "why": "no longer +EV at tonight's line (2.5 at -159)"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "Holding"
   },
   "p|6589|pts|Under": {
    "key": "p|6589|pts|Under",
@@ -457,8 +453,11 @@
     }
    },
    "first_seen": "2026-12-07T11:45:21Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-12-07T23:01:22Z",
+    "why": "no longer +EV at tonight's line (4.5 at +104)"
+   },
+   "status": "Removed"
   },
   "p|4684272|pts|Under": {
    "key": "p|4684272|pts|Under",
@@ -777,15 +776,15 @@
    "start": "2026-12-08T00:30Z",
    "side": "Under",
    "point": 4.5,
-   "dec": 1.62,
-   "am": -161,
+   "dec": 1.61,
+   "am": -164,
    "conv": 33,
    "tier": "Pass",
-   "p": 0.605,
-   "p_sim": 0.671,
-   "p_mkt": 0.577,
-   "p_kalshi": 0.584,
-   "ev": -0.02,
+   "p": 0.61,
+   "p_sim": 0.672,
+   "p_mkt": 0.582,
+   "p_kalshi": 0.573,
+   "ev": -0.018,
    "verdict": "Pass: recent form and simulation agree; the main risk is minutes.",
    "home": "TOR",
    "away": "CHA",
@@ -794,11 +793,11 @@
    "team": "CHA",
    "opp": "TOR",
    "stat": "reb",
-   "proj": 3.8,
+   "proj": 3.9,
    "sim": 3.8,
    "ob_ind": 3.5,
    "avg10": 3.1,
-   "minutes": 31.9,
+   "minutes": 32.0,
    "for": [
     {
      "tag": "simulation",
@@ -810,7 +809,7 @@
     },
     {
      "tag": "projection",
-     "t": "Model projects 3.8 rebounds against a line of 4.5.",
+     "t": "Model projects 3.9 rebounds against a line of 4.5.",
      "rec": [
       2886,
       2559
@@ -843,8 +842,16 @@
    ],
    "against": [
     {
+     "tag": "price",
+     "t": "Heavy price: it has to win 62% of the time just to break even.",
+     "rec": [
+      298,
+      166
+     ]
+    },
+    {
      "tag": "minutes",
-     "t": "It misses when he plays long: 35.5 minutes in the games he went over vs 29.5 otherwise. He's projected for 31.9 tonight.",
+     "t": "It misses when he plays long: 35.5 minutes in the games he went over vs 29.5 otherwise. He's projected for 32 tonight.",
      "rec": [
       2776,
       2548
@@ -852,8 +859,8 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.653,
-    "floor_am": -153,
+    "floor_dec": 1.639,
+    "floor_am": -156,
     "line": 4.5,
     "next": 3.5
    },
@@ -862,9 +869,9 @@
      "pid": "4395625",
      "name": "RJ Barrett",
      "team": "TOR",
-     "status": "Questionable",
+     "status": "Out",
      "self": false,
-     "min": 35.2
+     "min": 36.6
     },
     {
      "pid": "4395651",
@@ -872,19 +879,19 @@
      "team": "CHA",
      "status": "Questionable",
      "self": false,
-     "min": 27.4
+     "min": 27.5
     }
    ],
    "kill": [
     "The line reaching 3.5",
-    "The price at 4.5 going past \u2212153",
-    "A change in RJ Barrett (questionable), Coby White (questionable): the model re-prices on the next run",
+    "The price at 4.5 going past \u2212156",
+    "A change in Coby White (questionable): the model re-prices on the next run",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 4.5,
     "now": 4.5,
-    "kalshi": 0.584
+    "kalshi": 0.573
    },
    "started": false,
    "published": {
@@ -904,11 +911,8 @@
     }
    },
    "first_seen": "2026-12-07T14:15:59Z",
-   "removed": {
-    "at": "2026-12-07T20:31:07Z",
-    "why": "no longer +EV at tonight's line (4.5 at -161)"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "Past play-to"
   },
   "p|5101761|pts|Under": {
    "key": "p|5101761|pts|Under",
@@ -1053,8 +1057,11 @@
     }
    },
    "first_seen": "2026-12-07T14:45:54Z",
-   "removed": null,
-   "status": "New"
+   "removed": {
+    "at": "2026-12-07T23:01:22Z",
+    "why": "no longer +EV at tonight's line (15.5 at -104)"
+   },
+   "status": "Removed"
   },
   "p|4433134|reb|Under": {
    "key": "p|4433134|reb|Under",
@@ -1474,8 +1481,11 @@
     }
    },
    "first_seen": "2026-12-07T18:01:10Z",
-   "removed": null,
-   "status": "New"
+   "removed": {
+    "at": "2026-12-07T23:01:22Z",
+    "why": "no longer +EV at tonight's line (12.5 at -125)"
+   },
+   "status": "Removed"
   },
   "p|4066436|ast|Over": {
    "key": "p|4066436|ast|Over",
@@ -1486,15 +1496,15 @@
    "start": "2026-12-08T01:00Z",
    "side": "Over",
    "point": 2.5,
-   "dec": 1.63,
-   "am": -159,
-   "conv": 33,
+   "dec": 1.62,
+   "am": -161,
+   "conv": 34,
    "tier": "Pass",
-   "p": 0.602,
-   "p_sim": 0.672,
-   "p_mkt": 0.574,
-   "p_kalshi": 0.593,
-   "ev": -0.019,
+   "p": 0.608,
+   "p_sim": 0.679,
+   "p_mkt": 0.577,
+   "p_kalshi": 0.595,
+   "ev": -0.016,
    "verdict": "Pass: recent form and simulation agree; the main risk is history.",
    "home": "NO",
    "away": "GS",
@@ -1503,11 +1513,11 @@
    "team": "GS",
    "opp": "NO",
    "stat": "ast",
-   "proj": 3.8,
+   "proj": 3.9,
    "sim": 3.5,
    "ob_ind": 3.5,
    "avg10": 4.4,
-   "minutes": 26.8,
+   "minutes": 26.9,
    "for": [
     {
      "tag": "average",
@@ -1519,7 +1529,7 @@
     },
     {
      "tag": "simulation",
-     "t": "Goes over in 67% of 10,000 simulated games (sim average 3.5).",
+     "t": "Goes over in 68% of 10,000 simulated games (sim average 3.5).",
      "rec": [
       2800,
       2474
@@ -1527,7 +1537,7 @@
     },
     {
      "tag": "projection",
-     "t": "Model projects 3.8 assists against a line of 2.5.",
+     "t": "Model projects 3.9 assists against a line of 2.5.",
      "rec": [
       2886,
       2559
@@ -1561,7 +1571,7 @@
     },
     {
      "tag": "minutes",
-     "t": "It misses when the minutes dip: 20.3 minutes in his misses vs 24.9 when he cleared it. He's projected for 26.8 tonight.",
+     "t": "It misses when the minutes dip: 20.3 minutes in his misses vs 24.9 when he cleared it. He's projected for 26.9 tonight.",
      "rec": [
       2776,
       2548
@@ -1585,8 +1595,8 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.661,
-    "floor_am": -151,
+    "floor_dec": 1.645,
+    "floor_am": -155,
     "line": 2.5,
     "next": 3.5
    },
@@ -1602,13 +1612,13 @@
    ],
    "kill": [
     "The line reaching 3.5",
-    "The price at 2.5 going past \u2212151",
+    "The price at 2.5 going past \u2212155",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 2.5,
     "now": 2.5,
-    "kalshi": 0.593
+    "kalshi": 0.595
    },
    "started": false,
    "published": {
@@ -1628,11 +1638,8 @@
     }
    },
    "first_seen": "2026-12-07T18:01:10Z",
-   "removed": {
-    "at": "2026-12-07T19:45:58Z",
-    "why": "no longer +EV at tonight's line (2.5 at -161)"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "Past play-to"
   },
   "p|4601025|reb|Under": {
    "key": "p|4601025|reb|Under",
@@ -1953,8 +1960,11 @@
     }
    },
    "first_seen": "2026-12-07T22:31:18Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-12-07T23:01:22Z",
+    "why": "no longer +EV at tonight's line (8.5 at -147)"
+   },
+   "status": "Removed"
   },
   "p|3149673|reb|Under": {
    "key": "p|3149673|reb|Under",
@@ -1965,15 +1975,15 @@
    "start": "2026-12-08T00:00Z",
    "side": "Under",
    "point": 6.5,
-   "dec": 1.74,
-   "am": -135,
+   "dec": 1.79,
+   "am": -127,
    "conv": 33,
    "tier": "Pass",
-   "p": 0.563,
-   "p_sim": 0.642,
-   "p_mkt": 0.538,
-   "p_kalshi": 0.535,
-   "ev": -0.021,
+   "p": 0.548,
+   "p_sim": 0.622,
+   "p_mkt": 0.523,
+   "p_kalshi": 0.527,
+   "ev": -0.02,
    "verdict": "Pass: recent form and simulation agree; the main risk is similar players.",
    "home": "IND",
    "away": "MIA",
@@ -1983,10 +1993,10 @@
    "opp": "MIA",
    "stat": "reb",
    "proj": 5.8,
-   "sim": 5.9,
+   "sim": 6,
    "ob_ind": 5.5,
    "avg10": 4.7,
-   "minutes": 31.1,
+   "minutes": 31.2,
    "for": [
     {
      "tag": "average",
@@ -1998,7 +2008,7 @@
     },
     {
      "tag": "simulation",
-     "t": "Goes under in 64% of 10,000 simulated games (sim average 5.9).",
+     "t": "Goes under in 62% of 10,000 simulated games (sim average 6).",
      "rec": [
       2800,
       2474
@@ -2064,8 +2074,8 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.776,
-    "floor_am": -129,
+    "floor_dec": 1.825,
+    "floor_am": -121,
     "line": 6.5,
     "next": 5.5
    },
@@ -2074,29 +2084,20 @@
      "pid": "3032977",
      "name": "Giannis Antetokounmpo",
      "team": "MIA",
-     "status": "Doubtful",
+     "status": "Out",
      "self": false,
      "min": 32.7
-    },
-    {
-     "pid": "4601025",
-     "name": "Pelle Larsson",
-     "team": "MIA",
-     "status": "Prob",
-     "self": false,
-     "min": 28.4
     }
    ],
    "kill": [
     "The line reaching 5.5",
-    "The price at 6.5 going past \u2212129",
-    "A change in Giannis Antetokounmpo (doubtful), Pelle Larsson (prob): the model re-prices on the next run",
+    "The price at 6.5 going past \u2212121",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 6.5,
     "now": 6.5,
-    "kalshi": 0.535
+    "kalshi": 0.527
    },
    "started": false,
    "published": {
@@ -2116,6 +2117,160 @@
     }
    },
    "first_seen": "2026-12-07T22:31:18Z",
+   "removed": null,
+   "status": "New"
+  },
+  "p|4432241|ast|Over": {
+   "key": "p|4432241|ast|Over",
+   "kind": "prop",
+   "label": "Jamal Shead Over 4.5 assists",
+   "espn_id": "401937104",
+   "game": "CHA @ TOR",
+   "start": "2026-12-08T00:30Z",
+   "side": "Over",
+   "point": 4.5,
+   "dec": 1.63,
+   "am": -159,
+   "conv": 32,
+   "tier": "Pass",
+   "p": 0.601,
+   "p_sim": 0.648,
+   "p_mkt": 0.574,
+   "p_kalshi": 0.567,
+   "ev": -0.021,
+   "verdict": "Pass: recent form and simulation agree; the main risk is tonight's spot.",
+   "home": "TOR",
+   "away": "CHA",
+   "pid": "4432241",
+   "name": "Jamal Shead",
+   "team": "TOR",
+   "opp": "CHA",
+   "stat": "ast",
+   "proj": 5.9,
+   "sim": 5.5,
+   "ob_ind": null,
+   "avg10": 5.6,
+   "minutes": 23.5,
+   "for": [
+    {
+     "tag": "simulation",
+     "t": "Goes over in 65% of 10,000 simulated games (sim average 5.5).",
+     "rec": [
+      2800,
+      2474
+     ]
+    },
+    {
+     "tag": "projection",
+     "t": "Model projects 5.9 assists against a line of 4.5.",
+     "rec": [
+      2886,
+      2559
+     ]
+    },
+    {
+     "tag": "recent form",
+     "t": "Cleared 4.5 in 7 of his last 10 (4 of the last 5).",
+     "rec": [
+      2593,
+      2312
+     ]
+    },
+    {
+     "tag": "cushion",
+     "t": "Room to spare: he also cleared 5.5 in 6 of his last 10.",
+     "rec": [
+      698,
+      626
+     ]
+    },
+    {
+     "tag": "matchup",
+     "t": "Home split +4%.",
+     "rec": [
+      1989,
+      1892
+     ]
+    }
+   ],
+   "against": [
+    {
+     "tag": "context",
+     "t": "Moderate matchup.",
+     "rec": [
+      211,
+      192
+     ]
+    },
+    {
+     "tag": "minutes",
+     "t": "It misses when the minutes dip: 20.3 minutes in his misses vs 24.6 when he cleared it. He's projected for 23.5 tonight.",
+     "rec": [
+      2776,
+      2548
+     ]
+    },
+    {
+     "tag": "tonight's spot",
+     "t": "Without RJ Barrett: 13 of 23 over 4.5 (57% vs 80% lately).",
+     "rec": [
+      1596,
+      1530
+     ]
+    },
+    {
+     "tag": "history",
+     "t": "His history vs CHA: 3.2 assists/g in 4 games (-7%).",
+     "rec": [
+      825,
+      802
+     ]
+    }
+   ],
+   "play_to": {
+    "floor_dec": 1.664,
+    "floor_am": -151,
+    "line": 4.5,
+    "next": 5.5
+   },
+   "watch": [
+    {
+     "pid": "4395625",
+     "name": "RJ Barrett",
+     "team": "TOR",
+     "status": "Out",
+     "self": false,
+     "min": 36.6
+    }
+   ],
+   "kill": [
+    "The line reaching 5.5",
+    "The price at 4.5 going past \u2212151",
+    "His minutes projection falling 15% or more"
+   ],
+   "market": {
+    "open": 4.5,
+    "now": 4.5,
+    "kalshi": 0.567
+   },
+   "started": false,
+   "published": {
+    "at": "2026-12-07T23:01:22Z",
+    "edition": "update",
+    "point": 4.5,
+    "dec": 1.63,
+    "am": -159,
+    "conv": 32,
+    "tier": "Pass",
+    "p": 0.601,
+    "play_to": {
+     "floor_dec": 1.664,
+     "floor_am": -151,
+     "line": 4.5,
+     "next": 5.5
+    }
+   },
+   "first_seen": "2026-12-07T23:01:22Z",
    "removed": null,
    "status": "Past play-to"
   }
@@ -2327,49 +2482,55 @@
   "g|401937106|total|Under": {
    "key": "g|401937106|total|Under",
    "kind": "total",
-   "label": "GS @ NO Under 231.5",
+   "label": "GS @ NO Under 234.5",
    "espn_id": "401937106",
    "game": "GS @ NO",
    "start": "2026-12-08T01:00Z",
    "side": "Under",
-   "point": 231.5,
-   "dec": 1.9,
-   "am": -111,
-   "conv": 26,
+   "point": 234.5,
+   "dec": 1.95,
+   "am": -105,
+   "conv": 28,
    "tier": "Pass",
-   "p": 0.502,
-   "p_sim": 0.524,
-   "p_mkt": 0.5,
+   "p": 0.492,
+   "p_sim": 0.529,
+   "p_mkt": 0.488,
    "p_kalshi": null,
-   "ev": -0.045,
-   "verdict": "Pass: the price is the case; the main risk is line move.",
+   "ev": -0.04,
+   "verdict": "Pass: team model carries it; the main risk is line move.",
    "home": "NO",
    "away": "GS",
-   "why": "Sim total 231.2 vs 231.5 \u00b7 under in 52% of sims vs 50% DraftKings",
-   "for": [],
+   "why": "Sim total 234.0 vs 234.5 \u00b7 under in 53% of sims vs 49% DraftKings",
+   "for": [
+    {
+     "tag": "team model",
+     "t": "Team ratings project 230.3 points, 4.2 on your side of 234.5.",
+     "rec": null
+    }
+   ],
    "against": [
     {
      "tag": "line move",
-     "t": "The line has moved against this side since it opened (228.5 to 231.5).",
+     "t": "The line has moved against this side since it opened (228.5 to 234.5).",
      "rec": [
-      319,
-      284
+      334,
+      298
      ]
     },
     {
      "tag": "model record",
-     "t": "Game lines are the hardest market to beat: in the backtest our team ratings went 667-721 against DraftKings' totals. Treat this as a lean.",
+     "t": "Game lines are the hardest market to beat: in the backtest our team ratings went 672-723 against DraftKings' totals. Treat this as a lean.",
      "rec": [
-      1112,
-      1094
+      1206,
+      1185
      ]
     }
    ],
    "play_to": {
-    "floor_dec": 1.992,
-    "floor_am": -101,
+    "floor_dec": 2.033,
+    "floor_am": 103,
     "line": null,
-    "next": 230.5
+    "next": 233.5
    },
    "watch": [
     {
@@ -2382,12 +2543,12 @@
     }
    ],
    "kill": [
-    "The line reaching 230.5",
-    "The price at 231.5 going past \u2212101"
+    "The line reaching 233.5",
+    "The price at 234.5 going past +103"
    ],
    "market": {
     "open": null,
-    "now": 231.5,
+    "now": 234.5,
     "kalshi": null
    },
    "started": false,
@@ -2408,11 +2569,8 @@
     }
    },
    "first_seen": "2026-12-07T11:45:21Z",
-   "removed": {
-    "at": "2026-12-07T14:15:59Z",
-    "why": "confidence fell 26 \u2192 25"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "Holding"
   },
   "g|401937103|total|Over": {
    "key": "g|401937103|total|Over",
@@ -2527,19 +2685,19 @@
    "start": "2026-12-08T00:30Z",
    "side": "Over",
    "point": 207.5,
-   "dec": 1.89,
-   "am": -112,
+   "dec": 1.94,
+   "am": -106,
    "conv": 27,
    "tier": "Pass",
-   "p": 0.507,
-   "p_sim": 0.534,
-   "p_mkt": 0.504,
+   "p": 0.493,
+   "p_sim": 0.517,
+   "p_mkt": 0.491,
    "p_kalshi": null,
-   "ev": -0.042,
+   "ev": -0.043,
    "verdict": "Pass: team model carries it; the main risk is line move.",
    "home": "TOR",
    "away": "CHA",
-   "why": "Sim total 209.2 vs 207.5 \u00b7 over in 53% of sims vs 50% DraftKings",
+   "why": "Sim total 208.6 vs 207.5 \u00b7 over in 52% of sims vs 49% DraftKings",
    "for": [
     {
      "tag": "team model",
@@ -2548,6 +2706,14 @@
     }
    ],
    "against": [
+    {
+     "tag": "blowout",
+     "t": "40% of sims are blowouts, and benches slow the scoring late.",
+     "rec": [
+      1082,
+      955
+     ]
+    },
     {
      "tag": "line move",
      "t": "The line has moved against this side since it opened (210.5 to 207.5).",
@@ -2558,7 +2724,7 @@
     },
     {
      "tag": "model record",
-     "t": "Game lines are the hardest market to beat: in the backtest our team ratings went 667-721 against DraftKings' totals. Treat this as a lean.",
+     "t": "Game lines are the hardest market to beat: in the backtest our team ratings went 672-723 against DraftKings' totals. Treat this as a lean.",
      "rec": [
       1206,
       1185
@@ -2566,8 +2732,8 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.972,
-    "floor_am": -103,
+    "floor_dec": 2.028,
+    "floor_am": 103,
     "line": null,
     "next": 208.5
    },
@@ -2576,9 +2742,9 @@
      "pid": "4395625",
      "name": "RJ Barrett",
      "team": "TOR",
-     "status": "Questionable",
+     "status": "Out",
      "self": false,
-     "min": 35.2
+     "min": 36.6
     },
     {
      "pid": "4395651",
@@ -2586,13 +2752,13 @@
      "team": "CHA",
      "status": "Questionable",
      "self": false,
-     "min": 27.4
+     "min": 27.5
     }
    ],
    "kill": [
     "The line reaching 208.5",
-    "The price at 207.5 going past \u2212103",
-    "A change in RJ Barrett (questionable), Coby White (questionable): the model re-prices on the next run"
+    "The price at 207.5 going past +103",
+    "A change in Coby White (questionable): the model re-prices on the next run"
    ],
    "market": {
     "open": null,
@@ -2617,11 +2783,8 @@
     }
    },
    "first_seen": "2026-12-07T14:15:59Z",
-   "removed": {
-    "at": "2026-12-07T22:31:18Z",
-    "why": "confidence fell 28 \u2192 25"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "New"
   },
   "g|401937106|spread|away": {
    "key": "g|401937106|spread|away",
@@ -2699,8 +2862,11 @@
     }
    },
    "first_seen": "2026-12-07T14:15:59Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-12-07T23:01:22Z",
+    "why": "line moved -2.5 \u2192 -3.5"
+   },
+   "status": "Removed"
   },
   "g|401937105|spread|away": {
    "key": "g|401937105|spread|away",
@@ -2713,17 +2879,17 @@
    "point": 2.5,
    "dec": 1.96,
    "am": -104,
-   "conv": 28,
+   "conv": 27,
    "tier": "Pass",
-   "p": 0.489,
-   "p_sim": 0.513,
+   "p": 0.488,
+   "p_sim": 0.499,
    "p_mkt": 0.487,
    "p_kalshi": null,
-   "ev": -0.041,
-   "verdict": "Pass: who's out carries it; the main risk is model record.",
+   "ev": -0.043,
+   "verdict": "Pass: who's out carries it; the main risk is simulation.",
    "home": "CHI",
    "away": "BKN",
-   "why": "Sim: CHI by 1.3 on average (BKN 113.7, CHI 115.1) \u00b7 BKN +2.5 covers in 51% of sims vs 49% DraftKings",
+   "why": "Sim: CHI by 2.1 on average (BKN 113.4, CHI 115.5) \u00b7 BKN +2.5 covers in 50% of sims vs 49% DraftKings",
    "for": [
     {
      "tag": "who's out",
@@ -2734,16 +2900,24 @@
    "against": [
     {
      "tag": "model record",
-     "t": "Game lines are the hardest market to beat: in the backtest our team ratings went 690-698 against DraftKings' spreads. Treat this as a lean.",
+     "t": "Game lines are the hardest market to beat: in the backtest our team ratings went 695-700 against DraftKings' spreads. Treat this as a lean.",
      "rec": [
       1206,
       1185
      ]
+    },
+    {
+     "tag": "simulation",
+     "t": "The simulation leans the other way (50%).",
+     "rec": [
+      1145,
+      1280
+     ]
     }
    ],
    "play_to": {
-    "floor_dec": 2.045,
-    "floor_am": 104,
+    "floor_dec": 2.049,
+    "floor_am": 105,
     "line": null,
     "next": 1.5
    },
@@ -2755,6 +2929,14 @@
      "status": "Out",
      "self": false,
      "min": 30.0
+    },
+    {
+     "pid": "4871145",
+     "name": "Josh Giddey",
+     "team": "CHI",
+     "status": "Questionable",
+     "self": false,
+     "min": 27.7
     },
     {
      "pid": "5095151",
@@ -2775,7 +2957,8 @@
    ],
    "kill": [
     "The line reaching 1.5",
-    "The price at 2.5 going past +104"
+    "The price at 2.5 going past +105",
+    "A change in Josh Giddey (questionable): the model re-prices on the next run"
    ],
    "market": {
     "open": null,
@@ -2979,37 +3162,29 @@
   "g|401937103|spread|home": {
    "key": "g|401937103|spread|home",
    "kind": "spread",
-   "label": "IND -2.5 (MIA @ IND)",
+   "label": "IND -3.5 (MIA @ IND)",
    "espn_id": "401937103",
    "game": "MIA @ IND",
    "start": "2026-12-08T00:00Z",
    "side": "home",
-   "point": -2.5,
-   "dec": 1.89,
-   "am": -112,
-   "conv": 28,
+   "point": -3.5,
+   "dec": 1.87,
+   "am": -115,
+   "conv": 26,
    "tier": "Pass",
-   "p": 0.509,
-   "p_sim": 0.551,
-   "p_mkt": 0.504,
+   "p": 0.512,
+   "p_sim": 0.537,
+   "p_mkt": 0.509,
    "p_kalshi": null,
-   "ev": -0.039,
-   "verdict": "Pass: simulation and who's out agree; the main risk is who's out.",
+   "ev": -0.043,
+   "verdict": "Pass: who's out and line move agree; the main risk is who's out.",
    "home": "IND",
    "away": "MIA",
-   "why": "Sim: IND by 4.5 on average (MIA 115.9, IND 120.4) \u00b7 IND -2.5 covers in 55% of sims vs 50% DraftKings",
+   "why": "Sim: IND by 4.9 on average (MIA 114.4, IND 119.3) \u00b7 IND -3.5 covers in 54% of sims vs 51% DraftKings",
    "for": [
     {
-     "tag": "simulation",
-     "t": "Covers in 55% of 10,000 simulated games.",
-     "rec": [
-      2800,
-      2474
-     ]
-    },
-    {
      "tag": "line move",
-     "t": "The line has moved this way since it opened (-1.5 to -2.5): you're with the money, at a worse number.",
+     "t": "The line has moved this way since it opened (-1.5 to -3.5): you're with the money, at a worse number.",
      "rec": [
       397,
       456
@@ -3024,7 +3199,7 @@
    "against": [
     {
      "tag": "model record",
-     "t": "Game lines are the hardest market to beat: in the backtest our team ratings went 690-698 against DraftKings' spreads. Treat this as a lean.",
+     "t": "Game lines are the hardest market to beat: in the backtest our team ratings went 695-700 against DraftKings' spreads. Treat this as a lean.",
      "rec": [
       1206,
       1185
@@ -3037,37 +3212,28 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.965,
-    "floor_am": -104,
+    "floor_dec": 1.953,
+    "floor_am": -105,
     "line": null,
-    "next": -3.5
+    "next": -4.5
    },
    "watch": [
     {
      "pid": "3032977",
      "name": "Giannis Antetokounmpo",
      "team": "MIA",
-     "status": "Doubtful",
+     "status": "Out",
      "self": false,
      "min": 32.7
-    },
-    {
-     "pid": "4601025",
-     "name": "Pelle Larsson",
-     "team": "MIA",
-     "status": "Prob",
-     "self": false,
-     "min": 28.4
     }
    ],
    "kill": [
-    "The line reaching -3.5",
-    "The price at -2.5 going past \u2212104",
-    "A change in Giannis Antetokounmpo (doubtful), Pelle Larsson (prob): the model re-prices on the next run"
+    "The line reaching -4.5",
+    "The price at -3.5 going past \u2212105"
    ],
    "market": {
     "open": null,
-    "now": -2.5,
+    "now": -3.5,
     "kalshi": null
    },
    "started": false,
@@ -3089,7 +3255,7 @@
    },
    "first_seen": "2026-12-07T22:31:18Z",
    "removed": null,
-   "status": "Past play-to"
+   "status": "New"
   },
   "g|401937104|spread|away": {
    "key": "g|401937104|spread|away",
@@ -3182,8 +3348,11 @@
     }
    },
    "first_seen": "2026-12-07T22:31:18Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-12-07T23:01:22Z",
+    "why": "confidence fell 26 \u2192 24"
+   },
+   "status": "Removed"
   }
  },
  "changes": [
@@ -3928,6 +4097,174 @@
    "kind": "removed",
    "text": "Removed: CHA @ TOR Over 207.5 \u2014 confidence fell 28 \u2192 25",
    "alert": false
+  },
+  {
+   "at": "2026-12-07T23:01:22Z",
+   "key": "p|4066436|ast|Over",
+   "kind": "back",
+   "text": "Back on the board: De'Anthony Melton Over 2.5 assists at \u2212161",
+   "alert": false
+  },
+  {
+   "at": "2026-12-07T23:01:22Z",
+   "key": "p|4066436|ast|Over",
+   "kind": "line",
+   "text": "De'Anthony Melton: line 2.5 at \u2212159 \u2192 2.5 at \u2212161",
+   "alert": false
+  },
+  {
+   "at": "2026-12-07T23:01:22Z",
+   "key": "p|6475|reb|Under",
+   "kind": "back",
+   "text": "Back on the board: Klay Thompson Under 2.5 rebounds at \u2212105",
+   "alert": false
+  },
+  {
+   "at": "2026-12-07T23:01:22Z",
+   "key": "p|6475|reb|Under",
+   "kind": "line",
+   "text": "Klay Thompson: line 2.5 at \u2212159 \u2192 2.5 at \u2212105",
+   "alert": false
+  },
+  {
+   "at": "2026-12-07T23:01:22Z",
+   "key": "p|6475|reb|Under",
+   "kind": "injury",
+   "text": "Giannis Antetokounmpo questionable \u2192 out (Klay Thompson Under 2.5 rebounds re-priced: 2.5 at \u2212105, conviction 34)",
+   "alert": false
+  },
+  {
+   "at": "2026-12-07T23:01:22Z",
+   "key": "p|4433287|reb|Under",
+   "kind": "back",
+   "text": "Back on the board: Brandon Miller Under 4.5 rebounds at \u2212164",
+   "alert": false
+  },
+  {
+   "at": "2026-12-07T23:01:22Z",
+   "key": "p|4433287|reb|Under",
+   "kind": "line",
+   "text": "Brandon Miller: line 4.5 at \u2212161 \u2192 4.5 at \u2212164",
+   "alert": false
+  },
+  {
+   "at": "2026-12-07T23:01:22Z",
+   "key": "p|4433287|reb|Under",
+   "kind": "injury",
+   "text": "RJ Barrett questionable \u2192 out (Brandon Miller Under 4.5 rebounds re-priced: 4.5 at \u2212164, conviction 33)",
+   "alert": false
+  },
+  {
+   "at": "2026-12-07T23:01:22Z",
+   "key": "p|3149673|reb|Under",
+   "kind": "line",
+   "text": "Pascal Siakam: line 6.5 at \u2212135 \u2192 6.5 at \u2212127",
+   "alert": false
+  },
+  {
+   "at": "2026-12-07T23:01:22Z",
+   "key": "p|3149673|reb|Under",
+   "kind": "injury",
+   "text": "Giannis Antetokounmpo doubtful \u2192 out (Pascal Siakam Under 6.5 rebounds re-priced: 6.5 at \u2212127, conviction 33)",
+   "alert": false
+  },
+  {
+   "at": "2026-12-07T23:01:22Z",
+   "key": "p|4432241|ast|Over",
+   "kind": "added",
+   "text": "Added: Jamal Shead Over 4.5 assists at \u2212159, conviction 32",
+   "alert": true
+  },
+  {
+   "at": "2026-12-07T23:01:22Z",
+   "key": "p|6589|pts|Under",
+   "kind": "removed",
+   "text": "Removed: Draymond Green Under 4.5 points \u2014 no longer +EV at tonight's line (4.5 at +104)",
+   "alert": true
+  },
+  {
+   "at": "2026-12-07T23:01:22Z",
+   "key": "p|5101761|pts|Under",
+   "kind": "removed",
+   "text": "Removed: Mikel Brown Jr. Under 15.5 points \u2014 no longer +EV at tonight's line (15.5 at -104)",
+   "alert": true
+  },
+  {
+   "at": "2026-12-07T23:01:22Z",
+   "key": "p|4395626|pts|Under",
+   "kind": "removed",
+   "text": "Removed: Tre Jones Under 12.5 points \u2014 no longer +EV at tonight's line (12.5 at -125)",
+   "alert": true
+  },
+  {
+   "at": "2026-12-07T23:01:22Z",
+   "key": "p|4278053|ast|Over",
+   "kind": "removed",
+   "text": "Removed: Davion Mitchell Over 8.5 assists \u2014 no longer +EV at tonight's line (8.5 at -147)",
+   "alert": true
+  },
+  {
+   "at": "2026-12-07T23:01:22Z",
+   "key": "g|401937106|total|Under",
+   "kind": "back",
+   "text": "Back on the board: GS @ NO Under 234.5 at \u2212105",
+   "alert": false
+  },
+  {
+   "at": "2026-12-07T23:01:22Z",
+   "key": "g|401937106|total|Under",
+   "kind": "line",
+   "text": "GS @ NO Under 234.5: line 231.5 at \u2212111 \u2192 234.5 at \u2212105",
+   "alert": false
+  },
+  {
+   "at": "2026-12-07T23:01:22Z",
+   "key": "g|401937104|total|Over",
+   "kind": "back",
+   "text": "Back on the board: CHA @ TOR Over 207.5 at \u2212106",
+   "alert": false
+  },
+  {
+   "at": "2026-12-07T23:01:22Z",
+   "key": "g|401937104|total|Over",
+   "kind": "line",
+   "text": "CHA @ TOR Over 207.5: line 207.5 at \u2212112 \u2192 207.5 at \u2212106",
+   "alert": false
+  },
+  {
+   "at": "2026-12-07T23:01:22Z",
+   "key": "g|401937104|total|Over",
+   "kind": "injury",
+   "text": "RJ Barrett questionable \u2192 out (CHA @ TOR Over 207.5 re-priced: 207.5 at \u2212106, conviction 27)",
+   "alert": false
+  },
+  {
+   "at": "2026-12-07T23:01:22Z",
+   "key": "g|401937103|spread|home",
+   "kind": "line",
+   "text": "IND -3.5 (MIA @ IND): line -2.5 at \u2212112 \u2192 -3.5 at \u2212115",
+   "alert": false
+  },
+  {
+   "at": "2026-12-07T23:01:22Z",
+   "key": "g|401937103|spread|home",
+   "kind": "injury",
+   "text": "Giannis Antetokounmpo doubtful \u2192 out (IND -3.5 (MIA @ IND) re-priced: -3.5 at \u2212115, conviction 26)",
+   "alert": false
+  },
+  {
+   "at": "2026-12-07T23:01:22Z",
+   "key": "g|401937106|spread|away",
+   "kind": "removed",
+   "text": "Removed: GS -3.5 (GS @ NO) \u2014 line moved -2.5 \u2192 -3.5",
+   "alert": false
+  },
+  {
+   "at": "2026-12-07T23:01:22Z",
+   "key": "g|401937104|spread|away",
+   "kind": "removed",
+   "text": "Removed: CHA +6.5 (CHA @ TOR) \u2014 confidence fell 26 \u2192 24",
+   "alert": false
   }
  ],
  "narratives": [
@@ -4015,19 +4352,9 @@
   "first": "2026-12-08T00:00Z",
   "questionable": [
    {
-    "name": "RJ Barrett",
-    "team": "TOR",
-    "status": "Doubtful"
-   },
-   {
-    "name": "Giannis Antetokounmpo",
-    "team": "MIA",
-    "status": "Doubtful"
-   },
-   {
-    "name": "Pelle Larsson",
-    "team": "MIA",
-    "status": "Prob"
+    "name": "Josh Giddey",
+    "team": "CHI",
+    "status": "Questionable"
    },
    {
     "name": "Coby White",
@@ -4035,7 +4362,7 @@
     "status": "Questionable"
    }
   ],
-  "picks": 14
+  "picks": 15
  },
  "leans_record": {
   "w": 49,
@@ -4129,5 +4456,5 @@
   ]
  },
  "patterns_n": 10205,
- "updated": "2026-12-07T22:57:28Z"
+ "updated": "2026-12-07T23:01:22Z"
 }
