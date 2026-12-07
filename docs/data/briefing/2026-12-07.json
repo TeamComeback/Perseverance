@@ -193,7 +193,7 @@
    "p": 0.585,
    "p_sim": 0.753,
    "p_mkt": 0.556,
-   "p_kalshi": 0.567,
+   "p_kalshi": 0.562,
    "ev": -0.018,
    "verdict": "Pass: simulation and history agree; the main risk is matchup.",
    "home": "IND",
@@ -301,7 +301,7 @@
    "market": {
     "open": 2.5,
     "now": 2.5,
-    "kalshi": 0.567
+    "kalshi": 0.562
    },
    "started": false,
    "published": {
@@ -340,7 +340,7 @@
    "p": 0.551,
    "p_sim": 0.647,
    "p_mkt": 0.529,
-   "p_kalshi": 0.521,
+   "p_kalshi": 0.525,
    "ev": -0.019,
    "verdict": "Pass: simulation and history agree; the main risk is tonight's spot.",
    "home": "NO",
@@ -447,7 +447,7 @@
    "market": {
     "open": 5.5,
     "now": 5.5,
-    "kalshi": 0.521
+    "kalshi": 0.525
    },
    "started": false,
    "published": {
@@ -2061,6 +2061,110 @@
     }
    },
    "first_seen": "2026-12-07T16:31:12Z",
+   "removed": {
+    "at": "2026-12-07T17:01:17Z",
+    "why": "confidence fell 27 \u2192 25"
+   },
+   "status": "Removed"
+  },
+  "g|401937106|spread|home": {
+   "key": "g|401937106|spread|home",
+   "kind": "spread",
+   "label": "NO +2.5 (GS @ NO)",
+   "espn_id": "401937106",
+   "game": "GS @ NO",
+   "start": "2026-12-08T01:00Z",
+   "side": "home",
+   "point": 2.5,
+   "dec": 1.97,
+   "am": -103,
+   "conv": 26,
+   "tier": "Pass",
+   "p": 0.484,
+   "p_sim": 0.492,
+   "p_mkt": 0.483,
+   "p_kalshi": null,
+   "ev": -0.047,
+   "verdict": "Pass: line move carries it; the main risk is simulation.",
+   "home": "NO",
+   "away": "GS",
+   "why": "Sim: GS by 2.2 on average (GS 117.8, NO 115.5) \u00b7 NO +2.5 covers in 49% of sims vs 48% DraftKings",
+   "for": [
+    {
+     "tag": "line move",
+     "t": "The line has moved this way since it opened (3.5 to 2.5): you're with the money, at a worse number.",
+     "rec": [
+      397,
+      456
+     ]
+    }
+   ],
+   "against": [
+    {
+     "tag": "model record",
+     "t": "Game lines are the hardest market to beat: in the backtest our team ratings went 690-698 against DraftKings' spreads. Treat this as a lean.",
+     "rec": [
+      1206,
+      1185
+     ]
+    },
+    {
+     "tag": "simulation",
+     "t": "The simulation leans the other way (49%).",
+     "rec": [
+      1145,
+      1280
+     ]
+    },
+    {
+     "tag": "team model",
+     "t": "Team ratings with tonight's lineups make it GS by 4.3, 1.8 worse than this number.",
+     "rec": null
+    }
+   ],
+   "play_to": {
+    "floor_dec": 2.066,
+    "floor_am": 107,
+    "line": null,
+    "next": 1.5
+   },
+   "watch": [
+    {
+     "pid": "3907497",
+     "name": "Dejounte Murray",
+     "team": "NO",
+     "status": "Out",
+     "self": false,
+     "min": 28.8
+    }
+   ],
+   "kill": [
+    "The line reaching 1.5",
+    "The price at 2.5 going past +107"
+   ],
+   "market": {
+    "open": null,
+    "now": 2.5,
+    "kalshi": null
+   },
+   "started": false,
+   "published": {
+    "at": "2026-12-07T17:01:17Z",
+    "edition": "update",
+    "point": 2.5,
+    "dec": 1.97,
+    "am": -103,
+    "conv": 26,
+    "tier": "Pass",
+    "p": 0.484,
+    "play_to": {
+     "floor_dec": 2.066,
+     "floor_am": 107,
+     "line": null,
+     "next": 1.5
+    }
+   },
+   "first_seen": "2026-12-07T17:01:17Z",
    "removed": null,
    "status": "Past play-to"
   }
@@ -2345,6 +2449,20 @@
    "kind": "removed",
    "text": "Removed: GS -2.5 (GS @ NO) \u2014 line moved -2.5 \u2192 -3.5",
    "alert": false
+  },
+  {
+   "at": "2026-12-07T17:01:17Z",
+   "key": "g|401937106|spread|home",
+   "kind": "added",
+   "text": "Added: NO +2.5 (GS @ NO) at \u2212103, conviction 26",
+   "alert": false
+  },
+  {
+   "at": "2026-12-07T17:01:17Z",
+   "key": "g|401937106|total|Over",
+   "kind": "removed",
+   "text": "Removed: GS @ NO Over 232.5 \u2014 confidence fell 27 \u2192 25",
+   "alert": false
   }
  ],
  "narratives": [
@@ -2428,7 +2546,7 @@
  },
  "patterns_agent": {
   "day": "2026-12-07",
-  "updated": "2026-12-07T16:30:45Z",
+  "updated": "2026-12-07T17:00:47Z",
   "counts": {
    "Confident": 0,
    "Consider": 1,
@@ -2512,5 +2630,5 @@
   ]
  },
  "patterns_n": 10205,
- "updated": "2026-12-07T16:45:23Z"
+ "updated": "2026-12-07T17:01:17Z"
 }
