@@ -193,7 +193,7 @@
    "p": 0.611,
    "p_sim": 0.765,
    "p_mkt": 0.581,
-   "p_kalshi": 0.562,
+   "p_kalshi": 0.564,
    "ev": -0.016,
    "verdict": "Pass: simulation and history agree; the main risk is matchup.",
    "home": "IND",
@@ -309,7 +309,7 @@
    "market": {
     "open": 2.5,
     "now": 2.5,
-    "kalshi": 0.562
+    "kalshi": 0.564
    },
    "started": false,
    "published": {
@@ -335,22 +335,22 @@
   "p|6589|pts|Under": {
    "key": "p|6589|pts|Under",
    "kind": "prop",
-   "label": "Draymond Green Under 5.5 points",
+   "label": "Draymond Green Under 4.5 points",
    "espn_id": "401937106",
    "game": "GS @ NO",
    "start": "2026-12-08T01:00Z",
    "side": "Under",
-   "point": 5.5,
-   "dec": 1.75,
-   "am": -133,
+   "point": 4.5,
+   "dec": 1.99,
+   "am": -101,
    "conv": 34,
    "tier": "Pass",
-   "p": 0.561,
-   "p_sim": 0.669,
-   "p_mkt": 0.538,
-   "p_kalshi": 0.552,
-   "ev": -0.019,
-   "verdict": "Pass: simulation and history agree; the main risk is tonight's spot.",
+   "p": 0.492,
+   "p_sim": 0.506,
+   "p_mkt": 0.473,
+   "p_kalshi": 0.475,
+   "ev": -0.021,
+   "verdict": "Pass: history and line move agree; the main risk is tonight's spot.",
    "home": "NO",
    "away": "GS",
    "pid": "6589",
@@ -359,41 +359,25 @@
    "opp": "NO",
    "stat": "pts",
    "proj": 4.5,
-   "sim": 4.3,
+   "sim": 4.6,
    "ob_ind": 4.5,
    "avg10": 4.9,
    "minutes": 25.2,
    "for": [
-    {
-     "tag": "season",
-     "t": "Season: 13 of 18 under this number.",
-     "rec": [
-      20,
-      16
-     ]
-    },
-    {
-     "tag": "simulation",
-     "t": "Goes under in 67% of 10,000 simulated games (sim average 4.3).",
-     "rec": [
-      2800,
-      2474
-     ]
-    },
-    {
-     "tag": "projection",
-     "t": "Model projects 4.5 points against a line of 5.5.",
-     "rec": [
-      2886,
-      2559
-     ]
-    },
     {
      "tag": "history",
      "t": "His history vs NO: 5.0 points/g in 5 games (-11%).",
      "rec": [
       930,
       865
+     ]
+    },
+    {
+     "tag": "line move",
+     "t": "The line moved his way (5.5 to 4.5): money has been on the under.",
+     "rec": [
+      397,
+      456
      ]
     }
    ],
@@ -416,7 +400,7 @@
     },
     {
      "tag": "tonight's spot",
-     "t": "On the road: 9 of 20 under 5.5 (45% vs 70% lately).",
+     "t": "On the road: 8 of 20 under 4.5 (40% vs 65% lately).",
      "rec": [
       1596,
       1530
@@ -432,10 +416,10 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.783,
-    "floor_am": -128,
-    "line": 5.5,
-    "next": 4.5
+    "floor_dec": 2.033,
+    "floor_am": 103,
+    "line": null,
+    "next": 3.5
    },
    "watch": [
     {
@@ -448,14 +432,14 @@
     }
    ],
    "kill": [
-    "The line reaching 4.5",
-    "The price at 5.5 going past \u2212128",
+    "The line reaching 3.5",
+    "The price at 4.5 going past +103",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 5.5,
-    "now": 5.5,
-    "kalshi": 0.552
+    "now": 4.5,
+    "kalshi": 0.475
    },
    "started": false,
    "published": {
@@ -475,11 +459,8 @@
     }
    },
    "first_seen": "2026-12-07T11:45:21Z",
-   "removed": {
-    "at": "2026-12-07T19:45:58Z",
-    "why": "no longer +EV at tonight's line (4.5 at +104)"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "Past play-to"
   },
   "p|4684272|pts|Under": {
    "key": "p|4684272|pts|Under",
@@ -925,8 +906,11 @@
     }
    },
    "first_seen": "2026-12-07T14:15:59Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-12-07T20:31:07Z",
+    "why": "no longer +EV at tonight's line (4.5 at -161)"
+   },
+   "status": "Removed"
   },
   "p|5101761|pts|Under": {
    "key": "p|5101761|pts|Under",
@@ -937,14 +921,14 @@
    "start": "2026-12-08T01:00Z",
    "side": "Under",
    "point": 15.5,
-   "dec": 1.81,
-   "am": -123,
+   "dec": 1.84,
+   "am": -119,
    "conv": 34,
    "tier": "Pass",
-   "p": 0.542,
-   "p_sim": 0.518,
-   "p_mkt": 0.52,
-   "p_kalshi": 0.52,
+   "p": 0.533,
+   "p_sim": 0.541,
+   "p_mkt": 0.512,
+   "p_kalshi": 0.514,
    "ev": -0.019,
    "verdict": "Pass: recent form and average agree; the main risk is similar players.",
    "home": "CHI",
@@ -955,7 +939,7 @@
    "opp": "CHI",
    "stat": "pts",
    "proj": 15.2,
-   "sim": 15.4,
+   "sim": 15.1,
    "ob_ind": 15.5,
    "avg10": 12.8,
    "minutes": 28.7,
@@ -978,7 +962,7 @@
     },
     {
      "tag": "blowout",
-     "t": "Blowout risk: 39% of sims end 15+ points apart, when starters sit late.",
+     "t": "Blowout risk: 38% of sims end 15+ points apart, when starters sit late.",
      "rec": [
       1794,
       1700
@@ -1020,9 +1004,9 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.845,
-    "floor_am": -118,
-    "line": 15.5,
+    "floor_dec": 1.876,
+    "floor_am": -114,
+    "line": null,
     "next": 14.5
    },
    "watch": [
@@ -1045,13 +1029,13 @@
    ],
    "kill": [
     "The line reaching 14.5",
-    "The price at 15.5 going past \u2212118",
+    "The price at 15.5 going past \u2212114",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 15.5,
     "now": 15.5,
-    "kalshi": 0.52
+    "kalshi": 0.514
    },
    "started": false,
    "published": {
@@ -1366,15 +1350,15 @@
    "start": "2026-12-08T01:00Z",
    "side": "Under",
    "point": 12.5,
-   "dec": 1.8,
-   "am": -125,
+   "dec": 1.81,
+   "am": -123,
    "conv": 34,
    "tier": "Pass",
-   "p": 0.546,
-   "p_sim": 0.508,
-   "p_mkt": 0.524,
+   "p": 0.542,
+   "p_sim": 0.498,
+   "p_mkt": 0.52,
    "p_kalshi": 0.503,
-   "ev": -0.017,
+   "ev": -0.019,
    "verdict": "Pass: tonight's spot and Vegas agree; the main risk is recent form.",
    "home": "CHI",
    "away": "BKN",
@@ -1384,7 +1368,7 @@
    "opp": "BKN",
    "stat": "pts",
    "proj": 12.3,
-   "sim": 12.6,
+   "sim": 12.7,
    "ob_ind": 13.5,
    "avg10": 13.7,
    "minutes": 21.1,
@@ -1399,7 +1383,7 @@
     },
     {
      "tag": "Vegas",
-     "t": "Vegas team total -3 vs model.",
+     "t": "Vegas team total -4 vs model.",
      "rec": [
       521,
       523
@@ -1441,8 +1425,8 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.832,
-    "floor_am": -120,
+    "floor_dec": 1.845,
+    "floor_am": -118,
     "line": 12.5,
     "next": 11.5
    },
@@ -1466,7 +1450,7 @@
    ],
    "kill": [
     "The line reaching 11.5",
-    "The price at 12.5 going past \u2212120",
+    "The price at 12.5 going past \u2212118",
     "His minutes projection falling 15% or more"
    ],
    "market": {
@@ -1665,17 +1649,17 @@
    "point": 228.5,
    "dec": 1.93,
    "am": -108,
-   "conv": 26,
+   "conv": 28,
    "tier": "Pass",
-   "p": 0.495,
-   "p_sim": 0.508,
+   "p": 0.497,
+   "p_sim": 0.533,
    "p_mkt": 0.493,
    "p_kalshi": null,
-   "ev": -0.045,
+   "ev": -0.04,
    "verdict": "Pass: line move carries it; the main risk is team model.",
    "home": "CHI",
    "away": "BKN",
-   "why": "Sim total 228.6 vs 228.5 \u00b7 under in 51% of sims vs 49% DraftKings",
+   "why": "Sim total 227.3 vs 228.5 \u00b7 under in 53% of sims vs 49% DraftKings",
    "for": [
     {
      "tag": "line move",
@@ -1702,8 +1686,8 @@
     }
    ],
    "play_to": {
-    "floor_dec": 2.02,
-    "floor_am": 102,
+    "floor_dec": 2.012,
+    "floor_am": 101,
     "line": null,
     "next": 227.5
    },
@@ -1735,7 +1719,7 @@
    ],
    "kill": [
     "The line reaching 227.5",
-    "The price at 228.5 going past +102"
+    "The price at 228.5 going past +101"
    ],
    "market": {
     "open": null,
@@ -1953,15 +1937,15 @@
    "start": "2026-12-08T00:00Z",
    "side": "Over",
    "point": 235.5,
-   "dec": 1.89,
-   "am": -112,
-   "conv": 27,
+   "dec": 1.92,
+   "am": -109,
+   "conv": 28,
    "tier": "Pass",
-   "p": 0.507,
+   "p": 0.5,
    "p_sim": 0.536,
-   "p_mkt": 0.504,
+   "p_mkt": 0.496,
    "p_kalshi": null,
-   "ev": -0.041,
+   "ev": -0.04,
    "verdict": "Pass: the price is the case; the main risk is team model.",
    "home": "IND",
    "away": "MIA",
@@ -1991,8 +1975,8 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.972,
-    "floor_am": -103,
+    "floor_dec": 2.0,
+    "floor_am": 100,
     "line": null,
     "next": 236.5
    },
@@ -2016,7 +2000,7 @@
    ],
    "kill": [
     "The line reaching 236.5",
-    "The price at 235.5 going past \u2212103",
+    "The price at 235.5 going past +100",
     "A change in Giannis Antetokounmpo (questionable), Pelle Larsson (probable): the model re-prices on the next run"
    ],
    "market": {
@@ -2160,15 +2144,15 @@
    "am": -105,
    "conv": 26,
    "tier": "Pass",
-   "p": 0.49,
-   "p_sim": 0.508,
+   "p": 0.489,
+   "p_sim": 0.501,
    "p_mkt": 0.488,
    "p_kalshi": null,
-   "ev": -0.044,
+   "ev": -0.045,
    "verdict": "Pass: the price is the case; the main risk is model record.",
    "home": "NO",
    "away": "GS",
-   "why": "Sim: GS by 3.1 on average (GS 117.8, NO 114.6) \u00b7 GS -3.5 covers in 51% of sims vs 49% DraftKings",
+   "why": "Sim: GS by 3.1 on average (GS 119.1, NO 115.9) \u00b7 GS -3.5 covers in 50% of sims vs 49% DraftKings",
    "for": [],
    "against": [
     {
@@ -2181,7 +2165,7 @@
     }
    ],
    "play_to": {
-    "floor_dec": 2.041,
+    "floor_dec": 2.045,
     "floor_am": 104,
     "line": null,
     "next": -4.5
@@ -3093,6 +3077,48 @@
    "kind": "override",
    "text": "Writer flags Ivica Zubac Under 12.5 points: Giannis Antetokounmpo is listed questionable for Monday at Indiana with left toe soreness and will be re-evaluated before tip, a Watch name that would re-price this card.",
    "alert": false
+  },
+  {
+   "at": "2026-12-07T20:31:07Z",
+   "key": "p|5101761|pts|Under",
+   "kind": "line",
+   "text": "Mikel Brown Jr.: line 15.5 at \u2212123 \u2192 15.5 at \u2212119",
+   "alert": false
+  },
+  {
+   "at": "2026-12-07T20:31:07Z",
+   "key": "p|4395626|pts|Under",
+   "kind": "line",
+   "text": "Tre Jones: line 12.5 at \u2212125 \u2192 12.5 at \u2212123",
+   "alert": false
+  },
+  {
+   "at": "2026-12-07T20:31:07Z",
+   "key": "p|6589|pts|Under",
+   "kind": "back",
+   "text": "Back on the board: Draymond Green Under 4.5 points at \u2212101",
+   "alert": false
+  },
+  {
+   "at": "2026-12-07T20:31:07Z",
+   "key": "p|6589|pts|Under",
+   "kind": "line",
+   "text": "Draymond Green: line 5.5 at \u2212133 \u2192 4.5 at \u2212101",
+   "alert": false
+  },
+  {
+   "at": "2026-12-07T20:31:07Z",
+   "key": "p|4433287|reb|Under",
+   "kind": "removed",
+   "text": "Removed: Brandon Miller Under 4.5 rebounds \u2014 no longer +EV at tonight's line (4.5 at -161)",
+   "alert": true
+  },
+  {
+   "at": "2026-12-07T20:31:07Z",
+   "key": "g|401937103|total|Over",
+   "kind": "line",
+   "text": "MIA @ IND Over 235.5: line 235.5 at \u2212112 \u2192 235.5 at \u2212109",
+   "alert": false
   }
  ],
  "narratives": [
@@ -3210,7 +3236,7 @@
  },
  "patterns_agent": {
   "day": "2026-12-07",
-  "updated": "2026-12-07T19:45:37Z",
+  "updated": "2026-12-07T20:30:40Z",
   "counts": {
    "Confident": 0,
    "Consider": 1,
@@ -3294,5 +3320,5 @@
   ]
  },
  "patterns_n": 10205,
- "updated": "2026-12-07T20:15:27Z"
+ "updated": "2026-12-07T20:31:07Z"
 }
