@@ -1,6 +1,21 @@
 {
- "holds": [],
- "notes": "Only SAC @ DEN is still to tip. The one open NBA bet on it (69516f6d, SAC ML 7.0 at betmgm, EV 4.3%) has no correlated legs, no Newsroom item on either team, and no Best Bets or model_gaps entry other than Aaron Gordon PRA Under, which isn't bet. A quick search turned up nothing I could pin to today, so no news hold. All 10 Best Bets are Pass tier with negative EV on games already started or final, so there's nothing to hold. Bookkeeping: 74cfcd08 (commence 12-04), 54c16e4d and 9ab02f77 (commence 12-06 02:00Z) are past start but still open, which suggests a settlement lag rather than a betting problem. Several open bets are non-NBA (AHL, NCAA, soccer); I didn't judge those here.",
- "updated": "2026-12-07T02:18:46Z",
+ "holds": [
+  {
+   "bet_id": "b97851ea",
+   "player": "De'Anthony Melton",
+   "stat": "ast",
+   "kind": "news",
+   "reason": "Newsroom (Heavy, citing ESPN's Anthony Slater) says Stephen Curry returns tonight on a ~30-minute limit and starts, pushing Melton back to the bench with less ball-handling, so the sim's 3.5-assist average (built without Curry in the rotation) overstates his role on Over 2.5 at 1.75."
+  },
+  {
+   "bet_id": "258550cf",
+   "player": "Andrew Nembhard",
+   "stat": "ast",
+   "kind": "news",
+   "reason": "Newsroom says Tyrese Haliburton is available and projected to start (27 projected minutes), which cuts into Nembhard's playmaking; Over 6.5 assists at 2.10 needs a lead-guard usage share he is unlikely to keep with Haliburton on the floor."
+  }
+ ],
+ "notes": "Only two open bets are on tonight's NBA slate (Melton ast Over, Nembhard ast Over); both lean on the matchup model's assist projection while the Newsroom reports a returning star guard on each team, so both are held for news. The CHA ML (d4e2f88c, 2.978) is helped, not hurt, by the news (Barnes and Quickley out for TOR, Barrett questionable and projected off the starting five), so no hold. All nine Best Bets are tier Pass with negative EV and none overlaps model_gaps (Barrett PRA, Walter PRA, Okoro PRA), so nothing to hold there; the Melton ast Over Best Bet line has moved from 1.75 to -161, which is favourable CLV for the open bet but the role change still outweighs it. Non-NBA open bets are outside the Newsroom's coverage; 8b95f798 (EV 0.65%) and 604f5d65 (EV 1.0%) are razor-thin but price-driven, so noted rather than held.",
+ "updated": "2026-12-07T23:18:28Z",
  "by": "skeptic"
 }
