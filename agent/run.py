@@ -495,6 +495,40 @@ def edgelab_run(state):
         brain.note(state, "error", f"Edge Lab failed: {e}")
 
 
+def patterns_run(state, why="research", only_if_stale=False):
+    """Patterns (named game and prop trends): reads files the agent already saves, spends no credits, never bets.
+    GitHub's own schedule for patterns.yml ran hours late or not at all (Dec 2-7), so the outside timer's runs keep it
+    current too. only_if_stale: skip when the Patterns file is already today's and under 3 hours old."""
+    try:
+        from . import research
+        today = research.et_today().isoformat()
+        cur = store.load("patterns/patterns.json", None) or {}
+        if only_if_stale:
+            age_h = (store.now() - store.parse(cur["updated"])).total_seconds() / 3600 if cur.get("updated") else 99
+            if cur.get("day") == today and age_h < 3:
+                return
+        from patterns import run as _pr
+        _pr.run("daily", day=today)
+        print(f"[patterns] refreshed for {today} ({why})")
+    except Exception as e:
+        if state is not None:
+            brain.note(state, "error", f"Patterns failed: {e}")
+        print(f"[patterns] failed: {e}")
+
+
+def patterns_new_day():
+    """Any run: once research has produced today's slate and Patterns still shows an earlier day, bring it up to today."""
+    try:
+        from . import research
+        today = research.et_today().isoformat()
+        pj = store.load("players.json", None) or {}
+        cur = store.load("patterns/patterns.json", None) or {}
+        if pj.get("date") == today and cur.get("day") != today:
+            patterns_run(None, why="new day")       # no agent state is loaded or saved here: a failure is only printed (the Overseer reads it)
+    except Exception as e:
+        print(f"[patterns] new-day check failed: {e}")
+
+
 def simtop_run(state):
     """Sim top 5 (research only): ranks tonight's props by what the sims say vs DraftKings' price, grades earlier days."""
     try:
@@ -553,6 +587,7 @@ def research_run():
     except Exception as e:
         print(f"[research] extras failed: {e}")
     edgelab_run(state)                      # locks today's paper picks from rules past the first stage (local files, no credits)
+    patterns_run(state, why="research")     # named game and prop trends against today's slate (local files, no credits)
     run_sims()
     simtop_run(state)                       # after the sims: today's top 5 props from them (local files, no credits)
     carpet_run(state)                       # ladder plays from the same sims and Kalshi's rung prices (shadow test, local files, no credits)
@@ -741,6 +776,7 @@ def nightly():
     except Exception as e:
         brain.note(state, "error", f"NBA box-score refresh failed: {e}")
     edgelab_run(state)                      # after grading and box scores: the points-prop search reads both
+    patterns_run(state, why="nightly")      # live records need last night's results
     simtop_run(state)                       # grades earlier days' top 5 and the logged props, refits the calibration weight
     carpet_run(state)                       # grades earlier days' ladders from the saved day files
     matchtop_run(state)                     # grades earlier days' matchup picks
@@ -1170,6 +1206,7 @@ def briefing_run():
     if pj.get("date") != research.et_today().isoformat() or age_h >= 3:
         SIM_REASON = SIM_REASON or "morning briefing: fresh research before the 7am edition"
         research_run()
+    patterns_new_day()                              # the morning edition carries Patterns only when its file is today's
     citynow.mark("writer", "Publishing the Daily Briefing's morning edition")
     briefing.tick()
 
@@ -1260,6 +1297,8 @@ if __name__ == "__main__":
         overseer.crash(_mode, _e)
         raise
     catch_up(_mode)
+    if _mode in ("auto", "cycle", "injwatch", "props", "props-backup", "live"):
+        patterns_new_day()
     if _mode not in ("manual-issue", "probe", "briefing", "sharp-probe"):
         try:                                        # Daily Briefing: publish when due, keep current, grade (local files only)
             citynow.mark("writer", "Keeping the Daily Briefing current", quiet=True)

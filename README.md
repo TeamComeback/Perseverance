@@ -631,3 +631,8 @@ How the model's self-improvement is watched, graded and shown (Model > Health > 
 - **Alarm grading:** every alarm is graded when it clears (real if it lasted past 2 pulses or a fix cleared it, otherwise a blip). A part with at least 8 graded alarms and 60%+ blips gets its lateness limit raised 0.25x per 4 further alarms (max 2.5x); one with 10% or fewer blips gets it back. Each change goes in the ledger.
 - **Experiment queue** (`overseer_experiments.json`): ideas, backtests, shadows, promotions and rejections with their gate and live progress (for example 83 of 150 graded calls). It is the backlog for a future Professor agent.
 - **Weekly review:** a scheduled Claude task (Sundays ~1:40pm ET, runbook `agent/team/OVERSEER.md`) reads `python3 -m agent.overseer brief`, writes `overseer_review.json` through `python3 -m agent.overseer review <file>`. The next run applies it: new ideas join the queue (max 3 a week), status moves apply up to shadow (never promotion), `approve` and `rollback` recommendations become approvals on your phone.
+* **Keeping it current (Dec 7)**: GitHub's own schedule for `patterns.yml` ran hours late or skipped (Dec 2-7), so the
+  agent now refreshes Patterns itself: at the end of every research run and the nightly run, before the 7am briefing is
+  written, and on any run where research has today's slate but Patterns still shows an earlier day
+  (`agent/run.py: patterns_run, patterns_new_day`). A failure is caught and printed, never failing the agent run.
+  `patterns.yml` stays as a backup.

@@ -234,3 +234,37 @@ def test_research_mode_includes_untested_trends_but_never_scores_them():
     assert closer.todays_matches(H, [t], st, day, research=False) == []
     cards = closer.todays_matches(H, [t], st, day, research=True)
     assert cards and all(c["score"] is None and c["tier"] == "Pass" and c["status"] == "Watching" for c in cards)
+
+
+# ---------------------------------------------------------------- the outside timer keeps Patterns current
+def test_new_day_hook_refreshes_only_when_research_is_today_and_patterns_is_not(monkeypatch):
+    from agent import run as AR, research
+    calls = []
+    monkeypatch.setattr(research, "et_today", lambda: date.fromisoformat("2026-12-07"))
+    monkeypatch.setattr(AR, "patterns_run", lambda state, why="", only_if_stale=False: calls.append((state, why)))
+    files = {"players.json": {"date": "2026-12-07"}, "patterns/patterns.json": {"day": "2026-12-06"}}
+    monkeypatch.setattr(AR.store, "load", lambda name, default=None: files.get(name, default))
+    AR.patterns_new_day()
+    assert calls == [(None, "new day")]                                  # stale day + today's research: refresh
+    calls.clear()
+    files["patterns/patterns.json"] = {"day": "2026-12-07"}
+    AR.patterns_new_day()
+    assert calls == []                                                   # already today's: nothing to do
+    files["patterns/patterns.json"] = {"day": "2026-12-06"}
+    files["players.json"] = {"date": "2026-12-06"}
+    AR.patterns_new_day()
+    assert calls == []                                                   # research has not produced today's slate yet: wait
+
+
+def test_patterns_run_skips_when_fresh_and_never_raises(monkeypatch):
+    from agent import run as AR, research
+    monkeypatch.setattr(research, "et_today", lambda: date.fromisoformat("2026-12-07"))
+    now = AR.store.now()
+    monkeypatch.setattr(AR.store, "load", lambda name, default=None: {"day": "2026-12-07", "updated": AR.store.iso(now)})
+    ran = []
+    import patterns.run as PR
+    monkeypatch.setattr(PR, "run", lambda *a, **k: ran.append(1))
+    AR.patterns_run(None, only_if_stale=True)
+    assert ran == []                                                     # fresh and today's: skipped
+    monkeypatch.setattr(PR, "run", lambda *a, **k: (_ for _ in ()).throw(RuntimeError("boom")))
+    AR.patterns_run(None)                                                # a failure is caught: it must never fail the agent run
