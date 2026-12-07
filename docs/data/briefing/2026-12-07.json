@@ -323,8 +323,11 @@
     }
    },
    "first_seen": "2026-12-07T11:45:21Z",
-   "removed": null,
-   "status": "Holding"
+   "removed": {
+    "at": "2026-12-07T23:46:09Z",
+    "why": "no longer +EV at tonight's line (2.5 at -159)"
+   },
+   "status": "Removed"
   },
   "p|6589|pts|Under": {
    "key": "p|6589|pts|Under",
@@ -911,8 +914,11 @@
     }
    },
    "first_seen": "2026-12-07T14:15:59Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-12-07T23:46:09Z",
+    "why": "no longer +EV at tonight's line (4.5 at -161)"
+   },
+   "status": "Removed"
   },
   "p|5101761|pts|Under": {
    "key": "p|5101761|pts|Under",
@@ -1496,15 +1502,15 @@
    "start": "2026-12-08T01:00Z",
    "side": "Over",
    "point": 2.5,
-   "dec": 1.62,
-   "am": -161,
-   "conv": 34,
+   "dec": 1.66,
+   "am": -152,
+   "conv": 35,
    "tier": "Pass",
-   "p": 0.608,
+   "p": 0.595,
    "p_sim": 0.679,
-   "p_mkt": 0.577,
-   "p_kalshi": 0.597,
-   "ev": -0.016,
+   "p_mkt": 0.564,
+   "p_kalshi": 0.595,
+   "ev": -0.013,
    "verdict": "Pass: recent form and simulation agree; the main risk is history.",
    "home": "NO",
    "away": "GS",
@@ -1595,8 +1601,8 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.645,
-    "floor_am": -155,
+    "floor_dec": 1.681,
+    "floor_am": -147,
     "line": 2.5,
     "next": 3.5
    },
@@ -1612,13 +1618,13 @@
    ],
    "kill": [
     "The line reaching 3.5",
-    "The price at 2.5 going past \u2212155",
+    "The price at 2.5 going past \u2212147",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 2.5,
     "now": 2.5,
-    "kalshi": 0.597
+    "kalshi": 0.595
    },
    "started": false,
    "published": {
@@ -1639,7 +1645,7 @@
    },
    "first_seen": "2026-12-07T18:01:10Z",
    "removed": null,
-   "status": "Past play-to"
+   "status": "New"
   },
   "p|4601025|reb|Under": {
    "key": "p|4601025|reb|Under",
@@ -1816,7 +1822,7 @@
    "p": 0.552,
    "p_sim": 0.607,
    "p_mkt": 0.525,
-   "p_kalshi": 0.508,
+   "p_kalshi": 0.511,
    "ev": -0.018,
    "verdict": "Pass: recent form and simulation agree; the main risk is tonight's spot.",
    "home": "IND",
@@ -1931,7 +1937,7 @@
    "market": {
     "open": 8.5,
     "now": 8.5,
-    "kalshi": 0.508
+    "kalshi": 0.511
    },
    "started": false,
    "published": {
@@ -2428,6 +2434,472 @@
     }
    },
    "first_seen": "2026-12-07T23:31:26Z",
+   "removed": {
+    "at": "2026-12-07T23:46:09Z",
+    "why": "no longer +EV at tonight's line (1.5 at -196)"
+   },
+   "status": "Removed"
+  },
+  "p|3059319|reb|Under": {
+   "key": "p|3059319|reb|Under",
+   "kind": "prop",
+   "label": "Andrew Wiggins Under 3.5 rebounds",
+   "espn_id": "401937103",
+   "game": "MIA @ IND",
+   "start": "2026-12-08T00:00Z",
+   "side": "Under",
+   "point": 3.5,
+   "dec": 1.68,
+   "am": -147,
+   "conv": 36,
+   "tier": "Pass",
+   "p": 0.588,
+   "p_sim": 0.699,
+   "p_mkt": 0.557,
+   "p_kalshi": null,
+   "ev": -0.011,
+   "verdict": "Pass: recent form and simulation agree; the main risk is tonight's spot.",
+   "home": "IND",
+   "away": "MIA",
+   "pid": "3059319",
+   "name": "Andrew Wiggins",
+   "team": "MIA",
+   "opp": "IND",
+   "stat": "reb",
+   "proj": 2.6,
+   "sim": 2.8,
+   "ob_ind": 2.5,
+   "avg10": 2.7,
+   "minutes": 24.1,
+   "for": [
+    {
+     "tag": "simulation",
+     "t": "Goes under in 70% of 10,000 simulated games (sim average 2.8).",
+     "rec": [
+      2800,
+      2474
+     ]
+    },
+    {
+     "tag": "projection",
+     "t": "Model projects 2.7 rebounds against a line of 3.5.",
+     "rec": [
+      2886,
+      2559
+     ]
+    },
+    {
+     "tag": "recent form",
+     "t": "Stayed under 3.5 in 7 of his last 10 (3 of the last 5).",
+     "rec": [
+      2593,
+      2312
+     ]
+    },
+    {
+     "tag": "cushion",
+     "t": "Room to spare: he stayed under even 2.5 in 6 of his last 10.",
+     "rec": [
+      698,
+      626
+     ]
+    },
+    {
+     "tag": "matchup",
+     "t": "Antetokounmpo out: rebounds -7% tonight. With him off the floor (531 possessions) his usage goes 13% \u2192 17%; 80% of his recent games were next to Antetokounmpo.",
+     "rec": [
+      1989,
+      1892
+     ]
+    }
+   ],
+   "against": [
+    {
+     "tag": "role tonight",
+     "t": "Minutes up tonight: +2.2 min with Antetokounmpo out.",
+     "rec": [
+      355,
+      308
+     ]
+    },
+    {
+     "tag": "matchup",
+     "t": "IND gives small forwards +7% rebounds vs their norm (#3 softest of 30).",
+     "rec": [
+      1932,
+      1813
+     ]
+    },
+    {
+     "tag": "tonight's spot",
+     "t": "Without Giannis Antetokounmpo: 21 of 62 under 3.5 (34% vs 70% lately).",
+     "rec": [
+      1596,
+      1530
+     ]
+    }
+   ],
+   "play_to": {
+    "floor_dec": 1.701,
+    "floor_am": -143,
+    "line": 3.5,
+    "next": 2.5
+   },
+   "watch": [
+    {
+     "pid": "3032977",
+     "name": "Giannis Antetokounmpo",
+     "team": "MIA",
+     "status": "Out",
+     "self": false,
+     "min": 32.7
+    }
+   ],
+   "kill": [
+    "The line reaching 2.5",
+    "The price at 3.5 going past \u2212143",
+    "His minutes projection falling 15% or more"
+   ],
+   "market": {
+    "open": 3.5,
+    "now": 3.5,
+    "kalshi": null
+   },
+   "started": false,
+   "published": {
+    "at": "2026-12-07T23:46:09Z",
+    "edition": "update",
+    "point": 3.5,
+    "dec": 1.68,
+    "am": -147,
+    "conv": 36,
+    "tier": "Pass",
+    "p": 0.588,
+    "play_to": {
+     "floor_dec": 1.701,
+     "floor_am": -143,
+     "line": 3.5,
+     "next": 2.5
+    }
+   },
+   "first_seen": "2026-12-07T23:46:09Z",
+   "removed": null,
+   "status": "Past play-to"
+  },
+  "p|4395626|reb|Under": {
+   "key": "p|4395626|reb|Under",
+   "kind": "prop",
+   "label": "Tre Jones Under 3.5 rebounds",
+   "espn_id": "401937105",
+   "game": "BKN @ CHI",
+   "start": "2026-12-08T01:00Z",
+   "side": "Under",
+   "point": 3.5,
+   "dec": 1.66,
+   "am": -152,
+   "conv": 34,
+   "tier": "Pass",
+   "p": 0.593,
+   "p_sim": 0.631,
+   "p_mkt": 0.564,
+   "p_kalshi": 0.52,
+   "ev": -0.016,
+   "verdict": "Pass: recent form and simulation agree; the main risk is second market.",
+   "home": "CHI",
+   "away": "BKN",
+   "pid": "4395626",
+   "name": "Tre Jones",
+   "team": "CHI",
+   "opp": "BKN",
+   "stat": "reb",
+   "proj": 3,
+   "sim": 3.1,
+   "ob_ind": 2.5,
+   "avg10": 2.4,
+   "minutes": 25.5,
+   "for": [
+    {
+     "tag": "simulation",
+     "t": "Goes under in 63% of 10,000 simulated games (sim average 3.1).",
+     "rec": [
+      2800,
+      2474
+     ]
+    },
+    {
+     "tag": "projection",
+     "t": "Model projects 3 rebounds against a line of 3.5.",
+     "rec": [
+      2886,
+      2559
+     ]
+    },
+    {
+     "tag": "recent form",
+     "t": "Stayed under 3.5 in 7 of his last 10 (2 of the last 5).",
+     "rec": [
+      2593,
+      2312
+     ]
+    },
+    {
+     "tag": "cushion",
+     "t": "Room to spare: he stayed under even 2.5 in 6 of his last 10.",
+     "rec": [
+      698,
+      626
+     ]
+    },
+    {
+     "tag": "matchup",
+     "t": "Home split -5%.",
+     "rec": [
+      1989,
+      1892
+     ]
+    }
+   ],
+   "against": [
+    {
+     "tag": "role tonight",
+     "t": "Minutes up tonight: +3.2 min with Giddey out.",
+     "rec": [
+      355,
+      308
+     ]
+    },
+    {
+     "tag": "line move",
+     "t": "The line moved against it (2.5 to 3.5), though you now get a higher number than the opener's would have been.",
+     "rec": [
+      334,
+      298
+     ]
+    },
+    {
+     "tag": "matchup",
+     "t": "Powell out: rebounds +5% tonight. With him off the floor (688 possessions) his usage goes 19% \u2192 25%; 45% of his recent games were next to Powell.",
+     "rec": [
+      1932,
+      1813
+     ]
+    },
+    {
+     "tag": "second market",
+     "t": "Kalshi likes it less: 52% there vs 56% at DraftKings. When the two have split by 4+ points, the result went Kalshi's way 877 of 1582 times.",
+     "rec": [
+      109,
+      137
+     ]
+    }
+   ],
+   "play_to": {
+    "floor_dec": 1.686,
+    "floor_am": -146,
+    "line": 3.5,
+    "next": 2.5
+   },
+   "watch": [
+    {
+     "pid": "2595516",
+     "name": "Norman Powell",
+     "team": "CHI",
+     "status": "Out",
+     "self": false,
+     "min": 30.0
+    },
+    {
+     "pid": "4871145",
+     "name": "Josh Giddey",
+     "team": "CHI",
+     "status": "Doubtful",
+     "self": false,
+     "min": 29.0
+    },
+    {
+     "pid": "5095151",
+     "name": "Caleb Wilson",
+     "team": "CHI",
+     "status": "Out",
+     "self": false,
+     "min": 26.5
+    }
+   ],
+   "kill": [
+    "The line reaching 2.5",
+    "The price at 3.5 going past \u2212146",
+    "A change in Josh Giddey (doubtful): the model re-prices on the next run",
+    "His minutes projection falling 15% or more"
+   ],
+   "market": {
+    "open": 2.5,
+    "now": 3.5,
+    "kalshi": 0.52
+   },
+   "started": false,
+   "published": {
+    "at": "2026-12-07T23:46:09Z",
+    "edition": "update",
+    "point": 3.5,
+    "dec": 1.66,
+    "am": -152,
+    "conv": 34,
+    "tier": "Pass",
+    "p": 0.593,
+    "play_to": {
+     "floor_dec": 1.686,
+     "floor_am": -146,
+     "line": 3.5,
+     "next": 2.5
+    }
+   },
+   "first_seen": "2026-12-07T23:46:09Z",
+   "removed": null,
+   "status": "Past play-to"
+  },
+  "p|4395651|reb|Under": {
+   "key": "p|4395651|reb|Under",
+   "kind": "prop",
+   "label": "Coby White Under 3.5 rebounds",
+   "espn_id": "401937104",
+   "game": "CHA @ TOR",
+   "start": "2026-12-08T00:30Z",
+   "side": "Under",
+   "point": 3.5,
+   "dec": 1.57,
+   "am": -175,
+   "conv": 33,
+   "tier": "Pass",
+   "p": 0.625,
+   "p_sim": 0.657,
+   "p_mkt": 0.596,
+   "p_kalshi": null,
+   "ev": -0.019,
+   "verdict": "Pass: recent form and simulation agree; the main risk is thin margin.",
+   "home": "TOR",
+   "away": "CHA",
+   "pid": "4395651",
+   "name": "Coby White",
+   "team": "CHA",
+   "opp": "TOR",
+   "stat": "reb",
+   "proj": 3,
+   "sim": 3,
+   "ob_ind": 2.5,
+   "avg10": 2.8,
+   "minutes": 27.5,
+   "for": [
+    {
+     "tag": "simulation",
+     "t": "Goes under in 66% of 10,000 simulated games (sim average 3).",
+     "rec": [
+      2800,
+      2474
+     ]
+    },
+    {
+     "tag": "projection",
+     "t": "Model projects 3 rebounds against a line of 3.5.",
+     "rec": [
+      2886,
+      2559
+     ]
+    },
+    {
+     "tag": "recent form",
+     "t": "Stayed under 3.5 in 8 of his last 10 (4 of the last 5).",
+     "rec": [
+      2593,
+      2312
+     ]
+    },
+    {
+     "tag": "matchup",
+     "t": "TOR gives point guards -7% rebounds vs their norm (#6 toughest of 30).",
+     "rec": [
+      1989,
+      1892
+     ]
+    },
+    {
+     "tag": "matchup strength",
+     "t": "Matchup strength 4 of 5, and the matchup points under.",
+     "rec": [
+      547,
+      524
+     ]
+    }
+   ],
+   "against": [
+    {
+     "tag": "price",
+     "t": "Heavy price: it has to win 64% of the time just to break even.",
+     "rec": [
+      298,
+      166
+     ]
+    },
+    {
+     "tag": "thin margin",
+     "t": "Thin margin: 6 of his last 10 finished within 1 of this number, so it often comes down to one play.",
+     "rec": [
+      1253,
+      1173
+     ]
+    },
+    {
+     "tag": "tonight's spot",
+     "t": "Against TOR: 2 of 4 under 3.5 (50% vs 75% lately).",
+     "rec": [
+      1596,
+      1530
+     ]
+    }
+   ],
+   "play_to": {
+    "floor_dec": 1.6,
+    "floor_am": -167,
+    "line": 3.5,
+    "next": 2.5
+   },
+   "watch": [
+    {
+     "pid": "4395625",
+     "name": "RJ Barrett",
+     "team": "TOR",
+     "status": "Out",
+     "self": false,
+     "min": 36.6
+    }
+   ],
+   "kill": [
+    "The line reaching 2.5",
+    "The price at 3.5 going past \u2212167",
+    "His minutes projection falling 15% or more"
+   ],
+   "market": {
+    "open": 3.5,
+    "now": 3.5,
+    "kalshi": null
+   },
+   "started": false,
+   "published": {
+    "at": "2026-12-07T23:46:09Z",
+    "edition": "update",
+    "point": 3.5,
+    "dec": 1.57,
+    "am": -175,
+    "conv": 33,
+    "tier": "Pass",
+    "p": 0.625,
+    "play_to": {
+     "floor_dec": 1.6,
+     "floor_am": -167,
+     "line": 3.5,
+     "next": 2.5
+    }
+   },
+   "first_seen": "2026-12-07T23:46:09Z",
    "removed": null,
    "status": "Past play-to"
   }
@@ -2726,8 +3198,11 @@
     }
    },
    "first_seen": "2026-12-07T11:45:21Z",
-   "removed": null,
-   "status": "Holding"
+   "removed": {
+    "at": "2026-12-07T23:46:09Z",
+    "why": "confidence fell 26 \u2192 25"
+   },
+   "status": "Removed"
   },
   "g|401937103|total|Over": {
    "key": "g|401937103|total|Over",
@@ -2902,20 +3377,11 @@
      "status": "Out",
      "self": false,
      "min": 36.6
-    },
-    {
-     "pid": "4395651",
-     "name": "Coby White",
-     "team": "CHA",
-     "status": "Questionable",
-     "self": false,
-     "min": 27.5
     }
    ],
    "kill": [
     "The line reaching 208.5",
-    "The price at 207.5 going past +103",
-    "A change in Coby White (questionable): the model re-prices on the next run"
+    "The price at 207.5 going past +103"
    ],
    "market": {
     "open": null,
@@ -3322,29 +3788,37 @@
   "g|401937103|spread|home": {
    "key": "g|401937103|spread|home",
    "kind": "spread",
-   "label": "IND -4.5 (MIA @ IND)",
+   "label": "IND -3.5 (MIA @ IND)",
    "espn_id": "401937103",
    "game": "MIA @ IND",
    "start": "2026-12-08T00:00Z",
    "side": "home",
-   "point": -4.5,
-   "dec": 1.95,
-   "am": -105,
+   "point": -3.5,
+   "dec": 1.86,
+   "am": -116,
    "conv": 28,
    "tier": "Pass",
-   "p": 0.493,
-   "p_sim": 0.54,
-   "p_mkt": 0.488,
+   "p": 0.517,
+   "p_sim": 0.566,
+   "p_mkt": 0.512,
    "p_kalshi": null,
    "ev": -0.038,
-   "verdict": "Pass: who's out and line move agree; the main risk is team model.",
+   "verdict": "Pass: simulation and who's out agree; the main risk is who's out.",
    "home": "IND",
    "away": "MIA",
-   "why": "Sim: IND by 6.4 on average (MIA 114.2, IND 120.5) \u00b7 IND -4.5 covers in 54% of sims vs 49% DraftKings",
+   "why": "Sim: IND by 6.4 on average (MIA 114.2, IND 120.5) \u00b7 IND -3.5 covers in 57% of sims vs 51% DraftKings",
    "for": [
     {
+     "tag": "simulation",
+     "t": "Covers in 57% of 10,000 simulated games.",
+     "rec": [
+      2800,
+      2474
+     ]
+    },
+    {
      "tag": "line move",
-     "t": "The line has moved this way since it opened (-1.5 to -4.5): you're with the money, at a worse number.",
+     "t": "The line has moved this way since it opened (-1.5 to -3.5): you're with the money, at a worse number.",
      "rec": [
       397,
       456
@@ -3366,21 +3840,16 @@
      ]
     },
     {
-     "tag": "team model",
-     "t": "Team ratings with tonight's lineups make it IND by 2.3, 2.2 worse than this number.",
-     "rec": null
-    },
-    {
      "tag": "who's out",
      "t": "IND without T.J. McConnell, Quenton Jackson, Jay Huff: worth about 1.7 points.",
      "rec": null
     }
    ],
    "play_to": {
-    "floor_dec": 2.028,
-    "floor_am": 103,
+    "floor_dec": 1.934,
+    "floor_am": -107,
     "line": null,
-    "next": -5.5
+    "next": -4.5
    },
    "watch": [
     {
@@ -3393,12 +3862,12 @@
     }
    ],
    "kill": [
-    "The line reaching -5.5",
-    "The price at -4.5 going past +103"
+    "The line reaching -4.5",
+    "The price at -3.5 going past \u2212107"
    ],
    "market": {
     "open": null,
-    "now": -4.5,
+    "now": -3.5,
     "kalshi": null
    },
    "started": false,
@@ -3639,6 +4108,127 @@
     }
    },
    "first_seen": "2026-12-07T23:31:26Z",
+   "removed": {
+    "at": "2026-12-07T23:46:09Z",
+    "why": "other plays ranked higher"
+   },
+   "status": "Removed"
+  },
+  "g|401937105|total|Over": {
+   "key": "g|401937105|total|Over",
+   "kind": "total",
+   "label": "BKN @ CHI Over 226.5",
+   "espn_id": "401937105",
+   "game": "BKN @ CHI",
+   "start": "2026-12-08T01:00Z",
+   "side": "Over",
+   "point": 226.5,
+   "dec": 1.94,
+   "am": -106,
+   "conv": 27,
+   "tier": "Pass",
+   "p": 0.494,
+   "p_sim": 0.534,
+   "p_mkt": 0.489,
+   "p_kalshi": null,
+   "ev": -0.042,
+   "verdict": "Pass: team model carries it; the main risk is line move.",
+   "home": "CHI",
+   "away": "BKN",
+   "why": "Sim total 228.3 vs 226.5 \u00b7 over in 53% of sims vs 49% DraftKings",
+   "for": [
+    {
+     "tag": "team model",
+     "t": "Team ratings project 236.5 points, 10.0 on your side of 226.5.",
+     "rec": null
+    }
+   ],
+   "against": [
+    {
+     "tag": "line move",
+     "t": "The line has moved against this side since it opened (233.5 to 226.5).",
+     "rec": [
+      334,
+      298
+     ]
+    },
+    {
+     "tag": "model record",
+     "t": "Game lines are the hardest market to beat: in the backtest our team ratings went 672-723 against DraftKings' totals. Treat this as a lean.",
+     "rec": [
+      1206,
+      1185
+     ]
+    }
+   ],
+   "play_to": {
+    "floor_dec": 2.024,
+    "floor_am": 102,
+    "line": null,
+    "next": 227.5
+   },
+   "watch": [
+    {
+     "pid": "2595516",
+     "name": "Norman Powell",
+     "team": "CHI",
+     "status": "Out",
+     "self": false,
+     "min": 30.0
+    },
+    {
+     "pid": "4871145",
+     "name": "Josh Giddey",
+     "team": "CHI",
+     "status": "Doubtful",
+     "self": false,
+     "min": 29.0
+    },
+    {
+     "pid": "5095151",
+     "name": "Caleb Wilson",
+     "team": "CHI",
+     "status": "Out",
+     "self": false,
+     "min": 26.5
+    },
+    {
+     "pid": "5279130",
+     "name": "Nolan Traore",
+     "team": "BKN",
+     "status": "Out",
+     "self": false,
+     "min": 22.4
+    }
+   ],
+   "kill": [
+    "The line reaching 227.5",
+    "The price at 226.5 going past +102",
+    "A change in Josh Giddey (doubtful): the model re-prices on the next run"
+   ],
+   "market": {
+    "open": null,
+    "now": 226.5,
+    "kalshi": null
+   },
+   "started": false,
+   "published": {
+    "at": "2026-12-07T23:46:09Z",
+    "edition": "update",
+    "point": 226.5,
+    "dec": 1.94,
+    "am": -106,
+    "conv": 27,
+    "tier": "Pass",
+    "p": 0.494,
+    "play_to": {
+     "floor_dec": 2.024,
+     "floor_am": 102,
+     "line": null,
+     "next": 227.5
+    }
+   },
+   "first_seen": "2026-12-07T23:46:09Z",
    "removed": null,
    "status": "Past play-to"
   }
@@ -4637,6 +5227,83 @@
    "kind": "override",
    "text": "Writer flags Brandon Miller Under 4.5 rebounds: Coby White is questionable with low back soreness for tonight at Toronto, a Watch name whose change would re-price this card.",
    "alert": false
+  },
+  {
+   "at": "2026-12-07T23:46:09Z",
+   "key": "p|3059319|reb|Under",
+   "kind": "added",
+   "text": "Added: Andrew Wiggins Under 3.5 rebounds at \u2212147, conviction 36",
+   "alert": true
+  },
+  {
+   "at": "2026-12-07T23:46:09Z",
+   "key": "p|4066436|ast|Over",
+   "kind": "line",
+   "text": "De'Anthony Melton: line 2.5 at \u2212161 \u2192 2.5 at \u2212152",
+   "alert": false
+  },
+  {
+   "at": "2026-12-07T23:46:09Z",
+   "key": "p|4395626|reb|Under",
+   "kind": "added",
+   "text": "Added: Tre Jones Under 3.5 rebounds at \u2212152, conviction 34",
+   "alert": true
+  },
+  {
+   "at": "2026-12-07T23:46:09Z",
+   "key": "p|4395651|reb|Under",
+   "kind": "added",
+   "text": "Added: Coby White Under 3.5 rebounds at \u2212175, conviction 33",
+   "alert": true
+  },
+  {
+   "at": "2026-12-07T23:46:09Z",
+   "key": "p|6475|reb|Under",
+   "kind": "removed",
+   "text": "Removed: Klay Thompson Under 2.5 rebounds \u2014 no longer +EV at tonight's line (2.5 at -159)",
+   "alert": true
+  },
+  {
+   "at": "2026-12-07T23:46:09Z",
+   "key": "p|4433287|reb|Under",
+   "kind": "removed",
+   "text": "Removed: Brandon Miller Under 4.5 rebounds \u2014 no longer +EV at tonight's line (4.5 at -161)",
+   "alert": true
+  },
+  {
+   "at": "2026-12-07T23:46:09Z",
+   "key": "p|4433249|ast|Over",
+   "kind": "removed",
+   "text": "Removed: Moussa Diabate Over 1.5 assists \u2014 no longer +EV at tonight's line (1.5 at -196)",
+   "alert": true
+  },
+  {
+   "at": "2026-12-07T23:46:09Z",
+   "key": "g|401937103|spread|home",
+   "kind": "line",
+   "text": "IND -3.5 (MIA @ IND): line -4.5 at \u2212105 \u2192 -3.5 at \u2212116",
+   "alert": false
+  },
+  {
+   "at": "2026-12-07T23:46:09Z",
+   "key": "g|401937105|total|Over",
+   "kind": "added",
+   "text": "Added: BKN @ CHI Over 226.5 at \u2212106, conviction 27",
+   "alert": false
+  },
+  {
+   "at": "2026-12-07T23:46:09Z",
+   "key": "g|401937106|total|Under",
+   "kind": "removed",
+   "text": "Removed: GS @ NO Under 234.5 \u2014 confidence fell 26 \u2192 25",
+   "alert": false
+  },
+  {
+   "at": "2026-12-07T23:46:09Z",
+   "key": "g|401937105|spread|home",
+   "kind": "removed",
+   "text": "Removed: CHI -1.5 (BKN @ CHI) \u2014 other plays ranked higher",
+   "alert": false
   }
  ],
  "narratives": [
@@ -4775,17 +5442,12 @@
   "first": "2026-12-08T00:00Z",
   "questionable": [
    {
-    "name": "Coby White",
-    "team": "CHA",
-    "status": "Questionable"
-   },
-   {
     "name": "Josh Giddey",
     "team": "CHI",
-    "status": "Questionable"
+    "status": "Doubtful"
    }
   ],
-  "picks": 16
+  "picks": 19
  },
  "leans_record": {
   "w": 49,
@@ -4795,7 +5457,7 @@
  },
  "patterns_agent": {
   "day": "2026-12-07",
-  "updated": "2026-12-07T22:48:00Z",
+  "updated": "2026-12-07T23:45:38Z",
   "counts": {
    "Confident": 0,
    "Consider": 1,
@@ -4842,7 +5504,7 @@
     "tier": "Consider",
     "mkt": "ra",
     "label": "Game total of 216 or less",
-    "score": 61.5,
+    "score": 61.3,
     "n": 181,
     "hit": 0.56353591160221,
     "live_n": 43,
@@ -4860,11 +5522,11 @@
     "mech": "environment"
    },
    {
-    "text": "Grayson Allen under 5.5 RA",
+    "text": "Immanuel Quickley under 9.5 RA",
     "tier": "Consider",
     "mkt": "ra",
     "label": "Game total of 216 or less",
-    "score": 57.9,
+    "score": 60.3,
     "n": 181,
     "hit": 0.56353591160221,
     "live_n": 43,
@@ -4879,5 +5541,5 @@
   ]
  },
  "patterns_n": 10205,
- "updated": "2026-12-07T23:40:42Z"
+ "updated": "2026-12-07T23:46:09Z"
 }
