@@ -2,10 +2,10 @@
  "book": {
   "name": "Perseverance",
   "run": 3,
-  "cash": 107.92,
+  "cash": 117.42,
   "start": 100.0,
   "goal": 1000.0,
-  "peak": 192.92,
+  "peak": 202.42,
   "status": "racing",
   "started": "2026-11-24T07:03:20Z",
   "bets": [
@@ -31496,14 +31496,18 @@
       "book": "fanduel",
       "fair_p": 0.2593,
       "close_p": 0.2556,
-      "result": null,
+      "result": "win",
       "shop": {
        "median": 3.6,
        "gain": 0.0833,
        "n": 5
       },
       "close_at": "2026-12-07T02:00:33Z",
-      "close_mins": 6
+      "close_mins": 6,
+      "final": {
+       "home": 1.0,
+       "away": 1.0
+      }
      }
     ],
     "dec": 3.9,
@@ -31513,10 +31517,10 @@
     "note": "1.1% edge vs 5-book consensus",
     "group": null,
     "issue": null,
-    "status": "open",
-    "payout": null,
-    "profit": null,
-    "settled": null,
+    "status": "won",
+    "payout": 19.5,
+    "profit": 14.5,
+    "settled": "2026-12-07T15:00:57Z",
     "shadow": {
      "newsroom": {
       "hold": false,
@@ -31526,7 +31530,31 @@
       "hold": false,
       "final": true
      }
-    }
+    },
+    "review": {
+     "headline": "WON: Draw",
+     "final": "Monterrey 1 \u2013 Guadalajara 1",
+     "legs": [
+      {
+       "outcome": "Draw",
+       "result": "win",
+       "headline": "Draw",
+       "final": "Monterrey 1 \u2013 Guadalajara 1",
+       "why": [
+        "Match finished level.",
+        "We priced it at 26% to hit vs 26% needed to break even at 3.9x (+1.1% expected edge).",
+        "Closing consensus 26% vs 26% implied by our price: the market moved against us before the game."
+       ],
+       "tags": [
+        "lost-closing-line"
+       ]
+      }
+     ],
+     "tags": [
+      "lost-closing-line"
+     ]
+    },
+    "recap_tried": 1
    },
    {
     "id": "9e22f7d9",
@@ -31914,6 +31942,160 @@
     "profit": null,
     "settled": null,
     "shadow": {}
+   },
+   {
+    "id": "b97851ea",
+    "placed": "2026-12-07T15:01:05Z",
+    "run": 3,
+    "source": "agent",
+    "playbook": "matchup_over",
+    "legs": [
+     {
+      "event_id": "a7a7abf6dcc5b365e26e34e4205f08db",
+      "sport": "basketball_nba",
+      "commence": "2026-12-08T01:10:00Z",
+      "home": "New Orleans Pelicans",
+      "away": "Golden State Warriors",
+      "market": "player_assists",
+      "outcome": "De'Anthony Melton Over",
+      "side": "Over",
+      "player": "De'Anthony Melton",
+      "player_id": "4066436",
+      "stat": "ast",
+      "espn_id": "401937106",
+      "point": 2.5,
+      "price": 1.75,
+      "book": "betrivers",
+      "fair_p": 0.5813,
+      "close_p": null,
+      "result": null,
+      "shop": {
+       "median": 1.59,
+       "gain": 0.1006,
+       "n": 8
+      },
+      "model": {
+       "proj": 3.84,
+       "base": 3.8,
+       "minutes": 26.8,
+       "mult": 1.01,
+       "sd": 1.73,
+       "p_model": 0.671,
+       "p_mkt": 0.5813,
+       "signals": [
+        {
+         "k": "dvp",
+         "v": 0.975,
+         "txt": "NO gives shooting guards -2% assists vs their norm (#13 toughest of 30)"
+        },
+        {
+         "k": "sim",
+         "v": 1.049,
+         "txt": "Players with his profile: +5% assists vs NO (101 close comps)"
+        },
+        {
+         "k": "h2h",
+         "v": 0.946,
+         "txt": "His history vs NO: 2.3 assists/g in 3 games (-5%)"
+        },
+        {
+         "k": "chances",
+         "v": 1.041,
+         "txt": "NO games have +4% rebounds up for grabs vs the league (missed shots and extra possessions)"
+        }
+       ]
+      }
+     }
+    ],
+    "dec": 1.75,
+    "stake": 5.0,
+    "ev": 0.0915,
+    "p": 0.6237,
+    "note": "Proj 3.8 vs line 2.5 (norm 3.8, 27 min). Model 67% vs market 58%. NO gives shooting guards -2% assists vs their norm (#13 toughest of 30) \u00b7 Players with his profile: +5% assists vs NO (101 close comps) \u00b7 His history vs NO: 2.3 assists/g in 3 games (-5%)",
+    "group": null,
+    "issue": null,
+    "status": "open",
+    "payout": null,
+    "profit": null,
+    "settled": null,
+    "shadow": {}
+   },
+   {
+    "id": "258550cf",
+    "placed": "2026-12-07T15:01:05Z",
+    "run": 3,
+    "source": "agent",
+    "playbook": "matchup_over",
+    "legs": [
+     {
+      "event_id": "940d19d7badf9ce2d7ed05d9a8554024",
+      "sport": "basketball_nba",
+      "commence": "2026-12-08T00:10:00Z",
+      "home": "Indiana Pacers",
+      "away": "Miami Heat",
+      "market": "player_assists",
+      "outcome": "Andrew Nembhard Over",
+      "side": "Over",
+      "player": "Andrew Nembhard",
+      "player_id": "4395712",
+      "stat": "ast",
+      "espn_id": "401937103",
+      "point": 6.5,
+      "price": 2.1,
+      "book": "betrivers",
+      "fair_p": 0.4694,
+      "close_p": null,
+      "result": null,
+      "shop": {
+       "median": 1.95,
+       "gain": 0.0769,
+       "n": 7
+      },
+      "model": {
+       "proj": 8.31,
+       "base": 7.34,
+       "minutes": 30.3,
+       "mult": 1.13,
+       "sd": 3.03,
+       "p_model": 0.6469,
+       "p_mkt": 0.4694,
+       "signals": [
+        {
+         "k": "dvp",
+         "v": 1.142,
+         "txt": "MIA gives point guards +14% assists vs their norm (#5 softest of 30)"
+        },
+        {
+         "k": "sim",
+         "v": 1.105,
+         "txt": "Players with his profile: +11% assists vs MIA (111 close comps)"
+        },
+        {
+         "k": "h2h",
+         "v": 1.138,
+         "txt": "His history vs MIA: 11.0 assists/g in 4 games (+14%)"
+        },
+        {
+         "k": "chances",
+         "v": 1.045,
+         "txt": "MIA games have +4% rebounds up for grabs vs the league (missed shots and extra possessions)"
+        }
+       ]
+      }
+     }
+    ],
+    "dec": 2.1,
+    "stake": 5.0,
+    "ev": 0.0688,
+    "p": 0.5089,
+    "note": "Proj 8.3 vs line 6.5 (norm 7.3, 30 min). Model 65% vs market 47%. MIA gives point guards +14% assists vs their norm (#5 softest of 30) \u00b7 Players with his profile: +11% assists vs MIA (111 close comps) \u00b7 His history vs MIA: 11.0 assists/g in 4 games (+14%)",
+    "group": null,
+    "issue": null,
+    "status": "open",
+    "payout": null,
+    "profit": null,
+    "settled": null,
+    "shadow": {}
    }
   ],
   "runs": [
@@ -32009,11 +32191,11 @@
    "clv_gate": false
   },
   "value_dog": {
-   "bets": 19,
-   "staked": 95.0,
-   "profit": -7.100000000000001,
-   "clv_n": 19,
-   "clv_sum": 0.2766390000000001,
+   "bets": 20,
+   "staked": 100.0,
+   "profit": 7.399999999999999,
+   "clv_n": 20,
+   "clv_sum": 0.273479,
    "tags": {
     "blowout": {
      "n": 4,
@@ -32021,8 +32203,8 @@
      "lost": 4
     },
     "lost-closing-line": {
-     "n": 7,
-     "won": 2,
+     "n": 8,
+     "won": 3,
      "lost": 4
     },
     "underdog-lost": {
@@ -32338,9 +32520,9 @@
   },
   "soccer_mexico_ligamx": {
    "last_scanned": "2026-12-07T02:00:33Z",
-   "bets": 1.0,
-   "staked": 5.0,
-   "profit": -5.0
+   "bets": 2.0,
+   "staked": 10.0,
+   "profit": 9.5
   },
   "boxing_boxing": {
    "last_scanned": "2026-12-06T16:45:23Z",
@@ -32493,7 +32675,7 @@
    "last_scanned": "2026-12-06T07:15:24Z"
   },
   "soccer_efl_champ": {
-   "last_scanned": "2026-12-06T00:30:28Z"
+   "last_scanned": "2026-12-07T15:00:43Z"
   },
   "soccer_italy_serie_b": {
    "last_scanned": "2026-12-07T14:30:27Z"
@@ -32578,16 +32760,6 @@
   }
  },
  "journal": [
-  {
-   "ts": "2026-11-30T04:28:02Z",
-   "kind": "scan",
-   "text": "No scan this run (allowance 0 credits, 8185 left this cycle)."
-  },
-  {
-   "ts": "2026-11-30T05:00:29Z",
-   "kind": "scan",
-   "text": "Scout: icehockey_nhl (6), basketball_ncaab (10), americanfootball_nfl (1), basketball_nba (6), soccer_italy_serie_a (2), soccer_spain_la_liga (1), soccer_denmark_superliga (1), soccer_germany_dfb_pokal (2) for 20 credits. Placed 2: Washington St Cougars @ +500 (DraftKings); Milwaukee Bucks @ +550 (Fanatics). Equity $50.83."
-  },
   {
    "ts": "2026-11-30T05:01:35Z",
    "kind": "research",
@@ -34077,6 +34249,16 @@
    "ts": "2026-12-07T14:45:34Z",
    "kind": "research",
    "text": "Research refresh for Mon Dec 7: 4 games, 92 players projected, lineups for 4 games."
+  },
+  {
+   "ts": "2026-12-07T15:00:57Z",
+   "kind": "result",
+   "text": "WON +$14.50: Draw @ +290 (FanDuel) \u2014 WON: Draw [lost-closing-line]"
+  },
+  {
+   "ts": "2026-12-07T15:01:05Z",
+   "kind": "props",
+   "text": "NBA matchups: 4 games, strongest spots: Andrew Nembhard ast +13% vs MIA; Allen Graves ra -12% vs CHA; Gui Santos ra +11% vs NO. Bought prop odds for MIA@IND (ast, ra, team totals), CHA@TOR (ra, pra, team totals), GS@NO (ra, ast, team totals), BKN@CHI (ast, pra, ra, team totals) (19 credits). Placed 2: De'Anthony Melton Over 2.5 @ -133 (BetRivers); Andrew Nembhard Over 6.5 @ +110 (BetRivers)"
   }
  ],
  "learned_ids": [
@@ -34239,30 +34421,31 @@
   "34b8caa5",
   "42990cfe",
   "23d999a6",
-  "9474f9b3"
+  "9474f9b3",
+  "63ec660f"
  ],
  "strategist": null,
- "updated": "2026-12-07T14:45:54Z",
+ "updated": "2026-12-07T15:01:27Z",
  "stats": {
-  "bets": 160,
-  "won": 51,
+  "bets": 161,
+  "won": 52,
   "lost": 103,
-  "shop_n": 115,
-  "shop_avg": 0.0769,
+  "shop_n": 117,
+  "shop_avg": 0.0771,
   "push": 6,
-  "staked": 896.27,
-  "profit": -68.07,
-  "roi": -0.0759,
+  "staked": 901.27,
+  "profit": -53.57,
+  "roi": -0.0594,
   "clv": 0.0105,
   "clv_n": 164,
   "clv_no_close": 12,
   "close_mins_median": 14,
-  "open": 16,
-  "equity": 187.92
+  "open": 17,
+  "equity": 202.42
  },
  "weights": {
   "value_fav": 0.96,
-  "value_dog": 0.95,
+  "value_dog": 1.134,
   "longshot": 1.349,
   "arb": 1.109,
   "parlay_ev": 1.0,
@@ -34272,7 +34455,7 @@
  "paused": [
   "matchup_under"
  ],
- "dry_scans": 19,
+ "dry_scans": 20,
  "scorecard": {
   "run": 3,
   "current": {
@@ -34309,19 +34492,19 @@
     "profit": -4.45,
     "roi": -0.2967,
     "clv": -0.0089,
-    "open": 0,
+    "open": 2,
     "paused": false
    },
    "value_dog": {
-    "bets": 7,
-    "won": 3,
+    "bets": 8,
+    "won": 4,
     "lost": 3,
     "push": 1,
-    "staked": 35.0,
-    "profit": 28.0,
-    "roi": 0.8,
+    "staked": 40.0,
+    "profit": 42.5,
+    "roi": 1.0625,
     "clv": 0.0306,
-    "open": 8,
+    "open": 7,
     "paused": false
    },
    "value_fav": {
@@ -34371,7 +34554,7 @@
     "profit": 14.75,
     "roi": 0.2107,
     "clv": -0.0144,
-    "open": 0,
+    "open": 2,
     "paused": false
    },
    "matchup_under": {
@@ -34387,15 +34570,15 @@
     "paused": true
    },
    "value_dog": {
-    "bets": 19,
-    "won": 5,
+    "bets": 20,
+    "won": 6,
     "lost": 13,
     "push": 1,
-    "staked": 95.0,
-    "profit": -7.1,
-    "roi": -0.0747,
+    "staked": 100.0,
+    "profit": 7.4,
+    "roi": 0.074,
     "clv": 0.0123,
-    "open": 8,
+    "open": 7,
     "paused": false
    },
    "value_fav": {
