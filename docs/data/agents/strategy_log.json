@@ -217,5 +217,16 @@
    }
   ],
   "summary": "The record is 144 bets, 47-93-4, -$75.76 on $816.27 (-9.3% ROI) with equity up to $180.23, and overall CLV holds at +0.94% on 148 closes (Backtester +1.12% on 132). Longshot has now crossed 30 bets (31 bets, +$25.95 on $155, Backtester +5.08% CLV) and arb sits at 22 bets with +3.11% CLV, so they are the playbooks that beat the close, but one night past the 30-bet line is too thin to widen max_dec or stake size beyond the range they were measured in, and every other playbook except the paused matchup_under is still under 30. Props show no CLV gradient by edge (10%+ -3.98% vs under 3% -3.86%) and the anchor governs them, so prop_min_edge and prop_model_weight stay put; the Skeptic's 8 shadow holds went 0-8 (-$40, CLV -4.4% vs +4.1% on the rest), worth the owner's eye."
+ },
+ {
+  "at": "2026-12-07T10:13:48Z",
+  "proposals": [
+   {
+    "param": "prop_max_bets",
+    "value": 3,
+    "why": "Twentieth night, same direction and the numbers have not turned: matchup_under (48 bets, -$106.65 on $240, clv_sum -0.796 over 41 closes, Backtester -1.94% average CLV) stays paused, the prop side's 3,732 graded lines average -3.95% CLV with only 7.1% positive, and the scoreboard still has model log-loss above market in every stat (e.g. pra 0.7561 vs 0.6930) with only reb on watch (w 0.15, gain +0.0006), so trimming prop volume from 4 to 3 per run remains a cheap backstop if the pause lifts."
+   }
+  ],
+  "summary": "The record is 160 bets, 51-103-6, -$68.07 on $896.27 (-7.6% ROI) with equity up to $187.92, and overall CLV is +1.01% on 164 closes (Backtester +1.21% on 133). Longshot is now 41 bets, +$29.74 on $205 (clv_sum +1.709, Backtester +5.32% on 32 closes) and arb holds +3.11% CLV on 22, so those two still beat the close, but every longshot was priced under the 8.0 max_dec cap, so widening it would bet outside the measured range and stakes stay put; props show no CLV gradient by edge (10%+ -3.98% vs under 3% -3.86%), so prop_min_edge and prop_model_weight stay put. The Skeptic's shadow holds are now 0-11 (-$55, CLV -4.09% vs +3.60% on the rest), a sample still under 30 but the clearest signal on the board for the owner."
  }
 ]
