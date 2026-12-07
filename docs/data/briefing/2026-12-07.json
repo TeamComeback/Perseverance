@@ -923,7 +923,7 @@
    "p": 0.533,
    "p_sim": 0.527,
    "p_mkt": 0.512,
-   "p_kalshi": 0.512,
+   "p_kalshi": 0.522,
    "ev": -0.019,
    "verdict": "Pass: recent form and average agree; the main risk is similar players.",
    "home": "CHI",
@@ -1030,7 +1030,7 @@
    "market": {
     "open": 15.5,
     "now": 15.5,
-    "kalshi": 0.512
+    "kalshi": 0.522
    },
    "started": false,
    "published": {
@@ -1345,13 +1345,13 @@
    "start": "2026-12-08T01:00Z",
    "side": "Under",
    "point": 12.5,
-   "dec": 1.81,
-   "am": -123,
+   "dec": 1.84,
+   "am": -119,
    "conv": 34,
    "tier": "Pass",
-   "p": 0.542,
+   "p": 0.533,
    "p_sim": 0.495,
-   "p_mkt": 0.52,
+   "p_mkt": 0.512,
    "p_kalshi": 0.503,
    "ev": -0.019,
    "verdict": "Pass: tonight's spot and Vegas agree; the main risk is recent form.",
@@ -1420,9 +1420,9 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.845,
-    "floor_am": -118,
-    "line": 12.5,
+    "floor_dec": 1.876,
+    "floor_am": -114,
+    "line": null,
     "next": 11.5
    },
    "watch": [
@@ -1445,7 +1445,7 @@
    ],
    "kill": [
     "The line reaching 11.5",
-    "The price at 12.5 going past \u2212118",
+    "The price at 12.5 going past \u2212114",
     "His minutes projection falling 15% or more"
    ],
    "market": {
@@ -1472,7 +1472,7 @@
    },
    "first_seen": "2026-12-07T18:01:10Z",
    "removed": null,
-   "status": "Past play-to"
+   "status": "New"
   },
   "p|4066436|ast|Over": {
    "key": "p|4066436|ast|Over",
@@ -1640,15 +1640,15 @@
    "start": "2026-12-08T00:00Z",
    "side": "Under",
    "point": 3.5,
-   "dec": 1.64,
-   "am": -156,
-   "conv": 33,
+   "dec": 1.62,
+   "am": -161,
+   "conv": 34,
    "tier": "Pass",
-   "p": 0.599,
+   "p": 0.607,
    "p_sim": 0.761,
-   "p_mkt": 0.571,
+   "p_mkt": 0.578,
    "p_kalshi": null,
-   "ev": -0.018,
+   "ev": -0.017,
    "verdict": "Pass: simulation and recent form agree; the main risk is tonight's spot.",
    "home": "IND",
    "away": "MIA",
@@ -1731,8 +1731,8 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.669,
-    "floor_am": -149,
+    "floor_dec": 1.647,
+    "floor_am": -154,
     "line": 3.5,
     "next": 2.5
    },
@@ -1756,7 +1756,7 @@
    ],
    "kill": [
     "The line reaching 2.5",
-    "The price at 3.5 going past \u2212149",
+    "The price at 3.5 going past \u2212154",
     "Pelle Larsson is listed probable: if he is ruled out the bet is off",
     "A change in Giannis Antetokounmpo (questionable): the model re-prices on the next run",
     "His minutes projection falling 15% or more"
@@ -2367,25 +2367,25 @@
   "g|401937105|spread|away": {
    "key": "g|401937105|spread|away",
    "kind": "spread",
-   "label": "BKN +3.5 (BKN @ CHI)",
+   "label": "BKN +2.5 (BKN @ CHI)",
    "espn_id": "401937105",
    "game": "BKN @ CHI",
    "start": "2026-12-08T01:00Z",
    "side": "away",
-   "point": 3.5,
-   "dec": 1.84,
-   "am": -119,
-   "conv": 26,
+   "point": 2.5,
+   "dec": 1.96,
+   "am": -104,
+   "conv": 28,
    "tier": "Pass",
-   "p": 0.521,
-   "p_sim": 0.543,
-   "p_mkt": 0.518,
+   "p": 0.489,
+   "p_sim": 0.513,
+   "p_mkt": 0.487,
    "p_kalshi": null,
-   "ev": -0.042,
-   "verdict": "Pass: who's out carries it; the main risk is line move.",
+   "ev": -0.041,
+   "verdict": "Pass: who's out carries it; the main risk is model record.",
    "home": "CHI",
    "away": "BKN",
-   "why": "Sim: CHI by 1.3 on average (BKN 113.7, CHI 115.1) \u00b7 BKN +3.5 covers in 54% of sims vs 52% DraftKings",
+   "why": "Sim: CHI by 1.3 on average (BKN 113.7, CHI 115.1) \u00b7 BKN +2.5 covers in 51% of sims vs 49% DraftKings",
    "for": [
     {
      "tag": "who's out",
@@ -2394,14 +2394,6 @@
     }
    ],
    "against": [
-    {
-     "tag": "line move",
-     "t": "The line has moved against this side since it opened (-2.5 to -3.5).",
-     "rec": [
-      334,
-      298
-     ]
-    },
     {
      "tag": "model record",
      "t": "Game lines are the hardest market to beat: in the backtest our team ratings went 690-698 against DraftKings' spreads. Treat this as a lean.",
@@ -2412,10 +2404,10 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.919,
-    "floor_am": -109,
+    "floor_dec": 2.045,
+    "floor_am": 104,
     "line": null,
-    "next": 2.5
+    "next": 1.5
    },
    "watch": [
     {
@@ -2444,12 +2436,12 @@
     }
    ],
    "kill": [
-    "The line reaching 2.5",
-    "The price at 3.5 going past \u2212109"
+    "The line reaching 1.5",
+    "The price at 2.5 going past +104"
    ],
    "market": {
     "open": null,
-    "now": 3.5,
+    "now": 2.5,
     "kalshi": null
    },
    "started": false,
@@ -2471,7 +2463,7 @@
    },
    "first_seen": "2026-12-07T15:01:27Z",
    "removed": null,
-   "status": "Past play-to"
+   "status": "New"
   },
   "g|401937106|total|Over": {
    "key": "g|401937106|total|Over",
@@ -3312,6 +3304,27 @@
    "kind": "removed",
    "text": "Removed: BKN @ CHI Under 228.5 \u2014 line moved 231.5 \u2192 228.5",
    "alert": false
+  },
+  {
+   "at": "2026-12-07T22:01:21Z",
+   "key": "p|4601025|reb|Under",
+   "kind": "line",
+   "text": "Pelle Larsson: line 3.5 at \u2212156 \u2192 3.5 at \u2212161",
+   "alert": false
+  },
+  {
+   "at": "2026-12-07T22:01:21Z",
+   "key": "p|4395626|pts|Under",
+   "kind": "line",
+   "text": "Tre Jones: line 12.5 at \u2212123 \u2192 12.5 at \u2212119",
+   "alert": false
+  },
+  {
+   "at": "2026-12-07T22:01:21Z",
+   "key": "g|401937105|spread|away",
+   "kind": "line",
+   "text": "BKN +2.5 (BKN @ CHI): line 3.5 at \u2212119 \u2192 2.5 at \u2212104",
+   "alert": false
   }
  ],
  "narratives": [
@@ -3513,5 +3526,5 @@
   ]
  },
  "patterns_n": 10205,
- "updated": "2026-12-07T21:45:55Z"
+ "updated": "2026-12-07T22:01:21Z"
 }
