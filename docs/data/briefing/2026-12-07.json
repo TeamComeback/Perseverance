@@ -31,15 +31,15 @@
    "start": "2026-12-08T00:00Z",
    "side": "Under",
    "point": 12.5,
-   "dec": 1.8,
-   "am": -125,
-   "conv": 34,
+   "dec": 1.76,
+   "am": -132,
+   "conv": 35,
    "tier": "Pass",
-   "p": 0.545,
+   "p": 0.559,
    "p_sim": 0.697,
-   "p_mkt": 0.522,
+   "p_mkt": 0.536,
    "p_kalshi": 0.529,
-   "ev": -0.019,
+   "ev": -0.016,
    "verdict": "Pass: recent form and simulation agree; the main risk is tonight's spot.",
    "home": "IND",
    "away": "MIA",
@@ -130,8 +130,8 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.835,
-    "floor_am": -120,
+    "floor_dec": 1.789,
+    "floor_am": -127,
     "line": 12.5,
     "next": 11.5
    },
@@ -147,7 +147,7 @@
    ],
    "kill": [
     "The line reaching 11.5",
-    "The price at 12.5 going past \u2212120",
+    "The price at 12.5 going past \u2212127",
     "A change in Giannis Antetokounmpo (questionable): the model re-prices on the next run",
     "His minutes projection falling 15% or more"
    ],
@@ -186,15 +186,15 @@
    "start": "2026-12-08T00:00Z",
    "side": "Under",
    "point": 2.5,
-   "dec": 1.75,
-   "am": -133,
+   "dec": 1.72,
+   "am": -139,
    "conv": 34,
    "tier": "Pass",
-   "p": 0.561,
+   "p": 0.572,
    "p_sim": 0.753,
-   "p_mkt": 0.533,
+   "p_mkt": 0.544,
    "p_kalshi": 0.562,
-   "ev": -0.018,
+   "ev": -0.016,
    "verdict": "Pass: simulation and history agree; the main risk is matchup.",
    "home": "IND",
    "away": "MIA",
@@ -269,8 +269,8 @@
     }
    ],
    "play_to": {
-    "floor_dec": 1.783,
-    "floor_am": -128,
+    "floor_dec": 1.748,
+    "floor_am": -134,
     "line": 2.5,
     "next": 1.5
    },
@@ -294,7 +294,7 @@
    ],
    "kill": [
     "The line reaching 1.5",
-    "The price at 2.5 going past \u2212128",
+    "The price at 2.5 going past \u2212134",
     "A change in Giannis Antetokounmpo (questionable), Pelle Larsson (questionable): the model re-prices on the next run",
     "His minutes projection falling 15% or more"
    ],
@@ -322,7 +322,7 @@
    },
    "first_seen": "2026-12-07T11:45:21Z",
    "removed": null,
-   "status": "Holding"
+   "status": "Past play-to"
   },
   "p|6589|pts|Under": {
    "key": "p|6589|pts|Under",
@@ -340,7 +340,7 @@
    "p": 0.568,
    "p_sim": 0.688,
    "p_mkt": 0.545,
-   "p_kalshi": 0.521,
+   "p_kalshi": 0.524,
    "ev": -0.018,
    "verdict": "Pass: simulation and history agree; the main risk is tonight's spot.",
    "home": "NO",
@@ -447,7 +447,7 @@
    "market": {
     "open": 5.5,
     "now": 5.5,
-    "kalshi": 0.521
+    "kalshi": 0.524
    },
    "started": false,
    "published": {
@@ -772,8 +772,11 @@
     }
    },
    "first_seen": "2026-12-07T11:45:21Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-12-07T16:01:06Z",
+    "why": "no longer +EV at tonight's line (8.5 at +100)"
+   },
+   "status": "Removed"
   },
   "p|4433287|reb|Under": {
    "key": "p|4433287|reb|Under",
@@ -791,7 +794,7 @@
    "p": 0.605,
    "p_sim": 0.7,
    "p_mkt": 0.577,
-   "p_kalshi": 0.601,
+   "p_kalshi": 0.603,
    "ev": -0.02,
    "verdict": "Pass: recent form and simulation agree; the main risk is minutes.",
    "home": "TOR",
@@ -811,40 +814,40 @@
      "tag": "simulation",
      "t": "Goes under in 70% of 10,000 simulated games (sim average 3.7).",
      "rec": [
-      2671,
-      2370
+      2800,
+      2474
      ]
     },
     {
      "tag": "projection",
      "t": "Model projects 3.8 rebounds against a line of 4.5.",
      "rec": [
-      2750,
-      2459
-     ]
-    },
-    {
-     "tag": "cushion",
-     "t": "Room to spare: he stayed under even 3.5 in 8 of his last 10.",
-     "rec": [
-      667,
-      601
+      2886,
+      2559
      ]
     },
     {
      "tag": "recent form",
      "t": "Stayed under 4.5 in 9 of his last 10 (5 of the last 5).",
      "rec": [
-      2469,
-      2231
+      2593,
+      2312
+     ]
+    },
+    {
+     "tag": "cushion",
+     "t": "Room to spare: he stayed under even 3.5 in 8 of his last 10.",
+     "rec": [
+      698,
+      626
      ]
     },
     {
      "tag": "matchup strength",
      "t": "Matchup strength 4 of 5, and the matchup points under.",
      "rec": [
-      513,
-      482
+      547,
+      524
      ]
     }
    ],
@@ -853,8 +856,8 @@
      "tag": "minutes",
      "t": "It misses when he plays long: 35.5 minutes in the games he went over vs 29.5 otherwise. He's projected for 31.9 tonight.",
      "rec": [
-      2651,
-      2460
+      2776,
+      2548
      ]
     }
    ],
@@ -891,7 +894,7 @@
    "market": {
     "open": 4.5,
     "now": 4.5,
-    "kalshi": 0.601
+    "kalshi": 0.603
    },
    "started": false,
    "published": {
@@ -911,11 +914,8 @@
     }
    },
    "first_seen": "2026-12-07T14:15:59Z",
-   "removed": {
-    "at": "2026-12-07T14:45:54Z",
-    "why": "no longer +EV at tonight's line (4.5 at -161)"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "Past play-to"
   },
   "p|5101761|pts|Under": {
    "key": "p|5101761|pts|Under",
@@ -933,9 +933,9 @@
    "p": 0.521,
    "p_sim": 0.575,
    "p_mkt": 0.501,
-   "p_kalshi": 0.539,
+   "p_kalshi": 0.542,
    "ev": -0.02,
-   "verdict": "Pass: recent form and simulation agree; the main risk is similar players.",
+   "verdict": "Pass: recent form and second market agree; the main risk is similar players.",
    "home": "CHI",
    "away": "BKN",
    "pid": "5101761",
@@ -949,6 +949,14 @@
    "avg10": 12.8,
    "minutes": 28.7,
    "for": [
+    {
+     "tag": "second market",
+     "t": "Kalshi likes it more: 54% there vs 50% at DraftKings. When the two have split by 4+ points, the result went Kalshi's way 877 of 1582 times.",
+     "rec": [
+      336,
+      269
+     ]
+    },
     {
      "tag": "average",
      "t": "Averaging 12.8 points over his last 10; the line is 16.5.",
@@ -979,14 +987,6 @@
      "rec": [
       2593,
       2312
-     ]
-    },
-    {
-     "tag": "blowout",
-     "t": "Blowout risk: 39% of sims end 15+ points apart, when starters sit late.",
-     "rec": [
-      1794,
-      1700
      ]
     }
    ],
@@ -1065,7 +1065,7 @@
    "market": {
     "open": 15.5,
     "now": 16.5,
-    "kalshi": 0.539
+    "kalshi": 0.542
    },
    "started": false,
    "published": {
@@ -1628,27 +1628,41 @@
   "g|401937106|spread|away": {
    "key": "g|401937106|spread|away",
    "kind": "spread",
-   "label": "GS -3.5 (GS @ NO)",
+   "label": "GS -2.5 (GS @ NO)",
    "espn_id": "401937106",
    "game": "GS @ NO",
    "start": "2026-12-08T01:00Z",
    "side": "away",
-   "point": -3.5,
-   "dec": 1.97,
-   "am": -103,
-   "conv": 28,
+   "point": -2.5,
+   "dec": 1.84,
+   "am": -119,
+   "conv": 26,
    "tier": "Pass",
-   "p": 0.487,
-   "p_sim": 0.516,
-   "p_mkt": 0.484,
+   "p": 0.52,
+   "p_sim": 0.542,
+   "p_mkt": 0.517,
    "p_kalshi": null,
-   "ev": -0.04,
-   "verdict": "Pass: the price is the case; the main risk is model record.",
+   "ev": -0.044,
+   "verdict": "Pass: team model carries it; the main risk is line move.",
    "home": "NO",
    "away": "GS",
-   "why": "Sim: GS by 3.2 on average (GS 117.4, NO 114.1) \u00b7 GS -3.5 covers in 52% of sims vs 48% DraftKings",
-   "for": [],
+   "why": "Sim: GS by 3.2 on average (GS 117.4, NO 114.1) \u00b7 GS -2.5 covers in 54% of sims vs 52% DraftKings",
+   "for": [
+    {
+     "tag": "team model",
+     "t": "Team ratings with tonight's lineups make it GS by 4.3, 1.8 better than this number.",
+     "rec": null
+    }
+   ],
    "against": [
+    {
+     "tag": "line move",
+     "t": "The line has moved against this side since it opened (3.5 to 2.5).",
+     "rec": [
+      334,
+      298
+     ]
+    },
     {
      "tag": "model record",
      "t": "Game lines are the hardest market to beat: in the backtest our team ratings went 690-698 against DraftKings' spreads. Treat this as a lean.",
@@ -1659,10 +1673,10 @@
     }
    ],
    "play_to": {
-    "floor_dec": 2.053,
-    "floor_am": 105,
+    "floor_dec": 1.923,
+    "floor_am": -108,
     "line": null,
-    "next": -4.5
+    "next": -3.5
    },
    "watch": [
     {
@@ -1675,12 +1689,12 @@
     }
    ],
    "kill": [
-    "The line reaching -4.5",
-    "The price at -3.5 going past +105"
+    "The line reaching -3.5",
+    "The price at -2.5 going past \u2212108"
    ],
    "market": {
     "open": null,
-    "now": -3.5,
+    "now": -2.5,
     "kalshi": null
    },
    "started": false,
@@ -1702,7 +1716,7 @@
    },
    "first_seen": "2026-12-07T14:15:59Z",
    "removed": null,
-   "status": "Past play-to"
+   "status": "New"
   },
   "g|401937105|spread|away": {
    "key": "g|401937105|spread|away",
@@ -2015,6 +2029,41 @@
    "kind": "removed",
    "text": "Removed: BKN +3.5 (BKN @ CHI) \u2014 other plays ranked higher",
    "alert": false
+  },
+  {
+   "at": "2026-12-07T16:01:06Z",
+   "key": "p|4017837|pts|Under",
+   "kind": "line",
+   "text": "Ivica Zubac: line 12.5 at \u2212125 \u2192 12.5 at \u2212132",
+   "alert": false
+  },
+  {
+   "at": "2026-12-07T16:01:06Z",
+   "key": "p|6475|reb|Under",
+   "kind": "line",
+   "text": "Klay Thompson: line 2.5 at \u2212133 \u2192 2.5 at \u2212139 \u2014 past the play-to line; don't add at this number",
+   "alert": true
+  },
+  {
+   "at": "2026-12-07T16:01:06Z",
+   "key": "p|4433287|reb|Under",
+   "kind": "back",
+   "text": "Back on the board: Brandon Miller Under 4.5 rebounds at \u2212161",
+   "alert": false
+  },
+  {
+   "at": "2026-12-07T16:01:06Z",
+   "key": "p|5093267|pts|Under",
+   "kind": "removed",
+   "text": "Removed: Collin Murray-Boyles Under 9.5 points \u2014 no longer +EV at tonight's line (8.5 at +100)",
+   "alert": true
+  },
+  {
+   "at": "2026-12-07T16:01:06Z",
+   "key": "g|401937106|spread|away",
+   "kind": "line",
+   "text": "GS -2.5 (GS @ NO): line -3.5 at \u2212103 \u2192 -2.5 at \u2212119",
+   "alert": false
   }
  ],
  "narratives": [
@@ -2056,7 +2105,7 @@
    "source": "https://fanduel.com/research/nba/player-news/injuries/pelle-larsson-dtd-december-7-2026-against-pacers-ankle"
   }
  ],
- "alerts": 5,
+ "alerts": 6,
  "slate": {
   "games": 4,
   "to_tip": 4,
@@ -2098,7 +2147,7 @@
  },
  "patterns_agent": {
   "day": "2026-12-07",
-  "updated": "2026-12-07T15:30:46Z",
+  "updated": "2026-12-07T16:00:45Z",
   "counts": {
    "Confident": 0,
    "Consider": 1,
@@ -2182,5 +2231,5 @@
   ]
  },
  "patterns_n": 10205,
- "updated": "2026-12-07T15:45:27Z"
+ "updated": "2026-12-07T16:01:06Z"
 }
