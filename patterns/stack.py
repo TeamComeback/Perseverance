@@ -72,7 +72,7 @@ def script_of_game(eid, lines, sims, cards):
             pts += 1; facts.append(f"fast pace ({pace:g})")
         elif pace <= 98:
             pts -= 1; facts.append(f"slow pace ({pace:g})")
-    tt = [c for c in cards if c["eid"] == eid and c["mkt"] == "total" and c["status"] != "Retired"]
+    tt = [c for c in cards if c["eid"] == eid and c["mkt"] == "total" and c["status"] not in ("Retired", "Watching")]
     o = sum(1 for c in tt if c["bet"] == "over")
     u = sum(1 for c in tt if c["bet"] == "under")
     if o != u:
@@ -80,12 +80,17 @@ def script_of_game(eid, lines, sims, cards):
         facts.append(f"{max(o, u)} total trend{'s' if max(o, u) > 1 else ''} point {'over' if o > u else 'under'}")
     tempo = "fast" if pts >= 2 else "slow" if pts <= -2 else "fast-leaning" if pts == 1 else "slow-leaning" if pts == -1 else "neutral"
     margin = "neutral"
+    mh = sg.get("mh") or {}
+    nmh = sum(mh.values()) or 0
+    blow = sum(v for k, v in mh.items() if abs(float(k)) >= 15) / nmh if nmh else None
     if sp is not None:
         a = abs(sp)
-        margin = "blowout risk" if a >= 10 else "tight" if a <= 3.5 else "moderate"
+        margin = "blowout risk" if a >= 10 or (blow is not None and blow >= 0.35) else "tight" if a <= 3.5 else "moderate"
+        if blow is not None and blow >= 0.35:
+            facts.append(f"blowout (15+) in {round(blow * 100)}% of sims")
         fav = g.get("home") if sp < 0 else g.get("away")
         facts.append(f"{fav} -{a:g}" if a else "pick'em")
-    label = {"fast": "Fast, high-scoring game", "fast-leaning": "Leans fast", "slow": "Slow, grind-it-out game",
+    label = {"fast": "Script points to a faster, higher-scoring game", "fast-leaning": "Leans fast", "slow": "Script points to a slow, low-scoring game",
              "slow-leaning": "Leans slow", "neutral": "No clear tempo"}[tempo]
     if margin == "blowout risk":
         label += " with blowout risk (starters may sit late)"
@@ -459,4 +464,75 @@ def sgp_ledger(sgps):
                        "units_straight": round(sum((s["straight"] - 1) if s["result"] == "win" else -1.0 for s in done), 2),
                        "units_fair": round(sum((s["fair"] - 1) if s["result"] == "win" else -1.0 for s in done), 2),
                        "units_singles": round(single, 2), "legs": f"{legs_w}-{legs_n - legs_w}"}
+    return out
+
+
+# ---------------------------------------------------------------- game Overview: which high-conviction trends fit this game's script
+OVERVIEW_TIERS = ("Confident", "Consider")
+
+
+def _fit_reason(c, fit, tempo, margin, team_fav=None, starter=False):
+    if c["mkt"] == "side":
+        if fit == "neutral":
+            return "side bet; the script does not lean either way"
+        return f"{'favorite' if team_fav else 'underdog'} in a {'likely blowout' if margin == 'blowout risk' else 'tight game'}"
+    what = c["bet"]
+    pace = "fast" if tempo.startswith("fast") else "slow" if tempo.startswith("slow") else None
+    pace_says = None if pace is None else ("over" if pace == "fast" else "under")
+    blow = margin == "blowout risk" and starter and c["mkt"] != "total"
+    if pace and blow and pace_says == "over":
+        return f"{what}: the {pace} pace says over, the blowout risk says starters sit; they cancel" if fit == "neutral" else \
+               f"{what}: {'fast pace helps it' if what == 'over' else 'blowout risk helps it'}"
+    if pace and blow:
+        return f"{what}: slow pace and blowout risk both point under"
+    if blow:
+        return f"{what}: no clear tempo, and starters may sit late in a blowout"
+    if pace:
+        return f"{what} in a {pace} game"
+    return f"{what}: the script has no clear tempo"
+
+
+def _moved_off(c, g, when):
+    """Prop trends test the game line at the open (that is how they were backtested). Say so when today's line no longer meets the rule."""
+    from .registry import OPS
+    now = {"total": g.get("tot"), "sp_abs": None if g.get("sp") is None else abs(g["sp"])}
+    for f, op, v in when or []:
+        if f in now and now[f] is not None and not OPS[op](now[f], float(v)):
+            name = "game total" if f == "total" else "spread"
+            rule = f"{float(v):g} or {'less' if op == 'le' else 'more' if op == 'ge' else 'exactly'}"
+            return f"{name} is now {now[f]:g}; the rule ({rule}) only held at the opening line"
+    return None
+
+
+def game_overview(cards, lines, sims_doc, day, trends=None):
+    """Per game (keyed by ESPN id): the script, and every Confident/Consider trend card on that game marked fits / fights / neutral."""
+    sims = (sims_doc or {}).get("games") or {} if (sims_doc or {}).get("date") == day else {}
+    out = {}
+    for eid, g in lines.items():
+        script = script_of_game(eid, lines, sims, cards)
+        tempo, margin = script["tempo"], script["margin"]
+        sg = sims.get(eid) or {}
+        items = []
+        for c in cards:
+            if c.get("eid") != eid or c.get("tier") not in OVERVIEW_TIERS or c.get("status") == "Retired" or c.get("out"):
+                continue
+            fav, starter = None, False
+            if c["mkt"] == "side":
+                fav = (c.get("line") or 0) < 0
+                fit = ("fits" if fav else "fights") if margin == "blowout risk" else ("fits" if not fav else "neutral") if margin == "tight" else "neutral"
+            elif c["mkt"] == "total":
+                fit = fit_of(c["bet"], tempo, "neutral", False)
+            else:
+                pl = (sg.get("players") or {}).get(c.get("pid")) or {}
+                starter = (pl.get("min") or 0) >= 24
+                fit = fit_of(c["bet"], tempo, margin, starter)
+            moved = _moved_off(c, g, (trends or {}).get(c["trend"])) if c["mkt"] in R.PROP_MARKETS else None
+            items.append({"moved": moved, "x": c["text"], "label": c["label"], "tier": c["tier"], "score": c.get("score"), "mkt": c["mkt"], "mech": c["mech"],
+                          "fit": fit, "fit_why": _fit_reason(c, fit, tempo, margin, fav, starter), "why": c.get("why"), "risk": c.get("risk"),
+                          "n": c.get("n"), "hit": c.get("hit"), "live_n": c.get("live_n"), "stale": c.get("stale")})
+        order = {"fits": 0, "neutral": 1, "fights": 2}
+        items.sort(key=lambda i: (bool(i["moved"]), order[i["fit"]], -(i["score"] or 0)))
+        out[eid] = {"game": f"{g['away']}@{g['home']}", "script": script, "items": items,
+                    "fits": sum(i["fit"] == "fits" and not i["moved"] for i in items), "fights": sum(i["fit"] == "fights" and not i["moved"] for i in items),
+                    "moved": sum(bool(i["moved"]) for i in items)}
     return out

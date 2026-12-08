@@ -148,11 +148,17 @@ def run(mode="daily", day=None, log=print):
     fits = closer.fits(cards, lines)
     state.setdefault("sgps", [])
     try:                                    # game stacks: bets with the most distinct reasons per game + prop SGP ideas (research only)
-        board = SK.build_board(day, cards, lines, _load_sims(), None)
+        sims_doc = _load_sims()
+        board = SK.build_board(day, cards, lines, sims_doc, None)
         state["sgps"] = SK.lock_sgps(SK.grade_sgps(state["sgps"]), board, day)
     except Exception as e:                  # never let the stack builder take down the trend run
         log(f"[patterns] stacks failed: {e}")
-        board = []
+        board, sims_doc = [], _load_sims()
+    try:
+        overview = SK.game_overview(cards, lines, sims_doc, day, {t["id"]: t["when"] for t in trends})
+    except Exception as e:
+        log(f"[patterns] overview failed: {e}")
+        overview = {}
     stacks = closer.stack(cards)
     state["picks"] = grade_picks(state["picks"], H)
     state["picks"] = lock_picks(state["picks"], cards, day)
@@ -175,7 +181,7 @@ def run(mode="daily", day=None, log=print):
            "markets": R.MARKETS, "data": inventory(H, rows), "baselines": E.baselines(rows),
            "params": {"fdr_q": E.FDR_Q, "min_n": E.MIN_N, "live_n": E.LIVE_N, "confident": E.CONFIDENT, "consider": E.CONSIDER,
                       "prior_n": 40, "price": PRICE, "intake_day": LD.MAX_PER_DAY, "intake_week": LD.MAX_PER_WEEK},
-           "counts": counts, "trends": rows_out, "today": {"cards": [c for c in cards if c["tier"] != "Pass" or c.get("lean")], "matches": len(cards), "stacks": stacks, "fits": fits, "board": board},
+           "counts": counts, "trends": rows_out, "today": {"cards": [c for c in cards if c["tier"] != "Pass" or c.get("lean")], "matches": len(cards), "stacks": stacks, "fits": fits, "board": board, "overview": overview},
            "ledger": ledger(state["picks"]), "sgp_ledger": SK.sgp_ledger(state["sgps"]), "sgp_recent": state["sgps"][-24:], "picks": state["picks"][-80:], "history": state["days"][-30:],
            "leads": {"registered": len(LD.load()["leads"]), "recent": LD.load()["leads"][-8:]}}
     _save("patterns.json", doc, compact=True)

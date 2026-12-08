@@ -178,7 +178,7 @@ function gameSub(g, n) {
     return rows.length ? `<div class="card gsum">${rows.map(([k, v]) => `<div class="row2"><span>${k}</span><span style="text-align:right">${v}</span></div>`).join("")}</div>` : "";
   })();
   const mv = (x, y) => x == null || y == null || x === y ? "" : ` <span class="gold">(${y > x ? "+" : ""}${f1(y - x)})</span>`;
-  return `${summary}${ourVsBooks(g, c)}<div class="card" style="margin-top:10px">
+  return `${summary}${gamePatterns(id)}${ourVsBooks(g, c)}<div class="card" style="margin-top:10px">
       ${sim ? `<div class="lbl" style="margin-top:0">Sim · 10,000 games</div>
         <div style="font-size:16px;font-weight:700">${esc(A)} ${f1(sim.avg.away)} – ${f1(sim.avg.home)} ${esc(H)}</div>
         <div class="desc">${esc(sim.win_home >= 0.5 ? H : A)} wins ${Math.round(Math.max(sim.win_home, 1 - sim.win_home) * 100)}% · total ${f1(T[0])} (80% of sims ${rng}) · ${esc(sim.margin >= 0 ? H : A)} by ${f1(Math.abs(sim.margin))}</div>` : '<div class="desc">The sim projection arrives with the next research run.</div>'}
@@ -466,3 +466,24 @@ function propsSub(g) {
 RENDER.games = renderGames;
 window.openGame = openGame;
 })();
+
+// Patterns on the game Overview: the game script, and the Confident/Consider trends on this game marked as fitting or fighting it.
+// Research only; read from docs/data/patterns/patterns.json (today.overview). Nothing here places a bet.
+function gamePatterns(id) {
+  const P = D.ptd;
+  if (!P || !P.today || !P.today.overview || P.day !== (D.players || {}).date) return "";
+  const o = P.today.overview[id];
+  if (!o) return "";
+  const fitC = {fits: "pos", fights: "neg", neutral: "dim"}, fitT = {fits: "Fits", fights: "Fights", neutral: "Neutral"};
+  const items = o.items.map(i => `<div class="gpt" style="cursor:pointer;padding:7px 0;border-top:1px solid var(--line)" onclick="const d=this.querySelector('.gptd');d.style.display=d.style.display==='none'?'block':'none'">
+      <div style="display:flex;gap:8px;align-items:baseline"><span class="cvb ${i.tier}">${i.tier}</span><b style="flex:1">${esc(i.x)}</b><span class="${i.moved ? "gold" : fitC[i.fit]}" style="font-size:12px;font-weight:700;white-space:nowrap">${i.moved ? "Line moved" : fitT[i.fit]}</span></div>
+      <div class="desc" style="margin-top:2px">${esc(i.label)} · ${esc(i.fit_why)}</div>${i.moved ? `<div class="desc gold" style="margin-top:2px">${esc(i.moved)}</div>` : ""}
+      <div class="desc gptd" style="display:none;padding:4px 0 2px">${i.n != null ? `${i.hit != null ? Math.round(i.hit * 100) + "% over " : ""}${i.n} past bets${i.live_n ? ` · ${i.live_n} since it was registered` : ""} · ` : ""}reason: ${esc(i.mech)}${i.stale ? " · <span class='gold'>game started</span>" : ""}
+        ${i.why ? `<br><b class="pos">Why it can hit:</b> ${esc(i.why)}` : ""}${i.risk ? `<br><b class="neg">Risk:</b> ${esc(i.risk)}` : ""}</div></div>`).join("");
+  const tally = o.items.length ? `${o.fits} fit${o.fits === 1 ? "" : "s"}${o.fights ? ` · <span class="neg">${o.fights} fight${o.fights === 1 ? "s" : ""}</span>` : ""}${o.moved ? ` · <span class="gold">${o.moved} line moved</span>` : ""}` : "";
+  return `<div class="card" style="margin-top:10px"><div style="display:flex;align-items:baseline"><div class="lbl" style="margin-top:0;flex:1">Patterns · game script</div><span class="desc">${tally}</span></div>
+    <div style="font-weight:700;margin-top:2px">${esc(o.script.label)}</div>
+    <div class="desc">${o.script.facts.map(esc).join(" · ")}</div>
+    ${items || `<div class="desc" style="margin-top:8px">No Confident or Consider patterns on this game today.</div>`}
+    <div class="desc" style="margin-top:6px">Research only. Only Confident and Consider trends show here; tap one for its record and reasons. Full list in Model → Patterns.</div></div>`;
+}

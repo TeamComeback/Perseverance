@@ -341,3 +341,17 @@ def test_recent_games_newest_first_and_live_flag():
     assert r[0]["w"] == 0 and r[1]["w"] == 1 and r[0]["m"] == "total"
     bare = S.judge([{k: v for k, v in b.items() if k != "info"} for b in bets], "2026-12-10")
     assert "recent" not in bare          # baselines carry no game detail
+
+
+def test_game_overview_only_confident_consider_and_flags_moved_line():
+    from patterns import stack as SK
+    lines = {"1": {"home": "MEM", "away": "SA", "sp": 8.5, "tot": 219.5}}
+    mk = lambda tier, bet, tid: {"eid": "1", "mkt": "ra", "bet": bet, "tier": tier, "status": "Building", "trend": tid, "text": "X " + bet,
+                                 "label": "L", "mech": "form", "pid": "p", "out": False}
+    cards = [mk("Consider", "under", "low"), mk("Pass", "over", "other"), mk("Confident", "over", "plain")]
+    ov = SK.game_overview(cards, lines, None, "2026-12-08", {"low": [["total", "le", 216]], "plain": [["l10_rate", "ge", 0.8]]})["1"]
+    assert len(ov["items"]) == 2                                   # Pass cards never show on the Overview
+    low = next(i for i in ov["items"] if i["x"] == "X under")
+    assert low["moved"] and "216 or less" in low["moved"]
+    assert ov["items"][-1] is low and ov["moved"] == 1            # moved-off trends sort last and leave the fit tally
+    assert next(i for i in ov["items"] if i["x"] == "X over")["moved"] is None
