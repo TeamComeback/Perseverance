@@ -66,7 +66,7 @@ function gCardHtml(g) {
 function openGame(id, sub) {
   GV.view = id; if (sub) GV.sub = sub;
   if (store.get("tab") !== "games") return go("games");
-  renderGamePage(); window.scrollTo(0, 0);
+  renderGamePage(); (typeof pageTo === "function" ? pageTo(0) : window.scrollTo(0, 0));
 }
 function renderGamePage() {
   const id = GV.view, g = gOf(id);
@@ -82,7 +82,7 @@ function renderGamePage() {
     <div class="seg" id="gSubs" style="display:flex;gap:4px;margin:10px 0">${subs.map(([k, l]) => `<button data-k="${k}" class="${k === GV.sub ? "on" : ""}" style="flex:1;padding:7px 2px;font-size:12.5px">${l}</button>`).join("")}</div>
     <div id="gBody"></div>
     <button class="btn ghost" id="gSim" style="margin-top:12px;width:100%">▶ Watch the sim of this game</button>`;
-  $("gBack").onclick = () => { GV.view = null; renderScoreboard(); window.scrollTo(0, 0); };
+  $("gBack").onclick = () => { GV.view = null; renderScoreboard(); (typeof pageTo === "function" ? pageTo(0) : window.scrollTo(0, 0)); };
   $("gSubs").querySelectorAll("button").forEach(b => b.onclick = () => { if (b.dataset.k === "sim") return go("sim"); GV.sub = b.dataset.k; $("gSubs").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); fillGame(true); });
   $("gSim").onclick = () => go("sim");
   fillGame(true);

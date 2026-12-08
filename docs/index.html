@@ -689,10 +689,19 @@ header .tag{max-width:34vw;overflow:hidden;text-overflow:ellipsis}
 [data-why]{cursor:pointer;text-decoration:underline dotted #8f99b088;text-underline-offset:3px}
 .whyrow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
 .whyrow b{font-family:var(--mono)}
+/* ===== App shell (Dec 8 2026, Designer): the page scrolls inside #app, never the document. iOS 26 Safari misplaces
+   position:fixed bars once the document scrolls (toolbar collapse, and after the keyboard closes), which floated the
+   bottom nav and Log a bet button mid-screen. With the document still, they stay pinned to the bottom. ===== */
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{padding:0}
+.wrap#app{position:fixed;inset:0;max-width:none;margin:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;
+  padding:max(12px,env(safe-area-inset-top)) max(12px,calc((100% - 820px)/2)) calc(132px + env(safe-area-inset-bottom))}
+body.theater .wrap#app{overflow:hidden}
+input,select,textarea,input.search{font-size:16px!important}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="wrap" id="app">
   <header>
     <div class="brand"><div class="dot"></div><h1>PERSEVERANCE</h1></div>
     <div class="hdr-r"><a class="hsearch" href="city.html" aria-label="Perseverance City: how the model works" title="Perseverance City"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg></a><button class="hsearch" id="hsearch" aria-label="Search players"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><span class="tag" id="updated">loading…</span></div>
@@ -721,6 +730,12 @@ header .tag{max-width:34vw;overflow:hidden;text-overflow:ellipsis}
 
 <script>
 const $ = id => document.getElementById(id);
+// the page scrolls inside #app (app shell, Dec 8): use these instead of window.scrollTo / window.scrollY
+const pageY = () => ($("app") || {}).scrollTop || 0;
+const pageTo = y => { const a = $("app"); if (a) a.scrollTop = y || 0; };
+// iOS 26: after the keyboard closes Safari can leave the document panned; put it back so fixed bars sit at the bottom
+document.addEventListener("focusout", () => setTimeout(() => { if (window.scrollY || document.documentElement.scrollTop) window.scrollTo(0, 0); }, 60));
+if (window.visualViewport) visualViewport.addEventListener("resize", () => { if (visualViewport.height >= window.innerHeight - 1 && window.scrollY) window.scrollTo(0, 0); });
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const money = (v, sign) => (sign && v > 0 ? "+" : v < 0 ? "−" : "") + "$" + Math.abs(v).toFixed(2);
 const pct = (v, d=1) => v == null ? "—" : (v > 0 ? "+" : "") + (v*100).toFixed(d) + "%";
@@ -2683,7 +2698,7 @@ function renderProps() {
   if (q.length >= 2) {                          // search mode: every filter paused, every prop for the players found
     $("v-props").innerHTML = searchBox + searchHtml(F.q);
     wireSearch();
-    $("v-props").querySelectorAll("[data-sp]").forEach(el => el.onclick = () => { F.q = idx_name(el.dataset.sp); renderProps(); window.scrollTo(0, 0); });
+    $("v-props").querySelectorAll("[data-sp]").forEach(el => el.onclick = () => { F.q = idx_name(el.dataset.sp); renderProps(); pageTo(0); });
     bindPlayerLinks($("v-props"));
     return;
   }
@@ -4616,7 +4631,7 @@ function go(v) {
   store.set("tab", v);
   if (location.hash !== "#" + v) history.replaceState(null, "", "#" + v);
   RENDER[v]();
-  window.scrollTo(0, 0);
+  pageTo(0);
   liveTick();
 }
 document.querySelectorAll("nav.tabs button").forEach(b => b.onclick = () => go(b.dataset.v));
@@ -4647,14 +4662,14 @@ async function softRefresh(manualTap) {
     _refAt = Date.now();
     if (!c.state) { tag.textContent = was; return; }
     if (changed || manualTap) {
-      const keepY = window.scrollY, tab = store.get("tab", "today");
+      const keepY = pageY(), tab = store.get("tab", "today");
       // fetch the new sims and research first, then swap: nothing on screen is emptied while the new copy loads (Dec 8 fix)
       const [sims] = await Promise.all([get("sims.json", D.sims || {games: {}}), ensureResearch(null, true)]);
       Object.assign(D, {state: c.state, budget: c.budget, bd: c.bd, hist: c.hist, pz: c.pz, players: c.players, dvp: c.dvp, sims});
       D.repoSaved = c.saved;                       // your own bets live on this phone: the refresh never touches them
       D.gtr = undefined;                           // Trend of the game: re-read on the next draw
       ["livetrack", "calib", "matchtop", "simtop", "carpet"].forEach(k => { D[k] = undefined; });
-      if (!busy && RENDER[tab]) { RENDER[tab](); window.scrollTo(0, keepY); }
+      if (!busy && RENDER[tab]) { RENDER[tab](); pageTo(keepY); }
     }
     tag.textContent = "updated " + ago(D.state.updated);
     if (manualTap) toast(changed ? "Refreshed: new data from the agent" : "Already the latest the agent has saved");
