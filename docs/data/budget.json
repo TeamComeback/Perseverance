@@ -1,51 +1,9 @@
 {
  "month": "2026-11-17",
- "remaining": 11914,
- "used": 8086,
- "runs": 2333,
+ "remaining": 11901,
+ "used": 8099,
+ "runs": 2334,
  "log": [
-  {
-   "ts": "2026-12-08T05:30:28Z",
-   "ep": "/sports/soccer_usa_mls/events",
-   "cost": 0,
-   "rem": 11933,
-   "job": "scan"
-  },
-  {
-   "ts": "2026-12-08T05:30:28Z",
-   "ep": "/sports/icehockey_ahl/odds",
-   "cost": 3,
-   "rem": 11930,
-   "job": "scan"
-  },
-  {
-   "ts": "2026-12-08T05:30:28Z",
-   "ep": "/sports/icehockey_pwhl/odds",
-   "cost": 3,
-   "rem": 11927,
-   "job": "scan"
-  },
-  {
-   "ts": "2026-12-08T05:45:20Z",
-   "ep": "/sports",
-   "cost": 0,
-   "rem": 11927,
-   "job": "scan"
-  },
-  {
-   "ts": "2026-12-08T05:45:20Z",
-   "ep": "/sports",
-   "cost": 0,
-   "rem": 11927,
-   "job": "scan"
-  },
-  {
-   "ts": "2026-12-08T05:45:21Z",
-   "ep": "/sports/americanfootball_ncaaf/events",
-   "cost": 0,
-   "rem": 11927,
-   "job": "scan"
-  },
   {
    "ts": "2026-12-08T05:45:21Z",
    "ep": "/sports/americanfootball_nfl/events",
@@ -423,37 +381,51 @@
    "cost": 2,
    "rem": 11914,
    "job": "scan"
+  },
+  {
+   "ts": "2026-12-08T06:21:59Z",
+   "ep": "/sports",
+   "cost": 0,
+   "rem": 11914,
+   "job": "scan"
+  },
+  {
+   "ts": "2026-12-08T06:22:14Z",
+   "ep": "/sports/boxing_boxing/scores",
+   "cost": 2,
+   "rem": 11912,
+   "job": "props"
+  },
+  {
+   "ts": "2026-12-08T06:22:15Z",
+   "ep": "/sports/icehockey_ahl/scores",
+   "cost": 2,
+   "rem": 11910,
+   "job": "props"
+  },
+  {
+   "ts": "2026-12-08T06:22:21Z",
+   "ep": "/sports/basketball_nba/events",
+   "cost": 0,
+   "rem": 11910,
+   "job": "props"
+  },
+  {
+   "ts": "2026-12-08T06:22:21Z",
+   "ep": "/sports/basketball_nba/events/d227a4aed470de9d15141e0e5fd3191e/odds",
+   "cost": 4,
+   "rem": 11906,
+   "job": "props"
+  },
+  {
+   "ts": "2026-12-08T06:22:22Z",
+   "ep": "/sports/basketball_nba/events/c3b57d1696c9a70238a581ec77f73205/odds",
+   "cost": 5,
+   "rem": 11901,
+   "job": "props"
   }
  ],
  "paid": [
-  {
-   "ts": "2026-12-04T15:00:49Z",
-   "ep": "/sports/icehockey_liiga/scores",
-   "cost": 2,
-   "rem": 16520,
-   "job": "props"
-  },
-  {
-   "ts": "2026-12-04T15:00:56Z",
-   "ep": "/sports/basketball_nba/events/efc7c7c4a8de1f77ebb8ecd5d7282038/odds",
-   "cost": 4,
-   "rem": 16516,
-   "job": "props"
-  },
-  {
-   "ts": "2026-12-04T15:00:56Z",
-   "ep": "/sports/basketball_nba/events/9a5909940102f54ed4492ad19236373b/odds",
-   "cost": 4,
-   "rem": 16512,
-   "job": "props"
-  },
-  {
-   "ts": "2026-12-04T15:15:37Z",
-   "ep": "/sports/soccer_spain_la_liga/odds",
-   "cost": 2,
-   "rem": 16510,
-   "job": "scan"
-  },
   {
    "ts": "2026-12-04T15:30:28Z",
    "ep": "/sports/americanfootball_ncaaf/odds",
@@ -10925,16 +10897,44 @@
    "cost": 2,
    "rem": 11914,
    "job": "scan"
+  },
+  {
+   "ts": "2026-12-08T06:22:14Z",
+   "ep": "/sports/boxing_boxing/scores",
+   "cost": 2,
+   "rem": 11912,
+   "job": "props"
+  },
+  {
+   "ts": "2026-12-08T06:22:15Z",
+   "ep": "/sports/icehockey_ahl/scores",
+   "cost": 2,
+   "rem": 11910,
+   "job": "props"
+  },
+  {
+   "ts": "2026-12-08T06:22:21Z",
+   "ep": "/sports/basketball_nba/events/d227a4aed470de9d15141e0e5fd3191e/odds",
+   "cost": 4,
+   "rem": 11906,
+   "job": "props"
+  },
+  {
+   "ts": "2026-12-08T06:22:22Z",
+   "ep": "/sports/basketball_nba/events/c3b57d1696c9a70238a581ec77f73205/odds",
+   "cost": 5,
+   "rem": 11901,
+   "job": "props"
   }
  ],
  "ext": [],
- "own_month": 16434,
+ "own_month": 16447,
  "external_month": 2631,
  "monthly": 20000,
  "reserve": 300,
  "jobs_cycle": {
   "scan": 9248,
-  "props": 3126,
+  "props": 3139,
   "closer": 5,
   "backtest": 3628,
   "sharp": 427
@@ -10964,18 +10964,19 @@
  "cycle_end": "2026-12-17T00:00:00Z",
  "backtest_cap": 5000,
  "jobs_day": {
-  "scan": 30
+  "scan": 30,
+  "props": 13
  },
  "days_left": 9,
  "day_budget": 962,
- "spent_today": 30,
- "units_today": 6,
+ "spent_today": 43,
+ "units_today": 9,
  "set_aside": 0,
  "ext_rate": 0.0,
  "plan": 20000,
  "allowance": 150,
  "locked": false,
- "updated": "2026-12-08T06:15:23Z",
+ "updated": "2026-12-08T06:22:32Z",
  "day": "2026-12-08",
  "sharp_used": 427,
  "sharp_cap": 3000

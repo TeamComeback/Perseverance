@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T06:15:23Z",
+ "updated": "2026-12-08T06:22:32Z",
  "agents": [
   {
    "name": "Scout",
@@ -13,21 +13,21 @@
    "kind": "program",
    "status": "live",
    "when": "11am, 2pm, 5pm ET + ~1h before first tip",
-   "detail": "slots done today: 10h, 13h, 17h, 18h, 18.5h, 19h \u00b7 0 credits today"
+   "detail": "slots done today: none \u00b7 13 credits today"
   },
   {
    "name": "Closer",
    "kind": "program",
    "status": "live",
    "when": "every run, at tip",
-   "detail": "160 of 172 settled legs have a closing price \u00b7 0 credits today"
+   "detail": "162 of 174 settled legs have a closing price \u00b7 0 credits today"
   },
   {
    "name": "Shopper",
    "kind": "program",
    "status": "live",
    "when": "every bet",
-   "detail": "best of ten books averages +7.7% over the typical book (127 legs)"
+   "detail": "best of ten books averages +7.6% over the typical book (129 legs)"
   },
   {
    "name": "Backtester",
@@ -41,14 +41,14 @@
    "kind": "claude",
    "status": "shadow",
    "when": "~11:05am and ~5:05pm ET",
-   "detail": "updated 8h ago \u00b7 111 graded calls \u00b7 would have held 2 bets (1-1, -0.95) \u00b7 saved $0.95"
+   "detail": "updated 8h ago \u00b7 113 graded calls \u00b7 would have held 2 bets (1-1, -0.95) \u00b7 saved $0.95"
   },
   {
    "name": "Skeptic",
    "kind": "claude",
    "status": "shadow",
    "when": "~5:45pm and ~9:15pm ET",
-   "detail": "updated 4h ago \u00b7 111 graded calls \u00b7 would have held 12 bets (0-12, -60.00) \u00b7 saved $60.00"
+   "detail": "updated 4h ago \u00b7 113 graded calls \u00b7 would have held 13 bets (1-12, -56.25) \u00b7 saved $56.25"
   },
   {
    "name": "Strategist",
@@ -82,32 +82,32 @@
     "clv": -0.0485
    },
    "rest": {
-    "n": 109,
-    "profit": 24.21,
-    "won": 35,
-    "lost": 70,
-    "clv": 0.0281
+    "n": 111,
+    "profit": 22.96,
+    "won": 36,
+    "lost": 71,
+    "clv": 0.0271
    },
-   "calls": 111,
+   "calls": 113,
    "saved": 0.95
   },
   "skeptic": {
    "held": {
-    "n": 12,
-    "profit": -60.0,
-    "won": 0,
+    "n": 13,
+    "profit": -56.25,
+    "won": 1,
     "lost": 12,
-    "clv": -0.0419
+    "clv": -0.0428
    },
    "rest": {
-    "n": 99,
-    "profit": 83.26,
+    "n": 100,
+    "profit": 78.26,
     "won": 36,
-    "lost": 59,
-    "clv": 0.0355
+    "lost": 60,
+    "clv": 0.035
    },
-   "calls": 111,
-   "saved": 60.0
+   "calls": 113,
+   "saved": 56.25
   }
  },
  "note": "Claude agents start in shadow: their calls are recorded and graded, not acted on. An agent goes live after about 150 graded calls show it helps, and only with the owner's approval."
