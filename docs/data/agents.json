@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-08T04:00:36Z",
+ "updated": "2026-12-08T04:15:19Z",
  "agents": [
   {
    "name": "Scout",
    "kind": "program",
    "status": "live",
    "when": "every 15 min (NBA every run 4h before tip, others hourly)",
-   "detail": "573 credits today \u00b7 9,194 this cycle"
+   "detail": "597 credits today \u00b7 9,218 this cycle"
   },
   {
    "name": "Prop Pricer",
@@ -20,14 +20,14 @@
    "kind": "program",
    "status": "live",
    "when": "every run, at tip",
-   "detail": "152 of 164 settled legs have a closing price \u00b7 2 credits today"
+   "detail": "160 of 172 settled legs have a closing price \u00b7 2 credits today"
   },
   {
    "name": "Shopper",
    "kind": "program",
    "status": "live",
    "when": "every bet",
-   "detail": "best of ten books averages +7.7% over the typical book (120 legs)"
+   "detail": "best of ten books averages +7.7% over the typical book (126 legs)"
   },
   {
    "name": "Backtester",
@@ -41,14 +41,14 @@
    "kind": "claude",
    "status": "shadow",
    "when": "~11:05am and ~5:05pm ET",
-   "detail": "updated 6h ago \u00b7 103 graded calls \u00b7 would have held 2 bets (1-1, -0.95) \u00b7 saved $0.95"
+   "detail": "updated 6h ago \u00b7 111 graded calls \u00b7 would have held 2 bets (1-1, -0.95) \u00b7 saved $0.95"
   },
   {
    "name": "Skeptic",
    "kind": "claude",
    "status": "shadow",
    "when": "~5:45pm and ~9:15pm ET",
-   "detail": "updated 2h ago \u00b7 103 graded calls \u00b7 would have held 11 bets (0-11, -55.00) \u00b7 saved $55.00"
+   "detail": "updated 2h ago \u00b7 111 graded calls \u00b7 would have held 12 bets (0-12, -60.00) \u00b7 saved $60.00"
   },
   {
    "name": "Strategist",
@@ -69,7 +69,7 @@
    "kind": "claude",
    "status": "shadow",
    "when": "daily ~5:33am ET, deep Sundays ~2:07pm ET",
-   "detail": "updated 17h ago \u00b7 Daily light run: no new card, because the live data is still 26 days and 3,908 rows and every live idea sits on ground already tried (totals and spreads bar 1.987, moneylines 2.189), so a card would raise the bar without"
+   "detail": "updated 18h ago \u00b7 Daily light run: no new card, because the live data is still 26 days and 3,908 rows and every live idea sits on ground already tried (totals and spreads bar 1.987, moneylines 2.189), so a card would raise the bar without"
   }
  ],
  "shadow": {
@@ -82,32 +82,32 @@
     "clv": -0.0485
    },
    "rest": {
-    "n": 101,
-    "profit": 34.49,
-    "won": 32,
-    "lost": 65,
-    "clv": 0.0278
+    "n": 109,
+    "profit": 24.21,
+    "won": 35,
+    "lost": 70,
+    "clv": 0.0281
    },
-   "calls": 103,
+   "calls": 111,
    "saved": 0.95
   },
   "skeptic": {
    "held": {
-    "n": 11,
-    "profit": -55.0,
+    "n": 12,
+    "profit": -60.0,
     "won": 0,
-    "lost": 11,
-    "clv": -0.0409
+    "lost": 12,
+    "clv": -0.0419
    },
    "rest": {
-    "n": 92,
-    "profit": 88.54,
-    "won": 33,
-    "lost": 55,
-    "clv": 0.0347
+    "n": 99,
+    "profit": 83.26,
+    "won": 36,
+    "lost": 59,
+    "clv": 0.0355
    },
-   "calls": 103,
-   "saved": 55.0
+   "calls": 111,
+   "saved": 60.0
   }
  },
  "note": "Claude agents start in shadow: their calls are recorded and graded, not acted on. An agent goes live after about 150 graded calls show it helps, and only with the owner's approval."

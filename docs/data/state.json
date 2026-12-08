@@ -2,7 +2,7 @@
  "book": {
   "name": "Perseverance",
   "run": 3,
-  "cash": 112.69,
+  "cash": 112.41,
   "start": 100.0,
   "goal": 1000.0,
   "peak": 207.69,
@@ -31564,14 +31564,18 @@
       "book": "polymarket_us",
       "fair_p": 0.3446,
       "close_p": 0.3356,
-      "result": null,
+      "result": "loss",
       "shop": {
        "median": 2.76,
        "gain": 0.0791,
        "n": 5
       },
       "close_at": "2026-12-08T00:30:34Z",
-      "close_mins": 9
+      "close_mins": 9,
+      "final": {
+       "home": 117.0,
+       "away": 111.0
+      }
      }
     ],
     "dec": 2.978,
@@ -31581,10 +31585,10 @@
     "note": "2.6% edge vs 5-book consensus",
     "group": null,
     "issue": null,
-    "status": "open",
-    "payout": null,
-    "profit": null,
-    "settled": null,
+    "status": "lost",
+    "payout": 0.0,
+    "profit": -5.0,
+    "settled": "2026-12-08T04:15:12Z",
     "shadow": {
      "newsroom": {
       "hold": false,
@@ -31594,6 +31598,147 @@
       "hold": false,
       "final": true
      }
+    },
+    "review": {
+     "headline": "LOST: Charlotte Hornets lost by 6",
+     "final": "Charlotte Hornets 111 \u2013 Toronto Raptors 117",
+     "legs": [
+      {
+       "outcome": "Charlotte Hornets",
+       "result": "loss",
+       "headline": "Charlotte Hornets lost by 6",
+       "final": "Charlotte Hornets 111 \u2013 Toronto Raptors 117",
+       "why": [
+        "Charlotte Hornets lost by 6.",
+        "We priced it at 34% to hit vs 34% needed to break even at 2.978x (+2.6% expected edge).",
+        "Closing consensus 34% vs 34% implied by our price: the market moved against us before the game."
+       ],
+       "tags": [
+        "underdog-lost",
+        "lost-closing-line"
+       ]
+      }
+     ],
+     "tags": [
+      "lost-closing-line",
+      "underdog-lost"
+     ],
+     "recaps": [
+      {
+       "kind": "basketball",
+       "teams": {
+        "home": "TOR",
+        "away": "CHA"
+       },
+       "final": "CHA 111 \u2013 TOR 117",
+       "periods": {
+        "away": [
+         23,
+         30,
+         30,
+         28
+        ],
+        "home": [
+         26,
+         35,
+         22,
+         34
+        ]
+       },
+       "largest_lead": {
+        "CHA": 8,
+        "TOR": 11
+       },
+       "largest_lead_at": {
+        "CHA": "4:22 1st Q",
+        "TOR": "12.5 2nd Q"
+       },
+       "lead_changes": 12,
+       "ties": 11,
+       "runs": [
+        {
+         "team": "TOR",
+         "pts": 13,
+         "from": "4:08 1st Q",
+         "to": "1:05 1st Q",
+         "score": "CHA 18-23 TOR"
+        },
+        {
+         "team": "CHA",
+         "pts": 9,
+         "from": "2:07 3rd Q",
+         "to": "37.3 3rd Q",
+         "score": "CHA 83-80 TOR"
+        },
+        {
+         "team": "TOR",
+         "pts": 8,
+         "from": "5:50 2nd Q",
+         "to": "4:51 2nd Q",
+         "score": "CHA 39-44 TOR"
+        },
+        {
+         "team": "CHA",
+         "pts": 8,
+         "from": "2.8 2nd Q",
+         "to": "10:56 3rd Q",
+         "score": "CHA 58-61 TOR"
+        }
+       ],
+       "swings": [
+        {
+         "team": "TOR",
+         "swing": 14,
+         "from": "4:22 1st Q",
+         "to": "29.4 1st Q",
+         "mins": 3.9,
+         "from_score": "CHA 18-10 TOR",
+         "to_score": "CHA 20-26 TOR",
+         "pts_for": 16,
+         "pts_against": 2
+        },
+        {
+         "team": "CHA",
+         "swing": 14,
+         "from": "7:10 3rd Q",
+         "to": "37.3 3rd Q",
+         "mins": 6.5,
+         "from_score": "CHA 61-72 TOR",
+         "to_score": "CHA 83-80 TOR",
+         "pts_for": 22,
+         "pts_against": 8
+        }
+       ],
+       "clutch": [
+        "3:11 4th Q: Brandon Miller makes free throw 2 of 2 (CHA 107-110 TOR)",
+        "2:25 4th Q: Brandon Miller makes 11-foot two point shot (Grayson Allen assists) (CHA 109-110 TOR)",
+        "1:35 4th Q: Naz Reid makes floating jump shot (CHA 111-110 TOR)",
+        "1:20 4th Q: Immanuel Quickley makes 2-foot two point shot (Scottie Barnes assists) (CHA 111-112 TOR)",
+        "19.2 4th Q: Scottie Barnes makes 6-foot driving floating jump shot (Immanuel Quickley assists) (CHA 111-114 TOR)",
+        "12.3 4th Q: Ja'Kobe Walter makes free throw 1 of 2 (CHA 111-115 TOR)",
+        "12.3 4th Q: Ja'Kobe Walter makes free throw 2 of 2 (CHA 111-116 TOR)",
+        "2.3 4th Q: Scottie Barnes makes free throw 1 of 2 (CHA 111-117 TOR)"
+       ],
+       "leaders": [
+        "Naz Reid (CHA): 24 pts, 14 reb, 1 ast, 3-4 3PT in 40 min",
+        "Moussa Diabate (CHA): 19 pts, 11 reb, 2 ast, 0-0 3PT in 31 min",
+        "Scottie Barnes (TOR): 54 pts, 7 reb, 7 ast, 1-3 3PT in 39 min",
+        "Jakob Poeltl (TOR): 18 pts, 10 reb, 2 ast, 0-0 3PT in 34 min"
+       ],
+       "story": [
+        "Halftime: CHA 53-61 TOR, TOR up 8.",
+        "The 3rd quarter decided the most: CHA won it 30-22.",
+        "Largest leads: CHA 8 (4:22 1st Q), TOR 11 (12.5 2nd Q). 12 lead changes, 11 ties.",
+        "Momentum swing: TOR outscored them 16-2 in 3.9 minutes (4:22 1st Q to 29.4 1st Q), moving it from CHA 18-10 TOR to CHA 20-26 TOR.",
+        "Momentum swing: CHA outscored them 22-8 in 6.5 minutes (7:10 3rd Q to 37.3 3rd Q), moving it from CHA 61-72 TOR to CHA 83-80 TOR.",
+        "TOR went on a 13-0 run (4:08 1st Q to 1:05 1st Q), making it CHA 18-23 TOR.",
+        "CHA went on a 9-0 run (2:07 3rd Q to 37.3 3rd Q), making it CHA 83-80 TOR.",
+        "Close finish: 8 scoring plays in the last five minutes with the game within six."
+       ],
+       "espn_id": "401937104",
+       "link": "https://www.espn.com/nba/game/_/gameId/401937104"
+      }
+     ]
     }
    },
    {
@@ -31696,14 +31841,18 @@
       "book": "betmgm",
       "fair_p": 0.1514,
       "close_p": 0.1755,
-      "result": null,
+      "result": "loss",
       "shop": {
        "median": 6.398,
        "gain": 0.0551,
        "n": 6
       },
       "close_at": "2026-12-07T23:46:06Z",
-      "close_mins": 13
+      "close_mins": 13,
+      "final": {
+       "home": 90.0,
+       "away": 74.0
+      }
      }
     ],
     "dec": 6.75,
@@ -31713,10 +31862,10 @@
     "note": "2.2% edge vs 6-book consensus",
     "group": null,
     "issue": null,
-    "status": "open",
-    "payout": null,
-    "profit": null,
-    "settled": null,
+    "status": "lost",
+    "payout": 0.0,
+    "profit": -5.0,
+    "settled": "2026-12-08T04:15:13Z",
     "shadow": {
      "newsroom": {
       "hold": false,
@@ -31726,6 +31875,107 @@
       "hold": false,
       "final": true
      }
+    },
+    "review": {
+     "headline": "LOST: East Texas A&M Lions lost by 16",
+     "final": "East Texas A&M Lions 74 \u2013 Lamar Cardinals 90",
+     "legs": [
+      {
+       "outcome": "East Texas A&M Lions",
+       "result": "loss",
+       "headline": "East Texas A&M Lions lost by 16",
+       "final": "East Texas A&M Lions 74 \u2013 Lamar Cardinals 90",
+       "why": [
+        "East Texas A&M Lions lost by 16.",
+        "We priced it at 15% to hit vs 15% needed to break even at 6.75x (+2.2% expected edge).",
+        "Closing consensus 18% vs 15% implied by our price: we beat the closing line."
+       ],
+       "tags": [
+        "underdog-lost",
+        "beat-closing-line"
+       ]
+      }
+     ],
+     "tags": [
+      "beat-closing-line",
+      "underdog-lost"
+     ],
+     "recaps": [
+      {
+       "kind": "basketball",
+       "teams": {
+        "home": "LAM",
+        "away": "ETAM"
+       },
+       "final": "ETAM 74 \u2013 LAM 90",
+       "periods": {
+        "away": [
+         32,
+         42
+        ],
+        "home": [
+         43,
+         47
+        ]
+       },
+       "largest_lead": {
+        "ETAM": 1,
+        "LAM": 20
+       },
+       "largest_lead_at": {
+        "ETAM": "18:47 1st half",
+        "LAM": "2:28 2nd half"
+       },
+       "lead_changes": 2,
+       "ties": 3,
+       "runs": [
+        {
+         "team": "LAM",
+         "pts": 9,
+         "from": "4:56 2nd half",
+         "to": "2:28 2nd half",
+         "score": "ETAM 68-88 LAM"
+        },
+        {
+         "team": "LAM",
+         "pts": 8,
+         "from": "7:52 1st half",
+         "to": "6:04 1st half",
+         "score": "ETAM 21-31 LAM"
+        }
+       ],
+       "swings": [
+        {
+         "team": "LAM",
+         "swing": 13,
+         "from": "9:19 1st half",
+         "to": "1:24 1st half",
+         "mins": 7.9,
+         "from_score": "ETAM 19-20 LAM",
+         "to_score": "ETAM 29-43 LAM",
+         "pts_for": 23,
+         "pts_against": 10
+        }
+       ],
+       "clutch": [],
+       "leaders": [
+        "Mohamed Diakite (ETAM): 18 pts, 10 reb, 2 ast, 0-4 3PT in 32 min",
+        "Alonzo Dodd (ETAM): 18 pts, 5 reb, 7 ast, 2-8 3PT in 36 min",
+        "Caden Hinker (LAM): 20 pts, 3 reb, 2 ast, 5-11 3PT in 31 min",
+        "Quante Berry (LAM): 18 pts, 5 reb, 0 ast, 3-5 3PT in 27 min"
+       ],
+       "story": [
+        "Halftime: ETAM 74-90 LAM, LAM up 16.",
+        "Largest leads: ETAM 1 (18:47 1st half), LAM 20 (2:28 2nd half). 2 lead changes, 3 ties.",
+        "Momentum swing: LAM outscored them 23-10 in 7.9 minutes (9:19 1st half to 1:24 1st half), moving it from ETAM 19-20 LAM to ETAM 29-43 LAM.",
+        "LAM went on a 9-0 run (4:56 2nd half to 2:28 2nd half), making it ETAM 68-88 LAM.",
+        "LAM went on a 8-0 run (7:52 1st half to 6:04 1st half), making it ETAM 21-31 LAM.",
+        "No real closing drama: the game was decided before the last five minutes."
+       ],
+       "espn_id": "401920986",
+       "link": "https://www.espn.com/mens-college-basketball/game/_/gameId/401920986"
+      }
+     ]
     }
    },
    {
@@ -31748,14 +31998,18 @@
       "book": "fanduel",
       "fair_p": 0.5344,
       "close_p": 0.5221,
-      "result": null,
+      "result": "win",
       "shop": {
        "median": 1.79,
        "gain": 0.067,
        "n": 4
       },
       "close_at": "2026-12-07T23:46:06Z",
-      "close_mins": 13
+      "close_mins": 13,
+      "final": {
+       "home": 84.0,
+       "away": 77.0
+      }
      }
     ],
     "dec": 1.91,
@@ -31765,10 +32019,10 @@
     "note": "2.1% edge vs 4-book consensus",
     "group": null,
     "issue": null,
-    "status": "open",
-    "payout": null,
-    "profit": null,
-    "settled": null,
+    "status": "won",
+    "payout": 9.55,
+    "profit": 4.55,
+    "settled": "2026-12-08T04:15:13Z",
     "shadow": {
      "newsroom": {
       "hold": false,
@@ -31778,6 +32032,126 @@
       "hold": false,
       "final": true
      }
+    },
+    "review": {
+     "headline": "WON: SE Louisiana Lions +1.5: covered by 8.5",
+     "final": "Houston Christian Huskies 77 \u2013 SE Louisiana Lions 84",
+     "legs": [
+      {
+       "outcome": "SE Louisiana Lions",
+       "result": "win",
+       "headline": "SE Louisiana Lions +1.5: covered by 8.5",
+       "final": "Houston Christian Huskies 77 \u2013 SE Louisiana Lions 84",
+       "why": [
+        "SE Louisiana Lions won the game by 7 and needed to win or lose by less than 1.5: covered by 8.5.",
+        "We priced it at 53% to hit vs 52% needed to break even at 1.91x (+2.1% expected edge).",
+        "Closing consensus 52% vs 52% implied by our price: the market moved against us before the game."
+       ],
+       "tags": [
+        "lost-closing-line"
+       ]
+      }
+     ],
+     "tags": [
+      "lost-closing-line"
+     ],
+     "recaps": [
+      {
+       "kind": "basketball",
+       "teams": {
+        "home": "SELA",
+        "away": "HCU"
+       },
+       "final": "HCU 77 \u2013 SELA 84",
+       "periods": {
+        "away": [
+         30,
+         47
+        ],
+        "home": [
+         44,
+         40
+        ]
+       },
+       "largest_lead": {
+        "HCU": 1,
+        "SELA": 23
+       },
+       "largest_lead_at": {
+        "HCU": "19:18 1st half",
+        "SELA": "9:29 1st half"
+       },
+       "lead_changes": 4,
+       "ties": 0,
+       "runs": [
+        {
+         "team": "SELA",
+         "pts": 10,
+         "from": "15:59 1st half",
+         "to": "14:39 1st half",
+         "score": "HCU 7-20 SELA"
+        },
+        {
+         "team": "SELA",
+         "pts": 8,
+         "from": "12:58 1st half",
+         "to": "11:43 1st half",
+         "score": "HCU 12-31 SELA"
+        }
+       ],
+       "swings": [
+        {
+         "team": "SELA",
+         "swing": 20,
+         "from": "19:18 1st half",
+         "to": "11:43 1st half",
+         "mins": 7.6,
+         "from_score": "HCU 2-1 SELA",
+         "to_score": "HCU 12-31 SELA",
+         "pts_for": 30,
+         "pts_against": 10
+        },
+        {
+         "team": "HCU",
+         "swing": 12,
+         "from": "5:55 1st half",
+         "to": "18:19 2nd half",
+         "mins": 7.6,
+         "from_score": "HCU 18-40 SELA",
+         "to_score": "HCU 35-45 SELA",
+         "pts_for": 17,
+         "pts_against": 5
+        }
+       ],
+       "clutch": [
+        "1:57 2nd half: Tyler Rolison makes driving layup (HCU 69-76 SELA)",
+        "0:51 2nd half: Tyler Rolison makes free throw 1 of 2 (HCU 73-79 SELA)",
+        "0:51 2nd half: Tyler Rolison makes free throw 2 of 2 (HCU 73-80 SELA)",
+        "0:32 2nd half: Tyler Rolison makes free throw 1 of 2 (HCU 75-81 SELA)",
+        "0:32 2nd half: Tyler Rolison makes free throw 2 of 2 (HCU 75-82 SELA)",
+        "0:22 2nd half: Jonas Nichols makes free throw 2 of 2 (HCU 77-82 SELA)",
+        "0:06 2nd half: Tyler Rolison makes free throw 1 of 2 (HCU 77-83 SELA)",
+        "0:06 2nd half: Tyler Rolison makes free throw 2 of 2 (HCU 77-84 SELA)"
+       ],
+       "leaders": [
+        "Max Alexander (HCU): 21 pts, 1 reb, 2 ast, 0-3 3PT in 34 min",
+        "Chris Mubiru (HCU): 16 pts, 4 reb, 1 ast, 2-3 3PT in 32 min",
+        "Tyler Rolison (SELA): 27 pts, 2 reb, 8 ast, 2-3 3PT in 34 min",
+        "Tybo Bailey (SELA): 22 pts, 2 reb, 0 ast, 4-6 3PT in 31 min"
+       ],
+       "story": [
+        "Halftime: HCU 77-84 SELA, SELA up 7.",
+        "Largest leads: HCU 1 (19:18 1st half), SELA 23 (9:29 1st half). 4 lead changes, 0 ties.",
+        "Momentum swing: SELA outscored them 30-10 in 7.6 minutes (19:18 1st half to 11:43 1st half), moving it from HCU 2-1 SELA to HCU 12-31 SELA.",
+        "Momentum swing: HCU outscored them 17-5 in 7.6 minutes (5:55 1st half to 18:19 2nd half), moving it from HCU 18-40 SELA to HCU 35-45 SELA.",
+        "SELA went on a 10-0 run (15:59 1st half to 14:39 1st half), making it HCU 7-20 SELA.",
+        "SELA went on a 8-0 run (12:58 1st half to 11:43 1st half), making it HCU 12-31 SELA.",
+        "Close finish: 8 scoring plays in the last five minutes with the game within six."
+       ],
+       "espn_id": "401920821",
+       "link": "https://www.espn.com/mens-college-basketball/game/_/gameId/401920821"
+      }
+     ]
     }
    },
    {
@@ -31800,14 +32174,18 @@
       "book": "kalshi",
       "fair_p": 0.4974,
       "close_p": 0.501,
-      "result": null,
+      "result": "win",
       "shop": {
        "median": 1.91,
        "gain": 0.0753,
        "n": 5
       },
       "close_at": "2026-12-07T09:30:28Z",
-      "close_mins": 899
+      "close_mins": 899,
+      "final": {
+       "home": 70.0,
+       "away": 64.0
+      }
      }
     ],
     "dec": 2.054,
@@ -31817,10 +32195,10 @@
     "note": "2.1% edge vs 5-book consensus",
     "group": null,
     "issue": null,
-    "status": "open",
-    "payout": null,
-    "profit": null,
-    "settled": null,
+    "status": "won",
+    "payout": 10.27,
+    "profit": 5.27,
+    "settled": "2026-12-08T04:15:13Z",
     "shadow": {
      "newsroom": {
       "hold": false,
@@ -31830,6 +32208,120 @@
       "hold": false,
       "final": true
      }
+    },
+    "review": {
+     "headline": "WON: Total 134 vs Under 141.5",
+     "final": "Incarnate Word Cardinals 64 \u2013 McNeese Cowboys 70",
+     "legs": [
+      {
+       "outcome": "Under",
+       "result": "win",
+       "headline": "Total 134 vs Under 141.5",
+       "final": "Incarnate Word Cardinals 64 \u2013 McNeese Cowboys 70",
+       "why": [
+        "Game total was 134 against a line of 141.5: under cleared by 7.5.",
+        "We priced it at 50% to hit vs 49% needed to break even at 2.054x (+2.1% expected edge).",
+        "Closing consensus 50% vs 49% implied by our price: we beat the closing line."
+       ],
+       "tags": [
+        "beat-closing-line"
+       ]
+      }
+     ],
+     "tags": [
+      "beat-closing-line"
+     ],
+     "recaps": [
+      {
+       "kind": "basketball",
+       "teams": {
+        "home": "MCN",
+        "away": "UIW"
+       },
+       "final": "UIW 64 \u2013 MCN 70",
+       "periods": {
+        "away": [
+         29,
+         35
+        ],
+        "home": [
+         26,
+         44
+        ]
+       },
+       "largest_lead": {
+        "UIW": 8,
+        "MCN": 11
+       },
+       "largest_lead_at": {
+        "UIW": "4:31 1st half",
+        "MCN": "3:50 2nd half"
+       },
+       "lead_changes": 12,
+       "ties": 2,
+       "runs": [
+        {
+         "team": "UIW",
+         "pts": 9,
+         "from": "7:41 1st half",
+         "to": "6:35 1st half",
+         "score": "UIW 23-16 MCN"
+        },
+        {
+         "team": "MCN",
+         "pts": 8,
+         "from": "8:43 2nd half",
+         "to": "7:06 2nd half",
+         "score": "UIW 49-55 MCN"
+        }
+       ],
+       "swings": [
+        {
+         "team": "MCN",
+         "swing": 14,
+         "from": "11:19 2nd half",
+         "to": "3:50 2nd half",
+         "mins": 7.5,
+         "from_score": "UIW 46-43 MCN",
+         "to_score": "UIW 50-61 MCN",
+         "pts_for": 18,
+         "pts_against": 4
+        },
+        {
+         "team": "UIW",
+         "swing": 11,
+         "from": "10:52 1st half",
+         "to": "4:31 1st half",
+         "mins": 6.3,
+         "from_score": "UIW 10-13 MCN",
+         "to_score": "UIW 26-18 MCN",
+         "pts_for": 16,
+         "pts_against": 5
+        }
+       ],
+       "clutch": [
+        "1:43 2nd half: Jaylon Dean-Vines makes free throw 1 of 2 (UIW 58-65 MCN)",
+        "0:06 2nd half: Alier Maluk makes free throw 1 of 2 (UIW 62-69 MCN)"
+       ],
+       "leaders": [
+        "Ismail Habib (UIW): 24 pts, 6 reb, 3 ast, 5-11 3PT in 33 min",
+        "Brandon McCreesh (UIW): 18 pts, 4 reb, 4 ast, 3-7 3PT in 37 min",
+        "Larry Johnson (MCN): 27 pts, 3 reb, 5 ast, 2-6 3PT in 35 min",
+        "Dellquan Warren (MCN): 8 pts, 4 reb, 7 ast, 2-6 3PT in 34 min"
+       ],
+       "story": [
+        "Halftime: UIW 64-70 MCN, MCN up 6.",
+        "Largest leads: UIW 8 (4:31 1st half), MCN 11 (3:50 2nd half). 12 lead changes, 2 ties.",
+        "Momentum swing: MCN outscored them 18-4 in 7.5 minutes (11:19 2nd half to 3:50 2nd half), moving it from UIW 46-43 MCN to UIW 50-61 MCN.",
+        "Momentum swing: UIW outscored them 16-5 in 6.3 minutes (10:52 1st half to 4:31 1st half), moving it from UIW 10-13 MCN to UIW 26-18 MCN.",
+        "UIW went on a 9-0 run (7:41 1st half to 6:35 1st half), making it UIW 23-16 MCN.",
+        "MCN went on a 8-0 run (8:43 2nd half to 7:06 2nd half), making it UIW 49-55 MCN.",
+        "Close finish: 2 scoring plays in the last five minutes with the game within six."
+       ],
+       "espn_id": "401924994",
+       "link": "https://www.espn.com/mens-college-basketball/game/_/gameId/401924994"
+      }
+     ]
     }
    },
    {
@@ -31852,14 +32344,18 @@
       "book": "fanatics",
       "fair_p": 0.2403,
       "close_p": 0.2739,
-      "result": null,
+      "result": "loss",
       "shop": {
        "median": 4.0,
        "gain": 0.0625,
        "n": 8
       },
       "close_at": "2026-12-08T00:15:29Z",
-      "close_mins": 14
+      "close_mins": 14,
+      "final": {
+       "home": 73.0,
+       "away": 69.0
+      }
      }
     ],
     "dec": 4.25,
@@ -31869,10 +32365,10 @@
     "note": "2.1% edge vs 8-book consensus",
     "group": null,
     "issue": null,
-    "status": "open",
-    "payout": null,
-    "profit": null,
-    "settled": null,
+    "status": "lost",
+    "payout": 0.0,
+    "profit": -5.0,
+    "settled": "2026-12-08T04:15:13Z",
     "shadow": {
      "newsroom": {
       "hold": false,
@@ -31882,6 +32378,128 @@
       "hold": false,
       "final": true
      }
+    },
+    "review": {
+     "headline": "LOST: Florida Gulf Coast Eagles lost by 4",
+     "final": "Florida Gulf Coast Eagles 69 \u2013 Loyola Marymount Lions 73",
+     "legs": [
+      {
+       "outcome": "Florida Gulf Coast Eagles",
+       "result": "loss",
+       "headline": "Florida Gulf Coast Eagles lost by 4",
+       "final": "Florida Gulf Coast Eagles 69 \u2013 Loyola Marymount Lions 73",
+       "why": [
+        "Florida Gulf Coast Eagles lost by 4.",
+        "We priced it at 24% to hit vs 24% needed to break even at 4.25x (+2.1% expected edge).",
+        "Closing consensus 27% vs 24% implied by our price: we beat the closing line."
+       ],
+       "tags": [
+        "underdog-lost",
+        "beat-closing-line"
+       ]
+      }
+     ],
+     "tags": [
+      "beat-closing-line",
+      "underdog-lost"
+     ],
+     "recaps": [
+      {
+       "kind": "basketball",
+       "teams": {
+        "home": "LMU",
+        "away": "FGCU"
+       },
+       "final": "FGCU 69 \u2013 LMU 73",
+       "periods": {
+        "away": [
+         23,
+         46
+        ],
+        "home": [
+         35,
+         38
+        ]
+       },
+       "largest_lead": {
+        "FGCU": 7,
+        "LMU": 13
+       },
+       "largest_lead_at": {
+        "FGCU": "8:09 2nd half",
+        "LMU": "4:05 1st half"
+       },
+       "lead_changes": 8,
+       "ties": 4,
+       "runs": [
+        {
+         "team": "FGCU",
+         "pts": 12,
+         "from": "10:10 2nd half",
+         "to": "8:09 2nd half",
+         "score": "FGCU 61-54 LMU"
+        },
+        {
+         "team": "FGCU",
+         "pts": 8,
+         "from": "13:14 2nd half",
+         "to": "11:50 2nd half",
+         "score": "FGCU 45-49 LMU"
+        }
+       ],
+       "swings": [
+        {
+         "team": "FGCU",
+         "swing": 19,
+         "from": "13:30 2nd half",
+         "to": "8:09 2nd half",
+         "mins": 5.3,
+         "from_score": "FGCU 37-49 LMU",
+         "to_score": "FGCU 61-54 LMU",
+         "pts_for": 24,
+         "pts_against": 5
+        },
+        {
+         "team": "LMU",
+         "swing": 10,
+         "from": "11:34 1st half",
+         "to": "4:05 1st half",
+         "mins": 7.5,
+         "from_score": "FGCU 9-12 LMU",
+         "to_score": "FGCU 16-29 LMU",
+         "pts_for": 17,
+         "pts_against": 7
+        }
+       ],
+       "clutch": [
+        "2:41 2nd half: Tristen Guillouette makes free throw 1 of 2 (FGCU 65-65 LMU)",
+        "1:53 2nd half: Tristen Guillouette makes driving layup (FGCU 67-65 LMU)",
+        "1:30 2nd half: All Wright makes 27-foot three point jumper (Mazi Mosley assists) (FGCU 67-68 LMU)",
+        "0:47 2nd half: Mazi Mosley makes 16-foot pullup jump shot (FGCU 67-70 LMU)",
+        "0:33 2nd half: Elijah Brooks makes driving layup (FGCU 69-70 LMU)",
+        "0:24 2nd half: Jevon Porter makes free throw 1 of 2 (FGCU 69-71 LMU)",
+        "0:06 2nd half: Mazi Mosley makes free throw 1 of 2 (FGCU 69-72 LMU)",
+        "0:06 2nd half: Mazi Mosley makes free throw 2 of 2 (FGCU 69-73 LMU)"
+       ],
+       "leaders": [
+        "Bryson Lucas (FGCU): 22 pts, 2 reb, 3 ast, 2-5 3PT in 31 min",
+        "Darren Williams (FGCU): 13 pts, 2 reb, 2 ast, 3-6 3PT in 24 min",
+        "Zion Sensley (LMU): 12 pts, 12 reb, 0 ast, 3-9 3PT in 34 min",
+        "Aaron McBride (LMU): 12 pts, 9 reb, 2 ast, 0-0 3PT in 20 min"
+       ],
+       "story": [
+        "Halftime: FGCU 69-73 LMU, LMU up 4.",
+        "Largest leads: FGCU 7 (8:09 2nd half), LMU 13 (4:05 1st half). 8 lead changes, 4 ties.",
+        "Momentum swing: FGCU outscored them 24-5 in 5.3 minutes (13:30 2nd half to 8:09 2nd half), moving it from FGCU 37-49 LMU to FGCU 61-54 LMU.",
+        "Momentum swing: LMU outscored them 17-7 in 7.5 minutes (11:34 1st half to 4:05 1st half), moving it from FGCU 9-12 LMU to FGCU 16-29 LMU.",
+        "FGCU went on a 12-0 run (10:10 2nd half to 8:09 2nd half), making it FGCU 61-54 LMU.",
+        "FGCU went on a 8-0 run (13:14 2nd half to 11:50 2nd half), making it FGCU 45-49 LMU.",
+        "Close finish: 8 scoring plays in the last five minutes with the game within six."
+       ],
+       "espn_id": "401917562",
+       "link": "https://www.espn.com/mens-college-basketball/game/_/gameId/401917562"
+      }
+     ]
     }
    },
    {
@@ -31904,14 +32522,18 @@
       "book": "fanduel",
       "fair_p": 0.5102,
       "close_p": 0.5183,
-      "result": null,
+      "result": "win",
       "shop": {
        "median": 1.87,
        "gain": 0.0588,
        "n": 5
       },
       "close_at": "2026-12-07T23:46:06Z",
-      "close_mins": 43
+      "close_mins": 43,
+      "final": {
+       "home": 77.0,
+       "away": 86.0
+      }
      }
     ],
     "dec": 1.98,
@@ -31921,10 +32543,10 @@
     "note": "1.0% edge vs 5-book consensus",
     "group": null,
     "issue": null,
-    "status": "open",
-    "payout": null,
-    "profit": null,
-    "settled": null,
+    "status": "won",
+    "payout": 9.9,
+    "profit": 4.9,
+    "settled": "2026-12-08T04:15:13Z",
     "shadow": {
      "newsroom": {
       "hold": false,
@@ -31934,7 +32556,31 @@
       "hold": false,
       "final": true
      }
-    }
+    },
+    "review": {
+     "headline": "WON: Texas A&M-CC Islanders -3.5: covered by 5.5",
+     "final": "Texas A&M-CC Islanders 86 \u2013 New Orleans Privateers 77",
+     "legs": [
+      {
+       "outcome": "Texas A&M-CC Islanders",
+       "result": "win",
+       "headline": "Texas A&M-CC Islanders -3.5: covered by 5.5",
+       "final": "Texas A&M-CC Islanders 86 \u2013 New Orleans Privateers 77",
+       "why": [
+        "Texas A&M-CC Islanders won the game by 9 and needed to win by more than 3.5: covered by 5.5.",
+        "We priced it at 51% to hit vs 51% needed to break even at 1.98x (+1.0% expected edge).",
+        "Closing consensus 52% vs 51% implied by our price: we beat the closing line."
+       ],
+       "tags": [
+        "beat-closing-line"
+       ]
+      }
+     ],
+     "tags": [
+      "beat-closing-line"
+     ]
+    },
+    "recap_tried": 1
    },
    {
     "id": "8b95f798",
@@ -31956,14 +32602,18 @@
       "book": "kalshi",
       "fair_p": 0.368,
       "close_p": 0.3329,
-      "result": null,
+      "result": "loss",
       "shop": {
        "median": 2.6,
        "gain": 0.0521,
        "n": 9
       },
       "close_at": "2026-12-08T00:00:32Z",
-      "close_mins": 9
+      "close_mins": 9,
+      "final": {
+       "home": 2.0,
+       "away": 3.0
+      }
      }
     ],
     "dec": 2.735,
@@ -31973,10 +32623,10 @@
     "note": "0.7% edge vs 9-book consensus",
     "group": null,
     "issue": null,
-    "status": "open",
-    "payout": null,
-    "profit": null,
-    "settled": null,
+    "status": "lost",
+    "payout": 0.0,
+    "profit": -5.0,
+    "settled": "2026-12-08T04:15:13Z",
     "shadow": {
      "newsroom": {
       "hold": false,
@@ -31986,6 +32636,73 @@
       "hold": false,
       "final": true
      }
+    },
+    "review": {
+     "headline": "LOST: Tampa Bay Lightning -1.5: missed by 2.5",
+     "final": "Columbus Blue Jackets 3 \u2013 Tampa Bay Lightning 2",
+     "legs": [
+      {
+       "outcome": "Tampa Bay Lightning",
+       "result": "loss",
+       "headline": "Tampa Bay Lightning -1.5: missed by 2.5",
+       "final": "Columbus Blue Jackets 3 \u2013 Tampa Bay Lightning 2",
+       "why": [
+        "Tampa Bay Lightning lost the game by 1 and needed to win by more than 1.5: missed the spread by 2.5.",
+        "We priced it at 37% to hit vs 37% needed to break even at 2.735x (+0.7% expected edge).",
+        "Closing consensus 33% vs 37% implied by our price: the market moved against us before the game."
+       ],
+       "tags": [
+        "lost-closing-line"
+       ]
+      }
+     ],
+     "tags": [
+      "lost-closing-line"
+     ],
+     "recaps": [
+      {
+       "kind": "generic",
+       "final": "CBJ 3 \u2013 TB 2",
+       "periods": {
+        "away": [
+         "1",
+         "1",
+         "0",
+         "0",
+         "1"
+        ],
+        "home": [
+         "0",
+         "0",
+         "2",
+         "0",
+         "0"
+        ]
+       },
+       "scoring": [
+        "P1 7:45: Charlie Coyle Goal (7) Backhand, assists: none (CBJ 1-0 TB)",
+        "P2 15:36: Zach Werenski Goal (7) Wrist Shot, assists: Matthew Knies (10), Kent Johnson (17) (CBJ 2-0 TB)",
+        "P3 9:05: Ilya Mikheyev Goal (6) Wrist Shot, assists: Jake Guentzel (19) (CBJ 2-1 TB)",
+        "P3 12:59: Ilya Mikheyev Goal (7) Wrist Shot, assists: Charle-Edouard D'Astous (11), Andrei Vasilevskiy (1) (CBJ 2-2 TB)",
+        "P5 0:00: Kent Johnson Goal Wrist Shot (CBJ 1-0 TB)"
+       ],
+       "leaders": [
+        "TB Goals: Ilya Mikheyev 2",
+        "TB Assists: Jake Guentzel 1",
+        "TB Points: Ilya Mikheyev 2",
+        "CBJ Goals: Zach Werenski 1",
+        "CBJ Assists: Kent Johnson 1",
+        "CBJ Points: Charlie Coyle 1"
+       ],
+       "story": [
+        "By period: P1 1-0, P2 1-0, P3 0-2, P4 0-0, P5 1-0 (CBJ-TB).",
+        "5 scores, 0 lead changes.",
+        "Go-ahead score that held: P1 7:45 \u2014 Charlie Coyle Goal (7) Backhand, assists: none"
+       ],
+       "espn_id": "401892878",
+       "link": "https://www.espn.com/nhl/game/_/gameId/401892878"
+      }
+     ]
     }
    },
    {
@@ -32089,15 +32806,15 @@
       "price": 2.8,
       "book": "draftkings",
       "fair_p": 0.3689,
-      "close_p": 0.357,
+      "close_p": 0.369,
       "result": null,
       "shop": {
        "median": 2.6,
        "gain": 0.0769,
        "n": 4
       },
-      "close_at": "2026-12-08T01:00:36Z",
-      "close_mins": 929
+      "close_at": "2026-12-08T04:15:19Z",
+      "close_mins": 734
      }
     ],
     "dec": 2.8,
@@ -32132,15 +32849,15 @@
       "price": 2.8,
       "book": "betrivers",
       "fair_p": 0.3685,
-      "close_p": 0.3506,
+      "close_p": 0.361,
       "result": null,
       "shop": {
        "median": 2.625,
        "gain": 0.0667,
        "n": 4
       },
-      "close_at": "2026-12-08T01:00:36Z",
-      "close_mins": 929
+      "close_at": "2026-12-08T04:15:19Z",
+      "close_mins": 734
      }
     ],
     "dec": 2.8,
@@ -32271,7 +32988,7 @@
       "book": "betrivers",
       "fair_p": 0.4694,
       "close_p": 0.451,
-      "result": null,
+      "result": "loss",
       "shop": {
        "median": 1.95,
        "gain": 0.0769,
@@ -32309,7 +33026,23 @@
        ]
       },
       "close_at": "2026-12-08T00:00:32Z",
-      "close_mins": 9
+      "close_mins": 9,
+      "final": {
+       "home": 138.0,
+       "away": 110.0
+      },
+      "actual": 6.0,
+      "box": {
+       "min": 27.0,
+       "pts": 5.0,
+       "reb": 2.0,
+       "ast": 6.0,
+       "tpm": 1.0,
+       "tpa": 3.0,
+       "fga": 4.0,
+       "fta": 0.0,
+       "tov": 1.0
+      }
      }
     ],
     "dec": 2.1,
@@ -32319,10 +33052,10 @@
     "note": "Proj 8.3 vs line 6.5 (norm 7.3, 30 min). Model 65% vs market 47%. MIA gives point guards +14% assists vs their norm (#5 softest of 30) \u00b7 Players with his profile: +11% assists vs MIA (111 close comps) \u00b7 His history vs MIA: 11.0 assists/g in 4 games (+14%)",
     "group": null,
     "issue": null,
-    "status": "open",
-    "payout": null,
-    "profit": null,
-    "settled": null,
+    "status": "lost",
+    "payout": 0.0,
+    "profit": -5.0,
+    "settled": "2026-12-08T04:15:12Z",
     "shadow": {
      "skeptic": {
       "hold": true,
@@ -32334,6 +33067,219 @@
       "hold": false,
       "final": true
      }
+    },
+    "review": {
+     "headline": "LOST: 6 assists vs Over 6.5",
+     "final": "Miami Heat 110 \u2013 Indiana Pacers 138",
+     "legs": [
+      {
+       "outcome": "Andrew Nembhard Over",
+       "result": "loss",
+       "headline": "6 assists vs Over 6.5",
+       "final": "Miami Heat 110 \u2013 Indiana Pacers 138",
+       "why": [
+        "Andrew Nembhard finished with 6 assists against a line of 6.5: over missed by 0.5.",
+        "Minutes: played 27 vs 30.3 projected.",
+        "Game was a 28-point blowout, which cuts starters' minutes.",
+        "Box score: 6 ast, 1 TO.",
+        "Model projected 8.3 (7.3 norm \u00d7 1.13 matchup); actual was -2.3 off (-0.8 standard deviations).",
+        "Matchup read was wrong: he fell short of his own norm for the minutes played (6.5) in a matchup the model rated soft.",
+        "Signal: MIA gives point guards +14% assists vs their norm (#5 softest of 30)",
+        "Signal: Players with his profile: +11% assists vs MIA (111 close comps)",
+        "Signal: His history vs MIA: 11.0 assists/g in 4 games (+14%)",
+        "We priced it at 51% to hit vs 48% needed to break even at 2.1x (+6.9% expected edge).",
+        "Closing consensus 45% vs 48% implied by our price: the market moved against us before the game."
+       ],
+       "tags": [
+        "blowout",
+        "ordinary-variance",
+        "matchup-read-wrong",
+        "near-miss",
+        "lost-closing-line"
+       ]
+      }
+     ],
+     "tags": [
+      "blowout",
+      "lost-closing-line",
+      "matchup-read-wrong",
+      "near-miss",
+      "ordinary-variance"
+     ],
+     "recaps": [
+      {
+       "kind": "basketball",
+       "teams": {
+        "home": "IND",
+        "away": "MIA"
+       },
+       "final": "MIA 110 \u2013 IND 138",
+       "periods": {
+        "away": [
+         34,
+         36,
+         24,
+         16
+        ],
+        "home": [
+         33,
+         41,
+         39,
+         25
+        ]
+       },
+       "largest_lead": {
+        "MIA": 7,
+        "IND": 32
+       },
+       "largest_lead_at": {
+        "MIA": "4:39 1st Q",
+        "IND": "1:11 4th Q"
+       },
+       "lead_changes": 14,
+       "ties": 4,
+       "runs": [
+        {
+         "team": "IND",
+         "pts": 14,
+         "from": "10:52 3rd Q",
+         "to": "8:25 3rd Q",
+         "score": "MIA 72-88 IND"
+        },
+        {
+         "team": "IND",
+         "pts": 10,
+         "from": "5:36 4th Q",
+         "to": "1:11 4th Q",
+         "score": "MIA 106-138 IND"
+        },
+        {
+         "team": "MIA",
+         "pts": 8,
+         "from": "6:13 1st Q",
+         "to": "4:39 1st Q",
+         "score": "MIA 23-16 IND"
+        },
+        {
+         "team": "IND",
+         "pts": 8,
+         "from": "1:31 3rd Q",
+         "to": "36.3 3rd Q",
+         "score": "MIA 94-113 IND"
+        }
+       ],
+       "swings": [
+        {
+         "team": "IND",
+         "swing": 19,
+         "from": "2:41 2nd Q",
+         "to": "7:54 3rd Q",
+         "mins": 6.8,
+         "from_score": "MIA 62-61 IND",
+         "to_score": "MIA 73-91 IND",
+         "pts_for": 30,
+         "pts_against": 11
+        },
+        {
+         "team": "MIA",
+         "swing": 11,
+         "from": "10:30 1st Q",
+         "to": "4:39 1st Q",
+         "mins": 5.8,
+         "from_score": "MIA 2-6 IND",
+         "to_score": "MIA 23-16 IND",
+         "pts_for": 21,
+         "pts_against": 10
+        }
+       ],
+       "clutch": [],
+       "leaders": [
+        "Nikola Jovic (MIA): 12 pts, 5 reb, 9 ast, 2-6 3PT in 27 min",
+        "Bam Adebayo (MIA): 20 pts, 1 reb, 1 ast, 1-1 3PT in 34 min",
+        "Tyrese Haliburton (IND): 33 pts, 3 reb, 4 ast, 6-8 3PT in 21 min",
+        "Ivica Zubac (IND): 16 pts, 12 reb, 4 ast, 0-0 3PT in 24 min"
+       ],
+       "player": {
+        "by_period": [
+         {
+          "per": 1,
+          "label": "Q1",
+          "pts": 2,
+          "reb": 1,
+          "ast": 1,
+          "tpm": 0,
+          "pf": 0,
+          "fga": 2,
+          "fgm": 1
+         },
+         {
+          "per": 2,
+          "label": "Q2",
+          "pts": 0,
+          "reb": 0,
+          "ast": 3,
+          "tpm": 0,
+          "pf": 2,
+          "fga": 0,
+          "fgm": 0
+         },
+         {
+          "per": 3,
+          "label": "Q3",
+          "pts": 3,
+          "reb": 0,
+          "ast": 0,
+          "tpm": 1,
+          "pf": 1,
+          "fga": 1,
+          "fgm": 1
+         },
+         {
+          "per": 4,
+          "label": "Q4",
+          "pts": 0,
+          "reb": 1,
+          "ast": 2,
+          "tpm": 0,
+          "pf": 0,
+          "fga": 1,
+          "fgm": 0
+         }
+        ],
+        "threes_at": [
+         "8:53 3rd Q"
+        ],
+        "box": {
+         "id": "4395712",
+         "name": "Andrew Nembhard",
+         "team": "IND",
+         "min": "27",
+         "pts": 5,
+         "reb": 2,
+         "ast": 6,
+         "3pt": "1-3",
+         "fg": "2-4",
+         "pf": "3",
+         "starter": true
+        }
+       },
+       "story": [
+        "Halftime: MIA 70-74 IND, IND up 4.",
+        "The 3rd quarter decided the most: IND won it 39-24.",
+        "Largest leads: MIA 7 (4:39 1st Q), IND 32 (1:11 4th Q). 14 lead changes, 4 ties.",
+        "Momentum swing: IND outscored them 30-11 in 6.8 minutes (2:41 2nd Q to 7:54 3rd Q), moving it from MIA 62-61 IND to MIA 73-91 IND.",
+        "Momentum swing: MIA outscored them 21-10 in 5.8 minutes (10:30 1st Q to 4:39 1st Q), moving it from MIA 2-6 IND to MIA 23-16 IND.",
+        "IND went on a 14-0 run (10:52 3rd Q to 8:25 3rd Q), making it MIA 72-88 IND.",
+        "IND went on a 10-0 run (5:36 4th Q to 1:11 4th Q), making it MIA 106-138 IND.",
+        "No real closing drama: the game was decided before the last five minutes.",
+        "Andrew Nembhard by period (AST): Q1 1, Q2 3, Q3 0, Q4 2.",
+        "He never got past 6.5.",
+        "Threes made at: 8:53 3rd Q."
+       ],
+       "espn_id": "401937103",
+       "link": "https://www.espn.com/nba/game/_/gameId/401937103"
+      }
+     ]
     }
    },
    {
@@ -32355,15 +33301,15 @@
       "price": 6.5,
       "book": "fanduel",
       "fair_p": 0.1617,
-      "close_p": 0.1613,
+      "close_p": 0.1602,
       "result": null,
       "shop": {
        "median": 5.875,
        "gain": 0.1064,
        "n": 8
       },
-      "close_at": "2026-12-08T03:30:27Z",
-      "close_mins": 989
+      "close_at": "2026-12-08T04:15:19Z",
+      "close_mins": 944
      }
     ],
     "dec": 6.5,
@@ -32398,15 +33344,15 @@
       "price": 6.0,
       "book": "fanatics",
       "fair_p": 0.1733,
-      "close_p": 0.1738,
+      "close_p": 0.1757,
       "result": null,
       "shop": {
        "median": 5.579,
        "gain": 0.0755,
        "n": 8
       },
-      "close_at": "2026-12-08T03:15:25Z",
-      "close_mins": 1214
+      "close_at": "2026-12-08T04:15:19Z",
+      "close_mins": 1154
      }
     ],
     "dec": 6.0,
@@ -32509,6 +33455,252 @@
       "final": true
      }
     }
+   },
+   {
+    "id": "a62a9e8f",
+    "placed": "2026-12-08T04:15:19Z",
+    "run": 3,
+    "source": "agent",
+    "playbook": "value_dog",
+    "legs": [
+     {
+      "event_id": "cb136717769cf6fb40534320062e2c96",
+      "sport": "basketball_ncaab",
+      "commence": "2026-12-09T00:00:00Z",
+      "home": "East Tennessee St Buccaneers",
+      "away": "Presbyterian Blue Hose",
+      "market": "h2h",
+      "outcome": "Presbyterian Blue Hose",
+      "point": null,
+      "price": 3.399,
+      "book": "polymarket_us",
+      "fair_p": 0.3093,
+      "close_p": null,
+      "result": null,
+      "shop": {
+       "median": 3.1,
+       "gain": 0.0964,
+       "n": 7
+      }
+     }
+    ],
+    "dec": 3.399,
+    "stake": 5.0,
+    "ev": 0.0514,
+    "p": 0.3093,
+    "note": "5.1% edge vs 7-book consensus",
+    "group": null,
+    "issue": null,
+    "status": "open",
+    "payout": null,
+    "profit": null,
+    "settled": null,
+    "shadow": {}
+   },
+   {
+    "id": "9e56c9a7",
+    "placed": "2026-12-08T04:15:19Z",
+    "run": 3,
+    "source": "agent",
+    "playbook": "value_fav",
+    "legs": [
+     {
+      "event_id": "4a93af598c64d556089452d6ffeb3752",
+      "sport": "basketball_ncaab",
+      "commence": "2026-12-09T02:00:00Z",
+      "home": "Montana Grizzlies",
+      "away": "South Dakota Coyotes",
+      "market": "spreads",
+      "outcome": "South Dakota Coyotes",
+      "point": 4.5,
+      "price": 1.91,
+      "book": "espnbet",
+      "fair_p": 0.5402,
+      "close_p": null,
+      "result": null,
+      "shop": {
+       "median": 1.785,
+       "gain": 0.0701,
+       "n": 4
+      }
+     }
+    ],
+    "dec": 1.91,
+    "stake": 5.0,
+    "ev": 0.0318,
+    "p": 0.5402,
+    "note": "3.2% edge vs 4-book consensus",
+    "group": null,
+    "issue": null,
+    "status": "open",
+    "payout": null,
+    "profit": null,
+    "settled": null,
+    "shadow": {}
+   },
+   {
+    "id": "b5f3445a",
+    "placed": "2026-12-08T04:15:19Z",
+    "run": 3,
+    "source": "agent",
+    "playbook": "value_dog",
+    "legs": [
+     {
+      "event_id": "107bec26608fca7567ff634da34eed5d",
+      "sport": "basketball_ncaab",
+      "commence": "2026-12-09T00:00:00Z",
+      "home": "Saint Joseph's Hawks",
+      "away": "Boston Univ. Terriers",
+      "market": "h2h",
+      "outcome": "Boston Univ. Terriers",
+      "point": null,
+      "price": 4.7,
+      "book": "betrivers",
+      "fair_p": 0.2189,
+      "close_p": null,
+      "result": null,
+      "shop": {
+       "median": 4.5,
+       "gain": 0.0444,
+       "n": 7
+      }
+     }
+    ],
+    "dec": 4.7,
+    "stake": 5.0,
+    "ev": 0.0289,
+    "p": 0.2189,
+    "note": "2.9% edge vs 7-book consensus",
+    "group": null,
+    "issue": null,
+    "status": "open",
+    "payout": null,
+    "profit": null,
+    "settled": null,
+    "shadow": {}
+   },
+   {
+    "id": "e88709b6",
+    "placed": "2026-12-08T04:15:19Z",
+    "run": 3,
+    "source": "agent",
+    "playbook": "value_dog",
+    "legs": [
+     {
+      "event_id": "9bdab0ef00d2e57ed976a47aff07f906",
+      "sport": "icehockey_liiga",
+      "commence": "2026-12-08T16:30:00Z",
+      "home": "JYP",
+      "away": "TPS",
+      "market": "h2h",
+      "outcome": "TPS",
+      "point": null,
+      "price": 2.6,
+      "book": "betrivers",
+      "fair_p": 0.3951,
+      "close_p": null,
+      "result": null,
+      "shop": {
+       "median": 2.425,
+       "gain": 0.0722,
+       "n": 4
+      }
+     }
+    ],
+    "dec": 2.6,
+    "stake": 5.0,
+    "ev": 0.0273,
+    "p": 0.3951,
+    "note": "2.7% edge vs 4-book consensus",
+    "group": null,
+    "issue": null,
+    "status": "open",
+    "payout": null,
+    "profit": null,
+    "settled": null,
+    "shadow": {}
+   },
+   {
+    "id": "51fb2f97",
+    "placed": "2026-12-08T04:15:19Z",
+    "run": 3,
+    "source": "agent",
+    "playbook": "value_dog",
+    "legs": [
+     {
+      "event_id": "8cb12c1507bfe9b7c1fbbddba8294517",
+      "sport": "basketball_ncaab",
+      "commence": "2026-12-09T00:00:00Z",
+      "home": "Manhattan Jaspers",
+      "away": "Loyola (MD) Greyhounds",
+      "market": "h2h",
+      "outcome": "Loyola (MD) Greyhounds",
+      "point": null,
+      "price": 3.1,
+      "book": "betrivers",
+      "fair_p": 0.331,
+      "close_p": null,
+      "result": null,
+      "shop": {
+       "median": 2.85,
+       "gain": 0.0877,
+       "n": 7
+      }
+     }
+    ],
+    "dec": 3.1,
+    "stake": 5.0,
+    "ev": 0.026,
+    "p": 0.331,
+    "note": "2.6% edge vs 7-book consensus",
+    "group": null,
+    "issue": null,
+    "status": "open",
+    "payout": null,
+    "profit": null,
+    "settled": null,
+    "shadow": {}
+   },
+   {
+    "id": "1c4a3df3",
+    "placed": "2026-12-08T04:15:19Z",
+    "run": 3,
+    "source": "agent",
+    "playbook": "value_dog",
+    "legs": [
+     {
+      "event_id": "ccff338277b780f655e21df475c466bc",
+      "sport": "basketball_ncaab",
+      "commence": "2026-12-09T00:00:00Z",
+      "home": "Columbia Lions",
+      "away": "Hofstra Pride",
+      "market": "h2h",
+      "outcome": "Hofstra Pride",
+      "point": null,
+      "price": 3.1,
+      "book": "betrivers",
+      "fair_p": 0.331,
+      "close_p": null,
+      "result": null,
+      "shop": {
+       "median": 2.897,
+       "gain": 0.07,
+       "n": 8
+      }
+     }
+    ],
+    "dec": 3.1,
+    "stake": 5.0,
+    "ev": 0.026,
+    "p": 0.331,
+    "note": "2.6% edge vs 8-book consensus",
+    "group": null,
+    "issue": null,
+    "status": "open",
+    "payout": null,
+    "profit": null,
+    "settled": null,
+    "shadow": {}
    }
   ],
   "runs": [
@@ -32564,11 +33756,11 @@
  },
  "arms": {
   "value_fav": {
-   "bets": 16,
-   "staked": 80.0,
-   "profit": -0.9500000000000011,
-   "clv_n": 13,
-   "clv_sum": -0.1731530000000001,
+   "bets": 18,
+   "staked": 90.0,
+   "profit": 8.5,
+   "clv_n": 15,
+   "clv_sum": -0.14970800000000029,
    "tags": {
     "blowout": {
      "n": 4,
@@ -32576,13 +33768,13 @@
      "lost": 2
     },
     "lost-closing-line": {
-     "n": 8,
-     "won": 3,
+     "n": 9,
+     "won": 4,
      "lost": 4
     },
     "beat-closing-line": {
-     "n": 4,
-     "won": 0,
+     "n": 5,
+     "won": 1,
      "lost": 3
     },
     "favorite-upset": {
@@ -32604,11 +33796,11 @@
    "clv_gate": false
   },
   "value_dog": {
-   "bets": 21,
-   "staked": 105.0,
-   "profit": 12.669999999999998,
-   "clv_n": 21,
-   "clv_sum": 0.25220999999999993,
+   "bets": 25,
+   "staked": 125.0,
+   "profit": 2.9399999999999977,
+   "clv_n": 25,
+   "clv_sum": 0.35523729999999976,
    "tags": {
     "blowout": {
      "n": 4,
@@ -32616,19 +33808,19 @@
      "lost": 4
     },
     "lost-closing-line": {
-     "n": 9,
+     "n": 11,
      "won": 4,
-     "lost": 4
+     "lost": 6
     },
     "underdog-lost": {
-     "n": 10,
+     "n": 12,
      "won": 0,
-     "lost": 10
+     "lost": 12
     },
     "beat-closing-line": {
-     "n": 10,
-     "won": 3,
-     "lost": 7
+     "n": 12,
+     "won": 4,
+     "lost": 8
     },
     "near-miss": {
      "n": 2,
@@ -32655,11 +33847,11 @@
    "bench_noted": false
   },
   "longshot": {
-   "bets": 43,
-   "staked": 215.0,
-   "profit": 19.739999999999988,
-   "clv_n": 43,
-   "clv_sum": 1.765405100000001,
+   "bets": 44,
+   "staked": 220.0,
+   "profit": 14.739999999999988,
+   "clv_n": 44,
+   "clv_sum": 1.950030100000001,
    "tags": {
     "lost-closing-line": {
      "n": 14,
@@ -32672,14 +33864,14 @@
      "lost": 6
     },
     "underdog-lost": {
-     "n": 30,
+     "n": 31,
      "won": 0,
-     "lost": 30
+     "lost": 31
     },
     "beat-closing-line": {
-     "n": 28,
+     "n": 29,
      "won": 6,
-     "lost": 22
+     "lost": 23
     },
     "blowout": {
      "n": 9,
@@ -32753,21 +33945,21 @@
    "clv_gate": false
   },
   "matchup_over": {
-   "bets": 14,
-   "staked": 70.0,
-   "profit": 14.750000000000004,
-   "clv_n": 12,
-   "clv_sum": -0.17309799999999975,
+   "bets": 15,
+   "staked": 75.0,
+   "profit": 9.750000000000004,
+   "clv_n": 13,
+   "clv_sum": -0.2259979999999997,
    "tags": {
     "ordinary-variance": {
-     "n": 6,
+     "n": 7,
      "won": 5,
-     "lost": 1
+     "lost": 2
     },
     "blowout": {
-     "n": 7,
+     "n": 8,
      "won": 3,
-     "lost": 4
+     "lost": 5
     },
     "matchup-read-right": {
      "n": 10,
@@ -32780,9 +33972,9 @@
      "lost": 2
     },
     "matchup-read-wrong": {
-     "n": 3,
+     "n": 4,
      "won": 0,
-     "lost": 3
+     "lost": 4
     },
     "model-miss": {
      "n": 3,
@@ -32795,14 +33987,14 @@
      "lost": 0
     },
     "near-miss": {
-     "n": 2,
+     "n": 3,
      "won": 0,
-     "lost": 2
+     "lost": 3
     },
     "lost-closing-line": {
-     "n": 2,
+     "n": 3,
      "won": 2,
-     "lost": 0
+     "lost": 1
     },
     "minutes-long": {
      "n": 1,
@@ -32881,16 +34073,16 @@
  },
  "sports": {
   "basketball_nba": {
-   "last_scanned": "2026-12-08T04:00:36Z",
-   "bets": 81.0,
-   "staked": 426.16999999999996,
-   "profit": -54.07000000000001
+   "last_scanned": "2026-12-08T04:15:19Z",
+   "bets": 83.0,
+   "staked": 436.16999999999996,
+   "profit": -64.07000000000001
   },
   "icehockey_nhl": {
-   "last_scanned": "2026-12-08T04:00:36Z",
-   "bets": 7.0,
-   "staked": 44.01,
-   "profit": -13.98
+   "last_scanned": "2026-12-08T04:15:18Z",
+   "bets": 8.0,
+   "staked": 49.01,
+   "profit": -18.98
   },
   "americanfootball_nfl": {
    "last_scanned": "2026-12-08T00:30:34Z",
@@ -32983,10 +34175,10 @@
    "profit": 2.0
   },
   "basketball_ncaab": {
-   "last_scanned": "2026-12-08T03:15:25Z",
-   "bets": 37.0,
-   "staked": 226.35999999999999,
-   "profit": 15.349999999999994
+   "last_scanned": "2026-12-08T04:15:18Z",
+   "bets": 42.0,
+   "staked": 251.35999999999999,
+   "profit": 20.069999999999993
   },
   "soccer_netherlands_eredivisie": {
    "last_scanned": "2026-12-06T07:30:23Z",
@@ -33001,7 +34193,7 @@
    "last_scanned": "2026-11-01T02:29:42Z"
   },
   "soccer_uefa_champs_league": {
-   "last_scanned": "2026-12-08T03:30:27Z",
+   "last_scanned": "2026-12-08T04:15:18Z",
    "bets": 1.0,
    "staked": 5.0,
    "profit": -5.0
@@ -33040,7 +34232,7 @@
    "last_scanned": "2026-11-17T19:01:11Z"
   },
   "icehockey_liiga": {
-   "last_scanned": "2026-12-08T01:00:36Z",
+   "last_scanned": "2026-12-08T04:15:19Z",
    "bets": 3.0,
    "staked": 15.0,
    "profit": 0.0
@@ -33179,51 +34371,6 @@
   }
  },
  "journal": [
-  {
-   "ts": "2026-11-30T23:00:42Z",
-   "kind": "props",
-   "text": "NBA matchups: 7 games, strongest spots: Naz Reid ra +16% vs WSH; Naz Reid pra +15% vs WSH; Moussa Diabate ra +15% vs WSH. No credits to price props this run (allowance 0). "
-  },
-  {
-   "ts": "2026-11-30T23:19:09Z",
-   "kind": "research",
-   "text": "Research refresh for Mon Nov 30: 7 games, 161 players projected, lineups for 7 games."
-  },
-  {
-   "ts": "2026-11-30T23:30:57Z",
-   "kind": "props",
-   "text": "NBA matchups: 7 games, strongest spots: Naz Reid ra +16% vs WSH; Naz Reid pra +15% vs WSH; Moussa Diabate ra +15% vs WSH. No credits to price props this run (allowance 0). "
-  },
-  {
-   "ts": "2026-11-30T23:46:01Z",
-   "kind": "research",
-   "text": "Research refresh for Mon Nov 30: 7 games, 163 players projected, lineups for 7 games."
-  },
-  {
-   "ts": "2026-12-01T00:00:55Z",
-   "kind": "props",
-   "text": "NBA matchups: 5 games, strongest spots: Quentin Grimes ra -12% vs HOU; Ziaire Williams ra -12% vs HOU; Darius Acuff Jr. ast +13% vs NO. Bought prop odds for LAL@HOU (ra, pra, team totals), SA@MIL (ast, ra, pra, team totals), BOS@DAL (ast, ra, pra, team totals), NO@SAC (ast, ra, pra, tpm, team totals), OKC@BKN (ast, tpm, ra, team totals) (24 credits). Nothing cleared the bar."
-  },
-  {
-   "ts": "2026-12-01T00:16:16Z",
-   "kind": "research",
-   "text": "Research refresh for Mon Nov 30: 7 games, 162 players projected, lineups for 7 games."
-  },
-  {
-   "ts": "2026-12-01T00:45:42Z",
-   "kind": "research",
-   "text": "Research refresh for Mon Nov 30: 7 games, 163 players projected, lineups for 7 games."
-  },
-  {
-   "ts": "2026-12-01T01:30:46Z",
-   "kind": "research",
-   "text": "Research refresh for Mon Nov 30: 7 games, 163 players projected, lineups for 7 games."
-  },
-  {
-   "ts": "2026-12-01T02:00:52Z",
-   "kind": "props",
-   "text": "NBA matchups: 1 games, strongest spots: Darius Acuff Jr. ast +13% vs NO; Malik Monk ast +10% vs NO; Jeremiah Fears ast +9% vs SAC. Bought prop odds for NO@SAC (ast, ra, pra, tpm, team totals) (9 credits). Nothing cleared the bar."
-  },
   {
    "ts": "2026-12-01T04:12:43Z",
    "kind": "research",
@@ -34678,6 +35825,51 @@
    "ts": "2026-12-08T03:10:23Z",
    "kind": "research",
    "text": "Research refresh for Mon Dec 7: 4 games, 96 players projected, lineups for 4 games."
+  },
+  {
+   "ts": "2026-12-08T04:15:12Z",
+   "kind": "result",
+   "text": "LOST -$5.00: Andrew Nembhard Over 6.5 @ +110 (BetRivers) \u2014 LOST: 6 assists vs Over 6.5 [blowout, lost-closing-line, matchup-read-wrong, near-miss, ordinary-variance]"
+  },
+  {
+   "ts": "2026-12-08T04:15:12Z",
+   "kind": "result",
+   "text": "LOST -$5.00: Charlotte Hornets @ +198 (Polymarket) \u2014 LOST: Charlotte Hornets lost by 6 [lost-closing-line, underdog-lost]"
+  },
+  {
+   "ts": "2026-12-08T04:15:13Z",
+   "kind": "result",
+   "text": "LOST -$5.00: East Texas A&M Lions @ +575 (BetMGM) \u2014 LOST: East Texas A&M Lions lost by 16 [beat-closing-line, underdog-lost]"
+  },
+  {
+   "ts": "2026-12-08T04:15:13Z",
+   "kind": "result",
+   "text": "WON +$4.55: SE Louisiana Lions +1.5 @ -110 (FanDuel) \u2014 WON: SE Louisiana Lions +1.5: covered by 8.5 [lost-closing-line]"
+  },
+  {
+   "ts": "2026-12-08T04:15:13Z",
+   "kind": "result",
+   "text": "WON +$5.27: Under 141.5 @ +105 (Kalshi) \u2014 WON: Total 134 vs Under 141.5 [beat-closing-line]"
+  },
+  {
+   "ts": "2026-12-08T04:15:13Z",
+   "kind": "result",
+   "text": "LOST -$5.00: Florida Gulf Coast Eagles @ +325 (Fanatics) \u2014 LOST: Florida Gulf Coast Eagles lost by 4 [beat-closing-line, underdog-lost]"
+  },
+  {
+   "ts": "2026-12-08T04:15:13Z",
+   "kind": "result",
+   "text": "WON +$4.90: Texas A&M-CC Islanders -3.5 @ -102 (FanDuel) \u2014 WON: Texas A&M-CC Islanders -3.5: covered by 5.5 [beat-closing-line]"
+  },
+  {
+   "ts": "2026-12-08T04:15:13Z",
+   "kind": "result",
+   "text": "LOST -$5.00: Tampa Bay Lightning -1.5 @ +174 (Kalshi) \u2014 LOST: Tampa Bay Lightning -1.5: missed by 2.5 [lost-closing-line]"
+  },
+  {
+   "ts": "2026-12-08T04:15:19Z",
+   "kind": "scan",
+   "text": "Scanned basketball_ncaab (43), soccer_uefa_champs_league (9), icehockey_nhl (10), basketball_nba (2), icehockey_liiga (4) for 24 credits. Placed 6: Presbyterian Blue Hose @ +240 (Polymarket); South Dakota Coyotes +4.5 @ -110 (theScore Bet); Boston Univ. Terriers @ +370 (BetRivers); TPS @ +160 (BetRivers); Loyola (MD) Greyhounds @ +210 (BetRivers); Hofstra Pride @ +210 (BetRivers) Equity $187.41."
   }
  ],
  "learned_ids": [
@@ -34844,40 +36036,48 @@
   "63ec660f",
   "84e82900",
   "cdc0cbe8",
-  "35336fe5"
+  "35336fe5",
+  "258550cf",
+  "d4e2f88c",
+  "9e22f7d9",
+  "6b7b62aa",
+  "1390edb6",
+  "75d816d9",
+  "604f5d65",
+  "8b95f798"
  ],
  "strategist": null,
- "updated": "2026-12-08T04:00:36Z",
+ "updated": "2026-12-08T04:15:19Z",
  "stats": {
-  "bets": 164,
-  "won": 53,
-  "lost": 105,
-  "shop_n": 120,
-  "shop_avg": 0.0771,
+  "bets": 172,
+  "won": 56,
+  "lost": 110,
+  "shop_n": 126,
+  "shop_avg": 0.077,
   "push": 6,
-  "staked": 916.27,
-  "profit": -58.3,
-  "roi": -0.0636,
-  "clv": 0.0113,
+  "staked": 956.27,
+  "profit": -68.58,
+  "roi": -0.0717,
+  "clv": 0.0117,
   "clv_n": 169,
   "clv_no_close": 12,
   "close_mins_median": 14,
-  "open": 17,
-  "equity": 197.69
+  "open": 15,
+  "equity": 187.41
  },
  "weights": {
-  "value_fav": 0.96,
-  "value_dog": 1.19,
-  "longshot": 1.267,
+  "value_fav": 1.091,
+  "value_dog": 1.074,
+  "longshot": 1.238,
   "arb": 1.109,
   "parlay_ev": 1.0,
-  "matchup_over": 1.201,
+  "matchup_over": 1.111,
   "matchup_under": 0.3
  },
  "paused": [
   "matchup_under"
  ],
- "dry_scans": 22,
+ "dry_scans": 0,
  "scorecard": {
   "run": 3,
   "current": {
@@ -34894,51 +36094,51 @@
     "paused": false
    },
    "longshot": {
-    "bets": 37,
+    "bets": 38,
     "won": 7,
-    "lost": 29,
+    "lost": 30,
     "push": 1,
-    "staked": 185.0,
-    "profit": 49.74,
-    "roi": 0.2689,
-    "clv": 0.0453,
-    "open": 4,
-    "paused": false
-   },
-   "matchup_over": {
-    "bets": 3,
-    "won": 1,
-    "lost": 2,
-    "push": 0,
-    "staked": 15.0,
-    "profit": -4.45,
-    "roi": -0.2967,
-    "clv": -0.0259,
+    "staked": 190.0,
+    "profit": 44.74,
+    "roi": 0.2355,
+    "clv": 0.0454,
     "open": 3,
     "paused": false
    },
-   "value_dog": {
-    "bets": 9,
-    "won": 5,
+   "matchup_over": {
+    "bets": 4,
+    "won": 1,
     "lost": 3,
+    "push": 0,
+    "staked": 20.0,
+    "profit": -9.45,
+    "roi": -0.4725,
+    "clv": -0.0259,
+    "open": 2,
+    "paused": false
+   },
+   "value_dog": {
+    "bets": 13,
+    "won": 6,
+    "lost": 6,
     "push": 1,
-    "staked": 45.0,
-    "profit": 47.77,
-    "roi": 1.0616,
-    "clv": 0.0309,
-    "open": 6,
+    "staked": 65.0,
+    "profit": 38.04,
+    "roi": 0.5852,
+    "clv": 0.0351,
+    "open": 7,
     "paused": false
    },
    "value_fav": {
-    "bets": 15,
-    "won": 7,
+    "bets": 17,
+    "won": 9,
     "lost": 6,
     "push": 2,
-    "staked": 75.0,
-    "profit": 4.05,
-    "roi": 0.054,
+    "staked": 85.0,
+    "profit": 13.5,
+    "roi": 0.1588,
     "clv": -0.0034,
-    "open": 4,
+    "open": 3,
     "paused": false
    }
   },
@@ -34956,27 +36156,27 @@
     "paused": false
    },
    "longshot": {
-    "bets": 43,
+    "bets": 44,
     "won": 7,
-    "lost": 35,
+    "lost": 36,
     "push": 1,
-    "staked": 215.0,
-    "profit": 19.74,
-    "roi": 0.0918,
-    "clv": 0.0436,
-    "open": 4,
+    "staked": 220.0,
+    "profit": 14.74,
+    "roi": 0.067,
+    "clv": 0.0437,
+    "open": 3,
     "paused": false
    },
    "matchup_over": {
-    "bets": 14,
+    "bets": 15,
     "won": 8,
-    "lost": 6,
+    "lost": 7,
     "push": 0,
-    "staked": 70.0,
-    "profit": 14.75,
-    "roi": 0.2107,
+    "staked": 75.0,
+    "profit": 9.75,
+    "roi": 0.13,
     "clv": -0.019,
-    "open": 3,
+    "open": 2,
     "paused": false
    },
    "matchup_under": {
@@ -34992,27 +36192,27 @@
     "paused": true
    },
    "value_dog": {
-    "bets": 21,
-    "won": 7,
-    "lost": 13,
+    "bets": 25,
+    "won": 8,
+    "lost": 16,
     "push": 1,
-    "staked": 105.0,
-    "profit": 12.67,
-    "roi": 0.1207,
-    "clv": 0.0125,
-    "open": 6,
+    "staked": 125.0,
+    "profit": 2.94,
+    "roi": 0.0235,
+    "clv": 0.0148,
+    "open": 7,
     "paused": false
    },
    "value_fav": {
-    "bets": 16,
-    "won": 7,
+    "bets": 18,
+    "won": 9,
     "lost": 7,
     "push": 2,
-    "staked": 80.0,
-    "profit": -0.95,
-    "roi": -0.0119,
+    "staked": 90.0,
+    "profit": 8.5,
+    "roi": 0.0944,
     "clv": -0.005,
-    "open": 4,
+    "open": 3,
     "paused": false
    }
   }
