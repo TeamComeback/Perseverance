@@ -32,6 +32,7 @@ ROLES = {
     "strategist": ("strategy.json", "Strategist", "nightly ~3:10am ET"),
     "auditor": ("audit.json", "Auditor", "Sundays ~9:20am ET"),
     "professor": ("professor.json", "Professor", "daily ~5:33am ET, deep Sundays ~2:07pm ET"),
+    "designer": ("designer.json", "Designer", "Sundays ~3:17pm ET"),
 }
 LIVE = set()               # Claude agents whose calls the agent acts on (owner approval only); empty = all in shadow
 PROMOTE_MIN = 150          # graded calls before an agent can be considered for promotion
@@ -252,6 +253,9 @@ def brief(role):
     if role == "professor":
         from . import professor
         return professor.brief()
+    if role == "designer":
+        from . import designer
+        return designer.brief()
     if role == "auditor":
         return {"agents": store.load("agents.json", {}), "backtest": store.load("backtest.json", {}),
                 "budget": {k: (store.load("budget.json", {}) or {}).get(k) for k in ("remaining", "plan", "jobs_cycle", "cycle_end", "backtest_used")},
@@ -292,16 +296,20 @@ def save(role, path):
     elif role == "professor":
         from . import professor
         doc = professor.save(path)
+    elif role == "designer":
+        from . import designer
+        doc = designer.save(path)
     elif role == "auditor":
         doc["recommendations"] = [r for r in doc.get("recommendations", []) if isinstance(r, dict) and r.get("agent")][:20]
     (config.DATA / DIR).mkdir(parents=True, exist_ok=True)
     store.save(f"{DIR}/{ROLES[role][0]}", doc)
     n = {"newsroom": len(doc.get("items", [])), "skeptic": len(doc.get("holds", [])),
-         "strategist": len(doc.get("proposals", [])), "auditor": len(doc.get("recommendations", [])), "professor": len(doc.get("cards", []))}[role]
+         "strategist": len(doc.get("proposals", [])), "auditor": len(doc.get("recommendations", [])), "professor": len(doc.get("cards", [])), "designer": len(doc.get("proposals", []))}[role]
     shift(role, done=True, summary={"newsroom": f"{n} news item(s), {sum(1 for i in doc.get('items', []) if i.get('flag'))} flagged",
                                     "skeptic": f"{n} hold(s)", "strategist": f"{n} proposal(s) (shadow)",
                                     "auditor": doc.get("summary", "")[:160] or f"{n} recommendation(s)",
-                                    "professor": f"{n} new card(s): " + (doc.get("summary", "")[:120])}[role])
+                                    "professor": f"{n} new card(s): " + (doc.get("summary", "")[:120]),
+                                    "designer": f"{n} layout idea(s): " + (doc.get("notes") or "")[:120]}[role])
     print(f"saved {DIR}/{ROLES[role][0]}: " + ", ".join(f"{k} {len(v)}" for k, v in doc.items() if isinstance(v, list)))
 
 

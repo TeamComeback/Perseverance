@@ -831,6 +831,12 @@ def nightly():
         professor.run_engine()
     except Exception as e:
         brain.note(state, "error", f"Professor's lab failed: {e}")
+    try:
+        citynow.mark("designer", "Designer: checking the dashboard is still easy to read", quiet=True)
+        from . import designer
+        designer.run_engine()
+    except Exception as e:
+        print(f"[designer] failed: {e}")
     citynow.mark("trader", "Strategist review of the day")
     brain.strategist(state)
     citynow.mark("bookkeeper", "Closing the day's books")

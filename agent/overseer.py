@@ -72,6 +72,7 @@ REGISTRY = [
     ("h2h", "Head to head history", "program", "h2h", [("h2h.json", 30, 30)], None),
     ("professor", "Professor (research director)", "claude", "professor", [("agents/professor.json", 26, 26)], None),
     ("lab", "Professor's lab (backtests and shadows)", "program", "professor", [("professor_lab.json", 30, 30)], None),
+    ("designer", "Designer (dashboard readability)", "program", "designer", [("designer.json", 30, 30)], None),
     ("chief", "Chief of Staff (scorecard)", "program", "chief", [("agents.json", 6, 30)], None),
     ("inspector", "Inspector (self-checks)", "program", "inspector", [("checks.json", 6, 30)], None),
     ("bookkeeper", "Bookkeeper (ledger)", "program", "bookkeeper", [("state.json", 3, 30)], None),
