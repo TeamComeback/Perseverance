@@ -12,8 +12,8 @@ SYM = {"ge": "≥", "le": "≤", "eq": "="}
 
 FEATURES = {
     "side": {"rest", "opp_rest", "rest_adv", "g4", "opp_g4", "last_margin", "opp_last_margin", "ats10", "opp_ats10",
-             "sp", "home", "fav", "total", "tot_gap", "road_run", "sp_move"},
-    "total": {"total", "sp_abs", "min_rest", "any_b2b", "both_rested", "pace_env", "tot_gap", "ou_avg", "tot_move"},
+             "sp", "home", "fav", "total", "tot_gap", "road_run", "sp_move", "streak", "opp_streak", "lost_last_mtg", "h2h_cov5"},
+    "total": {"total", "sp_abs", "min_rest", "any_b2b", "both_rested", "pace_env", "tot_gap", "ou_avg", "tot_move", "h2h_ou5"},
 }
 PROP_FEATURES = {"line", "l10", "gap_pct", "gap_season_pct", "hit10", "min_trend", "rest", "start_rate", "opp_rel", "total",
                  "team_sp_abs", "line_move"}
@@ -74,6 +74,17 @@ def seed():
         ("steam_with", [("sp_move", "le", -1)], "Team the line moved toward by 1+ point since the open (steam)", "market", "market"),
         ("steam_against", [("sp_move", "ge", 1)], "Team the line moved against by 1+ point since the open (contrarian)", "market", "market"),
     ]
+    # Dec 8 (Trend of the game): streaks, revenge and head-to-head runs, registered so they are tested from today
+    S += [
+        ("fav_off_l2", [("streak", "le", -2), ("fav", "eq", 1)], "Favorite coming off 2+ straight losses", "motivation", "situation"),
+        ("vs_fav_off_l2", [("opp_streak", "le", -2), ("fav", "eq", 0)], "Underdog facing a favorite that lost its last 2+", "motivation", "situation"),
+        ("dog_off_w3", [("streak", "ge", 3), ("fav", "eq", 0)], "Underdog on a 3+ game winning streak", "market", "situation"),
+        ("win_streak4", [("streak", "ge", 4)], "Team on a 4+ game winning streak", "regression", "streak"),
+        ("loss_streak4", [("streak", "le", -4)], "Team on a 4+ game losing streak", "regression", "streak"),
+        ("revenge", [("lost_last_mtg", "eq", 1)], "Team that lost the last meeting (revenge spot)", "motivation", "h2h"),
+        ("h2h_cover_run", [("h2h_cov5", "ge", 0.75)], "Team that covered 3 of 4 or better in the last meetings (continuation)", "regression", "h2h"),
+        ("h2h_fade_run", [("h2h_cov5", "le", 0.25)], "Team that failed to cover 3 of 4 or worse in the last meetings (bounce back)", "regression", "h2h"),
+    ]
     for tid, when, label, mech, fam in S:
         T.append(_t("side:" + tid, "side", "team", when, label, mech, fam))
     # ---- game totals
@@ -91,6 +102,10 @@ def seed():
         ("under_low_total", "under", [("total", "le", 216)], "Total of 216 or less", "environment", "market"),
         ("tot_steam_over", "over", [("tot_move", "ge", 1.5)], "Total moved up 1.5+ since the open", "market", "market"),
         ("tot_steam_under", "under", [("tot_move", "le", -1.5)], "Total moved down 1.5+ since the open", "market", "market"),
+    ]
+    O += [
+        ("h2h_under_run", "under", [("h2h_ou5", "le", 0.25)], "Under hit 3 of 4 or more in the last meetings (continuation)", "pace", "h2h"),
+        ("h2h_over_run", "over", [("h2h_ou5", "ge", 0.75)], "Over hit 3 of 4 or more in the last meetings (continuation)", "pace", "h2h"),
     ]
     for tid, bet, when, label, mech, fam in O:
         T.append(_t("total:" + tid, "total", bet, when, label, mech, fam))

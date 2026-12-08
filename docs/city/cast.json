@@ -588,6 +588,10 @@
   "agents/designer.json": {
    "name": "Designer's file",
    "fresh_h": 200
+  },
+  "patterns/game_trends.json": {
+   "name": "Trend of the game",
+   "fresh_h": 30
   }
  },
  "desks": [
@@ -1445,6 +1449,23 @@
    ],
    "writes": [
     "patterns/patterns.json"
+   ]
+  },
+  {
+   "id": "gametrends",
+   "company": "audit",
+   "title": "Trend of the game",
+   "code": [
+    "patterns/game_trends.py"
+   ],
+   "job": "Lists every side and total trend on each game tonight as a plain fact about that game (streaks, head-to-head runs, line moves, rest), ranks them proof first, labels each Holding / No edge yet / Watching, shows the model's read, and grades each game's headline trend the next day.",
+   "reads": [
+    "patterns/patterns.json",
+    "h2h.json",
+    "sims.json"
+   ],
+   "writes": [
+    "patterns/game_trends.json"
    ]
   },
   {

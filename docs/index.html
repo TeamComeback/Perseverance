@@ -2781,12 +2781,19 @@ const SV = {ra: r => r[5] + r[6], ast: r => r[6], tpm: r => r[7], pra: r => r[4]
 // ===================================================== RESEARCH ON CARDS (Dec 2)
 // Sharp-book check, ATS home/away and the trends that fit tonight, shown on the game brief and the player card. Research only.
 const SHN = {circasports: "Circa", pinnacle: "Pinnacle", novig: "Novig", prophetx: "ProphetX", lowvig: "LowVig", betonlineag: "BetOnline"};
-function ensureResearch(redraw) {
-  if (D._rs) return; D._rs = 1;
-  Promise.all([get("sharp.json", null).then(x => D.sharp = x || {games: {}}), get("edgelab.json", null).then(x => D.elfits = x),
+// Dec 8 fix: every screen waiting on this data is redrawn when it lands (it used to redraw only the first one to ask, and
+// the game page's redraw never ran at all), and a soft refresh reloads it in place (old copy stays up until the new one lands).
+let _rsWait = [];
+function ensureResearch(redraw, reload) {
+  if (D._rsP) { if (redraw) _rsWait.push(redraw); return D._rsP; }
+  if (D._rs === 2 && !reload) return Promise.resolve();
+  if (redraw) _rsWait.push(redraw);
+  if (D._rs !== 2) D._rs = 1;
+  return D._rsP = Promise.all([get("sharp.json", null).then(x => D.sharp = x || {games: {}}), get("edgelab.json", null).then(x => D.elfits = x),
     get("patterns/patterns.json", null).then(x => { D.ptd = x; D.ptfits = {}; ((x && x.today && x.today.fits || {}).games || []).forEach(g => g.fits.forEach(f => { if (f.p) (D.ptfits[f.p] = D.ptfits[f.p] || []).push({...f, eid: g.eid}); })); }),
     get("h2h.json", null).then(x => D.h2h = x),
-    D.trends ? 0 : get("trends.json", {sections: [], teams: []}).then(x => D.trends = x)]).catch(() => {}).then(() => { D._rs = 2; redraw && redraw(); });
+    D.trends && !reload ? 0 : get("trends.json", {sections: [], teams: []}).then(x => D.trends = x || D.trends)]).catch(() => {})
+    .then(() => { D._rs = 2; D._rsP = null; const w = _rsWait; _rsWait = []; w.forEach(f => { try { f(); } catch (e) { console.warn("research redraw", e); } }); });
 }
 const sgn1 = x => (x > 0 ? "+" : "") + x.toFixed(1);
 function sharpHtml(eid, g) {
@@ -2860,7 +2867,7 @@ function h2hHtml(g) {
     <div class="desc" style="margin-top:6px">Lines are DraftKings. Opening lines exist for games since Dec 5 2025 (ESPN's free feed); earlier games show the score only. A team missing one of its top two minutes players is noted. ${T && T < 6 ? "Under six lined meetings is too few to read anything into." : ""}</div>${st}</div>`;
 }
 function researchHtml(g, st) {
-  ensureResearch(() => { if (typeof fillGame === "function" && GV.view === g.espn_id) fillGame(true); });
+  ensureResearch(() => window.gamesRedraw && window.gamesRedraw());      // redraws whichever game is open when the data lands
   if (D._rs !== 2) return "";
   const STN = {pts: "PTS", tpm: "3PM", ra: "R+A", reb: "REB", ast: "AST", pra: "PRA"}, fits = gameFits(g);
   return sharpHtml(g.espn_id, g) + (st === "pre" ? atsHtml(g) : "") + h2hHtml(g) + (st === "pre" && fits.length ? `<div class="card" style="margin-top:10px"><div class="lbl" style="margin-top:0">Trends tonight <span class="dim">props that fit a tracked trend at -130 or better</span></div>${fitRows(fits.slice(0, 8), STN)}${fits.length > 8 ? `<div class="desc">+${fits.length - 8} more in Model → Edge Lab</div>` : ""}<div class="desc"><b>Research only</b>: trends are being tested, not proven.</div></div>` : "");
@@ -4636,14 +4643,17 @@ async function softRefresh(manualTap) {
   _refBusy = true; const tag = $("updated"), was = tag.textContent;
   if (manualTap) tag.textContent = "refreshing…";
   try {
-    const c = await coreLoad(), changed = !c.state || c.state.updated !== D.state.updated || (c.players && c.players.date !== (D.players || {}).date) || (c.players && c.players.updated !== (D.players || {}).updated);
+    const c = await coreLoad(), changed0 = !c.state || c.state.updated !== D.state.updated || (c.players && c.players.date !== (D.players || {}).date) || (c.players && c.players.updated !== (D.players || {}).updated), changed = changed0;
     _refAt = Date.now();
     if (!c.state) { tag.textContent = was; return; }
     if (changed || manualTap) {
       const keepY = window.scrollY, tab = store.get("tab", "today");
-      Object.assign(D, {state: c.state, budget: c.budget, bd: c.bd, hist: c.hist, pz: c.pz, players: c.players, dvp: c.dvp});
+      // fetch the new sims and research first, then swap: nothing on screen is emptied while the new copy loads (Dec 8 fix)
+      const [sims] = await Promise.all([get("sims.json", D.sims || {games: {}}), ensureResearch(null, true)]);
+      Object.assign(D, {state: c.state, budget: c.budget, bd: c.bd, hist: c.hist, pz: c.pz, players: c.players, dvp: c.dvp, sims});
       D.repoSaved = c.saved;                       // your own bets live on this phone: the refresh never touches them
-      ["_rs", "sims", "trends", "livetrack", "calib", "sharp", "elfits", "ptd", "matchtop", "simtop", "carpet"].forEach(k => { D[k] = undefined; });
+      D.gtr = undefined;                           // Trend of the game: re-read on the next draw
+      ["livetrack", "calib", "matchtop", "simtop", "carpet"].forEach(k => { D[k] = undefined; });
       if (!busy && RENDER[tab]) { RENDER[tab](); window.scrollTo(0, keepY); }
     }
     tag.textContent = "updated " + ago(D.state.updated);

@@ -17,6 +17,7 @@ async function renderGames() {
   if (!D.sims) D.sims = await get("sims.json", {games: {}});
   if (D.tm === undefined) D.tm = await get("team_model.json", null);
   if (!D.dkday || D.dkday.date !== D.players.date) D.dkday = await get(`dk/${D.players.date}.json`, {date: D.players.date, games: {}});
+  if (D.gtr === undefined) D.gtr = await get("patterns/game_trends.json", null);
   clearInterval(GV.timer);
   GV.timer = setInterval(() => { if (store.get("tab") !== "games" || document.hidden) return; GV.view ? pollGame() : refreshScores(); }, 30000);
   if (GV.view && gOf(GV.view)) renderGamePage(); else { GV.view = null; renderScoreboard(); }
@@ -47,7 +48,7 @@ async function refreshScores() {
 function gCardHtml(g) {
   const s = sbOf(g.espn_id), n = nowOf(g.espn_id), st = gState(g);
   const sc = n ? {away: n.score[0], home: n.score[1]} : s && s.state !== "pre" ? {away: s.away.score, home: s.home.score} : null;
-  const dk = dkOf(g.espn_id), ln = dk.close || dk.open, sim = (D.sims.games || {})[g.espn_id];
+  const dk = dkOf(g.espn_id), ln = dk.close || dk.open, sim = ((D.sims || {}).games || {})[g.espn_id];
   const lead = sc && st === "post" ? (sc.home > sc.away ? "home" : "away") : null;
   const row = side => `<div class="gs-r${lead === side ? " w" : ""}${lead && lead !== side ? " l" : ""}"><span class="ab">${esc(g[side])}</span><span class="nm">${esc((g[side + "_name"] || "").split(" ").slice(-1)[0])}</span><span class="sc">${sc ? sc[side] : ""}</span></div>`;
   const status = st === "in" ? `<span class="pill live">${esc(n ? n.detail : s ? s.detail : "Live")}</span>` : st === "post" ? '<span class="pill fin">Final</span>' : `<span class="t">${tod(g.start)}</span>`;
@@ -55,8 +56,10 @@ function gCardHtml(g) {
   const og = window.ourGame ? ourGame(g.espn_id) : null;
   const simTxt = og ? `Ours ${esc(g.home)} ${spS(og.sp)} · O/U ${f1(og.tot)} · ${esc(og.win >= 0.5 ? g.home : g.away)} ${Math.round(Math.max(og.win, 1 - og.win) * 100)}%`
     : sim ? `Sim ${Math.round(sim.avg.away)}–${Math.round(sim.avg.home)} · ${esc(sim.win_home >= 0.5 ? g.home : g.away)} ${Math.round(Math.max(sim.win_home, 1 - sim.win_home) * 100)}%` : "";
+  const tr = st === "pre" ? gtOf(g.espn_id) : null, th = tr && tr.head;
+  const trTxt = th ? `<div class="mdl gtl"><b>Trend:</b> ${esc(th.x.split(" · ")[0])}</div>` : "";
   return `<div class="gcard gs" data-g="${g.espn_id}"><div class="gs-top">${status}${isWatched("games", g.espn_id) ? '<span class="gold" style="margin-left:auto">★</span>' : ""}</div>${row("away")}${row("home")}
-    ${lineTxt ? `<div class="mdl">${lineTxt}</div>` : ""}${simTxt ? `<div class="mdl"${og ? ' style="color:var(--text)"' : ""}>${simTxt}</div>` : ""}</div>`;
+    ${lineTxt ? `<div class="mdl">${lineTxt}</div>` : ""}${simTxt ? `<div class="mdl"${og ? ' style="color:var(--text)"' : ""}>${simTxt}</div>` : ""}${trTxt}</div>`;
 }
 
 // ------------------------------------------------------------------ game page
@@ -101,6 +104,7 @@ async function ensureP(g) {
   GV.calib = null;
   if (SIMV.now && SIMV.now.state === "in" && SIMV.gameId === g.espn_id) liveSimFromHere();
 }
+window.gamesRedraw = () => { if (store.get("tab") === "games" && GV.view && gOf(GV.view)) fillGame(true); };
 window.gamesLiveHook = () => { if (store.get("tab") === "games" && GV.view && GV.view === SIMV.gameId) fillGame(false); };
 
 function fillGame(force) {
@@ -143,7 +147,7 @@ function headHtml(g, n) {
 
 function gameSub(g, n) {
   const st = gState(g), id = g.espn_id, A = g.away, H = g.home, dk = dkOf(id), c = dk.close || dk.open;
-  const sim = (D.sims.games || {})[id];
+  const sim = ((D.sims || {}).games || {})[id];
   if (st === "in") {
     if (!n) return '<div class="empty">Loading the live game…</div>';
     return `<div class="card">${liveValueHtml(n, c, A, H)}<div class="desc">Updated ${esc(n.at ? n.at.toLocaleTimeString([], {hour: "numeric", minute: "2-digit", second: "2-digit"}).toLowerCase() : "")} · refreshes every 30s</div>
@@ -178,7 +182,7 @@ function gameSub(g, n) {
     return rows.length ? `<div class="card gsum">${rows.map(([k, v]) => `<div class="row2"><span>${k}</span><span style="text-align:right">${v}</span></div>`).join("")}</div>` : "";
   })();
   const mv = (x, y) => x == null || y == null || x === y ? "" : ` <span class="gold">(${y > x ? "+" : ""}${f1(y - x)})</span>`;
-  return `${summary}${gamePatterns(id)}${ourVsBooks(g, c)}<div class="card" style="margin-top:10px">
+  return `${summary}${gameTrends(g, c)}${gamePatterns(id)}${ourVsBooks(g, c)}<div class="card" style="margin-top:10px">
       ${sim ? `<div class="lbl" style="margin-top:0">Sim · 10,000 games</div>
         <div style="font-size:16px;font-weight:700">${esc(A)} ${f1(sim.avg.away)} – ${f1(sim.avg.home)} ${esc(H)}</div>
         <div class="desc">${esc(sim.win_home >= 0.5 ? H : A)} wins ${Math.round(Math.max(sim.win_home, 1 - sim.win_home) * 100)}% · total ${f1(T[0])} (80% of sims ${rng}) · ${esc(sim.margin >= 0 ? H : A)} by ${f1(Math.abs(sim.margin))}</div>` : '<div class="desc">The sim projection arrives with the next research run.</div>'}
@@ -356,7 +360,7 @@ function matchSub(g) {
 
 function boxSub(g, n) {
   if (n && n.box && ((n.box.home || []).length || (n.box.away || []).length)) return `<div class="card">${uid(liveBoxHtml(n, g.away, g.home))}</div>`;
-  const sim = (D.sims.games || {})[g.espn_id];
+  const sim = ((D.sims || {}).games || {})[g.espn_id];
   if (gState(g) !== "pre") return '<div class="empty">Loading the box score…</div>';
   if (!sim) return '<div class="empty">The projected box score arrives with the next sim run.</div>';
   const tb = side => {
@@ -461,6 +465,38 @@ function propsSub(g) {
   const side = ab => rows.filter(r => r.team === ab);
   return [g.away, g.home].map(ab => `<h2>${esc(ab)}</h2><div class="card" style="padding:2px 12px">${side(ab).map(cRow).join("") || '<div class="empty">No projected players.</div>'}</div>`).join("")
     + '<div class="desc" style="margin:6px 2px">Each player\'s strongest stat by conviction. Tap a player for every stat, hit rates and line history.</div>';
+}
+
+// ------------------------------------------------------------------ Trend of the game (Dec 8)
+// patterns/game_trends.json: every side/total trend on this game as a fact about tonight, ranked (proof first), with a
+// proof label (Holding / No edge yet / Watching) and the model's own read. Research only.
+const gtOf = id => { const T = D.gtr; return T && T.day === D.players.date ? (T.games || {})[id] : null; };
+function gtModel(i, g, c) {
+  const o = window.ourGame ? ourGame(g.espn_id) : null;
+  if (o && c) {
+    let p = null;
+    if (i.mkt === "total" && c.tot != null && o.overAt) { const q = o.overAt(c.tot); p = q == null ? null : i.bet === "over" ? q : 1 - q; }
+    if (i.mkt === "side" && c.sp != null) { const q = o.coverAt(c.sp); p = i.team === g.home ? q : 1 - q; }
+    if (p != null) return p >= 0.53 ? `<span class="pos">Model agrees · ${Math.round(p * 100)}%</span>` : p <= 0.47 ? `<span class="neg">Model disagrees · ${Math.round(p * 100)}%</span>` : `<span class="dim">Model: no lean (${Math.round(p * 100)}%)</span>`;
+  }
+  const m = i.model; if (!m) return "";
+  return m.agree === true ? `<span class="pos">Model agrees · ${esc(m.txt)}</span>` : m.agree === false ? `<span class="neg">Model disagrees · ${esc(m.txt)}</span>` : `<span class="dim">${esc(m.txt)}</span>`;
+}
+function gameTrends(g, c) {
+  const T = gtOf(g.espn_id); if (!T || !T.items || !T.items.length) return "";
+  const pf = i => `<span class="${i.proof.cls}" style="font-weight:700">${esc(i.proof.label)}</span>`;
+  const more = i => `<div class="gtd desc" style="display:none;padding:3px 0 0">${esc(i.proof.txt)}.${(i.also || []).map(a => `<br>Also: ${esc(a.label)}, ${esc(a.proof)}.`).join("")}<br>Rule: ${esc(i.label)}.</div>`;
+  const row = i => `<div style="padding:7px 0;border-top:1px solid var(--line);cursor:pointer" onclick="const d=this.querySelector('.gtd');d.style.display=d.style.display==='none'?'block':'none'">
+      <div>${esc(i.x)}</div><div class="desc" style="margin-top:2px"><b style="color:var(--text)">${esc(i.pick)}</b> · ${pf(i)} · ${gtModel(i, g, c)}</div>${more(i)}</div>`;
+  const h = T.items[0], rest = T.items.slice(1, 4), tail = T.items.slice(4), R = (D.gtr || {}).record || {};
+  return `<div class="card" style="margin-top:10px"><div style="display:flex;align-items:baseline"><div class="lbl" style="margin-top:0;flex:1">Trend of the game</div><span class="desc">${T.n} trend${T.n === 1 ? "" : "s"} on this game</span></div>
+    <div style="cursor:pointer" onclick="const d=this.querySelector('.gtd');d.style.display=d.style.display==='none'?'block':'none'">
+      <div style="font-size:15.5px;font-weight:700;line-height:1.35;margin-top:2px">${esc(h.x)}</div>
+      <div class="desc" style="margin-top:3px"><b style="color:var(--text)">${esc(h.pick)}</b> · ${pf(h)} · ${gtModel(h, g, c)}</div>${more(h)}</div>
+    ${T.conflict ? `<div class="desc gold" style="margin-top:6px">${esc(T.conflict)}. Weigh the proof labels before leaning either way.</div>` : ""}
+    ${rest.map(row).join("")}
+    ${tail.length ? `<details style="margin-top:4px"><summary class="desc">${tail.length} more trend${tail.length === 1 ? "" : "s"}</summary>${tail.map(row).join("")}</details>` : ""}
+    <div class="desc" style="margin-top:6px">Tap a trend for its record. <b>Holding</b> = past the testing bar in Patterns; <b>No edge yet</b> = tested on 40+ games without beating the price; <b>Watching</b> = too few games to tell. Research only.${R.w + R.l ? ` Headline trend record: ${R.w}-${R.l}.` : ""}</div></div>`;
 }
 
 RENDER.games = renderGames;

@@ -313,6 +313,16 @@ catch (e) { bad("city map: " + ((e.stderr || "") + (e.stdout || "")).trim().repl
       const gid = await p.evaluate(() => (D.players.games[0] || {}).espn_id);
       if (gid) for (const sub of ["game", "match", "props", "lines", "box"]) { const n = errs.length; await p.evaluate(([g, s]) => { go("games"); openGame(g, s); }, [gid, sub]); await p.waitForTimeout(800);
         errs.length === n ? ok(`game page · ${sub}`) : bad(`game page ${sub}: ${errs.slice(n).join(" | ")}`); }
+      // Dec 8: the game page keeps every section: first game opened, a second game, and through a soft refresh
+      if (gl.length) { const secs = () => p.evaluate(() => [...document.querySelectorAll("#gBody .lbl, #gBody h2")].map(x => x.textContent.trim().slice(0, 18)));
+        await p.evaluate(() => { D._rs = undefined; D._rsP = null; D.ptd = undefined; }); await p.evaluate(x => { go("games"); openGame(x, "game"); }, gl[0]); await p.waitForTimeout(1500);
+        const a = await secs(); await p.evaluate(x => { go("games"); openGame(x, "game"); }, gl[gl.length - 1]); await p.waitForTimeout(1200);
+        const b = await secs(); await p.evaluate(() => softRefresh(true)); await p.waitForTimeout(2500); const c2 = await secs();
+        const lost = b.filter(x => !c2.includes(x)), research = a.some(x => /Sharp check|Head to head|Against the spread/.test(x));
+        research && !lost.length ? ok(`game page: research on the first game opened, ${b.length} sections kept through a refresh`) : bad(`game page lost data: first-open research ${research}, lost on refresh ${lost.join(", ")}`);
+        const gt = await p.evaluate(() => !!document.querySelector("#gBody") && [...document.querySelectorAll("#gBody .lbl")].some(x => /Trend of the game/.test(x.textContent)));
+        const want = await p.evaluate(() => { const T = D.gtr; return !!(T && T.day === D.players.date && Object.values(T.games || {}).some(g => g.items && g.items.length)); });
+        !want || gt ? ok(want ? "Trend of the game card on the game page" : "Trend of the game: no file for today yet") : bad("Trend of the game card missing"); }
       // the city: draws, opens a building, traces a bet to its end
       { const n = errs.length; await p.goto("http://localhost:8899/city.html"); await p.waitForTimeout(1500);
         const blds = await p.evaluate(() => document.querySelectorAll("#city .bld[data-co]").length);

@@ -164,6 +164,11 @@ def run(mode="daily", day=None, log=print):
     except Exception as e:
         log(f"[patterns] overview failed: {e}")
         overview = {}
+    try:                                    # Trend of the game (Dec 8): every side/total trend on each game, ranked, with proof labels
+        from . import game_trends as GTR
+        GTR.run(H, trends, stats, cards, lines, sims_doc, day, _save, _load)
+    except Exception as e:
+        log(f"[patterns] game trends failed: {e}")
     stacks = closer.stack(cards)
     state["picks"] = grade_picks(state["picks"], H)
     state["picks"] = lock_picks(state["picks"], cards, day)

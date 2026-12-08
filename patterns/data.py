@@ -72,7 +72,7 @@ class History:
                     cov = None if c == 0 else int(c > 0)
                 if tot is not None and pf is not None and pa is not None and pf + pa != tot:
                     ov = int(pf + pa > tot)
-                self.team.setdefault(t, []).append({"d": g["d"], "pf": pf, "pa": pa, "home": home, "sp": sp, "tot": tot,
+                self.team.setdefault(t, []).append({"d": g["d"], "opp": o, "pf": pf, "pa": pa, "home": home, "sp": sp, "tot": tot,
                                                     "cov": cov, "ov": ov, "tpts": (pf or 0) + (pa or 0), "st": g.get("st"),
                                                     "allowed": side_stats[o]})
             for p in g.get("players") or []:
@@ -124,7 +124,21 @@ class History:
             else:
                 break
         out["road_run"] = run if not h[-1]["home"] else 0
+        st = 0                                       # win/loss streak: +3 = won 3 straight, -2 = lost 2 straight (Dec 8)
+        for e in reversed(h):
+            if e["pf"] is None or e["pa"] is None or e["pf"] == e["pa"]:
+                break
+            w = 1 if e["pf"] > e["pa"] else -1
+            if st and (w > 0) != (st > 0):
+                break
+            st += w
+        out["streak"] = st
         return out
+
+    def meetings(self, team, opp, day, k=5, days=800):
+        """The last k regular-season or playoff meetings before day (within ~2 seasons), newest last (Dec 8)."""
+        lo = (_dday(day) - timedelta(days=days)).isoformat()
+        return [e for e in self.tslice(team, day) if e.get("opp") == opp and e["d"] >= lo][-k:]
 
     # ---- player features
     def player_form(self, pid, day, stat):
@@ -205,6 +219,13 @@ def team_row(H, day, team, opp, home, sp, tot, mv=None):
         r["tot_gap"] = tot - (a["pace10"] + b["pace10"]) / 2
     if mv:
         r["sp_move"] = mv[0] if home else -mv[0]       # team's own spread change: negative = more favored than at the open
+    r["streak"], r["opp_streak"] = a.get("streak", 0), b.get("streak", 0)
+    m = H.meetings(team, opp, day)
+    if m:
+        r["lost_last_mtg"] = int((m[-1]["pf"] or 0) < (m[-1]["pa"] or 0))
+        cov = [e["cov"] for e in m if e["cov"] is not None]
+        if len(cov) >= 3:
+            r["h2h_cov5"] = sum(cov) / len(cov)
     return r
 
 
@@ -220,6 +241,9 @@ def total_row(H, day, home_t, away_t, sp_home, tot, mv=None):
         r["ou_avg"] = (a["ou10"] + b["ou10"]) / 2
     if mv and mv[1] is not None:
         r["tot_move"] = mv[1]
+    ov = [e["ov"] for e in H.meetings(home_t, away_t, day) if e["ov"] is not None]
+    if len(ov) >= 3:
+        r["h2h_ou5"] = sum(ov) / len(ov)              # share of the last (up to 5) lined meetings that went over
     return r
 
 

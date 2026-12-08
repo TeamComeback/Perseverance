@@ -655,3 +655,15 @@ Every card tells its own story instead of the slate's (`docs/story.js`, run by `
 - **The lead:** each card shows its angle (Role, Matchup, Form, Spot, Script, Market, Minutes, Schedule, Model), the top distinctive reason and the main risk; the verdict line is rebuilt from the same reasons. The Daily Briefing writer gets the story line and is told no two cards should open the same way.
 - **Learning:** every priced prop's angle is logged (`case_log.json` row[8]) and graded; "Which stories have paid" sits under Best Bets → What the model has learned.
 - It never changes a probability, pick or price. `tools/check.js` step 2c fails if two picks open with the same story.
+
+## Trend of the game (Dec 8 2026)
+On each game's Overview, right under the summary, plus one line on the game's tile (`patterns/game_trends.py` → `docs/data/patterns/game_trends.json`, built on every Patterns run).
+- **Every side and total trend that fires on the game**, written as a fact about tonight with its own numbers: streaks, head-to-head runs ("Under is 4-1 in the last 5 lined BOS-ATL meetings"), line moves, rest.
+- **Proof label on each:** Holding (Confident/Consider in Patterns), No edge yet (tested on 40+ games without beating the price), Watching (too few games). Head-to-head trends also carry `h2h.json`'s own test (past meetings vs the next one). Tap a trend for its record.
+- **Ranked proof first**, then how far tonight's number is past the rule, with a nudge for situation and head-to-head trends; situations that fire on a big share of all games and haven't beaten the line sink. Two rules on the same fact merge (the other shows as "Also").
+- **Model's read** beside each trend (Our Book: agrees / disagrees / no lean), and a note when the top trends split.
+- **New Patterns rules** (tested from Dec 8): favorite off 2+ straight losses, underdog facing one, underdog on a 3+ win streak, 4+ game win/loss streaks, revenge spot, ATS runs in the last meetings, over/under runs in the last meetings. New features: `streak`, `opp_streak`, `lost_last_mtg`, `h2h_cov5`, `h2h_ou5`.
+- **Graded:** each game's headline trend is logged (`game_trends_log.json`) and graded on ESPN's closing line; the record shows on the card.
+
+## Game page data fix (Dec 8 2026)
+Sections (Patterns, Sharp check, Against the spread, Head to head, Trends tonight) vanished on the first game opened and after every 5-minute soft refresh. The shared research loader only redrew the first screen to ask (and its game-page redraw pointed at a function it couldn't see); the soft refresh emptied sims and research before reloading them. Now every waiting screen is redrawn, and the refresh loads the new copy before swapping it in. `tools/check.js --ui` opens two games and refreshes, and fails if any section is lost.
