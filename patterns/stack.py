@@ -152,7 +152,7 @@ def bets_of_game(eid, cards, tempo, margin, sims_g, trends_by_id):
             price = now[1] if bet == "over" else now[2]
             pmo = nv(now[1], now[2])
         out.append({"pid": pid, "player": c0["player"], "team": c0.get("team"), "stat": stat, "bet": bet, "line": line, "line0": line0, "price": price,
-                    "key": c0["key"], "pmo": pmo, "score": sc[bet], "against": against, "net": net,
+                    "key": c0["key"], "pmo": pmo, "moved": c0.get("moved") if c0.get("gate") != "lifted" else None, "score": sc[bet], "against": against, "net": net,
                     "contested": against >= 0.6 * sc[bet], "mechs": sorted(by_mech), "starter": starter, "stale": c0.get("stale"),
                     "fit": fit_of(bet, tempo, margin, starter),
                     "trends": [{"id": c["trend"], "label": c["label"], "mech": c["mech"], "status": "Leaning" if c.get("lean") else c["status"],
@@ -311,7 +311,7 @@ def game_sgps(eid, bets, sims_g, script):
     P = sims_g.get("players") or {}
     legs = []
     for b in bets:
-        if b["contested"] or b["fit"] == "fights" or b["stale"]:
+        if b["contested"] or b["fit"] == "fights" or b["stale"] or b.get("moved"):
             continue
         if len(b["mechs"]) < MIN_DISTINCT and not any(t["status"] in ("Leaning", "Consider", "Confident") for t in b["trends"]):
             continue
@@ -492,19 +492,7 @@ def _fit_reason(c, fit, tempo, margin, team_fav=None, starter=False):
     return f"{what}: the script has no clear tempo"
 
 
-def _moved_off(c, g, when):
-    """Prop trends test the game line at the open (that is how they were backtested). Say so when today's line no longer meets the rule."""
-    from .registry import OPS
-    now = {"total": g.get("tot"), "sp_abs": None if g.get("sp") is None else abs(g["sp"])}
-    for f, op, v in when or []:
-        if f in now and now[f] is not None and not OPS[op](now[f], float(v)):
-            name = "game total" if f == "total" else "spread"
-            rule = f"{float(v):g} or {'less' if op == 'le' else 'more' if op == 'ge' else 'exactly'}"
-            return f"{name} is now {now[f]:g}; the rule ({rule}) only held at the opening line"
-    return None
-
-
-def game_overview(cards, lines, sims_doc, day, trends=None):
+def game_overview(cards, lines, sims_doc, day, gate=None):
     """Per game (keyed by ESPN id): the script, and every Confident/Consider trend card on that game marked fits / fights / neutral."""
     sims = (sims_doc or {}).get("games") or {} if (sims_doc or {}).get("date") == day else {}
     out = {}
@@ -514,7 +502,8 @@ def game_overview(cards, lines, sims_doc, day, trends=None):
         sg = sims.get(eid) or {}
         items = []
         for c in cards:
-            if c.get("eid") != eid or c.get("tier") not in OVERVIEW_TIERS or c.get("status") == "Retired" or c.get("out"):
+            tier = c.get("tier0") or c.get("tier")
+            if c.get("eid") != eid or tier not in OVERVIEW_TIERS or c.get("status") == "Retired" or c.get("out"):
                 continue
             fav, starter = None, False
             if c["mkt"] == "side":
@@ -526,8 +515,14 @@ def game_overview(cards, lines, sims_doc, day, trends=None):
                 pl = (sg.get("players") or {}).get(c.get("pid")) or {}
                 starter = (pl.get("min") or 0) >= 24
                 fit = fit_of(c["bet"], tempo, margin, starter)
-            moved = _moved_off(c, g, (trends or {}).get(c["trend"])) if c["mkt"] in R.PROP_MARKETS else None
-            items.append({"moved": moved, "x": c["text"], "label": c["label"], "tier": c["tier"], "score": c.get("score"), "mkt": c["mkt"], "mech": c["mech"],
+            moved = c.get("moved") if c.get("tier0") else None          # gated: the rule no longer holds at today's line
+            lifted = None
+            if c.get("moved") and c.get("gate") == "lifted":
+                m = ((gate or {}).get(c["trend"]) or {}).get("moved") or {}
+                lifted = (f"{c['moved'].split(';')[0]}, off the rule. In {m.get('n')} past bets like that it still hit "
+                          f"{round((m.get('hit') or 0) * 100)}% (market {round((m.get('mkt') or 0) * 100)}%), so it stays")
+            items.append({"moved": moved, "lifted": lifted,
+                          "x": c["text"], "label": c["label"], "tier": tier, "score": c.get("score"), "mkt": c["mkt"], "mech": c["mech"],
                           "fit": fit, "fit_why": _fit_reason(c, fit, tempo, margin, fav, starter), "why": c.get("why"), "risk": c.get("risk"),
                           "n": c.get("n"), "hit": c.get("hit"), "live_n": c.get("live_n"), "stale": c.get("stale")})
         order = {"fits": 0, "neutral": 1, "fights": 2}

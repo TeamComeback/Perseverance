@@ -346,12 +346,26 @@ def test_recent_games_newest_first_and_live_flag():
 def test_game_overview_only_confident_consider_and_flags_moved_line():
     from patterns import stack as SK
     lines = {"1": {"home": "MEM", "away": "SA", "sp": 8.5, "tot": 219.5}}
-    mk = lambda tier, bet, tid: {"eid": "1", "mkt": "ra", "bet": bet, "tier": tier, "status": "Building", "trend": tid, "text": "X " + bet,
-                                 "label": "L", "mech": "form", "pid": "p", "out": False}
-    cards = [mk("Consider", "under", "low"), mk("Pass", "over", "other"), mk("Confident", "over", "plain")]
-    ov = SK.game_overview(cards, lines, None, "2026-12-08", {"low": [["total", "le", 216]], "plain": [["l10_rate", "ge", 0.8]]})["1"]
-    assert len(ov["items"]) == 2                                   # Pass cards never show on the Overview
-    low = next(i for i in ov["items"] if i["x"] == "X under")
-    assert low["moved"] and "216 or less" in low["moved"]
-    assert ov["items"][-1] is low and ov["moved"] == 1            # moved-off trends sort last and leave the fit tally
-    assert next(i for i in ov["items"] if i["x"] == "X over")["moved"] is None
+    mk = lambda tier, bet, tid, **k: {"eid": "1", "mkt": "ra", "bet": bet, "tier": tier, "status": "Building", "trend": tid, "text": "X " + bet + tid,
+                                      "label": "L", "mech": "form", "pid": "p", "out": False, **k}
+    cards = [mk("Pass", "under", "low", tier0="Consider", moved="game total is now 219.5; the rule (216 or less) only held at the opening line", gate="on"),
+             mk("Pass", "over", "other"), mk("Confident", "over", "plain"),
+             mk("Consider", "under", "lift", moved="game total is now 219.5; x", gate="lifted")]
+    gate = {"lift": {"moved": {"n": 42, "hit": 0.64, "mkt": 0.5}}}
+    ov = SK.game_overview(cards, lines, None, "2026-12-08", gate)["1"]
+    assert len(ov["items"]) == 3                                   # plain Pass cards never show on the Overview
+    gated = next(i for i in ov["items"] if i["x"] == "X underlow")
+    assert gated["moved"] and gated["tier"] == "Consider" and ov["items"][-1] is gated and ov["moved"] == 1
+    lift = next(i for i in ov["items"] if i["x"] == "X underlift")
+    assert lift["moved"] is None and "42 past bets" in lift["lifted"]
+
+
+def test_line_gate_study():
+    from patterns import gate as GT
+    t = {"id": "ra:u", "mkt": "ra", "bet": "under", "when": [["total", "le", 216]], "label": "low"}
+    assert GT.broken(t, {"total": 219.5}) and GT.broken(t, {"total": 215}) is None and GT.broken(t, {"total": None}) is None
+    assert GT.line_conds({"mkt": "total", "when": [["total", "le", 216]]}) == []        # game totals already use the live line
+    row = lambda tot, actual: {"actual": actual, "dnp": False, "F": {"open": {"total": 215, "_L": [8.5, 1.9, 1.9]}}, "gclose": {"total": tot}}
+    S = GT.study([t], {"ra": [row(219, 5)] * 30 + [row(219, 12)] * 5 + [row(214, 12)] * 10})["ra:u"]
+    assert S["moved"]["n"] == 35 and S["held"]["n"] == 10 and S["gate"] == "lifted"
+    assert GT.study([t], {"ra": [row(219, 12)] * 40})["ra:u"]["gate"] == "on"

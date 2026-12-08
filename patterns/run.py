@@ -4,7 +4,7 @@ from datetime import date, timedelta
 
 from agent import config, store
 
-from . import closer, data as D, engine as E, leads as LD, registry as R, stack as SK
+from . import closer, data as D, engine as E, leads as LD, registry as R, stack as SK, gate as GT
 from .stats import PRICE
 
 VERSION = 1
@@ -143,7 +143,12 @@ def run(mode="daily", day=None, log=print):
     for t in trends:
         state["reg"].setdefault(t["id"], day if day > START else START)
     stats = E.evaluate(trends, rows, state["reg"])
-    cards = closer.todays_matches(H, trends, stats, day, research=True)
+    try:
+        gate = GT.study(trends, rows)
+    except Exception as e:
+        log(f"[patterns] line gate study failed: {e}")
+        gate = {}
+    cards = closer.todays_matches(H, trends, stats, day, research=True, gate=gate)
     lines = D.latest_game_lines(day)
     fits = closer.fits(cards, lines)
     state.setdefault("sgps", [])
@@ -155,7 +160,7 @@ def run(mode="daily", day=None, log=print):
         log(f"[patterns] stacks failed: {e}")
         board, sims_doc = [], _load_sims()
     try:
-        overview = SK.game_overview(cards, lines, sims_doc, day, {t["id"]: t["when"] for t in trends})
+        overview = SK.game_overview(cards, lines, sims_doc, day, gate)
     except Exception as e:
         log(f"[patterns] overview failed: {e}")
         overview = {}
@@ -182,7 +187,7 @@ def run(mode="daily", day=None, log=print):
            "params": {"fdr_q": E.FDR_Q, "min_n": E.MIN_N, "live_n": E.LIVE_N, "confident": E.CONFIDENT, "consider": E.CONSIDER,
                       "prior_n": 40, "price": PRICE, "intake_day": LD.MAX_PER_DAY, "intake_week": LD.MAX_PER_WEEK},
            "counts": counts, "trends": rows_out, "today": {"cards": [c for c in cards if c["tier"] != "Pass" or c.get("lean")], "matches": len(cards), "stacks": stacks, "fits": fits, "board": board, "overview": overview},
-           "ledger": ledger(state["picks"]), "sgp_ledger": SK.sgp_ledger(state["sgps"]), "sgp_recent": state["sgps"][-24:], "picks": state["picks"][-80:], "history": state["days"][-30:],
+           "gate": gate, "ledger": ledger(state["picks"]), "sgp_ledger": SK.sgp_ledger(state["sgps"]), "sgp_recent": state["sgps"][-24:], "picks": state["picks"][-80:], "history": state["days"][-30:],
            "leads": {"registered": len(LD.load()["leads"]), "recent": LD.load()["leads"][-8:]}}
     _save("patterns.json", doc, compact=True)
     _save("state.json", state)

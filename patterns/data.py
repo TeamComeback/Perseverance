@@ -305,7 +305,9 @@ def build_prop_rows(H, stat, days=None, dk_dir=None):
             row = {"day": day, "pid": str(r.get("pid")), "name": r.get("name"), "team": r.get("team"), "opp": r.get("opp"),
                    "actual": r.get("actual"), "dnp": r.get("res") == "dnp", "pm": r.get("pm"), "key": k, "game": gm.get("home"),
                    "home": None if not gm.get("home") else int(r.get("team") == gm.get("home")), "eid": r.get("espn_id"),
-                   "start": gm.get("start")}
+                   "start": gm.get("start"),
+                   "gclose": {"total": (gm.get("close") or {}).get("tot"),
+                              "team_sp_abs": None if (gm.get("close") or {}).get("sp") is None else abs(gm["close"]["sp"])}}
             F = {}
             for mode, L in (("open", r.get("o")), ("close", r.get("c"))):
                 if L and len(L) >= 3:

@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 
 from agent import config
 
-from . import data as D
+from . import data as D, gate as GT
 from . import engine as E
 from . import registry as R
 from .stats import PRICE, nv
@@ -36,7 +36,7 @@ def _started(start, now):
         return False
 
 
-def todays_matches(H, trends, stats, day, now=None, research=False):
+def todays_matches(H, trends, stats, day, now=None, research=False, gate=None):
     """Every trend that fires on today's slate, fully scored. research=True also includes trends still under the
     testing minimum (Watching): they carry no score and can never be a pick, they only show what fits."""
     now = now or datetime.now(timezone.utc)
@@ -113,10 +113,15 @@ def todays_matches(H, trends, stats, day, now=None, research=False):
                 ag = E.NEUTRAL["agree"] if pm is None else 5 * E.clamp(((pm - 0.5) if t["bet"] == "over" else (0.5 - pm)) / 0.05)
                 parts = {"market": round(15 * E.clamp((0.04 - diff) / 0.03), 1),
                          "context": 0 if out else (3 if stale else 7), "agree": round(ag, 1)}
+                moved = GT.broken(t, GT.now_of(g)) if g else None
+                gst = (gate or {}).get(t["id"], {}).get("gate") if moved else None
                 card(t, st, row["key"], row.get("eid"), f"{row['name']} {t['bet']} {L[0]:g} {mkt.upper()}", parts,
                      {"line": L[0], "price": odds, "game": (f"{g['away']}@{g['home']}" if g.get("home") else f"{row['opp']} vs {row['team']}"), "player": row["name"],
                       "stale": stale, "out": out, "pid": row["pid"], "stat": mkt, "pmo": round(po, 4),
-                      "now": ((row.get("F") or {}).get("close") or {}).get("_L")})
+                      "now": ((row.get("F") or {}).get("close") or {}).get("_L"), "moved": moved, "gate": gst})
+                cd = cards[-1]
+                if moved and gst != "lifted" and cd["tier"] != "Pass":
+                    cd["tier0"], cd["tier"], cd["lean"] = cd["tier"], "Pass", False     # line gate: research only until the line comes back
     cards.sort(key=lambda c: (TIER_ORDER[c["tier"]], -(c["score"] or 0)))
     return cards
 

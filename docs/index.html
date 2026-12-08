@@ -4538,6 +4538,16 @@ function ptSides(P, grp, pre) {
   return {c, today, leanH, stacks, picks, list, base, leads};
 }
 const ptStrip = (c, pre) => `<div class="elf"><div class="elc tap ${c.Confident ? "pos" : ""}" onclick="ptGo('Confident','${pre}')"><b>${c.Confident}</b><span>Confident</span></div><div class="elc tap ${c.Consider ? "gold" : ""}" onclick="ptGo('Consider','${pre}')"><b>${c.Consider}</b><span>Consider</span></div><div class="elc tap" onclick="ptGo('Building','${pre}')"><b>${c.Building}</b><span>Building</span></div><div class="elc tap" onclick="ptGo('Watching','${pre}')"><b>${c.Watching}</b><span>Watching</span></div><div class="elc tap ${c.Retired ? "mars" : ""}" onclick="ptGo('Retired','${pre}')"><b>${c.Retired}</b><span>Retired</span></div></div>`;
+function ptGateHtml(P) {
+  const G = Object.entries(P.gate || {});
+  if (!G.length) return '<div class="empty">No prop trend depends on a game line.</div>';
+  const pc = x => x == null ? "–" : Math.round(x * 100) + "%";
+  return `<div class="desc" style="margin-bottom:6px">Prop trends built on a game line (total, spread size) fire on the opening line, as backtested. If today's line has moved off the rule, the trend drops to research only, unless its past bets where the line moved off still beat the market (25+ bets). Then the edge is in the situation, not the number, and the gate lifts.</div>
+    ${G.map(([id, g]) => `<div class="elr"><div class="elh"><span class="elt">${esc(g.label)} <span class="dim">${esc(g.mkt === "tpm" ? "3PM" : "R+A")}</span>
+      <div class="eld">Rule held: <b>${pc(g.held.hit)}</b> vs market ${pc(g.held.mkt)} · ${g.held.n} bets</div>
+      <div class="eld">Line moved off: <b>${pc(g.moved.hit)}</b> vs market ${pc(g.moved.mkt)} · ${g.moved.n} bets</div></span>
+      <span class="${g.gate === "lifted" ? "pos" : "gold"}" style="margin-left:auto;font-weight:700;font-size:12px;white-space:nowrap">${g.gate === "lifted" ? "Lifted" : "Gate on"}</span></div></div>`).join("")}`;
+}
 async function renderPatterns() {
   const el = $("v-patterns");
   el.innerHTML = '<div class="empty">Loading Patterns…</div>';
@@ -4559,7 +4569,8 @@ async function renderPatterns() {
   const sl = P.sgp_ledger || {};
   const sgpL = sec("pt-sgp", "SGP paper record", (((sl["2"] || {}).graded || 0) + ((sl["3"] || {}).graded || 0)) + " graded · " + ptSgpRec(P), ptSgpLedger(P), false);
   const propS = sec("pt-propdata", "Prop data by game (full prop trends are in Edge Lab)", nB + " games", ptPropBoardHtml(P), PTB.open != null);
-  el.innerHTML = head + allCtl("patterns") + fitsS + S.today + sgpS + scriptS + sgpL + S.stacks + S.leanH + S.picks + S.list + S.base + S.leads + propS;
+  const gateS = sec("pt-gate", "Line gate", Object.values(P.gate || {}).filter(g => g.gate === "lifted").length + " lifted of " + Object.keys(P.gate || {}).length, ptGateHtml(P), false);
+  el.innerHTML = head + allCtl("patterns") + fitsS + S.today + sgpS + scriptS + sgpL + gateS + S.stacks + S.leanH + S.picks + S.list + S.base + S.leads + propS;
   if (PTX.scroll) { const id = PTX.scroll; PTX.scroll = null; setTimeout(() => ptOpen(id), 30); }
 }
 // ---- Prop trends (3PM and R+A), drawn in Edge Lab. Same Patterns engine and records; this is only where they are shown.
