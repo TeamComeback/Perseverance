@@ -445,6 +445,7 @@ h2::before{content:"";width:14px;height:2px;border-radius:2px;background:var(--m
 .card,details.sec{border-radius:16px}
 details.sec>summary{font-family:var(--f-display);font-weight:700;font-size:15px;letter-spacing:-.005em}
 details.sec[open]>summary{border-bottom:1px solid var(--line)}
+.tag.good{color:var(--win,#3ddc97);border-color:currentColor}.tag.bad{color:var(--loss,#ff5d73);border-color:currentColor}
 .tag{background:#ffffff08;font-family:var(--mono);font-size:10.5px}
 .btn{border-radius:12px;box-shadow:0 0 0 1px #ffffff14 inset,0 6px 18px #D8587D22}
 .btn.ghost{box-shadow:none;background:#ffffff0a}
@@ -999,6 +1000,36 @@ async function gradeAll() {
   if (n) { toast(n + " result" + (n > 1 ? "s" : "") + " graded"); const v = store.get("tab", "today"); if (RENDER[v] && !$("sheet").classList.contains("on")) RENDER[v](); }
   return n;
 }
+// Per-leg after-the-game analysis for bets you logged yourself: pull ESPN's play-by-play once per game and run legstory.js.
+let _storyBusy = false;
+async function fillStories() {
+  if (_storyBusy || !L || !window.LegStory) return; _storyBusy = true;
+  try {
+    let ch = false;
+    for (const b of L.book.bets) {
+      if (b.status === "open" || !b.review) continue;
+      const need = b.legs.some((l, i) => l.sport === "basketball_nba" && (l.final || l.result) && !((b.review.recaps || [])[i] || {}).leg);
+      if (!need) continue;
+      const recs = b.review.recaps || (b.review.recaps = []);
+      const seen = new Set(recs.filter(r => r && r.leg).map(r => r.espn_id));
+      for (let i = 0; i < b.legs.length; i++) {
+        const l = b.legs[i]; if (l.sport !== "basketball_nba" || (recs[i] || {}).leg) continue;
+        const id = l.espn_id || (l.final && l.final.espn); if (!id) continue;
+        try {
+          const sum = await (await fetch(ESPN_BASE + "basketball/nba/summary?event=" + id)).json();
+          const out = LegStory.legStory(sum, l);
+          if (out && out.lines && out.lines.length) {
+            recs[i] = Object.assign(recs[i] || {}, {kind: "basketball", espn_id: id, leg: out, final: recs[i] && recs[i].final || (l.final ? `${l.final.aa} ${l.final.away} – ${l.final.ha} ${l.final.home}` : "")});
+            if (seen.has(id)) recs[i].story_in = "first"; seen.add(id);
+            recs[i].link = recs[i].link || `https://www.espn.com/nba/game/_/gameId/${id}`;
+            ch = true;
+          }
+        } catch (e) {}
+      }
+    }
+    if (ch) { saveL(); const v = store.get("tab", "today"); if (RENDER[v] && !$("sheet").classList.contains("on")) RENDER[v](); }
+  } finally { _storyBusy = false; }
+}
 function reviewLocal(b) {
   const legs = b.legs.map(l => {
     const why = [], f = l.final;
@@ -1095,10 +1126,17 @@ const TAGS = {"beat-closing-line":["Beat closing line","good"], "lost-closing-li
   "ordinary-variance":["Ordinary variance","mid"], "model-miss":["Model miss","bad"], "model-beat":["Model beat","good"],
   "matchup-read-right":["Matchup read right","good"], "matchup-read-wrong":["Matchup read wrong","bad"], "underdog-lost":["Underdog lost","mid"],
   "upset-hit":["Upset hit","good"], "favorite-upset":["Favorite upset","bad"], "dnp-void":["Didn't play","mid"], "void":["Voided","mid"]};
+function legHtml(rc, res) {
+  const lg = rc && rc.leg; if (!lg || !(lg.lines || []).length) return "";
+  const v = lg.verdict, cls = res === "win" ? "good" : res === "loss" ? "bad" : "mid";
+  return `${v ? `<div style="margin:4px 0"><span class="tag ${cls}">${esc(v.label)}</span></div>` : ""}<ul>${lg.lines.map(x => `<li><b>${esc(x.k)}.</b> ${esc(x.t)}</li>`).join("")}</ul>`;
+}
 
 function recapHtml(rc, l) {
   if (!rc || rc.error) return "";
   const story = (rc.story || []).map(s => `<li>${esc(s)}</li>`).join("");
+  const shared = !!(rc.leg && !rc.story_in);            // first leg of a game carries the shared summary; the rest don't repeat it
+  if (rc.leg && rc.story_in) return rc.link ? `<div style="margin-top:4px"><a href="${rc.link}" target="_blank" rel="noopener">Full box score on ESPN</a> · game summary is on the first leg of this game</div>` : "";
   let q = "";
   const pa = rc.periods?.away || [], ph = rc.periods?.home || [];
   if (pa.length && rc.teams) {
@@ -1121,7 +1159,7 @@ function recapHtml(rc, l) {
   const clutch = (rc.clutch || []).map(c => `<li>${esc(c)}</li>`).join("");
   const leaders = (rc.leaders || []).map(c => `<li>${esc(c)}</li>`).join("");
   const scoring = (rc.scoring || []).slice(-8).map(c => `<li>${esc(c)}</li>`).join("");
-  return `<details><summary><span>Game story · ${esc(rc.final || "")}</span><span class="dim" style="font-size:11px">tap</span></summary>
+  return `<details><summary><span>${rc.leg ? "Game summary" : "Game story"} · ${esc(rc.final || "")}</span><span class="dim" style="font-size:11px">tap</span></summary>
     ${q}${story ? `<ul>${story}</ul>` : ""}${player}
     ${runs ? `<div class="desc" style="margin-top:6px">Scoring runs</div><ul>${runs}</ul>` : ""}
     ${clutch ? `<div class="desc" style="margin-top:6px">Closing stretch</div><ul>${clutch}</ul>` : ""}
@@ -1132,7 +1170,7 @@ function recapHtml(rc, l) {
 function reviewHtml(b) {
   const r = b.review; if (!r || b.status === "open") return "";
   const legs = (r.legs || []).map((x, i) => `${r.legs.length > 1 ? `<div class="fin" style="margin-top:6px">${esc((x.result || "").toUpperCase())} · ${esc(x.outcome)}</div>` : ""}
-    ${x.why && x.why.length ? `<ul>${x.why.map(w => `<li>${esc(w)}</li>`).join("")}</ul>` : ""}${recapHtml((r.recaps || [])[i], b.legs[i])}${x.link ? `<div style="margin-top:4px"><a href="${x.link}" target="_blank" rel="noopener">Game story and box score on ESPN</a></div>` : ""}`).join("");
+    ${legHtml((r.recaps || [])[i], x.result)}${x.why && x.why.length ? `<ul>${x.why.filter(w => !((r.recaps || [])[i] || {}).leg || /clos|price|CLV|shop|line moved|best price/i.test(w)).map(w => `<li>${esc(w)}</li>`).join("")}</ul>` : ""}${recapHtml((r.recaps || [])[i], b.legs[i])}${x.link ? `<div style="margin-top:4px"><a href="${x.link}" target="_blank" rel="noopener">Game story and box score on ESPN</a></div>` : ""}`).join("");
   const tags = (r.tags || []).map(t => { const [lbl, c] = TAGS[t] || [t, ""]; return `<span class="tg ${c}">${esc(lbl)}</span>`; }).join("");
   return `<div class="rv"><div class="fin">${r.final ? esc(r.final) + " · " : ""}${esc(r.headline)}</div>${legs}${tags ? `<div style="margin-top:7px">${tags}</div>` : ""}</div>`;
 }
@@ -3463,6 +3501,7 @@ async function fillMoveSummary() {
   el.querySelectorAll(".lmrow").forEach(r => r.onclick = () => { const x = ms.find(z => z.b.id === r.dataset.id), det = r.querySelector(".mvdet"); if (det.hidden) det.innerHTML = moveDetail(x.m); det.hidden = !det.hidden; });
 }
 function renderBets() {
+  setTimeout(() => fillStories(), 50);
   const {state, manual, bd} = D;
   $("v-bets").innerHTML =
     sec("b-race", "Bankroll · you vs agent", money(manual.stats.equity) + " vs " + money(state.stats.equity), raceHtml(), false) +
@@ -4378,6 +4417,7 @@ async function softRefresh(manualTap) {
   $("updated").style.cursor = "pointer"; $("updated").title = "Tap to refresh now"; $("updated").onclick = () => softRefresh(true);
 })();
 </script>
+<script src="legstory.js"></script>
 <script src="case.js"></script>
 <script src="refresh.js"></script>
 <script src="sim.js"></script>

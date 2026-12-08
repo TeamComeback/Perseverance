@@ -10,7 +10,7 @@ let fails = 0; const ok = m => console.log("  ok   " + m), bad = m => { fails++;
 const read = f => JSON.parse(fs.readFileSync(path.join(DATA, f), "utf8"));
 
 console.log("1. scripts parse");
-for (const f of ["case.js", "refresh.js", "sim.js", "games.js", "city.js", "city3d.js"]) { try { new Function(fs.readFileSync(path.join(DOCS, f), "utf8")); ok(f); } catch (e) { bad(`${f}: ${e.message}`); } }
+for (const f of ["legstory.js", "case.js", "refresh.js", "sim.js", "games.js", "city.js", "city3d.js"]) { try { new Function(fs.readFileSync(path.join(DOCS, f), "utf8")); ok(f); } catch (e) { bad(`${f}: ${e.message}`); } }
 const html = fs.readFileSync(path.join(DOCS, "index.html"), "utf8");
 try { new Function(html.slice(html.indexOf("<script>\nconst $") + 8, html.indexOf("</script>\n<script src="))); ok("index.html inline script"); } catch (e) { bad("index.html inline script: " + e.message); }
 
@@ -19,6 +19,25 @@ const need = {"players.json": d => d.date && Array.isArray(d.games) && d.players
   "state.json": d => d.book && d.stats, "scoreboard.json": d => d.by_stat, "team_model.json": d => d.teams && d.params, "matchup_hist.json": d => Array.isArray(d.rows) && d.n === d.rows.length && d.rows.length > 0 && d.rows[0].length === 10, "sims_day.json": d => Array.isArray(d.runs)};
 for (const [f, t] of Object.entries(need)) { try { t(read(f)) ? ok(f) : bad(f + ": missing fields"); } catch (e) { bad(`${f}: ${e.message}`); } }
 try { const pj = read("players.json"); for (const g of pj.games.filter(g => g.state === "pre")) if (!fs.existsSync(path.join(DATA, "games", g.espn_id + ".json"))) bad(`game file missing for ${g.away}@${g.home}`); ok("game files present"); } catch (e) { bad("game files: " + e.message); }
+
+console.log("2b. settled-bet analysis is unique per leg");
+try {
+  const st = read("state.json"); let games = 0, dup = 0, thin = 0;
+  for (const b of st.book.bets) {
+    const by = {};
+    for (const r of (b.review && b.review.recaps) || []) if (r && r.leg && r.leg.lines) (by[r.espn_id] = by[r.espn_id] || []).push(r.leg.lines.map(x => x.t));
+    for (const [id, arr] of Object.entries(by)) {
+      games++; const c = {};
+      for (const ls of arr) for (const t of new Set(ls)) c[t] = (c[t] || 0) + 1;
+      const shared = Object.entries(c).filter(([t, n]) => n > 1);
+      if (shared.length) { dup++; bad(`bet ${b.id} game ${id}: legs share "${shared[0][0].slice(0, 70)}"`); }
+    }
+    for (const r of (b.review && b.review.recaps) || []) if (r && r.kind === "basketball" && !r.error && !(r.leg && r.leg.lines.length)) thin++;
+  }
+  if (!dup) ok(`${games} games: no two legs share an analysis line`);
+  if (thin) console.log(`  note ${thin} basketball legs have no per-leg analysis yet (ESPN feed unavailable when built)`);
+  const LS = require(path.join(DOCS, "legstory.js")); typeof LS.legStory === "function" ? ok("legStory exported") : bad("legStory missing");
+} catch (e) { bad("2b: " + e.message); }
 
 console.log("3. sim engine");
 try {

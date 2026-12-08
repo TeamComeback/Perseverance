@@ -368,7 +368,20 @@ def _generic(d):
             "periods": {"away": la, "home": lh}, "scoring": sp, "leaders": leaders[:6], "story": story}
 
 
-def build(sport, event_id, focus=None):
+def _legstory(d, leg):
+    """Per-leg analysis from docs/legstory.js (the same file the page uses). None if node is unavailable."""
+    import subprocess, os
+    js = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs", "legstory.js")
+    try:
+        keep = {k: leg.get(k) for k in ("market", "stat", "side", "outcome", "point", "player", "player_id", "home", "away", "model", "team")}
+        r = subprocess.run(["node", js], input=json.dumps({"summary": d, "leg": keep}), capture_output=True, text=True, timeout=30)
+        o = json.loads(r.stdout)
+        return o if o.get("lines") else None
+    except Exception:
+        return None
+
+
+def build(sport, event_id, focus=None, leg=None):
     path = PATHS.get(sport)
     if not path or not event_id:
         return None
@@ -378,6 +391,10 @@ def build(sport, event_id, focus=None):
             return None
         r = _basketball(d, focus) if sport.startswith("basketball") else _generic(d)
         r["espn_id"] = event_id
+        if leg is not None and sport.startswith("basketball"):
+            ls = _legstory(d, leg)
+            if ls:
+                r["leg"] = ls
         r["link"] = f"https://www.espn.com/{path.split('/')[0].replace('football', 'nfl' if 'nfl' in path else 'college-football').replace('basketball', 'nba' if 'nba' in path else 'mens-college-basketball').replace('hockey', 'nhl').replace('baseball', 'mlb')}/game/_/gameId/{event_id}" if not path.startswith("soccer") else f"https://www.espn.com/soccer/match/_/gameId/{event_id}"
         return r
     except Exception as e:
@@ -388,7 +405,7 @@ def attach(bet):
     """Add a recap to each leg of a settled bet. Returns True if anything was added."""
     added = False
     rv = bet.get("review") or {}
-    if rv.get("recaps"):
+    if rv.get("recaps") and all((x is None or x.get("leg") or x.get("error") or not str(x.get("kind", "")).startswith("basketball")) for x in rv["recaps"]):
         return False
     recaps = []
     for l in bet["legs"]:
@@ -399,9 +416,17 @@ def attach(bet):
         eid = l.get("espn_id") or find_event(sport, l["home"], l["away"], l["commence"])
         focus = {"player_id": l.get("player_id"), "player": l.get("player"), "stat": l.get("stat"),
                  "point": l.get("point")} if l.get("player_id") else None
-        rc = build(sport, eid, focus) if eid else None
+        rc = build(sport, eid, focus, l) if eid else None
         recaps.append(rc)
         added = added or bool(rc and not rc.get("error"))
+    seen = set()                       # the shared game story is kept once per game, on the first leg
+    for rc in recaps:
+        if rc and not rc.get("error"):
+            if rc.get("espn_id") in seen:
+                rc["story_in"] = "first"
+                for k in ("story", "swings", "runs", "clutch", "series", "leaders"):
+                    rc.pop(k, None)
+            seen.add(rc.get("espn_id"))
     if added:
         rv["recaps"] = recaps
         bet["review"] = rv

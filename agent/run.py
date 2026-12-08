@@ -88,7 +88,9 @@ def recaps(state, manual, fresh=(), limit=10):
     todo = list(fresh)
     for bkobj in (state["book"], manual["book"]):
         for b in reversed(bkobj["bets"]):
-            if b["status"] in ("won", "lost", "push") and not (b.get("review") or {}).get("recaps") \
+            rcs = (b.get("review") or {}).get("recaps")
+            need = not rcs or any(x and x.get("kind") == "basketball" and not x.get("leg") and not x.get("error") for x in rcs)
+            if b["status"] in ("won", "lost", "push") and need \
                     and not b.get("recap_tried", 0) >= 3 and b not in todo:
                 todo.append(b)
     n = 0

@@ -636,3 +636,10 @@ How the model's self-improvement is watched, graded and shown (Model > Health > 
   written, and on any run where research has today's slate but Patterns still shows an earlier day
   (`agent/run.py: patterns_run, patterns_new_day`). A failure is caught and printed, never failing the agent run.
   `patterns.yml` stays as a backup.
+
+## Per-leg settled-bet analysis (Dec 7)
+After a bet settles, every leg gets its own analysis, computed from that leg's player, team, side and line using ESPN play-by-play, substitutions and the box score (`docs/legstory.js`, used by the page and, through node, by the agent in `agent/recap.py`).
+- Props: path to the number by quarter and when it crossed; minutes versus projection with the reason (foul trouble with the timestamp, garbage-time sit, early exit, or plain rotation); the stat driver (shots and efficiency, rebounds on the floor, teammates' shooting on his passes, threes by half); teammates and who was out; the pre-game read against what happened; one verdict badge.
+- Spreads, totals, team totals, moneylines: cover/total path by quarter, when it was decided, pace and shooting.
+- The shared game summary shows once per game (first leg). `tools/check.js` step 2b fails if two legs of one game share an analysis line.
+- Your own bets fill in when My bets opens; the agent's settled bets are rebuilt by the agent run.
