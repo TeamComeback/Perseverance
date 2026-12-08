@@ -52,7 +52,11 @@ def collect(t, rows):
             if r.get("result") is None or not fires(t, r):
                 continue
             win = r["result"] if mkt == "side" or bet == "over" else 1 - r["result"]
-            out.append({"day": r["day"], "win": win, "odds": PRICE, "pf": 0.5, "home": r.get("home"), "fav": r.get("fav")})
+            if mkt == "side":
+                info = {"m": "side", "t": r.get("team"), "o": r.get("opp"), "h": r.get("home"), "sp": r.get("sp"), "sc": r.get("sc"), "st": r.get("start")}
+            else:
+                info = {"m": "total", "t": r.get("away_t"), "o": r.get("home_t"), "tot": r.get("total"), "sc": r.get("sc"), "b": bet, "st": r.get("start")}
+            out.append({"day": r["day"], "win": win, "odds": PRICE, "pf": 0.5, "home": r.get("home"), "fav": r.get("fav"), "info": info})
         else:
             if r.get("actual") is None or r.get("dnp"):
                 continue
@@ -66,7 +70,8 @@ def collect(t, rows):
             po = nv(L[1], L[2])
             win = int(r["actual"] > L[0]) if bet == "over" else int(r["actual"] < L[0])
             out.append({"day": r["day"], "win": win, "odds": L[1] if bet == "over" else L[2],
-                        "pf": po if bet == "over" else 1 - po, "home": r.get("home"), "fav": None})
+                        "pf": po if bet == "over" else 1 - po, "home": r.get("home"), "fav": None,
+                        "info": {"m": mkt, "p": r.get("name"), "t": r.get("team"), "o": r.get("opp"), "L": L[0], "a": r["actual"], "b": bet, "st": r.get("start")}})
     return out
 
 

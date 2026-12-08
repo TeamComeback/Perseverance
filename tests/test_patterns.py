@@ -327,3 +327,17 @@ def test_script_mechanisms_do_not_stack_a_bet():
     cards = [mk("a", "form", "Building"), mk("b", "form", "Building"), mk("c", "environment", "Consider"), mk("d", "minutes", "Building")]
     b = SK.bets_of_game("1", cards, "neutral", "moderate", {}, None)[0]
     assert b["mechs"] == ["form", "minutes"] and b["score"] == 1.2      # two form trends count once; environment sets the script, not the score
+
+
+def test_recent_games_newest_first_and_live_flag():
+    """Each trend keeps its 10 most recent fired games (newest first); LIVE only for games after registration."""
+    from patterns import stats as S
+    bets = [{"day": f"2026-12-{d:02d}", "win": d % 2, "odds": 1.91, "pf": 0.5, "home": None, "fav": None,
+             "info": {"m": "total", "t": "AAA", "o": "BBB", "tot": 220.5, "sc": [110.0, 112.0], "b": "over", "st": None}} for d in range(1, 15)]
+    out = S.judge(bets, "2026-12-10")
+    r = out["recent"]
+    assert len(r) == 10 and r[0]["d"] == "2026-12-14" and r[-1]["d"] == "2026-12-05"
+    assert [x["d"] for x in r if x["live"]] == ["2026-12-14", "2026-12-13", "2026-12-12", "2026-12-11"]
+    assert r[0]["w"] == 0 and r[1]["w"] == 1 and r[0]["m"] == "total"
+    bare = S.judge([{k: v for k, v in b.items() if k != "info"} for b in bets], "2026-12-10")
+    assert "recent" not in bare          # baselines carry no game detail

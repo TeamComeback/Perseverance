@@ -638,6 +638,10 @@ details.sec>summary .meta{color:var(--dim2)}
 .sgq{font-size:13.5px;line-height:1.35}.sgb{font-size:10px;font-weight:800;letter-spacing:.05em;padding:1px 6px;border-radius:5px;border:1px solid}.sgb.pos{color:var(--win);border-color:var(--win)}.sgb.neg{color:var(--loss);border-color:var(--loss)}
 .sgs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.sgs div{background:var(--panel);border-radius:9px;padding:6px 7px}.sgs span{display:block;font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:.05em}.sgs b{font-size:15px;font-family:var(--mono)}
 .sgc{margin-top:8px;padding:8px 10px;border-radius:9px;background:var(--gold-d);font-size:12.5px;line-height:1.4}
+.rgm{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-top:1px solid var(--line)}.rgk{flex:none;width:18px;text-align:center;font-size:15px}.rgt{flex:1;font-size:12.5px;line-height:1.35}.rgt .eld{margin-top:2px}
+.rgl{flex:none;font-size:9.5px;font-weight:800;letter-spacing:.05em;color:var(--mars);border:1px solid var(--mars);border-radius:5px;padding:0 4px;margin-top:2px}
+details.tdet>summary{list-style:none;cursor:pointer}details.tdet>summary::-webkit-details-marker{display:none}details.tdet .tbd{padding-top:4px}
+
 
 #v-edge .card{margin-bottom:10px}
 #v-edge .row2{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:4px 0;border-top:1px solid var(--line)}#v-edge .row2 span:first-child{color:var(--dim)}
@@ -4266,7 +4270,7 @@ async function renderEdge() {
     <div class="row2"><span>With a Kalshi price</span><span><b>${d.with_kalshi.toLocaleString()}</b> lines</span></div>
     <div class="row2"><span>Odds API credits used by the lab</span><span><b>${E.credits.edge_lab_used}</b>${E.credits.plan_remaining != null ? ` · plan has ${E.credits.plan_remaining.toLocaleString()} left` : ""}</span></div>
     <div class="desc" style="margin-top:6px">A search for points-prop edges. Every night it tests <b>${F.registered}</b> pre-registered rules (single ideas and pairs, over and under) against the market's own price, corrects for how many it tried, then makes survivors win again on games played <i>after</i> the rule was registered. It only reads data the agent already saves. It never places or changes a bet.</div>
-    <div class="desc" style="margin-top:6px"><b>This tab is for player props:</b> the points-prop rules above, plus every 3PM and R+A prop trend, prop fits and prop paper record (further down). <b>Games are in Patterns</b>: sides, totals, game scripts, stacks and same-game parlays. <a href="#" onclick="ptToPatterns('pt-sgp-ideas');return false">SGP ideas →</a> · <a href="#" onclick="ptToPatterns('pt-board');return false">Game stacks →</a></div></div>`;
+    <div class="desc" style="margin-top:6px"><b>This tab is for player props:</b> the points-prop rules above, plus every 3PM and R+A prop trend, prop fits and prop paper record (further down). <b>Games are in Patterns</b>: sides, totals, game scripts, stacks and same-game parlays. <a href="#" onclick="ptToPatterns('pt-sgp-ideas');return false">SGP ideas →</a> · <a href="#" onclick="ptToPatterns('pt-scripts');return false">Game stacks →</a></div></div>`;
   const labels = ["Tracking", "Candidate", "Replicated", "Confirmed", "Ready"];
   const funnel = `<div class="card"><div class="lbl" style="margin-top:0">Where the rules stand</div>
     <div class="elf">${S.map((n, i) => `<div class="elc tap ${n && i ? EL_STAGE[i][1] : ""}" onclick="elGo(${i})"><b>${n}</b><span>${labels[i]}</span></div>`).join("")}</div>
@@ -4310,7 +4314,7 @@ function ptOpen(id) { store.set("o-" + id, true); const d = document.querySelect
   d.open = true; fillLazy(d); d.scrollIntoView({behavior: "smooth", block: "start"}); }
 function ptGo(st, pre) { ptOpen((pre || "pt") + "-s-" + st); }
 // Cross-tab links: a prop on a Patterns game card opens Edge Lab's prop fits; Edge Lab's note opens Patterns' game stacks.
-function ptToEdge(eid, id) { if (eid) PEF.open = eid; PTX.scroll = id || "pp-fits"; store.set("o-" + PTX.scroll, true); store.set("msub", "edge"); go("model"); }
+function ptToEdge(eid, id) { if (eid) PEF.x[eid] = true; PTX.scroll = id || "pp-fits"; store.set("o-" + PTX.scroll, true); store.set("msub", "edge"); go("model"); }
 function ptToPatterns(id) { PTX.scroll = id || "pt-sgp-ideas"; store.set("o-" + PTX.scroll, true); store.set("msub", "patterns"); go("model"); }
 function ptCounts(P, grp) { const c = {Confident: 0, Consider: 0, Building: 0, Watching: 0, Retired: 0}; P.trends.forEach(t => { if (ptIn(grp, t.mkt) && c[t.status] != null) c[t.status]++; }); return c; }
 // Paper-pick ledger for one side of the split, rebuilt from the saved picks (the engine's own ledger stays the combined one).
@@ -4326,29 +4330,52 @@ function ptCard(c) {
     <div class="ptw"><div><span>Old bets</span><b>${c.n}</b></div><div><span>Hit</span><b>${pl(c.hit, 0)}</b></div><div><span>ROI</span><b class="${c.roi > 0 ? "pos" : "neg"}">${elPct(c.roi, 1)}</b></div><div><span>Live bets</span><b>${c.live_n}</b></div></div>
     ${ptParts(c.parts)}<div class="eld"><b class="pos">Why it can hit:</b> ${esc(c.why)}<br><b class="neg">Why it may not:</b> ${esc(c.risk)}${c.out ? "<br><b class='neg'>RotoWire lists him unlikely to play.</b>" : ""}${c.stale ? "<br><span class='gold'>Game already started: line is stale.</span>" : ""}</div></div>`;
 }
+// The 10 most recent games a trend fired on (saved by the engine), newest first. LIVE = played after the trend was registered, so it counts toward conviction.
+const PT_ET = "America/New_York";
+const ptDay = d => new Date(d + "T12:00:00Z").toLocaleDateString("en-US", {weekday: "short", month: "short", day: "numeric", timeZone: "UTC"});
+const ptTime = st => st ? new Date(st).toLocaleTimeString("en-US", {hour: "numeric", minute: "2-digit", timeZone: PT_ET}) + " ET" : "";
+const ptSg = v => (v > 0 ? "+" : "") + f1(v);
+function ptRecent(t) {
+  const R = t.recent || [];
+  if (!R.length) return '<div class="eld">No graded games yet for this trend.</div>';
+  const w = R.filter(r => r.w).length, lv = R.filter(r => r.live), lw = lv.filter(r => r.w).length;
+  const rows = R.map(r => {
+    let main, res;
+    if (r.m === "side") { const c = (r.sc[0] - r.sc[1]) + r.sp; main = `${r.t} ${ptSg(r.sp)} ${r.h ? "vs" : "at"} ${r.o}`; res = `Final ${r.t} ${f1(r.sc[0])}, ${r.o} ${f1(r.sc[1])} · ${r.w ? "covered" : "missed"} by ${f1(Math.abs(c))}`; }
+    else if (r.m === "total") { const pts = r.sc[0] + r.sc[1], d = pts - r.tot; main = `${r.b === "over" ? "Over" : "Under"} ${f1(r.tot)} · ${r.t} at ${r.o}`; res = `Final ${f1(r.sc[0])}-${f1(r.sc[1])} (${f1(pts)} total) · ${d > 0 ? "over" : "under"} by ${f1(Math.abs(d))}`; }
+    else { main = `${r.p} ${r.b} ${f1(r.L)} ${PT_MKT[r.m] || r.m}`; res = `${r.t} vs ${r.o} · finished with ${f1(r.a)} · ${r.a > r.L ? "over" : "under"} by ${f1(Math.abs(r.a - r.L))}`; }
+    const when = ptDay(r.d) + (r.st ? " · " + ptTime(r.st) : "");
+    return `<div class="rgm"><b class="rgk ${r.w ? "pos" : "neg"}">${r.w ? "✓" : "✗"}</b><div class="rgt"><b>${esc(main)}</b><div class="eld">${esc(when)} · ${esc(res)}</div></div>${r.live ? '<span class="rgl">LIVE</span>' : ""}</div>`;
+  }).join("");
+  return `<div class="lbl" style="margin-top:8px">Most recent games it fired on</div>
+    <div class="eld" style="margin:2px 0 4px"><b>Last ${R.length}: ${w}-${R.length - w}</b>${lv.length ? ` · after it was registered (counts toward conviction): ${lw}-${lv.length - lw}` : " · none after it was registered yet"}. Pushes are left out.</div>${rows}`;
+}
 function ptTrend(t) {
   const [sn, sc] = [t.lean ? "Leaning" : t.status, t.lean ? "mars" : PT_CLS[t.status]];
-  if (!t.tested) return `<div class="elr"><div class="elh"><span class="elb">Watching</span><span class="elt">${esc(t.label)}<div class="eld">${esc(PT_MKT[t.mkt])} · ${t.n} bets so far (needs ${PTD.params.min_n} to be tested)</div></span></div></div>`;
+  const rec = t.recent || [], rw = rec.filter(r => r.w).length, dead = t.status === "Retired" ? " dead" : "";
+  const chip = rec.length ? `<div class="eld">▸ Last ${rec.length}: <b>${rw}-${rec.length - rw}</b> · tap for the games</div>` : "";
+  if (!t.tested) return `<details class="elr tdet${dead}"><summary><div class="elh"><span class="elb">Watching</span><span class="elt">${esc(t.label)}<div class="eld">${esc(PT_MKT[t.mkt])} · ${t.n} bets so far (needs ${PTD.params.min_n} to be tested)</div></span></div>${chip}</summary><div class="tbd">${ptRecent(t)}</div></details>`;
   const L = t.live || {n: 0};
-  return `<div class="elr${t.status === "Retired" ? " dead" : ""}"><div class="elh"><span class="elb ${sc}">${sn}</span><span class="elt">${esc(t.label)}<div class="eld">${esc(PT_MKT[t.mkt])} · ${esc(t.when.join(" and "))}</div></span></div>
+  return `<details class="elr tdet${dead}"><summary><div class="elh"><span class="elb ${sc}">${sn}</span><span class="elt">${esc(t.label)}<div class="eld">${esc(PT_MKT[t.mkt])} · ${esc(t.when.join(" and "))}</div></span></div>
     <div class="els"><div class="elg"><span>Bets</span><b>${t.n}</b></div><div class="elg"><span>Hit</span><b>${pl(t.hit, 0)}</b></div>
       <div class="elg"><span>ROI</span><b class="${t.roi > 0 ? "pos" : "neg"}">${elPct(t.roi, 1)}</b></div><div class="elg"><span>Live</span><b>${L.n}/${PTD.params.live_n}</b></div>
-      <div class="elg"><span>Beats price (z)</span><b class="${t.bh ? "pos" : ""}">${t.z.toFixed(1)}</b></div>${elSpark(t.cum)}</div>
-    <div class="eld">Score <b>${t.score == null ? "–" : Math.round(t.score)}</b> · ${esc(t.why)}${L.n ? ` · live ${pl(L.hit, 0)} hit, ${elPct(L.roi, 0)} ROI` : ""}</div></div>`;
+      <div class="elg"><span>Beats price (z)</span><b class="${t.bh ? "pos" : ""}">${t.z.toFixed(1)}</b></div>${elSpark(t.cum)}</div>${chip}</summary>
+    <div class="tbd"><div class="eld">Score <b>${t.score == null ? "–" : Math.round(t.score)}</b> · ${esc(t.why)}${L.n ? ` · live ${pl(L.hit, 0)} hit, ${elPct(L.roi, 0)} ROI` : ""}</div>${ptRecent(t)}</div></details>`;
 }
 
 // ---- Today's fits: every trend that fits today's slate, by game. Research only: never a play, never a pick.
 // grp "game" = sides and totals (drawn in Patterns); grp "prop" = 3PM and R+A (drawn in Edge Lab).
-const PTF = {mkt: "all", status: "all", q: "", open: null}, PEF = {mkt: "all", status: "all", q: "", open: null};
+const PTF = {mkt: "all", status: "all", q: "", x: {}, all: true}, PEF = {mkt: "all", status: "all", q: "", x: {}, all: false};
 function ptFitsHtml(P, grp) {
   const prop = grp === "prop", S = prop ? PEF : PTF, nm = prop ? "PEF" : "PTF", re = prop ? "renderEdge" : "renderPatterns", qid = prop ? "peq" : "ptq";
   const F = (P.today || {}).fits;
   if (!F || !F.games.length) return `<div class="empty">No games or trend fits today.</div>`;
-  const T = Object.fromEntries(P.trends.map(t => [t.id, t]));
+  const T = Object.fromEntries(P.trends.map(t => [t.id, t])), BD = Object.fromEntries(((P.today || {}).board || []).map(g => [g.eid, g]));
   // re-cut each game's fits to this side of the split; the conflict count follows the engine's rule (same player/total, both over and under)
   const games = F.games.map(g => { const fits = g.fits.filter(f => ptIn(grp, f.m)), seen = {};
     fits.forEach(f => { const k = (f.p || g.eid) + "|" + f.m; (seen[k] = seen[k] || new Set()).add(f.b); });
-    return {...g, fits, lean: fits.filter(f => f.s === "Leaning").length, conflicts: Object.values(seen).filter(s => s.size > 1).length}; }).filter(g => g.fits.length);
+    return {...g, fits, lean: fits.filter(f => f.s === "Leaning").length, conflicts: Object.values(seen).filter(s => s.size > 1).length}; }).filter(g => g.fits.length)
+    .sort((a, b) => String((BD[a.eid] || {}).start || a.start || "").localeCompare(String((BD[b.eid] || {}).start || b.start || "")));
   const other = F.games.reduce((a, g) => a + g.fits.filter(f => !ptIn(grp, f.m)).length, 0);
   const ok = f => (S.mkt === "all" || f.m === S.mkt) && (S.status === "all" || (S.status === "lean" ? f.s === "Leaning" : f.s !== "Watching")) && (!S.q || (f.p || f.x).toLowerCase().includes(S.q.toLowerCase()));
   const chip = (k, v, l) => `<button class="${S[k] === v ? "on" : ""}" onclick="${nm}.${k}='${v}';${re}()">${l}</button>`;
@@ -4358,18 +4385,21 @@ function ptFitsHtml(P, grp) {
     <input id="${qid}" value="${esc(S.q)}" placeholder="Search a ${prop ? "player" : "team"}" style="width:100%;margin:6px 0;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit" oninput="${nm}.q=this.value;clearTimeout(${nm}.tm);${nm}.tm=setTimeout(()=>{${re}().then(()=>{const i=$('${qid}');i.focus();i.setSelectionRange(99,99)})},350)">`;
   const cnt = {}; games.forEach(g => g.fits.forEach(f => { if (f.p) cnt[f.p] = (cnt[f.p] || 0) + 1; }));
   const multi = Object.entries(cnt).filter(e => e[1] > 1).sort((a, b) => b[1] - a[1]).slice(0, 12);
+  const l10 = t => { const r = (t && t.recent) || []; return r.length ? `last ${r.length}: ${r.filter(x => x.w).length}-${r.filter(x => !x.w).length}` : ""; };
   const rows = games.map(g => {
     const fs = g.fits.filter(ok);
     if (!fs.length) return "";
-    const open = S.open === g.eid || !!S.q;
+    const dflt = S.all || !!S.q, open = S.x[g.eid] != null ? S.x[g.eid] : dflt, bg = BD[g.eid];
     const body = open ? fs.slice(0, 120).map(f => { const t = T[f.t] || {};
-      return `<div class="elr"><div class="elh"><span class="elb ${f.s === "Leaning" ? "mars" : ""}">${f.s}</span><span class="elt">${esc(f.x)}<div class="eld">${esc(t.label || f.t)} · ${t.n != null ? `${t.n} old bets${t.hit != null ? ", " + pl(t.hit, 0) + " hit, ROI " + elPct(t.roi, 0) : ""}` : ""} · live ${(t.live || {}).n || 0}${f.stale ? " · <span class='gold'>game started</span>" : ""}</div>
+      return `<div class="elr"><div class="elh"><span class="elb ${f.s === "Leaning" ? "mars" : ""}">${f.s}</span><span class="elt">${esc(f.x)}<div class="eld">${esc(t.label || f.t)}</div>
+        <div class="eld">${t.n != null ? `${t.n} old bets${t.hit != null ? ", " + pl(t.hit, 0) + " hit, ROI " + elPct(t.roi, 0) : ""}` : ""} · live ${(t.live || {}).n || 0}${l10(t) ? " · " + l10(t) : ""}${f.stale ? " · <span class='gold'>game started</span>" : ""}</div>
         <div class="eld"><b class="pos">Can hit:</b> ${esc(t.why || "")} <b class="neg">May not:</b> ${esc(t.risk || "")}</div></span></div></div>`; }).join("") + (fs.length > 120 ? `<div class="eld">…${fs.length - 120} more: narrow with the filters</div>` : "") : "";
     const xp = !prop ? (F.games.find(x => x.eid === g.eid) || {fits: []}).fits.filter(f => PT_PROP.has(f.m)).length : 0;
-    return `<div class="card" style="padding:10px 12px"><div class="elh" style="cursor:pointer" onclick="${nm}.open=${open && !S.q ? "null" : `'${g.eid}'`};${re}()"><span class="elt">${esc(g.game || g.eid)}<div class="eld">${fs.length} fit${fs.length > 1 ? "s" : ""}${g.lean ? ` · ${g.lean} leaning` : ""}${g.conflicts ? ` · <span class="gold">${g.conflicts} conflict${g.conflicts > 1 ? "s" : ""}</span>` : ""}${xp ? ` · <a href="#" onclick="event.stopPropagation();ptToEdge('${g.eid}');return false">${xp} prop fits in Edge Lab →</a>` : ""}</div></span><span class="dim" style="margin-left:auto">${open ? "▾" : "▸"}</span></div>${body}</div>`;
+    const when = bg && bg.start ? ptTime(bg.start) : (g.start ? ptTime(g.start) : "");
+    return `<div class="card" style="padding:10px 12px"><div class="elh" style="cursor:pointer" onclick="${nm}.x['${g.eid}']=${!open};${re}()"><span class="elt">${esc(g.game || g.eid)}${when ? ` <span class="dim">· ${when}</span>` : ""}<div class="eld">${bg && !prop ? esc(bg.script.label) + " · " : ""}${fs.length} fit${fs.length > 1 ? "s" : ""}${g.lean ? ` · ${g.lean} leaning` : ""}${g.conflicts ? ` · <span class="gold">${g.conflicts} conflict${g.conflicts > 1 ? "s" : ""}</span>` : ""}${xp ? ` · <a href="#" onclick="event.stopPropagation();ptToEdge('${g.eid}');return false">${xp} prop fits in Edge Lab →</a>` : ""}</div></span><span class="dim" style="margin-left:auto">${open ? "▾" : "▸"}</span></div>${body}</div>`;
   }).join("");
-  const pointer = prop ? `Game sides and totals (${other} fits today) are in <a href="#" onclick="ptToPatterns('pt-fits');return false">Patterns</a>.` : `Player-prop trends (3PM and R+A, ${other} fits today) are in <a href="#" onclick="ptToEdge();return false">Edge Lab</a>.`;
-  return `<div class="desc" style="margin-bottom:6px"><b>Research only, not plays.</b> Every ${prop ? "player prop" : "game"} that fits a ${prop ? "3PM or R+A " : "side or total "}trend Patterns is watching today, tested or not. None of these has proven a live edge: a fit just means the situation matches. A <b>conflict</b> means trends point both over and under on the same ${prop ? "player" : "total"}. Retired trends and players RotoWire lists as unlikely to play are left out. ${pointer}</div>${bar}
+  const pointer = prop ? `Game sides and totals (${other} fits today) are in <a href="#" onclick="ptToPatterns('pt-gfits');return false">Patterns</a>.` : `Player-prop trends (3PM and R+A, ${other} fits today) are in <a href="#" onclick="ptToEdge();return false">Edge Lab</a>.`;
+  return `<div class="desc" style="margin-bottom:6px"><b>Research only, not plays.</b> Every ${prop ? "player prop" : "game"} that fits a ${prop ? "3PM or R+A " : "side or total "}trend Patterns is watching today, tested or not, with each trend's record in its last 10 games. None of these has proven a live edge: a fit just means the situation matches. A <b>conflict</b> means trends point both over and under on the same ${prop ? "player" : "total"}. Retired trends and players RotoWire lists as unlikely to play are left out. ${pointer}</div>${bar}
     ${multi.length ? `<div class="eld" style="margin:6px 0"><b>Most fits:</b> ${multi.map(([n, c]) => `<a href="#" onclick="${nm}.q='${esc(n).replace(/'/g, "\\'")}';${re}();return false">${esc(n)} (${c})</a>`).join(" · ")}</div>` : ""}${rows || '<div class="empty">Nothing matches those filters.</div>'}`;
 }
 let PTD = null;
@@ -4443,24 +4473,30 @@ function ptSgpIdeas(P) {
     <div class="eld" style="margin-top:8px">Best first by the model's quality score; games already started drop to the bottom. Each leg's trends are in that game's stack below and in <a href="#" onclick="ptToEdge();return false">Edge Lab</a>.</div>`;
 }
 const ptSgpRec = P => { const L = P.sgp_ledger || {}; return ["2", "3"].filter(k => L[k]).map(k => `${k}-leg ${L[k].wins}-${L[k].graded - L[k].wins}`).join(" · ") || "no record yet"; };
-function ptBoardHtml(P) {
+// Game scripts: one card per game, game-level facts only (no props). Sits near the top, under the game fits and SGP ideas.
+function ptScriptsHtml(P) {
   const B = (P.today || {}).board || [];
-  if (!B.length) return `<div class="empty">No game has bets with enough patterns yet today. Boards appear once today's slate and sims are in.</div>`;
-  const note = `<div class="desc" style="margin-bottom:6px"><b>Research only, not plays.</b> One card per game: its script, then the prop bets with the most different kinds of reasons, then that game's SGP tickets. A bet's pattern score counts each <i>kind</i> of reason once (form, minutes, matchup, fatigue, market...), so two trends saying the same thing do not stack. Reasons the other way subtract. Game-wide reasons like a high total set the script; they do not make one player stand out. The prop trends themselves are in <a href="#" onclick="ptToEdge();return false">Edge Lab</a>.</div>`;
+  if (!B.length) return `<div class="empty">No game script yet today. Scripts appear once today's slate and sims are in.</div>`;
+  return `<div class="desc" style="margin-bottom:6px"><b>Research only, not plays.</b> Each game's script (tempo from the book total, sim lean, pace; margin from the spread) and the game-total trends pointing at it. The script is what the SGP tickets above have to agree with.</div>` + B.map(g => {
+    const tt = g.total_trends.length ? `<div class="eld" style="margin-top:4px"><b>Game total trends:</b> ${g.total_trends.map(t => `${esc(t.x)} <span class="dim">(${t.status})</span>`).join(" · ")}</div>` : "";
+    return `<div class="card" style="padding:10px 12px"><div class="elh"><span class="elt">${esc(g.game)} <span class="dim">· ${g.started ? "<span class='gold'>started</span>" : esc(ptTime(g.start))}</span><div class="eld">${esc(g.script.label)}</div></span>${g.sgps.length ? `<span class="elb gold" style="margin-left:auto">${g.sgps.length} SGP${g.sgps.length > 1 ? "s" : ""}</span>` : ""}</div>
+      <div class="eld" style="margin-top:4px">${g.script.facts.map(esc).join(" · ")}</div>${tt}</div>`;
+  }).join("");
+}
+// Prop data by game (bottom of Patterns): the prop bets with the most distinct reasons per game. The prop trends themselves are in Edge Lab.
+function ptPropBoardHtml(P) {
+  const B = (P.today || {}).board || [];
+  if (!B.length) return `<div class="empty">No game has prop bets with enough patterns yet today.</div>`;
+  const note = `<div class="desc" style="margin-bottom:6px"><b>Research only, not plays.</b> The prop side of each game: bets with the most different kinds of reasons (these are the legs the SGP tickets are built from). A bet's pattern score counts each <i>kind</i> of reason once (form, minutes, matchup, fatigue, market...), so two trends saying the same thing do not stack; reasons the other way subtract. The prop trends themselves, their records and recent games are in <a href="#" onclick="ptToEdge();return false">Edge Lab</a>.</div>`;
   return note + B.map(g => {
     const open = PTB.open === g.eid, xp = ptPropFits(P, g.eid);
-    const head = `<div class="elh" style="cursor:pointer" onclick="PTB.open=${open ? "null" : `'${g.eid}'`};renderPatterns()"><span class="elt">${esc(g.game)}<div class="eld">${esc(g.script.label)}${g.started ? " · <span class='gold'>started</span>" : ""}</div></span>
-      <span class="dim" style="margin-left:auto;text-align:right">${g.bets.length ? `top ${g.bets[0].net}` : ""}<br>${g.sgps.length ? `<b class="gold">${g.sgps.length} SGP${g.sgps.length > 1 ? "s" : ""}</b>` : ""} ${open ? "▾" : "▸"}</span></div>`;
+    const head = `<div class="elh" style="cursor:pointer" onclick="PTB.open=${open ? "null" : `'${g.eid}'`};renderPatterns()"><span class="elt">${esc(g.game)}<div class="eld">${g.bets.length} prop bet${g.bets.length === 1 ? "" : "s"} with patterns${g.started ? " · <span class='gold'>started</span>" : ""}</div></span>
+      <span class="dim" style="margin-left:auto;text-align:right">${g.bets.length ? `top ${g.bets[0].net}` : ""} ${open ? "▾" : "▸"}</span></div>`;
     if (!open) return `<div class="card" style="padding:10px 12px">${head}</div>`;
     const bets = g.bets.map(b => `<div class="elr"><div class="elh"><span class="elb ${b.net >= 2 ? "mars" : ""}">${b.net}</span><span class="elt">${esc(b.player)} ${b.bet} ${b.line} ${ptStatTxt(b.stat)} <span class="dim">${b.am || ""}</span>${b.line0 != null && b.line0 !== b.line ? ` <span class="gold">(line moved from ${b.line0})</span>` : ""}
         <div class="eld">${b.mechs.length} reasons: ${b.mechs.map(esc).join(", ")} · ${ptFit(b.fit)}${b.contested ? " · <span class='gold'>contested</span>" : ""}${b.p_sim != null ? ` · sim ${pl(b.p_sim, 0)} vs market ${b.p_mkt != null ? pl(b.p_mkt, 0) : "–"}` : ""}</div>
         <div class="eld">${b.trends.map(t => `${esc(t.label)} <span class="dim">(${t.status})</span>`).join("<br>")}</div></span></div></div>`).join("");
-    const tt = g.total_trends.length ? `<div class="eld" style="margin:6px 0"><b>Game total trends:</b> ${g.total_trends.map(t => `${esc(t.x)} <span class="dim">(${t.status})</span>`).join(" · ")}</div>` : "";
-    const sg = g.sgps.length ? g.sgps.map(s => ptTicket(s, g, {compact: true})).join("")
-      : `<div class="eld">No prop stack clears the bar here (needs 2+ legs with different reasons that agree with the script, and a joint chance of at least 20% for two legs or 10% for three).</div>`;
-    return `<div class="card" style="padding:10px 12px">${head}<div class="eld" style="margin:6px 0">${g.script.facts.map(esc).join(" · ")}</div>${tt}
-      <div class="lbl">Same-game parlay tickets (props only, max 3 legs)</div>${sg}
-      <div class="lbl">Bets with the most patterns</div>${bets}${xp ? `<div class="eld" style="margin-top:6px"><a href="#" onclick="ptToEdge('${g.eid}');return false">All ${xp} prop-trend fits in this game → Edge Lab</a></div>` : ""}</div>`;
+    return `<div class="card" style="padding:10px 12px">${head}<div class="lbl">Bets with the most patterns</div>${bets}${xp ? `<div class="eld" style="margin-top:6px"><a href="#" onclick="ptToEdge('${g.eid}');return false">All ${xp} prop-trend fits in this game → Edge Lab</a></div>` : ""}</div>`;
   }).join("");
 }
 function ptSgpLedger(P) {
@@ -4491,8 +4527,8 @@ function ptSides(P, grp, pre) {
     `<div class="desc" style="margin-bottom:6px">One unit each, fake money, locked the first time a Confident or Consider ${what} match shows up and graded the next run. Nothing here touches your bets.</div>` +
     (n ? ["Confident", "Consider"].map(k => `<div class="row2"><span>${k}</span><span><b>${L[k].wins}-${L[k].losses}</b> · <b class="${L[k].units >= 0 ? "pos" : "neg"}">${L[k].units >= 0 ? "+" : ""}${L[k].units}u</b> · ${L[k].picks} picks</span></div>`).join("") : '<div class="empty">No picks yet.</div>'), n > 0);
   const order = ["Confident", "Consider", "Building", "Watching", "Retired"];
-  const list = order.map(st => { const a = P.trends.filter(t => t.status === st && ptIn(grp, t.mkt)); return a.length ? sec(pre + "-s-" + st, st + " " + what + " trends", a.length + "",
-    () => a.slice(0, st === "Building" || st === "Watching" ? 14 : 400).map(ptTrend).join("") + (a.length > 14 && (st === "Building" || st === "Watching") ? `<div class="eld">…and ${a.length - 14} more on the full page</div>` : ""), false) : ""; }).join("");
+  const list = order.map(st => { const a = P.trends.filter(t => t.status === st && ptIn(grp, t.mkt)); return a.length ? sec(pre + "-s-" + st, (st === "Building" || st === "Watching" ? "Every " + what + " trend followed · " : "") + st + " " + what + " trends", a.length + "",
+    () => a.map(ptTrend).join(""), false) : ""; }).join("");
   const B = Object.entries(P.baselines || {}).filter(([k]) => ptIn(grp, k.split(":")[0]));
   const base = sec(pre + "-base", "The market with no trend", "", `<div class="scroll"><table class="tbl"><tr><th>Bet every…</th><th>Bets</th><th>Hit</th><th>ROI</th></tr>${B.map(([k, v]) => `<tr><td class="t">${esc(k)}</td><td>${v.n}</td><td>${pl(v.hit, 1)}</td><td class="${v.roi > 0 ? "pos" : "neg"}">${elPct(v.roi, 1)}</td></tr>`).join("")}</table></div>
     <div class="desc" style="margin-top:6px">The bar a trend has to clear. Break-even at -110 is 52.4%.${prop ? "" : " Game lines are saved without juice, so sides and totals are priced flat at -110."}</div>`, false);
@@ -4509,21 +4545,21 @@ async function renderPatterns() {
   PTD = P;
   if (!P) { el.innerHTML = '<div class="card"><div class="lbl" style="margin-top:0">Patterns · game sides, totals and same-game parlays</div><div class="empty">The first Patterns run builds this page. It reads files the agent already saves, so it buys nothing from the Odds API.</div></div>'; return; }
   const G = "game", gl = P.data.game_lines, S = ptSides(P, G, "pt"), pc_ = ptCounts(P, "prop"), nSgp = ((P.today || {}).board || []).reduce((a, g) => a + g.sgps.length, 0), nB = ((P.today || {}).board || []).length;
+  const fits = (P.today.fits || {}), gf = (fits.games || []).reduce((a, g) => a + g.fits.filter(f => !PT_PROP.has(f.m)).length, 0), nG = (fits.games || []).filter(g => g.fits.some(f => !PT_PROP.has(f.m))).length;
   const head = `<div class="card"><div class="lbl" style="margin-top:0">Patterns · game sides, totals and same-game parlays</div>
     ${ptStrip(S.c, "pt")}
     <div class="row2"><span>Updated</span><span><b>${esc(P.updated.replace("T", " ").slice(5, 16))}Z</b> · ${esc(P.mode)} run</span></div>
     <div class="row2"><span>Standing on</span><span><b>${gl.games_with_lines.toLocaleString()}</b> games with saved lines</span></div>
-    <div class="row2"><span>Odds API credits used</span><span><b>0</b> (reads saved files)</span></div>
-    <div class="seg" style="margin:8px 0 4px"><button onclick="ptOpen('pt-sgp-ideas')">SGP ideas (${nSgp})</button><button onclick="ptOpen('pt-board')">Game stacks (${nB})</button><button onclick="ptOpen('pt-fits')">Today's fits</button></div>
-    <div class="desc" style="margin-top:6px"><b>This tab is for games.</b> Named trends in game sides and totals, each written down with its reason before it was tested, plus each game's script, stack and same-game parlays. A trend only counts as Confident after it beats the market's price, survives the correction for every trend tried, and keeps winning on games played <i>after</i> it was registered (${P.params.live_n}+ bets). Paper only. <a href="patterns.html">Open the full page →</a></div>
-    <div class="desc" style="margin-top:6px"><b>Player props are in Edge Lab:</b> the 3PM and R+A trends (${pc_.Confident + pc_.Consider} Confident or Consider, ${pc_.Building + pc_.Watching} building or watching), prop fits and the points-prop rules. <a href="#" onclick="ptToEdge();return false">Open Edge Lab →</a></div></div>`;
+    <div class="seg" style="margin:8px 0 4px"><button onclick="ptOpen('pt-gfits')">Today's trends (${gf})</button><button onclick="ptOpen('pt-sgp-ideas')">SGPs (${nSgp})</button><button onclick="ptOpen('pt-s-Building')">All trends</button><button onclick="ptOpen('pt-propdata')">Props</button></div>
+    <div class="desc" style="margin-top:6px"><b>This tab is for games.</b> It leads with the side, spread and total trends that fit today's games, then the same-game parlays, then every game trend followed with its recent games. A trend only counts as Confident after it beats the market's price, survives the correction for every trend tried, and keeps winning on games played <i>after</i> it was registered (${P.params.live_n}+ bets). Paper only. <a href="patterns.html">Open the full page →</a></div>
+    <div class="desc" style="margin-top:6px"><b>Player props are in Edge Lab:</b> the 3PM and R+A trends (${pc_.Confident + pc_.Consider} Confident or Consider, ${pc_.Building + pc_.Watching} building or watching), prop fits and the points-prop rules. The prop side of each game is at the bottom of this page. <a href="#" onclick="ptToEdge();return false">Open Edge Lab →</a></div></div>`;
+  const fitsS = sec("pt-gfits", "Today's game trends: what fits tonight's games", gf + " fits · " + nG + " games", ptFitsHtml(P, G), true);
   const sgpS = sec("pt-sgp-ideas", "SGP ideas today", nSgp + " tickets · " + ptSgpRec(P), ptSgpIdeas(P), true);
-  const boardS = sec("pt-board", "Game stacks: script + bets with the most patterns", nB + " games", ptBoardHtml(P), PTB.open != null);
+  const scriptS = sec("pt-scripts", "Game scripts", nB + " games", ptScriptsHtml(P), false);
   const sl = P.sgp_ledger || {};
   const sgpL = sec("pt-sgp", "SGP paper record", (((sl["2"] || {}).graded || 0) + ((sl["3"] || {}).graded || 0)) + " graded · " + ptSgpRec(P), ptSgpLedger(P), false);
-  const fits = (P.today.fits || {}), gf = (fits.games || []).reduce((a, g) => a + g.fits.filter(f => !PT_PROP.has(f.m)).length, 0);
-  const fitsS = sec("pt-fits", "Today's game fits (research only)", gf + " fits", ptFitsHtml(P, G), PTF.open != null || !!PTF.q);
-  el.innerHTML = head + allCtl("patterns") + sgpS + S.today + boardS + fitsS + sgpL + S.stacks + S.leanH + S.picks + S.list + S.base + S.leads;
+  const propS = sec("pt-propdata", "Prop data by game (full prop trends are in Edge Lab)", nB + " games", ptPropBoardHtml(P), PTB.open != null);
+  el.innerHTML = head + allCtl("patterns") + fitsS + S.today + sgpS + scriptS + sgpL + S.stacks + S.leanH + S.picks + S.list + S.base + S.leads + propS;
   if (PTX.scroll) { const id = PTX.scroll; PTX.scroll = null; setTimeout(() => ptOpen(id), 30); }
 }
 // ---- Prop trends (3PM and R+A), drawn in Edge Lab. Same Patterns engine and records; this is only where they are shown.
@@ -4534,8 +4570,8 @@ function ptPropBlock(P) {
     <div class="row2"><span>Updated</span><span><b>${esc(P.updated.replace("T", " ").slice(5, 16))}Z</b> · ${esc(P.mode)} run</span></div>
     <div class="row2"><span>Standing on</span><span><b>${dm.tpm.graded.toLocaleString()}</b> 3PM + <b>${dm.ra.graded.toLocaleString()}</b> R+A lines</span></div>
     <div class="desc" style="margin-top:6px"><b>Every prop trend lives here.</b> Named, readable trends for player 3PM and R+A (found, scored and tracked by the Patterns agent, so the records, live clocks and conviction scores are the same as ever), next to Edge Lab's points-prop rules above. Each was written down with its reason before it was tested, and only counts as Confident after it beats the market's price, survives the correction, and keeps winning on games played <i>after</i> it was registered (${P.params.live_n}+ bets). Paper only.</div>
-    <div class="desc" style="margin-top:6px"><b>Games are in Patterns:</b> game sides and totals, each game's script and stack, and same-game parlays. <a href="#" onclick="ptToPatterns('pt-sgp-ideas');return false">SGP ideas →</a> · <a href="#" onclick="ptToPatterns('pt-board');return false">Game stacks →</a></div></div>`;
-  const fitsS = sec("pp-fits", "Today's prop-trend fits (research only)", pf + " fits", ptFitsHtml(P, G), PEF.open != null || !!PEF.q);
+    <div class="desc" style="margin-top:6px"><b>Games are in Patterns:</b> game sides and totals, each game's script and stack, and same-game parlays. <a href="#" onclick="ptToPatterns('pt-sgp-ideas');return false">SGP ideas →</a> · <a href="#" onclick="ptToPatterns('pt-scripts');return false">Game stacks →</a></div></div>`;
+  const fitsS = sec("pp-fits", "Today's prop-trend fits (research only)", pf + " fits", ptFitsHtml(P, G), Object.keys(PEF.x).length > 0 || !!PEF.q);
   return head + S.today + fitsS + S.stacks + S.leanH + S.picks + S.list + S.base + S.leads;
 }
 

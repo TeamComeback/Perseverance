@@ -86,4 +86,9 @@ def judge(bets, reg):
         run += byday[d]
         cum.append([d[5:], round(run, 2)])
     out["cum"] = cum[-40:]
+    # the 10 most recent games this trend fired on, newest first, so a reader can see what it actually did lately.
+    # live = played after the trend was registered (those are the games that count toward conviction).
+    if any("info" in b for b in bets):
+        out["recent"] = [{"d": b["day"], "w": int(b["win"]), "live": b["day"] > reg, **b["info"]}
+                         for b in sorted(bets, key=lambda b: b["day"])[-10:][::-1] if "info" in b]
     return out

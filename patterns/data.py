@@ -179,6 +179,20 @@ def _dk_moves(dk_dir):
     return out
 
 
+def _dk_starts(dk_dir):
+    """(day, home, away) -> scheduled tip (UTC text) for the games the agent saved a DraftKings file for. Older games have none."""
+    out = {}
+    for f in sorted(dk_dir.glob("*.json")):
+        try:
+            d = json.load(open(f))
+        except Exception:
+            continue
+        for g in (d.get("games") or {}).values():
+            if g.get("start"):
+                out[(f.stem, g.get("home"), g.get("away"))] = g["start"]
+    return out
+
+
 def team_row(H, day, team, opp, home, sp, tot, mv=None):
     a, b = H.team_context(team, day), H.team_context(opp, day)
     if not a or not b:
@@ -212,6 +226,7 @@ def total_row(H, day, home_t, away_t, sp_home, tot, mv=None):
 def build_game_rows(H, dk_dir=None):
     """sides: one row per team per game that has a saved line; totals: one row per game. Regular season only."""
     mv = _dk_moves(dk_dir or config.DATA / "dk")
+    starts = _dk_starts(dk_dir or config.DATA / "dk")
     sides, totals = [], []
     for g in H.games:
         line = g.get("line") or {}
@@ -233,12 +248,16 @@ def build_game_rows(H, dk_dir=None):
                 c = (sc[t] - sc[o]) + sp
                 r["result"] = None if c == 0 else int(c > 0)
                 r["key"] = f"{g['d']} {t}"
+                r["sc"] = [sc[t], sc[o]]            # display only: team score, opponent score (used for the recent-games list)
+                r["start"] = starts.get((g["d"], home_t, away_t))
                 sides.append(r)
         r = total_row(H, g["d"], home_t, away_t, line["spread"], line["total"], m)
         if r:
             pts = sc[home_t] + sc[away_t]
             r["result"] = None if pts == line["total"] else int(pts > line["total"])      # 1 = over
             r["key"] = f"{g['d']} {away_t}@{home_t}"
+            r["sc"] = [sc[away_t], sc[home_t]]
+            r["start"] = starts.get((g["d"], home_t, away_t))
             totals.append(r)
     return sides, totals
 
@@ -285,7 +304,8 @@ def build_prop_rows(H, stat, days=None, dk_dir=None):
             gopen["home"] = gm.get("home")
             row = {"day": day, "pid": str(r.get("pid")), "name": r.get("name"), "team": r.get("team"), "opp": r.get("opp"),
                    "actual": r.get("actual"), "dnp": r.get("res") == "dnp", "pm": r.get("pm"), "key": k, "game": gm.get("home"),
-                   "home": None if not gm.get("home") else int(r.get("team") == gm.get("home")), "eid": r.get("espn_id")}
+                   "home": None if not gm.get("home") else int(r.get("team") == gm.get("home")), "eid": r.get("espn_id"),
+                   "start": gm.get("start")}
             F = {}
             for mode, L in (("open", r.get("o")), ("close", r.get("c"))):
                 if L and len(L) >= 3:
