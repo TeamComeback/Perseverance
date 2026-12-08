@@ -42,6 +42,14 @@ svg.sp{width:92px;height:26px;flex:none}
 .empty{color:var(--dim);font-size:13px;padding:6px 2px}
 table{border-collapse:collapse;width:100%;font-size:12.5px}td,th{padding:4px 6px;text-align:left;border-bottom:1px solid var(--line)}th{color:var(--dim);font-weight:600}
 .note{font-size:12.5px;color:var(--dim);line-height:1.5}
+.sgt{border:1px solid var(--line);border-radius:12px;padding:10px 11px;margin-top:8px;background:var(--panel2)}.sgt.off{opacity:.55}
+.sgh{display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:12px;color:var(--dim)}.sgh b{color:var(--text);font-size:13px}
+.sgl{display:flex;gap:9px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--line)}.sgh+.sgl{border-top:0}
+.sgn{flex:none;width:20px;height:20px;border-radius:50%;background:var(--panel3);color:var(--dim);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.sgq{font-size:13.5px;line-height:1.35}.sgb{font-size:10px;font-weight:800;letter-spacing:.05em;padding:1px 6px;border-radius:5px;border:1px solid}.sgb.pos{color:var(--win);border-color:var(--win)}.sgb.neg{color:var(--loss);border-color:var(--loss)}
+.sgs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.sgs div{background:var(--panel);border-radius:9px;padding:6px 7px}.sgs span{display:block;font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:.05em}.sgs b{font-size:15px;font-family:var(--mono)}
+.sgc{margin-top:8px;padding:8px 10px;border-radius:9px;background:#E8B04A22;font-size:12.5px;line-height:1.4}
+.seg{display:flex;gap:6px;margin:6px 0}.seg button{flex:1;background:var(--panel);border:1px solid var(--line);color:var(--dim);border-radius:10px;padding:8px;font:inherit;font-weight:700;cursor:pointer}.seg button.on{color:var(--text);border-color:var(--you)}
 </style>
 </head>
 <body>
@@ -91,6 +99,30 @@ function trend(t) {
       <div class="note" style="margin-top:8px">Rule: ${esc(t.when.join(" and "))} · priced at ${esc(t.price)}.<br><b class="pos">Why it can hit:</b> ${esc(t.why)}<br><b class="neg">Why it may not:</b> ${esc(t.risk)}${t.source ? "<br>Lead from: " + esc(t.source) : ""}</div></div></details>`;
 }
 let D;
+// One engine, two tabs (Dec 8 2026): this page is for GAMES (sides, totals, scripts, stacks, SGPs). Player-prop trends (3PM, R+A) are in Perseverance > Model > Edge Lab.
+const PROP = new Set(["tpm", "ra", "pts", "reb", "ast", "pra"]), isGame = m => !PROP.has(m);
+const AM = d => d >= 2 ? "+" + Math.round((d - 1) * 100) : "−" + Math.round(100 / (d - 1));
+const f1 = v => v == null ? "–" : (Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.round(v)) : v.toFixed(1));
+const tod = ts => new Date(ts).toLocaleTimeString([], {hour: "numeric", minute: "2-digit"});
+const corrSrc = s => s === "sim" ? "the sim" : s === "mixed" ? "the sim and a pace model" : "a pace model (3PM or players outside the sim's top eight)";
+const PS = {k: "all"};
+function ticket(s, g, compact) {
+  const legs = s.legs.map((l, i) => `<div class="sgl"><span class="sgn">${i + 1}</span><div class="sgq"><b>${esc(l.player)}</b> <span class="sgb ${l.bet === "over" ? "pos" : "neg"}">${l.bet === "over" ? "OVER" : "UNDER"}</span> <b class="num">${f1(l.line)}</b> ${stTxt(l.stat)}
+      <div class="sub">${AM(l.price)} · ${pc(l.p, 0)} to hit alone${l.mechs && l.mechs.length ? " · " + l.mechs.map(esc).join(", ") : ""}</div></div></div>`).join("");
+  const cor = Math.round((s.lift - 1) * 100);
+  return `<div class="sgt${g.started ? " off" : ""}"><div class="sgh"><span>${compact ? "" : `<b>${esc(g.game)}</b> · `}${g.started ? "<span class='gold'>started</span>" : esc(tod(g.start))}${s.corr_src === "sim" ? "" : " · <span class='dim'>pace-model</span>"}</span><span class="badge ${s.k === 3 ? "b-Consider" : "b-Building"}">${s.k}-leg SGP</span></div>${legs}
+    <div class="sgs"><div><span>All legs hit</span><b>${pc(s.joint, 0)}</b></div><div><span>Fair odds</span><b>${s.fair_am}</b></div><div><span>If independent</span><b>${pc(s.product, 0)}</b></div></div>
+    <div class="sgc">Take it only if DraftKings' SGP pays <b>${s.fair_am} or better</b>.</div>
+    <div class="sub">The legs at their own prices would pay ${s.straight_am}; the book pays less because correlated legs move together (correlation ${cor >= 0 ? "adds" : "costs"} ${Math.abs(cor)}% here, from ${corrSrc(s.corr_src)}).</div></div>`;
+}
+function sgpIdeas() {
+  const all = []; ((D.today || {}).board || []).forEach(g => g.sgps.forEach(s => all.push({s, g})));
+  if (!all.length) return `<div class="card"><div class="empty">No prop stack clears the bar yet today. They appear once today's slate and sims are in.</div></div>`;
+  const n2 = all.filter(x => x.s.k === 2).length, list = all.filter(x => PS.k === "all" || String(x.s.k) === PS.k).sort((a, b) => (a.g.started - b.g.started) || ((b.s.quality || 0) - (a.s.quality || 0)));
+  const chip = (v, l) => `<button class="${PS.k === v ? "on" : ""}" onclick="PS.k='${v}';render()">${l}</button>`;
+  return `<div class="note">The best same-game parlays the model found today: props only, up to three legs, one leg per player, each backed by a different kind of reason and agreeing with the game's script. <b>Research only, not plays.</b> The agent cannot see DraftKings' SGP price, so compare by hand against each ticket's fair odds.</div>
+    <div class="seg">${chip("all", "All (" + all.length + ")")}${chip("2", "2 legs (" + n2 + ")")}${chip("3", "3 legs (" + (all.length - n2) + ")")}</div>${list.map(x => ticket(x.s, x.g)).join("")}`;
+}
 
 const PB = {open: null};
 const stTxt = s => ({tpm: "3PM", ra: "R+A", pts: "PTS", reb: "REB", ast: "AST", pra: "PRA"})[s] || String(s).toUpperCase();
@@ -109,9 +141,8 @@ function boardHtml() {
       ${g.bets.map(b => `<div style="padding:6px 0;border-top:1px solid var(--line)"><span class="badge b-${b.net >= 2 ? "Consider" : "Building"}">${b.net}</span> <b>${esc(b.player)} ${b.bet} ${b.line} ${stTxt(b.stat)}</b> <span class="dim">${b.am || ""}</span>${b.line0 != null ? ` <span class="gold">(moved from ${b.line0})</span>` : ""}
         <div class="note">${b.mechs.length} reasons: ${b.mechs.map(esc).join(", ")} · ${fitTxt(b.fit)}${b.contested ? " · <span class='gold'>contested</span>" : ""}${b.p_sim != null ? ` · sim ${pc(b.p_sim, 0)} vs market ${b.p_mkt != null ? pc(b.p_mkt, 0) : "–"}` : ""}</div>
         <div class="note">${b.trends.map(t => esc(t.label) + " (" + t.status + ")").join("<br>")}</div></div>`).join("")}
-      <h2 style="margin:10px 0 4px">Same-game parlay ideas (props only, max 3 legs)</h2>
-      ${g.sgps.length ? g.sgps.map(s => `<div style="padding:6px 0;border-top:1px solid var(--line)"><span class="badge b-Consider">${s.k} legs</span> ${s.legs.map(legTxt).join(" + ")}
-        <div class="note">All legs hit <b>${pc(s.joint, 0)}</b> (${pc(s.product, 0)} if independent; correlation ${s.lift >= 1 ? "adds" : "costs"} ${Math.abs(Math.round((s.lift - 1) * 100))}%) · fair odds <b>${s.fair_am}</b> · legs multiplied ${s.straight_am}. Take it only if DraftKings' SGP pays ${s.fair_am} or better.</div></div>`).join("") : '<div class="note">No prop stack clears the bar here.</div>'}</details>`;
+      <h2 style="margin:10px 0 4px">Same-game parlay tickets (props only, max 3 legs)</h2>
+      ${g.sgps.length ? g.sgps.map(x => ticket(x, g, true)).join("") : '<div class="note">No prop stack clears the bar here.</div>'}</details>`;
   }).join("");
   const L = D.sgp_ledger || {};
   h += `<h2>SGP paper record</h2><div class="card"><div class="note">The best 2-leg and 3-leg stack per game is locked before tip and graded: do stacks hit as the model says, does correlation add anything, would the same legs as singles have done better.</div>` +
@@ -123,17 +154,16 @@ function fitsHtml() {
   const F = (D.today || {}).fits;
   if (!F || !F.games.length) return `<div class="card"><div class="empty">No games or trend fits today.</div></div>`;
   const T = Object.fromEntries(D.trends.map(t => [t.id, t]));
-  const ok = f => (PF.mkt === "all" || f.m === PF.mkt) && (PF.status === "all" || (PF.status === "lean" ? f.s === "Leaning" : f.s !== "Watching")) && (!PF.q || (f.p || f.x).toLowerCase().includes(PF.q.toLowerCase()));
+  const ok = f => isGame(f.m) && (PF.mkt === "all" || f.m === PF.mkt) && (PF.status === "all" || (PF.status === "lean" ? f.s === "Leaning" : f.s !== "Watching")) && (!PF.q || (f.p || f.x).toLowerCase().includes(PF.q.toLowerCase()));
   const sel = (k, opts) => `<select onchange="PF.${k}=this.value;render()" style="background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px">${opts.map(([v, l]) => `<option value="${v}"${PF[k] === v ? " selected" : ""}>${l}</option>`).join("")}</select>`;
   let h = `<div class="note"><b>Research only, not plays.</b> Every game or prop that fits a trend Patterns is watching today, tested or not. A fit only means the situation matches; none has a proven live edge. A <b>conflict</b> means trends point both over and under on the same player or total. Retired trends and players RotoWire lists as unlikely to play are left out.</div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0">${sel("mkt", [["all", "All markets"], ["side", "Sides"], ["total", "Totals"], ["tpm", "3PM"], ["ra", "R+A"]])}${sel("status", [["all", "Every trend"], ["built", "Tested only"], ["lean", "Leaning only"]])}
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0">${sel("mkt", [["all", "All markets"], ["side", "Sides"], ["total", "Totals"]])}${sel("status", [["all", "Every trend"], ["built", "Tested only"], ["lean", "Leaning only"]])}
     <input id="q" value="${esc(PF.q)}" placeholder="Search player or team" style="flex:1;min-width:140px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px" oninput="PF.q=this.value;clearTimeout(PF.tm);PF.tm=setTimeout(()=>{render();const i=document.getElementById('q');i.focus();i.setSelectionRange(99,99)},350)"></div>`;
-  const multi = Object.entries(F.players).sort((a, b) => b[1] - a[1]).slice(0, 12);
-  if (multi.length) h += `<div class="note">Most fits: ${multi.map(([n, c]) => `${esc(n)} (${c})`).join(" · ")}</div>`;
+  h += `<div class="note">Player-prop trends (3PM and R+A) are in <a href="index.html#edge">Edge Lab</a>.</div>`;
   h += F.games.map(g => {
     const fs = g.fits.filter(ok); if (!fs.length) return "";
     const open = PF.open === g.eid || !!PF.q;
-    return `<details class="t" ${open ? "open" : ""} ontoggle="if(this.open)PF.open='${g.eid}'"><summary><div class="hd"><div class="t">${esc(g.game || g.eid)}<div class="sub">${fs.length} fit${fs.length > 1 ? "s" : ""}${g.lean ? " · " + g.lean + " leaning" : ""}${g.conflicts ? " · <span class='gold'>" + g.conflicts + " conflict" + (g.conflicts > 1 ? "s" : "") + "</span>" : ""}</div></div></div></summary><div class="body">` +
+    return `<details class="t" ${open ? "open" : ""} ontoggle="if(this.open)PF.open='${g.eid}'"><summary><div class="hd"><div class="t">${esc(g.game || g.eid)}<div class="sub">${fs.length} fit${fs.length > 1 ? "s" : ""}${(() => { const gf = g.fits.filter(f => isGame(f.m)), ln = gf.filter(f => f.s === "Leaning").length, seen = {}; gf.forEach(f => { (seen[f.m] = seen[f.m] || new Set()).add(f.b); }); const cf = Object.values(seen).filter(x => x.size > 1).length; return (ln ? " · " + ln + " leaning" : "") + (cf ? " · <span class='gold'>" + cf + " conflict" + (cf > 1 ? "s" : "") + "</span>" : ""); })()}</div></div></div></summary><div class="body">` +
       fs.slice(0, 120).map(f => { const t = T[f.t] || {}; return `<div style="padding:6px 0;border-top:1px solid var(--line)"><span class="badge b-${f.s === "Leaning" ? "Consider" : "Building"}">${f.s}</span> <b>${esc(f.x)}</b><div class="sub">${esc(t.label || f.t)} · ${t.n != null ? t.n + " old bets" + (t.hit != null ? ", " + pc(t.hit, 0) + " hit, ROI " + sg(t.roi, 0) : "") : ""} · live ${(t.live || {}).n || 0}${f.stale ? " · game started" : ""}</div><div class="note"><b class="pos">Can hit:</b> ${esc(t.why || "")} <b class="neg">May not:</b> ${esc(t.risk || "")}</div></div>`; }).join("") + (fs.length > 120 ? `<div class="sub">…${fs.length - 120} more: narrow with the filters</div>` : "") + `</div></details>`;
   }).join("");
   return h;
@@ -143,34 +173,42 @@ async function main(again) {
   if (!again) { try { const r = await fetch("data/patterns/patterns.json?" + Date.now()); D = await r.json(); } catch (e) { D = null; } }
   if (!D) { $("#app").innerHTML = '<div class="card"><div class="empty">The first Patterns run builds this page. It reads files Perseverance already saves, so it spends no Odds API credits.</div></div>'; $("#upd").textContent = "No run yet"; return; }
   $("#upd").textContent = `Updated ${D.updated.replace("T", " ").slice(0, 16)}Z · ${D.mode} run for ${D.day}`;
-  const c = D.counts, T = D.today, cards = (T.cards || []).filter(x => x.tier !== "Pass");
-  const lean = (T.cards || []).filter(x => x.tier === "Pass" && x.lean);
-  const dm = D.data.markets, gl = D.data.game_lines;
+  const T = D.today, cards = (T.cards || []).filter(x => isGame(x.mkt) && x.tier !== "Pass");
+  const c = {Confident: 0, Consider: 0, Building: 0, Watching: 0, Retired: 0}; D.trends.forEach(t => { if (isGame(t.mkt) && c[t.status] != null) c[t.status]++; });
+  const pcnt = D.trends.filter(t => !isGame(t.mkt) && (t.status === "Confident" || t.status === "Consider")).length;
+  const lean = (T.cards || []).filter(x => isGame(x.mkt) && x.tier === "Pass" && x.lean);
+  const dm = D.data.markets, gl = D.data.game_lines, nSgp = (T.board || []).reduce((a, g) => a + g.sgps.length, 0);
   let h = `<div class="strip"><div><b class="pos">${c.Confident}</b><span>Confident</span></div><div><b class="gold">${c.Consider}</b><span>Consider</span></div>
     <div><b>${c.Building}</b><span>Building</span></div><div><b>${c.Watching}</b><span>Watching</span></div><div><b class="neg">${c.Retired}</b><span>Retired</span></div></div>`;
-  h += `<h2>Today's high-conviction trends</h2>`;
+  h += `<div class="note" style="margin-top:8px"><b>This page is for games:</b> sides, totals, each game's script and stack, and same-game parlays. Player-prop trends (3PM, R+A) are in <a href="index.html#edge">Edge Lab</a>${pcnt ? ` (${pcnt} Confident or Consider there)` : ""}.</div>`;
+  h += `<h2>SGP ideas today · ${nSgp} tickets</h2>` + sgpIdeas();
+  h += `<h2>Today's high-conviction game trends</h2>`;
   h += cards.length ? cards.map(card).join("") : `<div class="card"><div class="empty"><b>Nothing clears the bar today, and that is the system working.</b> A trend only shows here when it beats the market's price, survives the correction for everything tested, has a reason behind it, and keeps winning on games played <i>after</i> it was registered. Trends started ${esc(D.start)}; each needs ${D.params.live_n} live bets to reach Confident.</div></div>`;
-  h += `<h2>Game stacks: most patterns + SGP ideas · ${(T.board || []).length} games</h2>` + boardHtml();
-  h += `<h2>Today's fits (research only) · ${(T.fits || {}).total || 0} across ${((T.fits || {}).games || []).length} games</h2>` + fitsHtml();
-  if (T.stacks && T.stacks.length) h += `<h2>Stacks and conflicts</h2>` + T.stacks.map(s => `<div class="card"><b class="${s.kind === "conflict" ? "neg" : "pos"}">${s.kind === "conflict" ? "Conflict" : "Stack"}</b> · ${esc(s.game)}<div class="sub">${s.cards.map(esc).join(" · ")}</div><div class="note">${esc(s.note)}</div></div>`).join("");
+  h += `<h2>Game stacks: script + bets with the most patterns · ${(T.board || []).length} games</h2>` + boardHtml();
+  h += `<h2>Today's game fits (research only) · ${((T.fits || {}).games || []).reduce((a, g) => a + g.fits.filter(f => isGame(f.m)).length, 0)} fits</h2>` + fitsHtml();
+  const stk = (T.stacks || []).map(s => ({...s, cards: s.cards.filter(x => !/\s(RA|3PM|R\+A|PTS|REB|AST|PRA)$/i.test(String(x).trim()))})).filter(s => s.cards.length >= 2);
+  if (stk.length) h += `<h2>Stacks and conflicts</h2>` + stk.map(s => `<div class="card"><b class="${s.kind === "conflict" ? "neg" : "pos"}">${s.kind === "conflict" ? "Conflict" : "Stack"}</b> · ${esc(s.game)}<div class="sub">${s.cards.map(esc).join(" · ")}</div><div class="note">${esc(s.note)}</div></div>`).join("");
   if (lean.length) {
     const byT = {};
     lean.forEach(x => (byT[x.trend] = byT[x.trend] || []).push(x));
     h += `<h2>Leaning, not proven (no plays)</h2><div class="card"><div class="note">These trends look positive in the old games (nominal p under ${D.params.consider ? "0.15" : ""}) but have no fresh-game proof. They do not make picks. ${lean.length} matches today:</div>` +
       Object.values(byT).map(a => `<div class="sub" style="margin-top:6px"><b>${esc(a[0].label)}</b> (${a[0].n} bets, hit ${pc(a[0].hit, 0)}): ${a.slice(0, 6).map(x => esc(x.text)).join(" · ")}${a.length > 6 ? " …" : ""}</div>`).join("") + `</div>`;
   }
-  const L = D.ledger, picksN = (L.Confident.picks + L.Consider.picks);
+  const L = {Confident: {picks: 0, graded: 0, wins: 0, losses: 0, units: 0}, Consider: {picks: 0, graded: 0, wins: 0, losses: 0, units: 0}};
+  (D.picks || []).filter(p => isGame(p.mkt)).forEach(p => { const x = L[p.tier]; if (!x) return; x.picks++; if (p.result === "win" || p.result === "loss") { x.graded++; if (p.result === "win") x.wins++; else x.losses++; } if (p.units != null) x.units += p.units; });
+  Object.values(L).forEach(x => x.units = Math.round(x.units * 100) / 100);
+  const picksN = (L.Confident.picks + L.Consider.picks);
   h += `<h2>Paper picks (1 unit, locked at first sight)</h2><div class="card">${picksN ? ["Confident", "Consider"].map(k => `<div class="hd"><span class="badge b-${k}">${k}</span><div class="t">${L[k].wins}-${L[k].losses} · <span class="${cls(L[k].units)} num">${L[k].units >= 0 ? "+" : ""}${L[k].units}u</span><div class="sub">${L[k].picks} picks, ${L[k].graded} graded</div></div></div>`).join("") : '<div class="empty">No picks yet. Picks are only locked from Confident or Consider matches, and nothing here ever touches a real bet.</div>'}</div>`;
   const order = ["Confident", "Consider", "Building", "Watching", "Retired"];
-  h += `<h2>Every trend followed (${D.trends.length})</h2>`;
-  order.forEach(s => { const a = D.trends.filter(t => t.status === s); if (a.length) h += `<div class="sub" style="margin:12px 2px 2px"><b>${s}</b> · ${a.length}</div>` + a.map(trend).join(""); });
+  h += `<h2>Every game trend followed (${D.trends.filter(t => isGame(t.mkt)).length})</h2>`;
+  order.forEach(s => { const a = D.trends.filter(t => t.status === s && isGame(t.mkt)); if (a.length) h += `<div class="sub" style="margin:12px 2px 2px"><b>${s}</b> · ${a.length}</div>` + a.map(trend).join(""); });
   h += `<h2>What the data stands on</h2><div class="card"><table><tr><th>Market</th><th>Graded</th><th>Days</th><th>From</th></tr>
-    ${Object.entries(dm).map(([m, v]) => `<tr><td>${esc(MKT[m])}</td><td class="num">${v.graded}</td><td class="num">${v.days}</td><td class="num">${esc(v.first)}</td></tr>`).join("")}</table>
-    <div class="note" style="margin-top:8px">Game sides and totals use ${gl.games_with_lines} games with a saved DraftKings line (${esc(gl.first)} to ${esc(gl.last)}), priced flat at -110 because those lines are saved without juice. Props use Perseverance's own daily prop files, so the prop record is short and grows every day. Box scores go back to ${esc(D.data.box_scores.first)}.</div></div>`;
+    ${Object.entries(dm).filter(([m]) => isGame(m)).map(([m, v]) => `<tr><td>${esc(MKT[m])}</td><td class="num">${v.graded}</td><td class="num">${v.days}</td><td class="num">${esc(v.first)}</td></tr>`).join("")}</table>
+    <div class="note" style="margin-top:8px">Game sides and totals use ${gl.games_with_lines} games with a saved DraftKings line (${esc(gl.first)} to ${esc(gl.last)}), priced flat at -110 because those lines are saved without juice. Prop lines (3PM, R+A) are covered in Edge Lab. Box scores go back to ${esc(D.data.box_scores.first)}.</div></div>`;
   h += `<h2>What the market does with no trend</h2><div class="card"><table><tr><th>Bet</th><th>Bets</th><th>Hit</th><th>ROI</th></tr>
-    ${Object.entries(D.baselines).map(([k, v]) => `<tr><td>${esc(k)}</td><td class="num">${v.n}</td><td class="num">${pc(v.hit, 1)}</td><td class="num ${cls(v.roi)}">${sg(v.roi)}</td></tr>`).join("")}</table>
+    ${Object.entries(D.baselines).filter(([k]) => isGame(k.split(':')[0])).map(([k, v]) => `<tr><td>${esc(k)}</td><td class="num">${v.n}</td><td class="num">${pc(v.hit, 1)}</td><td class="num ${cls(v.roi)}">${sg(v.roi)}</td></tr>`).join("")}</table>
     <div class="note" style="margin-top:8px">A trend has to beat these, not zero. Break-even at -110 is 52.4%.</div></div>`;
-  h += `<h2>Outside leads</h2><div class="card"><div class="note">${D.leads.registered} registered (caps: ${D.params.intake_day} a day, ${D.params.intake_week} a week, so intake cannot inflate the number of tests). A published record never counts: every lead starts its own clock the day it is added.</div>${(D.leads.recent || []).map(l => `<div class="sub" style="margin-top:6px"><b>${esc(l.label)}</b> · ${esc(l.source || "owner")} · ${esc(l.added)}</div>`).join("")}</div>`;
+  h += `<h2>Outside leads</h2><div class="card"><div class="note">${D.leads.registered} registered (caps: ${D.params.intake_day} a day, ${D.params.intake_week} a week, so intake cannot inflate the number of tests). A published record never counts: every lead starts its own clock the day it is added.</div>${(D.leads.recent || []).filter(l => isGame(l.mkt)).map(l => `<div class="sub" style="margin-top:6px"><b>${esc(l.label)}</b> · ${esc(l.source || "owner")} · ${esc(l.added)}</div>`).join("")}</div>`;
   h += `<h2>How conviction is scored</h2><div class="card"><div class="note">0-100: shrunk edge over break-even 30 · live record (games after registration) 25 · has a reason 8 · stable across splits 10 · market has not already moved 15 · context check 7 · agrees with Perseverance/Kalshi 5. <b>Confident</b> needs 70+, ${D.params.live_n}+ live bets, a surviving correction (false-discovery rate ${pc(D.params.fdr_q, 0)} across all ${D.trends.filter(t => t.tested).length} tested trends) and a positive live edge. <b>Consider</b> needs 50+, a nominal p under 0.15 and 10+ positive live bets. Everything is paper only.</div></div>`;
   $("#app").innerHTML = h;
 }
