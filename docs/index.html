@@ -641,6 +641,40 @@ details.sec>summary .meta{color:var(--dim2)}
 .elb.gold{background:var(--gold-d);color:var(--gold)}.elb.mars{background:var(--mars-d);color:var(--mars)}.elb.pos{background:var(--win-d);color:var(--win)}
 .els{display:flex;align-items:center;gap:12px;margin-top:6px;flex-wrap:wrap}.elg{display:flex;flex-direction:column;font-size:10px;color:var(--dim)}.elg b{font-size:14px;color:var(--text);font-family:var(--mono)}.elg b.pos{color:var(--win)}.elg b.neg{color:var(--loss)}
 .elsp{width:86px;height:24px;margin-left:auto}.eld{font-size:11.5px;color:var(--dim);margin-top:5px;line-height:1.4}.eld b.pos{color:var(--win)}.eld b.neg{color:var(--loss)}
+
+/* ===== Fresh look (Dec 8 2026): night-court dark with softer, roomier cards. Same data, easier to read. Designer agent owns this block. ===== */
+h2{font-family:var(--f-display);font-size:18px;letter-spacing:-.01em;text-transform:none;color:var(--text);font-weight:700;margin:22px 2px 10px}
+h2::before{display:none}
+.card,details.sec,.gcard,.hint,.ulist,.mini{border-radius:20px}
+details.sec>summary{font-size:15.5px;min-height:48px}
+.sheet .pane{border-radius:26px 26px 0 0}
+nav.tabs{left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));border:1px solid var(--line);border-radius:26px;padding:6px;background:#121826f0}
+nav.tabs button{min-height:48px;border-radius:20px}
+nav.tabs button.on{background:var(--accent);color:#fff;box-shadow:none}
+nav.tabs button.on svg{stroke:#fff;filter:none}
+.fab{bottom:calc(84px + env(safe-area-inset-bottom));background:var(--accent);color:#fff;box-shadow:0 10px 28px #D8587D55}
+.mini .v{font-size:23px}
+.callcard{background:linear-gradient(160deg,#1e2840,#141b2c);border:1px solid #D8587D66;border-radius:24px;padding:18px;margin:0 0 14px;display:flex;flex-direction:column;gap:12px}
+.callcard .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.callcard .kick{font-size:11px;letter-spacing:.1em;font-weight:700;color:#b5bdd0}
+.callcard .big2{font-family:var(--mono);font-size:24px;font-weight:700;line-height:1.15}
+.callcard .big2.s{font-size:19px}
+header .tag{max-width:34vw;overflow:hidden;text-overflow:ellipsis}
+.callcard .sub{font-size:13px;color:#b5bdd0}
+.callcard .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.callcard .stats button{background:#0b0f1799;border:0;border-radius:12px;padding:10px;text-align:left;color:var(--text);min-height:48px;font:inherit;cursor:pointer}
+.callcard .stats .v{font-family:var(--mono);font-size:20px;font-weight:700;display:block}
+.callcard .stats .k{font-size:11px;color:#b5bdd0}
+.callcard .go{min-height:46px;border:0;border-radius:14px;background:var(--accent);color:#fff;font:600 14px var(--f-body);cursor:pointer}
+.chipc{font-size:11px;font-weight:700;color:var(--gold);background:var(--gold-d);padding:4px 10px;border-radius:12px;white-space:nowrap}
+.learn{background:#1a2238;border:1px solid var(--line);border-radius:20px;padding:14px;display:flex;gap:12px;align-items:center;margin:0 0 14px;font-size:13.5px;line-height:1.4;cursor:pointer}
+.learn .ic{width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center}
+.learn .ic svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2}
+.capbtn{display:block;width:100%;min-height:46px;border:0;border-top:1px solid var(--line);background:#ffffff08;color:var(--accent);font:600 13px var(--f-body);cursor:pointer}
+.capped{display:none!important}
+[data-why]{cursor:pointer;text-decoration:underline dotted #8f99b088;text-underline-offset:3px}
+.whyrow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.whyrow b{font-family:var(--mono)}
 </style>
 </head>
 <body>
@@ -2041,6 +2075,67 @@ function matchTopHtml(card) {
     <div class="desc" style="margin-top:6px">Tonight: ${F.spots || 0} ${soft ? "soft" : "tough"} spots checked. Skipped: ${F.no_prop || 0} with no prop, ${F.price || 0} priced worse than -120, ${F.model || 0} where the model sat on the other side of the line.</div>
     <div class="desc" style="margin-top:6px">${d ? `Record so far: <b>${r.w}-${r.l}${r.push ? "-" + r.push : ""}</b> (${pc(r.w / d)} hit) at ${r.units >= 0 ? "+" : ""}${r.units} units flat. The prices needed ${pc(r.need)}.` : "No graded picks yet: yesterday's and today's picks are graded from the box scores overnight."}</div>`;
 }
+// ===================================================== FRESH LOOK (Dec 8): best-call card, tap-to-explain, auto-fold of long lists
+// Nothing is removed: folded rows are only hidden, "Show all" brings them back. Folding limits come from docs/data/designer.json (Designer agent).
+function whySheet(title, body) {
+  $("pane").innerHTML = `<div class="hd"><button class="x" onclick="history.back()">×</button><div class="name">${title}</div></div>${body}`;
+  $("sheet").classList.add("on"); document.body.style.overflow = "hidden"; history.pushState({sheet: 1}, "");
+}
+function whyOpen(k, d) {
+  d = d || {};
+  const pc = v => v == null || v === "" ? "—" : (Number(v) * 100).toFixed(1) + "%";
+  const R = {
+    edge: () => { const ev = Number(d.ev), p = Number(d.p), mk = p / (1 + ev);
+      return ["How the edge is worked out", `<div class="whyrow"><span>Model hit chance</span><b>${pc(p)}</b></div><div class="whyrow"><span>Chance the price implies</span><b>${pc(mk)}</b></div><div class="whyrow"><span>Edge</span><b class="${ev > 0 ? "pos" : "neg"}">${ev > 0 ? "+" : ""}${(ev * 100).toFixed(1)}%</b></div>
+        <div class="desc" style="margin-top:10px">Edge is the model's hit chance times the payout, minus 1. A +${Math.abs(ev * 100).toFixed(1)}% edge means that on average $100 staked at this price returns about $${(100 + ev * 100).toFixed(0)}. The model has to beat the price by 3% or more before a pick counts as a bet, because its chances carry some error.</div>`]; },
+    hit: () => ["What the hit chance means", `<div class="whyrow"><span>Model hit chance</span><b>${pc(d.p)}</b></div><div class="desc" style="margin-top:10px">Out of 100 nights like this one, the model expects the bet to win about ${Math.round(Number(d.p) * 100)}. It comes from 10,000 simulated games using minutes, recent form, matchup and the line. It is an estimate, not a promise, and gets checked against results on the Model tab.</div>`],
+    price: () => ["What the price implies", `<div class="whyrow"><span>Chance the price implies</span><b>${pc(d.mk)}</b></div><div class="desc" style="margin-top:10px">Every price carries a hit chance the book is asking you to believe. The bigger the gap between that and the model's chance, the bigger the edge. Prices include the book's margin, so the true chance is slightly lower.</div>`],
+    book: () => [d.title || "Your paper book", `<div class="whyrow"><span>Value now</span><b>${esc(d.eq || "—")}</b></div><div class="whyrow"><span>Record (won-lost-push)</span><b>${esc(d.rec || "—")}</b></div><div class="whyrow"><span>Profit</span><b>${esc(d.profit || "—")}</b></div><div class="whyrow"><span>Open bets</span><b>${esc(d.open || "0")}</b></div>
+      <div class="desc" style="margin-top:10px">Value is cash plus the money riding on open bets. Paper money only, with a $5 minimum stake. Over a couple of hundred bets luck swings the result by 15 points or more either way, so beating the closing line (Model tab) is the better early sign.</div>`],
+  };
+  const r = R[k]; if (r) { const [t, b] = r(); whySheet(t, b); }
+}
+document.addEventListener("click", e => { const a = e.target.closest("[data-why]"); if (a) { e.stopPropagation(); e.preventDefault(); whyOpen(a.dataset.why, a.dataset); } }, true);
+
+function callCardHtml(x) {
+  if (!x) return `<div class="callcard"><div class="top"><span class="kick">TONIGHT'S BEST CALL</span></div><div class="big2 s">No bet clears the bar yet</div><div class="sub">Nothing is 3% or better at today's prices. The model keeps watching the lines until tip-off.</div></div>`;
+  const mk = x.p_win != null && x.ev != null ? x.p_win / (1 + x.ev) : null;
+  const bet = `${esc(x.name)} ${String(sideOf(x)).toUpperCase()} ${f1(x.line)} ${STATN[x.stat]}`;
+  const st = (k, v, why) => `<button data-why="${why}" data-p="${x.p_win ?? ""}" data-ev="${x.ev ?? ""}" data-mk="${mk ?? ""}"><span class="v">${v}</span><span class="k">${k}</span></button>`;
+  return `<div class="callcard"><div class="top"><span class="kick">TONIGHT'S BEST CALL</span>${x.conv != null ? `<span class="chipc">conviction ${x.conv}${x.tier ? " · " + esc(x.tier) : ""}</span>` : ""}</div>
+    <div class="big2">${bet}</div><div class="sub">${esc(x.team)} ${x.home ? "vs" : "@"} ${esc(x.opp)} · ${x.state === "in" ? "live" : tod(x.start)} · ${amS(x.am)} · tap a number to see how it's worked out</div>
+    <div class="stats">${st("model", pc1(x.p_win), "hit")}${st("price implies", pc1(mk), "price")}${st("edge", x.ev != null ? (x.ev > 0 ? "+" : "") + (x.ev * 100).toFixed(1) + "%" : "—", "edge")}</div>
+    <button class="go" data-pid="${x.pid}" data-stat="${x.stat}" data-side="${esc(sideOf(x) || "")}" data-line="${x.line ?? ""}">Why the model likes it</button></div>`;
+}
+const pc1 = v => v == null ? "—" : Math.round(v * 100) + "%";
+function learnHtml() {
+  const o = D.ovrDoc, P = D.profLab;
+  const need = o && Array.isArray(o.approvals) ? o.approvals.length : null;
+  const inShadow = P && P.cards ? Object.values(P.cards).filter(c => ["idea", "shadow", "proposed"].includes(c.status)).length : null;
+  const bits = [inShadow != null ? `The Professor has ${inShadow} idea${inShadow === 1 ? "" : "s"} in testing` : "", need === 0 ? "nothing needs your approval" : need ? `<b class="gold">${need} thing${need === 1 ? "" : "s"} need${need === 1 ? "s" : ""} your approval</b>` : ""].filter(Boolean);
+  if (!bits.length) return "";
+  return `<div class="learn" onclick="go('model')"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span><div><b>The model is learning.</b> ${bits.join(", ")}.</div></div>`;
+}
+let _tidyT = 0;
+function tidyLists() {
+  const R = (D.designer && D.designer.rules) || {}, def = R.cap || 8, caps = R.caps || {};
+  document.querySelectorAll(".ulist, .games, details.sec > div, .card").forEach(el => {
+    if (el.dataset.tidy) return;
+    const kids = [...el.children].filter(c => c.matches(".ur,.cr,.ti,.gcard,.bet"));
+    const key = (el.closest("details.sec") || {dataset: {}}).dataset.id || el.className.split(" ")[0] || "list";
+    const cap = caps[key] != null ? caps[key] : def;
+    if (kids.length <= cap + 2) return;          // folding two rows would be silly
+    el.dataset.tidy = "1";
+    kids.slice(cap).forEach(c => c.classList.add("capped"));
+    const b = document.createElement("button"); b.className = "capbtn"; b.textContent = `Show all ${kids.length}`;
+    b.onclick = e => { e.stopPropagation(); const on = el.querySelectorAll(".capped").length; kids.slice(cap).forEach(c => c.classList.toggle("capped", !on)); b.textContent = on ? "Show fewer" : `Show all ${kids.length}`; };
+    el.appendChild(b);
+  });
+}
+new MutationObserver(() => { clearTimeout(_tidyT); _tidyT = setTimeout(tidyLists, 90); }).observe(document.body, {childList: true, subtree: true});
+get("designer.json", null).then(x => { D.designer = x; tidyLists(); });
+get("professor_lab.json", null).then(x => { D.profLab = x; });
+get("overseer.json", null).then(x => { D.ovrDoc = x; });
 function renderToday() {
   if (D.matchtop === undefined && !D._mtl) { D._mtl = 1; get("matchtop.json", null).then(x => { D.matchtop = x; if (store.get("tab") === "today" && !$("sheet").classList.contains("on")) renderToday(); }); }
   if (D.carpet === undefined && !D._cbl) { D._cbl = 1; get("carpet.json", null).then(x => { D.carpet = x; D._cbl = 0; if (store.get("tab") === "today" && !$("sheet").classList.contains("on")) renderToday(); }); }
@@ -2053,7 +2148,7 @@ function renderToday() {
   const top = onePerPlayer(propRows().filter(r => upcoming(r) && PROP_STATS.includes(r.stat)), pickScore).slice(0, 5);
   const day = players.date ? new Date(players.date + "T12:00:00").toLocaleDateString([], {weekday: "long", month: "short", day: "numeric"}) : "";
   const youEq = equityOf(L.book);
-  const tile = (k, cls_, eq, st) => `<div class="mini ${cls_}" onclick="go('bets')"><div class="k">${k}</div><div class="v">${money(eq)}</div>
+  const tile = (k, cls_, eq, st) => `<div class="mini ${cls_}" onclick="go('bets')"><div class="k">${k}</div><div class="v" data-why="book" data-title="${esc(k)}" data-eq="${money(eq)}" data-rec="${st.won}-${st.lost}-${st.push}" data-profit="${money(st.profit, true)}" data-open="${st.open}">${money(eq)}</div>
     <div class="r">${st.won}-${st.lost}-${st.push} · <span class="${cls(st.profit)}">${money(st.profit, true)}</span> · ${st.open} open</div></div>`;
   const gameHtml = games.map(g => {
     const t = g.state === "pre" ? topSpotRows(g.espn_id).agree[0] : null;
@@ -2075,7 +2170,8 @@ function renderToday() {
     const badge = g.state === "in" ? '<span class="pill live">LIVE</span>' : g.state === "post" ? '<span class="pill fin">FINAL</span>' : "";
     return `<div class="gcard" data-game="${g.espn_id}"><div class="m"><span>${esc(g.away)} @ ${esc(g.home)}</span><span class="t">${badge}${tod(g.start)}</span></div>${vegasLine(g)}</div>`;
   }).join("");
-  $("v-today").innerHTML = `${bank}
+  $("v-today").innerHTML = `${callCardHtml(wins[0])}${bank}
+    ${learnHtml()}
     ${liveNowHtml()}
     <h2>Best bets now</h2>${topHtml}
     ${sec("t-simtop", "Sim top 5", simTopMeta(), simTopHtml(), true)}
@@ -2087,6 +2183,7 @@ function renderToday() {
     ${sec("t-slate", "Tonight's games", games.length + " games", games.length ? `<div class="games">${gameLines}</div>` : '<div class="empty">No NBA games on the slate.</div>', true)}
     ${sec("t-more", "More from the model", "briefing, game picks, watchlist, changes", `${statusStrip()}${briefHtml()}${changesHtml()}${bestHtml()}${watchHtml()}${sec("t-bank", "Bankroll and model", money(youEq) + " you · " + money(state.stats.equity) + " agent", heroHtml(youEq), false)}${oppsHtml()}`, false)}`;
   $("v-today").querySelectorAll(".gcard, [data-game]").forEach(el => el.onclick = () => openGame(el.dataset.game));
+  $("v-today").querySelectorAll(".callcard .go").forEach(el => el.onclick = () => openPlayer(el.dataset.pid, el.dataset.stat, el.dataset.side, el.dataset.line));
   const sa = $("seenAll"); if (sa) sa.onclick = () => { D._seen = snapNow(); store.set("seen", D._seen); renderToday(); };
   bindPlayerLinks($("v-today")); bindBest($("v-today")); fillMoves($("v-today"));
 }
@@ -2527,8 +2624,8 @@ function uRow(x) {
   const bet = priced ? `${x.side.toUpperCase()} ${f1(x.line)} ${STATN[x.stat]}` : `${x.lean.toUpperCase()} ${STATN[x.stat]}`;
   const bits = [`${esc(x.team)} ${x.home ? "vs" : "@"} ${esc(x.opp)} ${x.state === "in" ? '<span class="neg">live</span>' : tod(x.start)}`];
   if (priced) {
-    if (x.ev != null) bits.push(`<span class="${x.ev >= WIN_EDGE ? "pos" : x.ev > 0 ? "" : "neg"}">edge ${x.ev > 0 ? "+" : ""}${(x.ev * 100).toFixed(1)}%</span>`);
-    if (x.p_win != null) bits.push(`hit ${Math.round(x.p_win * 100)}%`);
+    if (x.ev != null) bits.push(`<span data-why="edge" data-ev="${x.ev}" data-p="${x.p_win ?? ""}" class="${x.ev >= WIN_EDGE ? "pos" : x.ev > 0 ? "" : "neg"}">edge ${x.ev > 0 ? "+" : ""}${(x.ev * 100).toFixed(1)}%</span>`);
+    if (x.p_win != null) bits.push(`<span data-why="hit" data-p="${x.p_win}">hit ${Math.round(x.p_win * 100)}%</span>`);
     if (x.conv != null) bits.push(`conv ${x.conv}`);
   } else bits.push(`proj ${f1(x.proj)}`);
   bits.push(`<span class="dots">${dots(ms.n)}</span> ${mArrow(x)}${ag === false ? ' <span class="gold">opposed</span>' : ""}`);

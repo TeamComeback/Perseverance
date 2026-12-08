@@ -23,7 +23,7 @@ def data(tmp_path, monkeypatch):
     W("players.json", {"date": TODAY, "updated": iso(1), "games": [{"state": "pre"}]})
     for f in ("sims.json", "board.json", "sharp.json", "live_track.json", "scoreboard.json", "team_model.json", "calibration.json",
               "anchor.json", "conv_switch.json", "ourbook_track.json", "briefing_track.json", "edgelab.json", "matchtop.json",
-              "agents.json", "checks.json", "state.json", "city_live.json", "backtest.json", "professor_lab.json", "h2h.json"):
+              "agents.json", "checks.json", "state.json", "city_live.json", "backtest.json", "professor_lab.json", "h2h.json", "designer.json"):
         W(f, {"updated": iso(1)})
     for f in ("news", "holds", "strategy", "audit", "professor"):
         W(f"agents/{f}.json", {"updated": iso(1)})

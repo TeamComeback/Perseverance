@@ -580,6 +580,14 @@
   "agents/professor.json": {
    "name": "Professor's file",
    "fresh_h": 30
+  },
+  "designer.json": {
+   "name": "Designer's display rules",
+   "fresh_h": 30
+  },
+  "agents/designer.json": {
+   "name": "Designer's file",
+   "fresh_h": 200
   }
  },
  "desks": [
@@ -1895,6 +1903,21 @@
    ],
    "writes": [
     "professor_lab.json"
+   ]
+  },
+  {
+   "id": "designer",
+   "company": "audit",
+   "title": "Designer",
+   "code": [
+    "agent/designer.py"
+   ],
+   "job": "Keeps the dashboard easy to read as the model learns more. Never removes data: long lists fold to a few rows with a Show all button, and the Designer sets how many from how much there is. Also hunts for data that no screen shows yet and proposes better ways to look at it.",
+   "reads": [
+    "agents/designer.json"
+   ],
+   "writes": [
+    "designer.json"
    ]
   }
  ],
