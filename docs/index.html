@@ -285,6 +285,8 @@ tr.rwhy td{font-size:11px;color:var(--dim);padding-top:0;border-top:0;white-spac
 .cvb{display:inline-flex;align-items:baseline;gap:4px;font-family:var(--mono);font-weight:800;font-size:12px;padding:2px 7px;border-radius:7px;border:1px solid var(--line);margin-left:6px}
 .cvb.Confident{color:var(--win);border-color:#3ddc9755;background:#3ddc9712}.cvb.Consider{color:var(--gold);border-color:#E8B04A55;background:#E8B04A12}.cvb.Pass{color:var(--dim)}
 .verd{grid-column:1/-1;font-size:12.5px;color:var(--text);margin-top:3px;line-height:1.4}
+.story{grid-column:1/-1;font-size:13px;line-height:1.45;margin-top:5px;color:var(--text)}.story .ag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:1px 7px;border-radius:9px;background:rgba(216,88,125,.16);color:#D8587D;margin-right:6px}.story .rk2{display:block;color:var(--dim);font-size:12px;margin-top:3px}.story .rk2 b{color:var(--loss);font-weight:700}
+.case li.cm{opacity:.55}.snote{font-size:12px;color:var(--dim);margin:4px 0 2px;line-height:1.4}
 .case{grid-column:1/-1;margin-top:4px}.case summary{cursor:pointer;font-size:12px;color:var(--dim);padding:4px 0;list-style:none}.case summary::-webkit-details-marker{display:none}.case summary:before{content:"▸ "}.case[open] summary:before{content:"▾ "}
 .case ul{margin:4px 0 8px;padding:0;list-style:none}.case li{font-size:12.5px;line-height:1.45;padding:3px 0 3px 18px;position:relative;color:var(--text)}
 .case li:before{position:absolute;left:0;top:3px;font-weight:800}.case ul.f li:before{content:"+";color:var(--win)}.case ul.a li:before{content:"–";color:var(--loss)}
@@ -2211,12 +2213,15 @@ function ladderHtml(lad, line, side) {
 }
 function caseHtml(c, lad, line, side, open) {
   if (!c || !(c.for.length + c.against.length)) return "";
-  const li = b => `<li><i>${esc(b.tag)}</i>${esc(b.t)}</li>`;
+  const li = b => `<li${b.common ? ' class="cm" title="On most cards tonight"' : ""}><i>${esc(b.tag)}</i>${esc(b.t)}</li>`;
   return `<details class="case"${open ? " open" : ""}><summary>The case: ${c.for.length} for, ${c.against.length} against</summary>
     ${c.for.length ? `<div class="ch f">Why it works</div><ul class="f">${c.for.map(li).join("")}</ul>` : ""}
     ${c.against.length ? `<div class="ch a">Why it won't hit</div><ul class="a">${c.against.map(li).join("")}</ul>` : ""}
     ${ladderHtml(lad, line, side)}</details>`;
 }
+// the Storyteller's lead (docs/story.js): the angle, the reason special to this card, and the main risk
+const storyHtml = st => st && st.lead ? `<div class="story"><span class="ag">${esc(st.angle)}</span>${esc(st.lead)}${st.risk ? `<span class="rk2"><b>Risk</b> · ${esc(st.risk)}</span>` : ""}</div>` : "";
+const slateNotes = (S, what) => S && S.notes && S.notes.length ? `<div class="snote"><b>On ${what} tonight, said once:</b> ${S.notes.map(n => esc(n.t.replace(/\.$/, ""))).join(" · ")}.</div>` : "";
 const cvBadge = x => x.conv != null ? `<span class="cvb ${x.tier}">${x.conv}<small style="font-weight:600">${x.tier}</small></span>` : "";
 // the sim's chance of clearing a line, read off its saved deciles
 function simPOver(pid, game, stat, line) {
@@ -2278,6 +2283,11 @@ function cardCase(pc) {
       underRate: cm && cm.unders, convModel: cm, pKalshi: at ? kalshiP(p.pid, s, pc.line, pc.side) : null, kalshiTrack: kalshiTrack(), pModel: at && dk.pm != null ? (over ? dk.pm : 1 - dk.pm) : null});
     if (at && c.p_conv != null) { const dec = over ? dk.c[1] : dk.c[2]; c.conv = CASE.convScore(c.p_conv, dec); c.tier = CASE.convTier(c.conv); c.verdict = CASE.verdict(c, c.conv); }
     else { const sc = Math.max(5, Math.min(95, Math.round(50 + c.balance * 6))); c.conv = null; c.verdict = (c.balance >= 2 ? "The case leans " : c.balance <= -2 ? "The case leans against the " : "Balanced case on the ") + pc.side.toLowerCase() + (c.against[0] ? `; the main risk is ${c.against[0].tag}.` : "."); }
+    // the Storyteller: rank his reasons against tonight's whole board (saved by the agent with the Best Bets)
+    if (window.STORY) { const bd = D.best && D.best.days && D.players && D.best.days[D.players.date], v0 = c.verdict;
+      const x = {case: {for: c.for, against: c.against, more_for: c.more_for, more_against: c.more_against}, side: pc.side, point: pc.line, sim: sim ? sim.avg : null, proj: (p.proj && p.proj[s] && p.proj[s].proj) || null, avg10: c.avg10, p_sim: sim ? (over ? sim.p : 1 - sim.p) : null};
+      STORY.apply(x, bd && bd.story && bd.story.props, c.tier || null);
+      c.for = x.case.for; c.against = x.case.against; c.story = x.story; if (c.conv == null) c.verdict = v0; else c.verdict = x.verdict; }
     return c;
   } catch (e) { console.log("case failed", e); return null; }
 }
@@ -2319,7 +2329,7 @@ function bestHtml() {
     return `<div class="cr bb${x.dropped ? " drop" : ""}" ${attrs}><div><span class="rk">${x.dropped ? "–" : i + 1}</span><span class="nm">${who}</span>${isProp ? `<span class="lean ${x.side}">${x.side.toUpperCase()}</span>` : ""}${cvBadge(x)}${statusOf(x)}
         <div class="gm">${esc(x.game)} · ${tod(x.start)}</div></div>
       <div class="rt"><div class="a">${bet}</div><div class="b">${amS(x.am)} DK ${logBtn}</div></div>
-      ${x.dropped ? `<div class="verd dim">Dropped ${tod(x.dropped)}: ${esc(x.drop_why || "")}. Still graded.</div>` : x.verdict ? `<div class="verd">${esc(x.verdict)}</div>` : ""}
+      ${x.dropped ? `<div class="verd dim">Dropped ${tod(x.dropped)}: ${esc(x.drop_why || "")}. Still graded.</div>` : (x.story ? storyHtml(x.story) : "") + (x.verdict ? `<div class="verd dim" style="font-size:11.5px">${esc(x.verdict)}</div>` : "")}
       ${x.dropped ? "" : `<details class="case"><summary>The case${x.case ? `: ${x.case.for.length} for, ${x.case.against.length} against` : ""}</summary>${nums}
         ${x.case ? caseHtml(x.case, x.ladder, x.point, x.side, true).replace(/^<details class="case" open><summary>[^<]*<\/summary>/, "").replace(/<\/details>$/, "") : `<div class="why">${esc(x.why)}</div>`}</details>`}</div>`;
   };
@@ -2335,13 +2345,14 @@ function bestHtml() {
       ${viewSw}${chg}
       <div class="desc" style="margin-top:6px">${gl("Confident")}, ${gl("Consider")} or ${gl("Pass")}, with ${gl("Conviction", "conviction")} 0–100. Tap "The case" for the numbers, why it works, why it won't hit, and his hit rate at this line and the next ones out. Picks lock at tip-off.${useLocal ? " <b>Re-priced on this phone: not recorded; the agent's picks are the graded ones.</b>" : ""}</div>
       ${hidden > 0 ? `<div class="desc gold">${hidden} hidden by your filters.</div>` : ""}
-      <div class="lbl">Props · record ${rs(R.props)}</div>${fp.map(row).join("") || '<div class="empty">No props pass the checks yet. DraftKings posts player lines in the afternoon.</div>'}
-      <div class="lbl">Spreads & totals · record ${rs(R.games)}</div>${fg.map(row).join("") || '<div class="empty">No DraftKings game lines yet.</div>'}
+      <div class="lbl">Props · record ${rs(R.props)}</div>${slateNotes((agentDay.story || {}).props, "many prop cards")}${fp.map(row).join("") || '<div class="empty">No props pass the checks yet. DraftKings posts player lines in the afternoon.</div>'}
+      <div class="lbl">Spreads & totals · record ${rs(R.games)}</div>${slateNotes((agentDay.story || {}).games, "every game line")}${fg.map(row).join("") || '<div class="empty">No DraftKings game lines yet.</div>'}
       ${dropped.length ? `<details class="bbl"><summary>Dropped today · ${dropped.length} (still graded, record ${rs(R.dropped)})</summary>${dropped.map(row).join("")}</details>` : ""}
       <details class="bbl"><summary>What the model has learned</summary><div class="desc">
         <b>Conviction</b> averages two reads. One is the sim blended with DraftKings' price. The other is a model of what has actually paid: it starts from DraftKings' price and moves it for matchup conviction, unders, and whether his last-10 hit rate agrees${CMd ? `. Tested on days it hadn't seen (${CMd.n.toLocaleString()} graded props over ${CMd.days} days), its top calls won ${tr("70")}, the next tier ${tr("60")}, and it scored ${CMd.cv_ll.model} vs the market's ${CMd.cv_ll.market} (lower is better). That is a short window, so the record below is what counts` : " (it switches on after 400 graded props)"}.<br>
         <b>Hit rates alone don't beat the price</b>: books move the line with form, so a 7-of-10 streak is already in the number. Hit rates count only when they agree with the matchup read.<br>
         ${(pt => pt && pt.n >= 40 ? `<b>Which reasons have actually paid</b> (${pt.n} graded props since ${pt.from}; every priced prop is logged, not only the picks): ${Object.entries(pt.tags).map(([t, v]) => [t, v.f[0] + v.f[1], v.f[0] / Math.max(1, v.f[0] + v.f[1]), v.a[0] + v.a[1], v.a[0] / Math.max(1, v.a[0] + v.a[1])]).filter(x => x[1] >= 15 || x[3] >= 15).sort((a, b) => b[2] - a[2]).map(x => `${esc(x[0])} ${x[1] >= 15 ? "for " + Math.round(x[2] * 100) + "%" : ""}${x[1] >= 15 && x[3] >= 15 ? " / " : ""}${x[3] >= 15 ? "against " + Math.round(x[4] * 100) + "%" : ""}`).join(" · ")}. "For 60%" means plays with that reason on their side won 60%; "against 45%" means plays won 45% despite it.<br>
+        ${pt.angles && Object.keys(pt.angles).length ? `<b>Which stories have paid</b> (the Storyteller's angle on each priced prop, since Dec 8): ${Object.entries(pt.angles).sort((a, b) => (b[1][0] + b[1][1]) - (a[1][0] + a[1][1])).map(([k, v]) => `${esc(k)} ${v[0]}-${v[1]}`).join(" · ")}.<br>` : ""}
         <b>All priced props by conviction:</b> ${["Confident", "Consider", "Pass"].map(t => `${t} ${(pt.conv[t] || [0, 0])[0]}-${(pt.conv[t] || [0, 0])[1]}`).join(" · ")}.<br>` : `<b>Which reasons actually pay:</b> every priced prop's case is now logged and graded (not only the five picks). The table of which reasons win appears here after about 40 graded props.<br>`)(B.patterns)}
         <b>Record by confidence:</b> Confident ${rs(rt.Confident)} · Consider ${rs(rt.Consider)} · Pass ${rs(rt.Pass)}${R.dropped && R.dropped.w + R.dropped.l ? ` · dropped picks ${rs(R.dropped)}` : ""}.<br>
         <b>Model vs market weight</b> (how much the model's own number counts against DraftKings' no-vig price, learned from ${L.props_scored || 0} graded props): ${esc(wp)}. Where the model hasn't beaten the market yet, the weight stays low and its picks lean on the price.<br>
@@ -3144,7 +3155,7 @@ function renderCard() {
     </div>
     ${simCardHtml(p, s, pc.line, pc.side)}
     ${cs ? `<div class="card" style="padding:10px 12px;margin-top:8px"><div class="lbl" style="margin-top:0">${esc(pc.side)} ${pc.line} · the short version ${cs.conv != null ? cvBadge(cs) : ""}</div>
-      <div class="verd" style="margin-top:2px">${esc(cs.verdict)}</div>${caseHtml(cs, cs.ladder, pc.line, pc.side, true)}</div>` : ""}
+      ${storyHtml(cs.story)}<div class="verd" style="margin-top:2px">${esc(cs.verdict)}</div>${caseHtml(cs, cs.ladder, pc.line, pc.side, true)}</div>` : ""}
     `, true)}
     ${sec("cg-form", "Form", hr(L, pc) + " in " + L.length + " games", `
     <div class="lbl">Filter games</div>
@@ -4662,6 +4673,7 @@ async function softRefresh(manualTap) {
 </script>
 <script src="legstory.js"></script>
 <script src="case.js"></script>
+<script src="story.js"></script>
 <script src="refresh.js"></script>
 <script src="sim.js"></script>
 <script src="games.js"></script>

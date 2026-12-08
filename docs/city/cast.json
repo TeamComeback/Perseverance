@@ -1087,6 +1087,22 @@
    ]
   },
   {
+   "id": "storyteller",
+   "company": "news",
+   "title": "Storyteller",
+   "code": [
+    "docs/story.js"
+   ],
+   "job": "Reads tonight's whole board first, then gives every card its own story: the reason special to that player, game or side leads, reasons most cards share sink, and word-for-word repeats are said once. Weighs each reason by how rare it is tonight and how it has paid. Never changes a pick or a price.",
+   "reads": [
+    "best.json",
+    "case_log.json"
+   ],
+   "writes": [
+    "best.json"
+   ]
+  },
+  {
    "id": "picker",
    "company": "news",
    "title": "Best Bets Picker",
@@ -1953,7 +1969,13 @@
   "schedule": "schedule",
   "referees": "refs",
   "rest": "travel",
-  "who's out": "roster"
+  "who's out": "roster",
+  "teammate out": "film",
+  "venue": "matchup",
+  "chances": "matchup",
+  "the numbers": "foreman",
+  "game script": "team",
+  "our book": "fair"
  },
  "metrics": {
   "research": {

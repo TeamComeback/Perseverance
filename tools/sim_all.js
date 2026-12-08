@@ -9,6 +9,7 @@ global.window = global; global.RENDER = {}; global.D = {};
 eval(fs.readFileSync(path.join(ROOT, "docs", "sim.js"), "utf8"));
 const E = window.simEngine;
 const CASE = require(path.join(ROOT, "docs", "case.js"));
+const STORY = require(path.join(ROOT, "docs", "story.js"));
 const read = (f, d) => { try { return JSON.parse(fs.readFileSync(path.join(DATA, f), "utf8")); } catch (e) { return d; } };
 const STATS = ["pts", "reb", "ast", "tpm", "pra", "ra"];
 const mean = a => { let t = 0; for (let i = 0; i < a.length; i++) t += a[i]; return t / a.length; };
@@ -165,6 +166,7 @@ function bestBetsSetup(pj, simlog) {
       const gap = Math.abs(simAvg - L);
       if (gap >= 2.5 && gap / Math.max(L, 1) > 0.3) continue;
       if (r.proj != null && Math.abs(simAvg - r.proj) > Math.max(2, 0.25 * r.proj)) continue;
+      const scr = scriptOf(M, r.pid, a, b, L, g);
       for (const side of ["Over", "Under"]) {
         const ps = side === "Over" ? pSim : 1 - pSim, pm = side === "Over" ? pMkt : 1 - pMkt, dec = side === "Over" ? r.c[1] : r.c[2];
         const pb = pAncOver != null ? (side === "Over" ? pAncOver : 1 - pAncOver) : w * ps + (1 - w) * pm;
@@ -174,6 +176,7 @@ function bestBetsSetup(pj, simlog) {
           cs = CASE.buildCase({p: gp, players: gf.players, stat: r.stat, side, line: L, dec, pMkt: pm, pSim: ps, simAvg, open: r.o ? r.o[0] : null,
             focus: foc, blow, tend: tendOf(r.pid, r.stat), underRate: CM && CM.unders, convModel: CM, pKalshi: kalshiP(r.pid, r.stat, L, side), kalshiTrack: KT, pModel: r.pm == null ? null : (side === "Over" ? r.pm : 1 - r.pm)});
         } catch (e) { console.log("[best] case failed for " + r.name + ": " + e.message); }
+        if (cs && scr) { const sb_ = scriptBullet(scr, side); if (sb_) { (sb_.for ? cs.more_for : cs.more_against).unshift({tag: "game script", t: sb_.t, w: sb_.w}); } }
         // two independent reads, averaged: the conviction model (what has actually paid) and the sim blended with the price
         const p = cs && cs.p_conv != null ? (cs.p_conv + pb) / 2 : pb;
         // Our Book (stage 1: tracked on every pick; stage 2, once the independent book passes its gates: a reason and a nudge)
@@ -181,7 +184,7 @@ function bestBetsSetup(pj, simlog) {
         if (cs && obStage >= 2 && obFor != null) (obFor ? cs.for : cs.against).unshift({tag: "our book", t: `Our independent book (no market input) posts ${ob.line}, ${f1(Math.abs(obGap))} ${obGap > 0 ? "above" : "below"} DraftKings${obRate ? `; when it disagrees, DraftKings' line has moved its way ${Math.round(obRate.rate * 100)}% of the time (${obRate.n} lines)` : ""}.`});
         const conv = Math.max(1, Math.min(99, CASE.convScore(p, dec) + (obStage >= 2 && obFor != null ? (obFor ? 3 : -3) : 0)));
         cands.props.push({...base, kind: "prop", conv, ob_ind: ob ? ob.line : null, ob_gap: obGap != null ? r1(obGap) : null, ob_stage: obStage, tier: CASE.convTier(conv), p_conv: cs && cs.p_conv != null ? r1(cs.p_conv * 1000) / 1000 : null,
-          case: cs ? {for: cs.for, against: cs.against} : null, ladder: cs ? cs.ladder : null, verdict: cs ? CASE.verdict(cs, conv) : null, avg10: cs ? cs.avg10 : null, pid: r.pid, name: r.name, team: r.team, opp: r.opp, stat: r.stat, side, point: L, dec, am: am(dec),
+          case: cs ? {for: cs.for, against: cs.against, more_for: cs.more_for, more_against: cs.more_against} : null, ladder: cs ? cs.ladder : null, verdict: cs ? CASE.verdict(cs, conv) : null, avg10: cs ? cs.avg10 : null, pid: r.pid, name: r.name, team: r.team, opp: r.opp, stat: r.stat, side, point: L, dec, am: am(dec),
           p: r1(p * 1000) / 1000, p_sim: r1(ps * 1000) / 1000, p_mkt: r1(pm * 1000) / 1000, p_kalshi: kalshiP(r.pid, r.stat, L, side), ev: r1((p * dec - 1) * 1000) / 1000,
           cv: r.cv || null, lean: r.lean || null, proj: r.proj != null ? r1(r.proj) : null, sim: r1(simAvg), open: r.o ? r.o[0] : null,
           why: `Sim avg ${f1(simAvg)} vs ${L} · ${side.toLowerCase()} in ${Math.round(ps * 100)}% of sims vs ${Math.round(pm * 100)}% DraftKings · ${pAncOver != null ? (ancCoef(r.stat)[2] ? `model moves the price (tested on ${ANC.n.toLocaleString("en-US")} props)` : "priced off the market (the model hasn't beaten it in this stat)") : `model counts ${Math.round(w * 100)}% (learned)`}`});
@@ -309,7 +312,14 @@ function bestBetsSetup(pj, simlog) {
     };
     // one side per line: Best Bets can only pick the side the ranked board shows (higher conviction, then sim win rate)
     const oneSide = (list, keyF) => { const by = {}; for (const x of list) { const k = keyF(x), b = by[k]; if (!b || x.conv > b.conv || (x.conv === b.conv && x.p_sim > b.p_sim)) by[k] = x; } return list.filter(x => by[keyF(x)] === x); };
+    // the Storyteller (docs/story.js): read the whole board first, then give each card the reasons special to it
+    const Sp = STORY.slate(oneSide(cands.props, x => x.pid + "|" + x.stat), BEST.patterns), Sg = STORY.slate(oneSide(cands.games, x => x.espn_id + "|" + x.kind));
+    for (const x of cands.props) if (x.case) STORY.apply(x, Sp);
+    for (const x of cands.games) if (x.case) STORY.apply(x, Sg);
+    if (process.env.STORY_DUMP) fs.writeFileSync(process.env.STORY_DUMP, JSON.stringify(oneSide(cands.props, x => x.pid + "|" + x.stat).map(x => ({name: x.name, stat: x.stat, side: x.side, point: x.point, verdict: x.verdict, story: x.story}))));
+    for (const x of cands.props) { const row = clogDay[x.pid + "|" + x.stat]; if (row && row[1] === x.side && x.story) row[8] = x.story.angle; }
     const day = {updated: new Date().toISOString(), why: process.env.SIM_REASON || "scheduled refresh", learned,
+      story: {props: Sp, games: Sg},
       props: pick(oneSide(cands.props, x => x.pid + "|" + x.stat), old.props || [], 5, 2, true, true),
       games: pick(oneSide(cands.games, x => x.espn_id + "|" + x.kind), old.games || [], 5, 1, false)};
     // A pick is never erased silently: one that drops out before tip-off stays listed with the reason, and is graded
@@ -360,13 +370,14 @@ function bestBetsSetup(pj, simlog) {
     }
     CLOG.days = Object.fromEntries(Object.keys(CLOG.days).sort().slice(-30).map(d => [d, CLOG.days[d]]));
     fs.writeFileSync(path.join(DATA, "case_log.json"), JSON.stringify(CLOG));
-    const pat = {n: 0, tags: {}, conv: {Confident: [0, 0], Consider: [0, 0], Pass: [0, 0]}, from: null};
+    const pat = {n: 0, tags: {}, conv: {Confident: [0, 0], Consider: [0, 0], Pass: [0, 0]}, angles: {}, from: null};
     for (const [d, rows] of Object.entries(CLOG.days)) for (const row of Object.values(rows)) {
       if (row[7] !== "w" && row[7] !== "l") continue;
       const win = row[7] === "w" ? 0 : 1; pat.n++; pat.from = pat.from || d;
       pat.conv[CASE.convTier(row[4])][win]++;
       for (const t of row[5]) { (pat.tags[t] = pat.tags[t] || {f: [0, 0], a: [0, 0]}).f[win]++; }
       for (const t of row[6]) { (pat.tags[t] = pat.tags[t] || {f: [0, 0], a: [0, 0]}).a[win]++; }
+      if (row[8]) (pat.angles[row[8]] = pat.angles[row[8]] || [0, 0])[win]++;      // which stories cash (Storyteller, Dec 8)
     }
     BEST.patterns = pat;
     try { rankedBoard(date, day.updated); } catch (e) { console.log("[ranked] failed: " + e.message); }
@@ -377,6 +388,31 @@ function bestBetsSetup(pj, simlog) {
   return {price, finish};
 }
 const f1 = v => (Math.round(v * 10) / 10).toFixed(1);
+// Game script for one prop (Storyteller, Dec 8): split his 10,000 sims by how the game goes for his team (wins by 10+,
+// within 9, loses by 10+) and read his hit rate at the line in each. Only kept when the scripts really differ.
+function scriptOf(M, pid, a, bias, L, g) {
+  const who = M.who && M.who[pid]; if (!who) return null;
+  const home = who.side === "home", n = a.length, team = home ? g.home : g.away;
+  const bk = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]; let mSum = 0;        // [games, over, under] for win 10+, close, lose 10+
+  for (let i = 0; i < n; i++) {
+    const m = home ? M.team.home[i] - M.team.away[i] : M.team.away[i] - M.team.home[i]; mSum += m;
+    const k = m >= 10 ? 0 : m <= -10 ? 2 : 1, v = a[i] - bias - L;
+    bk[k][0]++; if (v > 0) bk[k][1]++; else if (v < 0) bk[k][2]++;
+  }
+  return {team, avg: mSum / n, n, bk};
+}
+function scriptBullet(sc, side) {
+  const j = side === "Over" ? 1 : 2, word = side.toLowerCase(), lab = [`${sc.team} wins by 10+`, "it stays within 9", `${sc.team} loses by 10+`];
+  const rows = sc.bk.map((b, k) => ({k, share: b[0] / sc.n, p: b[1] + b[2] ? b[j] / (b[1] + b[2]) : null})).filter(r => r.share >= 0.12 && r.p != null);
+  if (rows.length < 2) return null;
+  const hi = rows.reduce((x, y) => y.p > x.p ? y : x), lo = rows.reduce((x, y) => y.p < x.p ? y : x);
+  if (hi.p - lo.p < 0.12) return null;
+  const likely = rows.reduce((x, y) => y.share > x.share ? y : x), all = sc.bk.reduce((t, b) => t + b[j], 0) / Math.max(1, sc.bk.reduce((t, b) => t + b[1] + b[2], 0));
+  const pc = v => Math.round(v * 100) + "%";
+  const t = `Game script: the sim has ${sc.team} ${Math.abs(sc.avg) < 1 ? "even" : sc.avg > 0 ? "winning by " + f1(sc.avg) : "losing by " + f1(-sc.avg)} on average. `
+    + `He goes ${word} in ${pc(hi.p)} of sims where ${lab[hi.k]} (${pc(hi.share)} of games) but ${pc(lo.p)} when ${lab[lo.k]} (${pc(lo.share)}).`;
+  return {for: likely.p >= all, t, w: Math.round((1 + (hi.p - lo.p) * 5) * 100) / 100};
+}
 // How tonight's outcomes move together, for pricing combos and same-game parlays later (Our Book step 4, not used yet):
 // correlations between the game margin, the total, and points / rebounds / assists of each team's top 4 players by minutes.
 // Saved as labels + the upper triangle (row by row), two decimals. ~3 KB a game.

@@ -114,7 +114,9 @@ async function reprice(onStep) {
       } catch (e) {}
       const p = cs && cs.p_conv != null ? (cs.p_conv + x.pb) / 2 : x.pb, conv = CASE.convScore(p, x.dec);
       Object.assign(x, {p_kalshi: window.kalshiP ? kalshiP(x.pid, x.stat, x.point, x.side) : null, p: r3(p), ev: r3(p * x.dec - 1), conv, tier: CASE.convTier(conv), p_conv: cs && cs.p_conv != null ? r3(cs.p_conv) : null,
-        case: cs ? {for: cs.for, against: cs.against} : null, ladder: cs ? cs.ladder : null, verdict: cs ? CASE.verdict(cs, conv) : null});
+        case: cs ? {for: cs.for, against: cs.against, more_for: cs.more_for, more_against: cs.more_against} : null, avg10: cs ? cs.avg10 : null, ladder: cs ? cs.ladder : null, verdict: cs ? CASE.verdict(cs, conv) : null});
+      // the Storyteller, against the agent's read of tonight's whole board
+      if (x.case && window.STORY) { const bd = (D.best && D.best.days || {})[D.players.date]; STORY.apply(x, bd && bd.story && bd.story.props); }
       delete x.pb; delete x.foc;
     }
   }

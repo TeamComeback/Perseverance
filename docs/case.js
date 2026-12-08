@@ -4,6 +4,8 @@
 (() => {
 const SV = {pts: r => r[4], reb: r => r[5], ast: r => r[6], tpm: r => r[7], pra: r => r[4] + r[5] + r[6], ra: r => r[5] + r[6]};
 const SN = {pts: "points", reb: "rebounds", ast: "assists", tpm: "threes", pra: "PRA", ra: "reb+ast"};
+// signal kind -> the reason's name (Dec 8: teammate-out and venue signals were all filed as "matchup")
+const SIGTAG = {dvp: "matchup", sim: "similar players", h2h: "history", onoff: "teammate out", ha: "venue", chances: "chances"};
 const STEP = {pts: 2, pra: 2, ra: 1, reb: 1, ast: 1, tpm: 1};
 const f1 = v => (Math.round(v * 10) / 10).toFixed(1).replace(/\.0$/, "");
 const pc = v => Math.round(v * 100) + "%";
@@ -102,7 +104,7 @@ function buildCase(x) {
   for (const s of pj.signals || []) {
     if (s.v == null || Math.abs(s.v - 1) < 0.04 || !s.txt) continue;
     if (s.k === "chances" && !["reb", "ra", "pra"].includes(stat)) continue;
-    add((s.v > 1) === over ? F : A, 1 + Math.min(1.2, Math.abs(s.v - 1) * 8), s.k === "dvp" ? "matchup" : s.k === "sim" ? "similar players" : s.k === "h2h" ? "history" : "matchup", s.txt + ".");
+    add((s.v > 1) === over ? F : A, 1 + Math.min(1.2, Math.abs(s.v - 1) * 8), SIGTAG[s.k] || "matchup", s.txt + ".");
   }
   const cv = (p.cv || {})[stat];
   if (cv && cv[1]) for (const part of cv[1].split(" · ")) {
@@ -166,7 +168,10 @@ function buildCase(x) {
     if (pl != null) p_conv = lean === side ? pl : 1 - pl;
   }
   const wf = Fu.reduce((t, b) => t + b.w, 0), wa = Au.reduce((t, b) => t + b.w, 0);
-  return {for: Fu.map(b => ({tag: b.tag, t: b.t})), against: Au.map(b => ({tag: b.tag, t: b.t})), ladder: lad, lean, p_conv,
+  const keep = b => ({tag: b.tag, t: b.t, w: Math.round(b.w * 100) / 100});   // w: the Storyteller (docs/story.js) ranks by weight x rarity
+  // the next few reasons down: not in the case log or the balance, but the Storyteller may lift one if it is rare tonight
+  const more_for = uniq(F).slice(5, 8).map(keep), more_against = uniq(A).slice(4, 7).map(keep);
+  return {for: Fu.map(keep), against: Au.map(keep), more_for, more_against, ladder: lad, lean, p_conv,
     balance: Math.round((wf - wa) * 10) / 10, form: {l5, l10, l20, season: ssn}, avg10: avg10 == null ? null : Math.round(avg10 * 10) / 10};
 }
 

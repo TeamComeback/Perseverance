@@ -44,6 +44,10 @@ the afternoon props run), **final** (about 6:33pm ET, after the pre-game refresh
   clears the bar, say so in a sentence: that is normal early. Never turn a Patterns trend into a recommended bet, and
   never call a Building or "leaning" trend a play.
 - **Game lines are leans.** They have lost so far; never call one a best bet or recommend a stake.
+- **Tell each card's own story.** Each pick has a `Story (<angle>)` line from the Storyteller: the reason special to
+  that player, game or side tonight, and its main risk. Build the card's sentences around that, not around reasons
+  that appear on most cards (sim, projection, last-10 average, the league's under rate). No two cards should open the
+  same way.
 - **Be honest about the record.** If the report's record or a reason's record is poor, say so plainly.
 - Plain, professional language. No hype, no guarantees, no "lock". Paper money only.
 - The morning edition is published before injury reports are final: say what you are waiting on.

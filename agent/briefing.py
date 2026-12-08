@@ -221,6 +221,8 @@ def card_of(x, pj, sims, dk, pat):
     else:
         c["why"] = x.get("why")
     c["for"], c["against"] = _reasons(x.get("case"), pat)
+    if x.get("story"):            # the Storyteller's angle and lead for this card (docs/story.js)
+        c["story"] = {k: x["story"].get(k) for k in ("angle", "lead", "risk")}
     c["play_to"] = play_to(c, sims)
     c["watch"] = _watch({**x, "team": c.get("team"), "opp": c.get("opp")}, pj)
     c["kill"] = _kills(c, c["play_to"], c["watch"])
@@ -646,6 +648,9 @@ def brief(d=None):
         if pt:
             L.append(f"Play-to: good at {c['point']:g} down to {am_s(pt['floor_dec'])}" + (f"; still a bet at {pt['line']:g} near −115" if pt.get("line") not in (None, c["point"]) else "")
                      + (f"; not at {pt['next']:g}" if pt.get("next") is not None else "") + ".")
+        if c.get("story"):
+            st = c["story"]
+            L.append(f"Story ({st.get('angle')}): {st.get('lead') or ''}" + (f" Risk: {st['risk']}" if st.get("risk") else ""))
         for r in c["for"]:
             L.append(f"- FOR ({r['tag']}{', record ' + str(r['rec'][0]) + '-' + str(r['rec'][1]) if r['rec'] else ''}): {r['t']}")
         for r in c["against"]:

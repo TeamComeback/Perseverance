@@ -643,3 +643,15 @@ After a bet settles, every leg gets its own analysis, computed from that leg's p
 - Spreads, totals, team totals, moneylines: cover/total path by quarter, when it was decided, pace and shooting.
 - The shared game summary shows once per game (first leg). `tools/check.js` step 2b fails if two legs of one game share an analysis line.
 - Your own bets fill in when My bets opens; the agent's settled bets are rebuilt by the agent run.
+
+## The Storyteller (Dec 8 2026)
+Every card tells its own story instead of the slate's (`docs/story.js`, run by `tools/sim_all.js`, the phone re-price and the player card). On Dec 7 the top reason was the simulation, the projection or recent form on 71% of priced props, and every game line carried the same backtest sentence.
+- **Reads the whole board first:** how often each reason appears tonight (`best.json` → `days[date].story`).
+- **Folds the same-thing reasons:** sim average, projection and last-10 average become one "the numbers" line.
+- **Says repeats once:** a sentence word for word the same on cards from 2+ games moves to a note at the top of Props or Spreads & totals.
+- **Ranks by rarity × record:** each reason's weight times how rare it is tonight, nudged by how that reason has paid in the case log (shrunk toward the base rate). Reasons on 60%+ of cards are dimmed and sorted last, never deleted.
+- **New reason, game script:** his 10,000 sims split by how the game goes for his team (wins by 10+, within 9, loses by 10+) with his hit rate at the line in each, kept only when the scripts differ by 12+ points.
+- **Clearer tags:** teammate-out (on/off) and home/away signals were filed as "matchup"; now "teammate out" and "venue".
+- **The lead:** each card shows its angle (Role, Matchup, Form, Spot, Script, Market, Minutes, Schedule, Model), the top distinctive reason and the main risk; the verdict line is rebuilt from the same reasons. The Daily Briefing writer gets the story line and is told no two cards should open the same way.
+- **Learning:** every priced prop's angle is logged (`case_log.json` row[8]) and graded; "Which stories have paid" sits under Best Bets → What the model has learned.
+- It never changes a probability, pick or price. `tools/check.js` step 2c fails if two picks open with the same story.
