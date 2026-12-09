@@ -2,7 +2,7 @@
  "book": {
   "name": "Perseverance",
   "run": 3,
-  "cash": 106.16,
+  "cash": 101.16,
   "start": 100.0,
   "goal": 1000.0,
   "peak": 207.69,
@@ -36725,14 +36725,18 @@
       "book": "fanduel",
       "fair_p": 0.1617,
       "close_p": 0.1614,
-      "result": null,
+      "result": "loss",
       "shop": {
        "median": 5.875,
        "gain": 0.1064,
        "n": 8
       },
       "close_at": "2026-12-08T19:45:26Z",
-      "close_mins": 14
+      "close_mins": 14,
+      "final": {
+       "home": 0.0,
+       "away": 0.0
+      }
      }
     ],
     "dec": 6.5,
@@ -36742,10 +36746,10 @@
     "note": "5.1% edge vs 8-book consensus",
     "group": null,
     "issue": null,
-    "status": "open",
-    "payout": null,
-    "profit": null,
-    "settled": null,
+    "status": "lost",
+    "payout": 0.0,
+    "profit": -5.0,
+    "settled": "2026-12-09T01:15:31Z",
     "shadow": {
      "newsroom": {
       "hold": false,
@@ -36755,7 +36759,31 @@
       "hold": false,
       "final": true
      }
-    }
+    },
+    "review": {
+     "headline": "LOST: Sporting Lisbon tied by 0",
+     "final": "Sporting Lisbon 0 \u2013 AS Roma 0",
+     "legs": [
+      {
+       "outcome": "Sporting Lisbon",
+       "result": "loss",
+       "headline": "Sporting Lisbon tied by 0",
+       "final": "Sporting Lisbon 0 \u2013 AS Roma 0",
+       "why": [
+        "Sporting Lisbon tied by 0.",
+        "We priced it at 16% to hit vs 15% needed to break even at 6.5x (+5.1% expected edge).",
+        "Closing consensus 16% vs 15% implied by our price: we beat the closing line."
+       ],
+       "tags": [
+        "beat-closing-line"
+       ]
+      }
+     ],
+     "tags": [
+      "beat-closing-line"
+     ]
+    },
+    "recap_tried": 1
    },
    {
     "id": "778323c6",
@@ -37220,15 +37248,15 @@
       "price": 1.91,
       "book": "espnbet",
       "fair_p": 0.5402,
-      "close_p": 0.4677,
+      "close_p": 0.463,
       "result": null,
       "shop": {
        "median": 1.785,
        "gain": 0.0701,
        "n": 4
       },
-      "close_at": "2026-12-09T00:45:24Z",
-      "close_mins": 74
+      "close_at": "2026-12-09T01:15:32Z",
+      "close_mins": 44
      }
     ],
     "dec": 1.91,
@@ -37688,15 +37716,15 @@
       "price": 5.903,
       "book": "kalshi",
       "fair_p": 0.1754,
-      "close_p": 0.17,
+      "close_p": 0.1695,
       "result": null,
       "shop": {
        "median": 5.5,
        "gain": 0.0733,
        "n": 10
       },
-      "close_at": "2026-12-09T00:45:24Z",
-      "close_mins": 104
+      "close_at": "2026-12-09T01:15:32Z",
+      "close_mins": 74
      }
     ],
     "dec": 5.903,
@@ -37704,6 +37732,47 @@
     "ev": 0.0356,
     "p": 0.1754,
     "note": "3.6% edge vs 10-book consensus",
+    "group": null,
+    "issue": null,
+    "status": "open",
+    "payout": null,
+    "profit": null,
+    "settled": null,
+    "shadow": {}
+   },
+   {
+    "id": "0569e44e",
+    "placed": "2026-12-09T01:15:32Z",
+    "run": 3,
+    "source": "agent",
+    "playbook": "longshot",
+    "legs": [
+     {
+      "event_id": "6bbde29b6237d6087ba580226cd86a52",
+      "sport": "basketball_ncaab",
+      "commence": "2026-12-09T02:00:00Z",
+      "home": "Duke Blue Devils",
+      "away": "Georgia Bulldogs",
+      "market": "h2h",
+      "outcome": "Georgia Bulldogs",
+      "point": null,
+      "price": 7.249,
+      "book": "polymarket_us",
+      "fair_p": 0.1449,
+      "close_p": null,
+      "result": null,
+      "shop": {
+       "median": 6.717,
+       "gain": 0.0791,
+       "n": 10
+      }
+     }
+    ],
+    "dec": 7.249,
+    "stake": 5.0,
+    "ev": 0.0505,
+    "p": 0.1449,
+    "note": "5.1% edge vs 10-book consensus",
     "group": null,
     "issue": null,
     "status": "open",
@@ -37857,11 +37926,11 @@
    "bench_noted": false
   },
   "longshot": {
-   "bets": 45,
-   "staked": 225.0,
-   "profit": 14.739999999999988,
-   "clv_n": 45,
-   "clv_sum": 1.9565301000000013,
+   "bets": 46,
+   "staked": 230.0,
+   "profit": 9.739999999999988,
+   "clv_n": 46,
+   "clv_sum": 2.005630100000001,
    "tags": {
     "lost-closing-line": {
      "n": 14,
@@ -37879,9 +37948,9 @@
      "lost": 31
     },
     "beat-closing-line": {
-     "n": 30,
+     "n": 31,
      "won": 6,
-     "lost": 23
+     "lost": 24
     },
     "blowout": {
      "n": 9,
@@ -38083,13 +38152,13 @@
  },
  "sports": {
   "basketball_nba": {
-   "last_scanned": "2026-12-09T01:00:50Z",
+   "last_scanned": "2026-12-09T01:15:32Z",
    "bets": 85.0,
    "staked": 446.16999999999996,
    "profit": -65.32000000000001
   },
   "icehockey_nhl": {
-   "last_scanned": "2026-12-09T00:15:27Z",
+   "last_scanned": "2026-12-09T01:15:32Z",
    "bets": 8.0,
    "staked": 49.01,
    "profit": -18.98
@@ -38185,7 +38254,7 @@
    "profit": 2.0
   },
   "basketball_ncaab": {
-   "last_scanned": "2026-12-09T00:45:24Z",
+   "last_scanned": "2026-12-09T01:15:32Z",
    "bets": 42.0,
    "staked": 251.35999999999999,
    "profit": 20.069999999999993
@@ -38203,10 +38272,10 @@
    "last_scanned": "2026-11-01T02:29:42Z"
   },
   "soccer_uefa_champs_league": {
-   "last_scanned": "2026-12-09T00:45:24Z",
-   "bets": 1.0,
-   "staked": 5.0,
-   "profit": -5.0
+   "last_scanned": "2026-12-09T01:15:32Z",
+   "bets": 2.0,
+   "staked": 10.0,
+   "profit": -10.0
   },
   "soccer_argentina_primera_division": {
    "last_scanned": "2026-12-07T00:00:43Z"
@@ -38215,7 +38284,7 @@
    "last_scanned": "2026-11-26T16:00:35Z"
   },
   "basketball_wncaab": {
-   "last_scanned": "2026-12-09T00:30:50Z",
+   "last_scanned": "2026-12-09T01:15:32Z",
    "bets": 4.0,
    "staked": 42.1,
    "profit": 0.5000000000000009
@@ -38381,16 +38450,6 @@
   }
  },
  "journal": [
-  {
-   "ts": "2026-12-01T23:01:59Z",
-   "kind": "props",
-   "text": "NBA matchups: 8 games, strongest spots: Isaac Okoro ra -13% vs NY; Jalen Brunson ast +14% vs CHI; Nic Claxton pra -11% vs NY. Bought prop odds for NY@CHI (ra, ast, pra, team totals), TOR@HOU (ra, ast, pra, team totals), IND@CLE (pra, ra, ast, team totals), ATL@MIA (ra, ast, team totals), UTAH@GS (pra, ast, tpm, ra, team totals), MEM@PHI (ast, ra, pra, team totals), LAC@PHX (ast, ra, tpm, team totals) (30 credits). Nothing cleared the bar."
-  },
-  {
-   "ts": "2026-12-01T23:30:42Z",
-   "kind": "props",
-   "text": "NBA matchups: 8 games, strongest spots: Isaac Okoro ra -13% vs NY; Jalen Brunson ast +14% vs CHI; Nic Claxton pra -11% vs NY. Bought prop odds for NY@CHI (ra, ast, pra, team totals), TOR@HOU (ra, ast, pra, team totals), IND@CLE (pra, ra, ast, team totals), ATL@MIA (ra, ast, team totals), UTAH@GS (pra, ast, tpm, ra, team totals), MEM@PHI (ast, ra, pra, team totals), LAC@PHX (ast, ra, tpm, team totals) (30 credits). Nothing cleared the bar."
-  },
   {
    "ts": "2026-12-02T00:01:00Z",
    "kind": "props",
@@ -39880,6 +39939,16 @@
    "ts": "2026-12-09T00:18:49Z",
    "kind": "research",
    "text": "Research refresh for Tue Dec 8: 2 games, 45 players projected, lineups for 2 games."
+  },
+  {
+   "ts": "2026-12-09T01:15:31Z",
+   "kind": "result",
+   "text": "LOST -$5.00: Sporting Lisbon @ +550 (FanDuel) \u2014 LOST: Sporting Lisbon tied by 0 [beat-closing-line]"
+  },
+  {
+   "ts": "2026-12-09T01:15:32Z",
+   "kind": "scan",
+   "text": "Scanned basketball_ncaab (42), soccer_uefa_champs_league (9), icehockey_nhl (4), basketball_nba (1), basketball_wncaab (1) for 20 credits. Placed 1: Georgia Bulldogs @ +625 (Polymarket) Equity $181.16."
   }
  ],
  "learned_ids": [
@@ -40057,31 +40126,32 @@
   "8b95f798",
   "b97851ea",
   "1a09b4e3",
-  "74cfcd08"
+  "74cfcd08",
+  "140de0a3"
  ],
  "strategist": null,
- "updated": "2026-12-09T01:00:50Z",
+ "updated": "2026-12-09T01:15:32Z",
  "stats": {
-  "bets": 175,
+  "bets": 176,
   "won": 57,
-  "lost": 111,
-  "shop_n": 130,
+  "lost": 112,
+  "shop_n": 131,
   "shop_avg": 0.0764,
   "push": 7,
-  "staked": 971.27,
-  "profit": -69.83,
-  "roi": -0.0719,
+  "staked": 976.27,
+  "profit": -74.83,
+  "roi": -0.0766,
   "clv": 0.0097,
   "clv_n": 178,
   "clv_no_close": 12,
   "close_mins_median": 14,
   "open": 16,
-  "equity": 186.16
+  "equity": 181.16
  },
  "weights": {
   "value_fav": 1.091,
   "value_dog": 1.074,
-  "longshot": 1.234,
+  "longshot": 1.198,
   "arb": 1.109,
   "parlay_ev": 1.0,
   "matchup_over": 1.075,
@@ -40090,7 +40160,7 @@
  "paused": [
   "matchup_under"
  ],
- "dry_scans": 36,
+ "dry_scans": 0,
  "scorecard": {
   "run": 3,
   "current": {
@@ -40107,13 +40177,13 @@
     "paused": false
    },
    "longshot": {
-    "bets": 39,
+    "bets": 40,
     "won": 7,
-    "lost": 30,
+    "lost": 31,
     "push": 2,
-    "staked": 195.0,
-    "profit": 44.74,
-    "roi": 0.2294,
+    "staked": 200.0,
+    "profit": 39.74,
+    "roi": 0.1987,
     "clv": 0.0412,
     "open": 4,
     "paused": false
@@ -40150,7 +40220,7 @@
     "staked": 85.0,
     "profit": 13.5,
     "roi": 0.1588,
-    "clv": -0.0094,
+    "clv": -0.01,
     "open": 3,
     "paused": false
    }
@@ -40169,14 +40239,14 @@
     "paused": false
    },
    "longshot": {
-    "bets": 45,
+    "bets": 46,
     "won": 7,
-    "lost": 36,
+    "lost": 37,
     "push": 2,
-    "staked": 225.0,
-    "profit": 14.74,
-    "roi": 0.0655,
-    "clv": 0.0401,
+    "staked": 230.0,
+    "profit": 9.74,
+    "roi": 0.0423,
+    "clv": 0.04,
     "open": 4,
     "paused": false
    },
@@ -40224,7 +40294,7 @@
     "staked": 90.0,
     "profit": 8.5,
     "roi": 0.0944,
-    "clv": -0.0106,
+    "clv": -0.0111,
     "open": 3,
     "paused": false
    }
