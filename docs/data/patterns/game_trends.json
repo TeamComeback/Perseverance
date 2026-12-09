@@ -10,9 +10,9 @@
      "bet": "over",
      "team": null,
      "fam": "market",
-     "x": "Total moved up 9 since the open (207.5 \u2192 216.5)",
+     "x": "Total moved up 10 since the open (207.5 \u2192 217.5)",
      "label": "Total moved up 1.5+ since the open",
-     "pick": "Over 216.5",
+     "pick": "Over 217.5",
      "proof": {
       "label": "No edge yet",
       "cls": "dim",
@@ -21,7 +21,7 @@
       "hit": 0.6170212765957447
      },
      "model": {
-      "txt": "model total 216.2: no lean",
+      "txt": "model total 218.2: no lean",
       "agree": null
      },
      "score": 1.81,
@@ -40,7 +40,7 @@
      "fam": "h2h",
      "x": "Under is 4-1 in the last 5 lined BOS-ATL meetings (avg -15.5 vs the total)",
      "label": "Under hit 3 of 4 or more in the last meetings (continuation)",
-     "pick": "Under 216.5",
+     "pick": "Under 217.5",
      "proof": {
       "label": "No edge yet",
       "cls": "dim",
@@ -49,10 +49,32 @@
       "hit": 0.5254237288135594
      },
      "model": {
-      "txt": "model total 216.2: no lean",
+      "txt": "model total 218.2: no lean",
       "agree": null
      },
      "score": 0.95
+    },
+    {
+     "id": "total:over_rested",
+     "mkt": "total",
+     "bet": "over",
+     "team": null,
+     "fam": "schedule",
+     "x": "Both teams rested 3+ days",
+     "label": "Both teams rested 3+ days",
+     "pick": "Over 217.5",
+     "proof": {
+      "label": "No edge yet",
+      "cls": "dim",
+      "txt": "58-54 (52%) in 112 past games, 12 since it was registered",
+      "n": 112,
+      "hit": 0.5178571428571429
+     },
+     "model": {
+      "txt": "model total 218.2: no lean",
+      "agree": null
+     },
+     "score": 0.58
     },
     {
      "id": "side:home_dog",
@@ -71,32 +93,10 @@
       "hit": 0.5049261083743842
      },
      "model": {
-      "txt": "model has ATL losing by 3.6 vs a +5.5 line",
-      "agree": true
-     },
-     "score": 0.8
-    },
-    {
-     "id": "total:over_rested",
-     "mkt": "total",
-     "bet": "over",
-     "team": null,
-     "fam": "schedule",
-     "x": "Both teams rested 3+ days",
-     "label": "Both teams rested 3+ days",
-     "pick": "Over 216.5",
-     "proof": {
-      "label": "No edge yet",
-      "cls": "dim",
-      "txt": "58-54 (52%) in 112 past games, 12 since it was registered",
-      "n": 112,
-      "hit": 0.5178571428571429
-     },
-     "model": {
-      "txt": "model total 216.2: no lean",
+      "txt": "model has ATL by -4.6: right on the number",
       "agree": null
      },
-     "score": 0.58
+     "score": 0.5
     },
     {
      "id": "side:ats_cold",
@@ -115,8 +115,8 @@
       "hit": 0.5023923444976076
      },
      "model": {
-      "txt": "model has BOS by 3.6 vs a -5.5 line",
-      "agree": false
+      "txt": "model has BOS by 4.6: right on the number",
+      "agree": null
      },
      "score": 0.5
     },
@@ -137,30 +137,8 @@
       "hit": 0.5060240963855421
      },
      "model": {
-      "txt": "model has BOS by 3.6 vs a -5.5 line",
-      "agree": false
-     },
-     "score": 0.45
-    },
-    {
-     "id": "side:steam_against",
-     "mkt": "side",
-     "bet": "team",
-     "team": "ATL",
-     "fam": "market",
-     "x": "Line moved 1 away from ATL since the open",
-     "label": "Team the line moved against by 1+ point since the open (contrarian)",
-     "pick": "ATL +5.5",
-     "proof": {
-      "label": "No edge yet",
-      "cls": "dim",
-      "txt": "82-84 (49%) in 166 past games, 29 since it was registered",
-      "n": 166,
-      "hit": 0.4939759036144578
-     },
-     "model": {
-      "txt": "model has ATL losing by 3.6 vs a +5.5 line",
-      "agree": true
+      "txt": "model has BOS by 4.6: right on the number",
+      "agree": null
      },
      "score": 0.45
     },
@@ -181,10 +159,32 @@
       "hit": 0.5083459787556904
      },
      "model": {
-      "txt": "model has BOS by 3.6 vs a -5.5 line",
-      "agree": false
+      "txt": "model has BOS by 4.6: right on the number",
+      "agree": null
      },
      "score": 0.41
+    },
+    {
+     "id": "side:steam_against",
+     "mkt": "side",
+     "bet": "team",
+     "team": "ATL",
+     "fam": "market",
+     "x": "Line moved 1 away from ATL since the open",
+     "label": "Team the line moved against by 1+ point since the open (contrarian)",
+     "pick": "ATL +5.5",
+     "proof": {
+      "label": "No edge yet",
+      "cls": "dim",
+      "txt": "82-84 (49%) in 166 past games, 29 since it was registered",
+      "n": 166,
+      "hit": 0.4939759036144578
+     },
+     "model": {
+      "txt": "model has ATL by -4.6: right on the number",
+      "agree": null
+     },
+     "score": 0.15
     }
    ],
    "n": 8,
@@ -195,9 +195,9 @@
     "bet": "over",
     "team": null,
     "fam": "market",
-    "x": "Total moved up 9 since the open (207.5 \u2192 216.5)",
+    "x": "Total moved up 10 since the open (207.5 \u2192 217.5)",
     "label": "Total moved up 1.5+ since the open",
-    "pick": "Over 216.5",
+    "pick": "Over 217.5",
     "proof": {
      "label": "No edge yet",
      "cls": "dim",
@@ -206,7 +206,7 @@
      "hit": 0.6170212765957447
     },
     "model": {
-     "txt": "model total 216.2: no lean",
+     "txt": "model total 218.2: no lean",
      "agree": null
     },
     "score": 1.81,
@@ -244,28 +244,6 @@
      "score": 1.25
     },
     {
-     "id": "total:tot_steam_over",
-     "mkt": "total",
-     "bet": "over",
-     "team": null,
-     "fam": "market",
-     "x": "Total moved up 2 since the open (215.5 \u2192 217.5)",
-     "label": "Total moved up 1.5+ since the open",
-     "pick": "Over 217.5",
-     "proof": {
-      "label": "No edge yet",
-      "cls": "dim",
-      "txt": "29-18 (62%) in 47 past games, 6 since it was registered",
-      "n": 47,
-      "hit": 0.6170212765957447
-     },
-     "model": {
-      "txt": "model total 220.9 leans over",
-      "agree": true
-     },
-     "score": 1.24
-    },
-    {
      "id": "side:home_dog_big",
      "mkt": "side",
      "bet": "team",
@@ -301,7 +279,7 @@
      "fam": "schedule",
      "x": "Both teams rested 3+ days",
      "label": "Both teams rested 3+ days",
-     "pick": "Over 217.5",
+     "pick": "Over 216.5",
      "proof": {
       "label": "No edge yet",
       "cls": "dim",
@@ -382,7 +360,7 @@
      "score": 0.41
     }
    ],
-   "n": 7,
+   "n": 6,
    "conflict": "Trends split on the side: MEM vs SA",
    "head": {
     "id": "side:steam_with",
