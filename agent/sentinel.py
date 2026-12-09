@@ -40,7 +40,7 @@ from datetime import timedelta
 from . import config, store
 
 STATE, ARCH, VETO, LOG = "sentinel.json", "sentinel_archive.json", "sentinel_veto.json", "sentinel_log.json"
-MAX_ROWS = 90000
+MAX_ROWS = 50000                  # about five months of priced props (~9 MB)
 FIT_EVERY_H = 3.0
 HOLDOUT_DAYS = 7
 CHECK_AFTER_D = 14
@@ -123,6 +123,7 @@ def update_archive(arch):
             row = [day, _stat_of(key), r[1], r[2], round(dec, 3), r[4], list(r[5] or []), list(r[6] or []), r[7]]
             if rows.get(k) != row:
                 new += k not in rows
+                arch["_dirty"] = True
                 rows[k] = row
     if len(rows) > MAX_ROWS:
         for k in sorted(rows, key=lambda k: rows[k][0])[:len(rows) - MAX_ROWS]:
@@ -741,7 +742,8 @@ def run_pass(now=None, force=False, mode="auto"):
     for k in sorted(log["daily"])[:-180]:
         log["daily"].pop(k)
     log["events"] = (log.get("events", []) + events)[-400:]
-    store.save(ARCH, arch, compact=True)
+    if arch.pop("_dirty", False):                  # only rewrite the archive when a game was graded
+        store.save(ARCH, arch, compact=True)
     store.save(VETO, vdb, compact=True)
     store.save(STATE, st, compact=True)
     store.save(LOG, log, compact=True)
