@@ -421,6 +421,21 @@ def live_run():
             r = subprocess.run(["node", str(config.ROOT / "tools" / "live_sim.js")], capture_output=True, text=True, timeout=600,
                                env={**os.environ, "PERSEVERANCE_DATA": str(config.DATA), "SIM_REASON": SIM_REASON or os.environ.get("SIM_REASON", "scheduled refresh")})
             print(r.stdout[-1500:], r.stderr[-1500:])
+        orion_run()
+
+
+def orion_run():
+    """Orion, the live-props agent: ticks every couple of minutes for most of this run while games are live (the
+    Overseer sets the cadence and the credits). Free except DraftKings live checks inside its allowance."""
+    try:
+        from . import orion
+        citynow.mark("orion", "Orion: repricing every live prop against Kalshi and DraftKings")
+        budget = Budget()
+        budget.start_run(job="orion")
+        orion.run_live(OddsClient(budget), budget, log=print)
+        budget.save()
+    except Exception as e:
+        print(f"[orion] failed: {type(e).__name__}: {e}")
 
 
 def injwatch_run(and_live=False):
@@ -763,6 +778,11 @@ def backtest_catchup(now, hour_et):
 
 
 def nightly():
+    try:                                     # Orion's shadow calls from last night's live games
+        from . import orion
+        orion.grade()
+    except Exception as e:
+        print(f"[orion] grading failed: {type(e).__name__}: {e}")
     budget = Budget()                       # no scan allowance: only essential grading
     client = OddsClient(budget)
     state, manual = load_all()
@@ -1299,7 +1319,7 @@ if __name__ == "__main__":
      "research": research_run, "live": live_run, "injwatch": injwatch_run, "auto": auto_run, "manual-issue": manual_issue, "backtest": backtest_run,
      "sharp": lambda: sharp_run("snap"), "sharp-probe": lambda: sharp_run("probe"),
      "briefing": briefing_run, "scoreprobe": score_probe,
-     "overseer": lambda: None, "sentinel": lambda: __import__("agent.sentinel", fromlist=["run_pass"]).run_pass(force=True, mode="sentinel"), "professor": lambda: __import__("agent.professor", fromlist=["run_engine"]).run_engine(),
+     "overseer": lambda: None, "orion": orion_run, "sentinel": lambda: __import__("agent.sentinel", fromlist=["run_pass"]).run_pass(force=True, mode="sentinel"), "professor": lambda: __import__("agent.professor", fromlist=["run_engine"]).run_engine(),
      "probe": lambda: __import__("agent.probe", fromlist=["run"]).run()}[_mode]()
     except Exception as _e:
         overseer.crash(_mode, _e)

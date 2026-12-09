@@ -202,7 +202,11 @@ function renderMeas() {
     return `<div class="mrow" data-id="${esc(t.id)}"><div class="nm">${esc(t.label)}<span>${esc(t.sub || "")}${t.day !== day ? " · " + dET(t.day + "T17:00Z") : ""}</span></div>
       <div><div class="bar"><i style="width:${p != null ? (p * 100).toFixed(0) : 0}%;background:${t.status === "won" ? "var(--win)" : t.status === "lost" ? "var(--loss)" : "linear-gradient(90deg,var(--vio),var(--pink))"}"></i></div><div style="display:flex;justify-content:space-between;margin-top:4px;font:700 10.5px var(--mono);color:var(--dim)"><span>${p != null ? pct(p) : "n/a"}</span>${stChip(t.status)}</div></div>
       <div style="text-align:right;color:var(--pink);font-size:18px">›</div></div>`; };
+  let mine = [];                                    // your open NBA bets, from this phone's ledger
+  try { const Lg = JSON.parse(localStorage.getItem("pz-ledger-v1") || "null"); (Lg ? Lg.book.bets : []).filter(b => b.status === "open").forEach(b => b.legs.forEach((l, i) => { if (l.sport === "basketball_nba" && (LW.statOf(l) || /^(spreads|totals)$/.test(l.market || ""))) mine.push({b, l, i}); })); } catch (e) {}
+  const myRow = ({b, l, i}) => `<div class="mrow" data-id="mybet-${esc(b.id)}-${i}"><div class="nm">${esc(legLabel(l))}<span>Your bet${b.legs.length > 1 ? ` · leg ${i + 1} of ${b.legs.length}` : ""} · ${amer(l.price || b.dec)}</span></div><div><span class="pill" style="background:#D8587D22;color:var(--pink)">yours</span></div><div style="text-align:right;color:var(--pink);font-size:18px">›</div></div>`;
   el.innerHTML = `<div class="row"><div><div class="k">Measurements · ${day ? dET(day + "T17:00Z") : "tonight"}</div><b style="font-size:15px">Tap a bet to see its wavefunction</b></div></div>
+    ${mine.length ? `<div class="k" style="margin-top:10px">Your open bets</div>${mine.map(myRow).join("")}<div class="k" style="margin-top:12px">Best Bets</div>` : ""}
     ${all.length ? all.map(row).join("") : '<div class="empty">No bets traced yet today.</div>'}
     ${earlier.length ? `<button class="more" id="mMore">${Q.measAll ? "Show tonight only" : `Show ${earlier.length} graded from the last two nights`}</button>` : ""}`;
   el.querySelectorAll(".mrow").forEach(r => r.onclick = () => openWave(r.dataset.id));
@@ -329,103 +333,292 @@ function shaped(sp, p, sharp) {
   for (let k = 0; k < 40; k++) { const m = (lo + hi) / 2; ((P(m) < p) === up) ? (lo = m) : (hi = m); }
   const sh = (lo + hi) / 2; return {ws, sh};
 }
+// ---------------------------------------------------------------- the wave engine (Dec 9 2026): playback, narration, live
+// A bet's story is a list of STATES. Before (50/50, wide), then each measurement the model took (the cloud shifts and
+// tightens), the decision, then live states from the game (Orion's snapshots + this phone's 30-second looks, each a real
+// live distribution: what he has now + the rest), then the collapse at the final and what the model learned.
+// Playback walks the states; the particles glide between them; a caption under the graph says what just happened.
 let W = null;
-function waveStates(tr) {
-  const st = [{p: .5, sharp: 0, i: -1, label: "Before: every outcome possible"}]; let mk = null, model = null, need = null, ev = 0;
-  const nEv = tr.steps.filter(s => EVIDENCE.has(s.desk)).length || 1;
-  tr.steps.forEach((s, i) => {
-    if (s.desk === "settle" || s.desk === "teacher" || s.desk === "coroner" || s.desk === "sportswriter" || s.desk === "audit_score") return;
-    const q = probOf(s.t); if (EVIDENCE.has(s.desk)) ev++;
-    if (q) { if (q.k === "market" || q.k === "market2") mk = mk ?? q.p; else if (q.k === "sim" || q.k === "model") model = q.p; else if (q.k === "conv" && model == null) model = q.p; else if (q.k === "need") need = q.p; }
-    const p = model ?? mk ?? .5, prev = st[st.length - 1];
-    st.push({p, sharp: Math.min(1, model != null ? Math.max(ev / nEv, .7) : ev / nEv * .7 + (mk != null ? .2 : 0)), i, mk, model, need: need ?? prev.need});
-  });
-  return st;
-}
+const LEARN = new Set(["teacher", "sportswriter", "coroner", "audit_score"]);
+const SPEEDS = [1, 2, 4];
 function settleOf(tr) {
   const s = tr.steps.find(x => x.desk === "settle"); if (!s || /superposition/.test(s.t)) return null;
   const co = tr.steps.find(x => x.desk === "coroner" && /^(?:Total )?\d/.test(x.t));
   const m = s.t.match(/Final:\s*(\d+(?:\.\d+)?)/) || s.t.match(/with (\d+(?:\.\d+)?)/) || (co && co.t.match(/^(?:Total )?(\d+(?:\.\d+)?)/));
   return {won: tr.status === "won", lost: tr.status === "lost", v: m ? +m[1] : null, t: s.t};
 }
-function openWave(id) {
-  const tr = ((Q.trace && Q.trace.traces) || []).find(t => t.id === id); if (!tr) return;
-  const sp = space(tr), states = waveStates(tr), fin = settleOf(tr);
-  W = {tr, sp, states, fin, k: states.length - 1, phase: fin ? "after" : "during"};
+const P0 = p => Math.round(p * 100) + "%";
+function sideName(sp, tr) {
+  if (sp.binary) return "a win";
+  if (sp.team) return sp.team + " covering";
+  return sp.side === "under" ? "the under" : sp.side === "over" ? "the over" : "the bet";
+}
+function moveCap(sp, tr, a, b) {
+  if (a == null || b == null || Math.abs(b - a) < 0.005) return "";
+  const nm = sideName(sp, tr), up = b > a;
+  return ` The cloud slides ${up ? "toward" : "away from"} ${nm}: ${P0(a)} → <b>${P0(b)}</b>.`;
+}
+// pregame states from a trace (Best Bets, the agent's bets) or from a bet of yours
+function pregame(tr, sp) {
+  const S = [{kind: "before", p: .5, sharp: 0, cap: `Before any measurement every outcome is possible. The cloud is spread wide and ${sideName(sp, tr)} sits at 50/50.`}];
+  let mk = null, model = null, need = null, ev = 0;
+  const nEv = tr.steps.filter(s => EVIDENCE.has(s.desk)).length || 1;
+  tr.steps.forEach((s, i) => {
+    if (s.desk === "settle" || LEARN.has(s.desk)) return;
+    const q = probOf(s.t); if (EVIDENCE.has(s.desk)) ev++;
+    const prev = S[S.length - 1];
+    if (q) { if (q.k === "market" || q.k === "market2") mk = mk ?? q.p; else if (q.k === "sim" || q.k === "model") model = q.p; else if (q.k === "conv" && model == null) model = q.p; else if (q.k === "need") need = q.p; }
+    const p = model ?? mk ?? .5, sharp = Math.min(1, model != null ? Math.max(ev / nEv, .7) : ev / nEv * .7 + (mk != null ? .2 : 0));
+    let lead = q && (q.k === "market" || q.k === "market2") ? "The market weighs in. " : q && q.k === "sim" ? "The simulations land. " : "";
+    let cap = `${lead}<b>${esc(s.title || deskTitle(s.desk))}</b>: ${esc(s.t)}${s.k ? ` (${s.k === "for" ? "for" : "against"} the bet)` : ""}.`.replace(/\.\./g, ".");
+    cap += moveCap(sp, tr, prev.p, p) || (sharp > prev.sharp + .05 ? " More evidence: the cloud narrows." : "");
+    S.push({kind: "pre", p, sharp, i, mk, model, need: need ?? prev.need, cap, desk: s.desk});
+  });
+  const L = S[S.length - 1];
+  if (L.model != null && L.mk != null) {
+    const e = L.model - L.mk;
+    S.push({...L, kind: "decision", i: -2, cap: `<b>Decision.</b> Model ${P0(L.model)} vs the price ${P0(L.mk)}: edge <b class="${e >= 0 ? "g" : "r"}">${e >= 0 ? "+" : ""}${(e * 100).toFixed(1)}%</b>. ${esc(tr.sub || "")}`});
+  }
+  return S;
+}
+// a bet of yours (pz-ledger-v1 on this phone) as a trace
+function myTrace(b, li) {
+  const l = b.legs[li], dec = l.price || b.dec, imp = dec > 1 ? 1 / dec : null;
+  const lab = legLabel(l);
+  const steps = [{desk: "shopper", title: "Your bet", t: `You took ${lab} at ${amer(dec)} on ${l.book || "your book"}${imp ? `: the price needs ${P0(imp)} to break even` : ""}.`}];
+  if (imp) steps.push({desk: "fair", title: "The price, fair", t: `With the book's margin removed, the price gives it about ${(imp / 1.045 * 100).toFixed(0)}%.`});
+  return {id: "mybet-" + b.id + "-" + li, kind: "yours", label: lab, sub: "Your bet" + (b.legs.length > 1 ? ` · leg ${li + 1} of ${b.legs.length}` : ""), day: (l.commence || b.placed || "").slice(0, 10),
+          status: l.result || (b.legs.length === 1 ? b.status : "open"), steps, bet: b, leg: l, li};
+}
+const amer = d => !d || d <= 1 ? "?" : d >= 2 ? "+" + Math.round((d - 1) * 100) : String(Math.round(-100 / (d - 1)));
+function legLabel(l) {
+  const st = LW.statOf(l);
+  if (st) return `${l.player || "Player"} ${LW.sideOf(l) === "under" ? "Under" : "Over"} ${l.point} ${STATK[st]}`;
+  if (/total/.test(l.market || "")) return `${l.away && l.home ? l.away + " @ " + l.home + " " : ""}${LW.sideOf(l) === "under" ? "Under" : "Over"} ${l.point}`;
+  return `${l.outcome || l.team || ""}${l.point != null && !String(l.outcome || "").match(/[+-]\d/) ? " " + (l.point > 0 ? "+" : "") + l.point : ""}`;
+}
+// the leg a trace is about, for the live feed
+function legOf(tr) {
+  if (tr.leg) return tr.leg;
+  const P = tr.id.split("-"), kind = P[P.length - 1], lab = tr.label || "";
+  const side = /\bUnder\b/i.test(lab) ? "Under" : "Over", line = +(lab.match(/([+-]?\d+(?:\.\d+)?)(?!.*\d)/) || [])[1];
+  if (tr.kind !== "best") return null;
+  if (kind === "spread" || kind === "total") { const m = lab.match(/@\s*\w+\s+(\w+)\s+([+-]?\d+(?:\.\d+)?)/);
+    return kind === "total" ? {market: "totals", espn_id: P[P.length - 2], side, point: line} : {market: "spreads", espn_id: P[P.length - 2], outcome: m ? m[1] : "", point: m ? +m[2] : line}; }
+  if (!STATK[kind]) return null;
+  const pid = P[P.length - 2], S = (Q.sims && Q.sims.games) || {}; let eid = null; for (const id in S) if (S[id].players && S[id].players[pid]) { eid = id; break; }
+  return eid && tr.day === Q.sims.date ? {stat: kind, side, point: line, player_id: pid, espn_id: eid, player: (lab.split(/ (Over|Under) /)[0])} : null;
+}
+// a distribution for a live/final moment
+function liveState(x, row, wasP) {
+  const det = x.state === "post" ? "Final" : row ? `Q${Math.min(row[2], 4)}${row[2] > 4 ? " OT" : ""} ${Math.floor(row[3] / 60)}:${String(row[3] % 60).padStart(2, "0")}` : x.detail;
+  let dist = x.dist, p = x.p, cur = x.cur;
+  if (row && x.kind === "prop" && x.pre) {                         // a past snapshot: rebuild the live cloud at that moment
+    cur = row[4] ?? cur; const tl = LW.remFrac(row[2], row[3]), st = LW.playerLive(x.pre, cur, x.pre.min * (1 - tl), row[2], row[3]);
+    dist = LW.finalDist(st); p = row[1];
+  } else if (row && x.gl) {
+    const g = LW.gameLive(x.pre, 0, 0, row[2], row[3]);       // spread/total history: centre from the chance itself
+    const sd = x.kind === "total" ? g.tot_sd : g.mar_sd, mu = x.kind === "total" ? (x.side === "over" ? x.line + LW.iphi(row[1]) * sd : x.line - LW.iphi(row[1]) * sd) : x.line + LW.iphi(row[1]) * sd;
+    dist = LW.normDist(mu, sd, mu - 4 * sd, mu + 4 * sd); p = row[1];
+  }
+  const nm = x.kind === "prop" ? `${cur} ${x.unit} so far${x.mp != null && !row ? ` in ${Math.round(x.mp)} min, about ${Math.round(x.ml)} left` : ""}` : x.kind === "total" ? `total ${cur}` : `${x.team} ${cur >= 0 ? "up" : "down"} ${Math.abs(cur)}`;
+  const cap = x.state === "post" && !row ? null : `<b>${esc(det)}</b> · ${esc(nm)}. ${x.kind === "spread" ? x.team + " covering" : x.side === "under" ? "The under" : "The over"} is now <b>${P0(p)}</b>${wasP != null ? ` (${P0(wasP)} at tip)` : ""}.${row ? "" : " Live."}`;
+  return {kind: "live", p, dist, cur, cap, det, row};
+}
+async function openWave(id) {
+  let tr = null;
+  if (id.startsWith("mybet-")) {
+    const m = id.match(/^mybet-(.+)-(\d+)$/), Lg = (() => { try { return JSON.parse(localStorage.getItem("pz-ledger-v1") || "null"); } catch (e) { return null; } })();
+    const b = Lg && m && Lg.book.bets.find(x => String(x.id) === m[1]); if (b) tr = myTrace(b, +m[2]);
+  } else tr = ((Q.trace && Q.trace.traces) || []).find(t => t.id === id);
+  if (!tr) return;
+  stopWave();
+  const fin = settleOf(tr), leg = legOf(tr);
+  let sp = space(tr);
+  W = {tr, sp, fin, leg, states: [], k: 0, playing: false, speed: 1, follow: true, live: null, parts: null, raf: 0, timer: 0, poll: 0};
   history.replaceState(null, "", "#bet=" + encodeURIComponent(id));
-  $("sheet").classList.add("on"); drawWave(); $("pane").scrollTop = 0;
-}
-function closeWave() { $("sheet").classList.remove("on"); W = null; history.replaceState(null, "", "#" + (document.querySelector("#tabs .on") || {dataset: {v: "circuit"}}).dataset.v); }
-function drawWave() {
-  const {tr, sp, states, fin} = W, cur = W.phase === "before" ? states[0] : states[Math.min(W.k, states.length - 1)];
-  const last = states[states.length - 1], edge = last.model != null && last.mk != null ? last.model - last.mk : null;
-  const phaseBtn = (v, l) => `<button data-ph="${v}" class="${W.phase === v ? "on" : ""}"${v === "after" && !fin ? ' style="opacity:.45"' : ""}>${l}</button>`;
-  const lo = sp.xs[0], hi = sp.xs[sp.xs.length - 1], ticks = sp.binary ? ["lose", "", "win"] : [lo, lo + (hi - lo) / 4, lo + (hi - lo) / 2, lo + 3 * (hi - lo) / 4, hi].map(v => Math.round(v));
-  const learn = tr.steps.filter(s => ["teacher", "sportswriter", "coroner", "audit_score"].includes(s.desk));
-  const calW = Q.cal && Q.cal.w, mkt = /spread$/.test(tr.id) ? "spread" : /total$/.test(tr.id) ? "total" : tr.kind === "agent" ? "ml" : null;
-  $("pane").innerHTML = `<div class="hd"><button class="x" id="wx" aria-label="Close">×</button><div style="flex:1"><div class="k">Wavefunction · ${esc(tr.sub || tr.kind)}</div><div class="ttl">${esc(tr.label)}</div></div></div>
-    <div class="seg" style="margin-top:0">${phaseBtn("before", "Before")}${phaseBtn("during", "During")}${phaseBtn("after", "After")}</div>
-    <div class="card" style="padding:12px 10px 10px">
-      <div class="row" style="padding:0 4px"><div class="k">${W.phase === "after" && fin ? "Collapsed" : W.phase === "before" ? "Superposition" : "Collapsing"} · ${esc(sp.unit)}</div><span class="pill" style="background:${W.phase === "after" && fin ? (fin.won ? "#3ddc9722" : "#ff5d7322") : "#D8587D22"};color:${W.phase === "after" && fin ? (fin.won ? "var(--win)" : "var(--loss)") : "var(--pink)"}">${W.phase === "after" && fin ? (fin.won ? "hit" : fin.lost ? "miss" : "settled") + (fin.v != null ? " · " + fin.v : "") : W.phase === "after" ? "still open" : W.phase === "before" ? "nothing measured yet" : "step " + Math.max(0, W.k) + " of " + (states.length - 1)}</span></div>
-      <canvas id="wcv"></canvas>
-      <div class="axis">${ticks.map(t => `<span>${t}</span>`).join("")}</div>
-      ${W.phase === "during" ? `<input type="range" id="wk" min="0" max="${states.length - 1}" value="${W.k}" style="width:100%;margin-top:8px;accent-color:#D8587D" aria-label="Step through the measurements">` : ""}
-      <div class="tiles"><div><span class="k">Model</span><b class="${(cur.p ?? .5) >= .5 ? "g" : "r"}">${pct(cur.p ?? .5)}</b></div><div><span class="k">Price</span><b class="y">${cur.mk != null ? pct(cur.mk) : last.mk != null && W.phase !== "before" ? "…" : "–"}</b></div><div><span class="k">Edge</span><b class="${edge == null ? "" : edge >= 0 ? "g" : "r"}">${W.phase === "before" || edge == null ? "–" : (edge >= 0 ? "+" : "") + (edge * 100).toFixed(1) + "%"}</b></div></div>
-      <div class="hint" style="padding:0 2px">${sp.real ? "The cloud is tonight's 10,000 simulated games," : "Tonight's sims aren't kept for this bet, so the cloud is a stand-in shape,"} reshaped at each step to what the model believed then. Green zone: the bet wins.</div>
-    </div>
-    <div class="card"><div class="k" style="margin-bottom:2px">Measurements, in order · tap one to rewind</div>
-      ${tr.steps.map((s, i) => { const q = probOf(s.t), co = coOf(s.desk), col = colOf(co), si = states.findIndex(x => x.i === i), past = W.phase === "after" || (W.phase === "during" && si >= 0 && si <= W.k) || (W.phase === "during" && si < 0 && s.desk !== "settle" && i <= (states[W.k] || {}).i), curr = W.phase === "during" && states[W.k] && states[W.k].i === i;
-        return `<div class="op${past ? "" : " fut"}${curr ? " cur" : ""}" data-si="${si}" style="color:${col}"><div class="dot">${esc(codeOf(s.desk))}</div><div class="t"><b>${esc(deskTitle(s.desk))}${s.k ? ` <span class="pill" style="background:${s.k === "for" ? "#3ddc9722" : "#ff5d7322"};color:${s.k === "for" ? "var(--win)" : "var(--loss)"}">${s.k === "for" ? "for" : "against"}${s.tag ? " · " + esc(s.tag) : ""}</span>` : ""}</b>${esc(s.t)}</div>${q ? `<div class="d" style="color:${q.k === "market" || q.k === "market2" ? "var(--gold)" : "var(--text)"}">${pct(q.p)}</div>` : ""}</div>`; }).join("")}</div>
-    ${fin || learn.length ? `<div class="card"><div class="k">After · what the model learned</div>
-      ${fin ? `<div style="margin-top:6px;font-size:13px">${esc(fin.t)}</div>` : ""}
-      ${learn.map(s => `<div class="fb"><span class="g" style="font-size:16px">↺</span><span><b style="color:var(--text)">${esc(deskTitle(s.desk))}:</b> ${esc(s.t)}</span></div>`).join("")}
-      ${calW && mkt && calW[mkt] != null ? `<div class="fb"><span class="g" style="font-size:16px">↺</span><span>Calibration now trusts the sims <b class="mono g">${calW[mkt].toFixed(2)}</b> vs the market on ${mkt === "ml" ? "moneylines" : mkt + "s"}; every graded game moves it.</span></div>` : ""}</div>` : ""}`;
-  $("wx").onclick = closeWave;
-  $("pane").querySelectorAll("[data-ph]").forEach(b => b.onclick = () => { const v = b.dataset.ph; if (v === "after" && !fin) { W.phase = "during"; W.k = states.length - 1; } else { W.phase = v; if (v === "during") W.k = Math.max(1, Math.min(W.k, states.length - 1)); } drawWave(); });
-  const wk = $("wk"); if (wk) { wk.oninput = e => { W.k = +e.target.value; waveLite(); }; wk.onchange = () => drawWave(); }
-  $("pane").querySelectorAll(".op").forEach(o => o.onclick = () => { const si = +o.dataset.si; if (si >= 0) { W.phase = "during"; W.k = si; drawWave(); } });
-  paintCloud(cur);
-}
-// while the slider moves: repaint the cloud and the tiles only (a full redraw would drop the finger on iPhone)
-function waveLite() {
-  const st = W.states[W.k], b = document.querySelectorAll("#pane .tiles b"), last = W.states[W.states.length - 1];
-  if (b[0]) { b[0].textContent = pct(st.p ?? .5); b[0].className = (st.p ?? .5) >= .5 ? "g" : "r"; }
-  if (b[1]) b[1].textContent = st.mk != null ? pct(st.mk) : last.mk != null ? "…" : "–";
-  document.querySelectorAll("#pane .op").forEach(o => { const si = +o.dataset.si; o.classList.toggle("fut", !(si >= 0 && si <= W.k)); o.classList.toggle("cur", si === W.k); });
-  const tag = document.querySelector("#pane .card .pill"); if (tag) tag.textContent = "step " + W.k + " of " + (W.states.length - 1);
-  paintCloud(st);
-}
-function paintCloud(cur) {
-  const cv = $("wcv"), dpr = Math.min(2.5, devicePixelRatio || 1), Wd = cv.clientWidth || 340, Hd = 230; cv.width = Wd * dpr; cv.height = Hd * dpr;
-  const x = cv.getContext("2d"); x.scale(dpr, dpr);
-  const {sp, fin} = W, n = sp.xs.length, lo = sp.xs[0], hi = sp.xs[n - 1], X = v => 10 + (v - lo) / (hi - lo || 1) * (Wd - 20), base = Hd - 16;
-  const after = W.phase === "after" && fin;
-  const S = shaped(sp, cur.p ?? .5, W.phase === "before" ? 0 : cur.sharp), ws = Array.isArray(S) ? S : S.ws, sh = Array.isArray(S) ? 0 : S.sh;
-  const max = Math.max(...ws) || 1, lx = sp.binary ? X(0) : X(sp.line);
-  // win zone
-  x.fillStyle = "#3ddc9714"; if (sp.zone(hi)) x.fillRect(lx, 8, Wd - 10 - lx, base - 8); else x.fillRect(10, 8, lx - 10, base - 8);
-  // particles (seeded so a step doesn't reshuffle the whole cloud)
-  let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-  x.globalCompositeOperation = "lighter"; const tot = ws.reduce((a, b) => a + b, 0) || 1, N = 1500;
-  for (let i = 0; i < n; i++) {
-    const v = sp.xs[i] + sh, cnt = Math.round(ws[i] / tot * N), h = ws[i] / max * (base - 26), win = sp.zone(sp.binary ? sp.xs[i] : v);
-    const hit = after && (fin.v != null ? Math.abs(v - fin.v) < Math.max(.5, (hi - lo) / n) : (fin.won ? win : !win));
-    for (let k = 0; k < cnt; k++) {
-      const px = X(v) + (rnd() - .5) * (Wd / n) * 1.6, py = base - Math.abs(rnd() + rnd() - 1) * h * 1.6 - rnd() * 3;
-      x.globalAlpha = after ? (hit ? .9 : .06) : .22 + rnd() * .45; x.fillStyle = after ? (hit ? (fin.won ? "#3ddc97" : "#ff5d73") : "#7EC8E3") : win ? "#D8587D" : "#7EC8E3";
-      x.beginPath(); x.arc(px, py, .8 + rnd() * 1.5, 0, 7); x.fill();
+  $("sheet").classList.add("on");
+  W.states = pregame(tr, sp);
+  if (leg) {                                                     // live layer: the game's feed, Orion's history, this phone's
+    const x = await LW.leg(leg).catch(() => null);
+    if (x) {
+      if (tr.kind === "yours") {                                  // your bet: the space comes from the live model, pregame from the sims
+        sp = W.sp = Object.assign(sp, {xs: x.state === "pre" ? x.dist.xs : sp.xs, ws: x.state === "pre" ? x.dist.ws : sp.ws, zone: x.zone, line: x.line, side: x.side, unit: x.unit, team: x.team, real: x.real || false, binary: false});
+        if (x.kind === "prop" && x.pre) { const st0 = LW.playerLive(x.pre, 0, 0, 0, 720), d0 = LW.finalDist(st0); sp.xs = d0.xs; sp.ws = d0.ws; sp.real = x.real;
+          const p0 = LW.pOver(st0, x.line), pm = x.side === "under" ? 1 - p0 : p0, L = W.states[W.states.length - 1], mk = L.mk ?? (leg.price || tr.bet.dec ? 1 / (leg.price || tr.bet.dec) / 1.045 : null);
+          W.states.push({kind: "pre", p: pm, sharp: 1, mk, model: pm, cap: `${x.real ? "<b>Tonight's 10,000 sims</b>" : "<b>The model</b> (no sims kept for this game, a stand-in shape)"}: ${sideName(sp, tr)} in ${P0(pm)}.${moveCap(sp, tr, L.p, pm)}`});
+          if (mk != null) W.states.push({...W.states[W.states.length - 1], kind: "decision", cap: `<b>Your number.</b> Model ${P0(pm)} vs the price ${P0(mk)}: edge <b class="${pm - mk >= 0 ? "g" : "r"}">${pm - mk >= 0 ? "+" : ""}${((pm - mk) * 100).toFixed(1)}%</b>.`}); }
+        else if (x.gl) { const g0 = LW.gameLive(x.pre, 0, 0, 0, 720), sd = x.kind === "total" ? g0.tot_sd : g0.mar_sd, mu = x.kind === "total" ? g0.tot : (x.team === (x.box && x.box.home) ? g0.mar : -g0.mar);
+          const d0 = LW.normDist(mu, sd, mu - 4 * sd, mu + 4 * sd); sp.xs = d0.xs; sp.ws = d0.ws;
+          const pm = x.kind === "total" ? (x.side === "over" ? 1 - LW.phi((x.line - mu) / sd) : LW.phi((x.line - mu) / sd)) : 1 - LW.phi((x.line - mu) / sd);
+          W.states.push({kind: "pre", p: pm, sharp: 1, model: pm, cap: `<b>The pregame script</b> (DraftKings' close): ${sideName(sp, tr)} in ${P0(pm)}.${moveCap(sp, tr, W.states[W.states.length - 1].p, pm)}`}); }
+      }
+      W.live = x; W.tipP = W.states[W.states.length - 1].p;
+      const H = await LW.history("b:" + id, tr.kind === "yours" ? `b:${tr.bet.id}:${tr.li}` : "t:" + tr.id);
+      for (const r of H) if (r[2] > 0) W.states.push(liveState(x, r, W.tipP));
+      if (x.state === "in") { W.states.push(liveState(x, null, W.tipP)); LW.record("b:" + id, x.p, {period: x.box.period, clock: x.box.clock, cur: x.cur}); }
+      if (x.state === "post" && !fin) W.fin2 = {won: x.p === 1, lost: x.p === 0, v: x.cur, t: `Final: ${x.cur} ${x.unit || ""}.`};
+      if (x.state === "in" || x.state === "pre") W.poll = setInterval(pollWave, 30000);
     }
   }
+  const F = fin || W.fin2;
+  if (F) {
+    const v = F.v, won = F.won;
+    W.states.push({kind: "final", p: won ? 1 : 0, v, won, cap: `<b>${esc(F.t)}</b> The wavefunction collapses${v != null ? " on " + v : ""}: <b class="${won ? "g" : "r"}">${won ? "the bet hits" : F.lost ? "the bet misses" : "settled"}</b>.`});
+    for (const s of tr.steps.filter(s => LEARN.has(s.desk))) W.states.push({kind: "final", p: won ? 1 : 0, v, won, cap: `↺ <b>${esc(deskTitle(s.desk))}</b>: ${esc(s.t)}`});
+    const calW = Q.cal && Q.cal.w, mkt = /spread$/.test(tr.id) ? "spread" : /total$/.test(tr.id) ? "total" : null;
+    if (calW && mkt && calW[mkt] != null) W.states.push({kind: "final", p: won ? 1 : 0, v, won, cap: `↺ <b>Calibration</b> learns from the result: it trusts the sims ${calW[mkt].toFixed(2)} vs the market on ${mkt}s (shadow), and every graded game moves it.`});
+  }
+  axis(); buildWave(); W.k = 0; showState(0, true); setTimeout(() => W && playWave(), 700);
+}
+function axis() {
+  const {sp} = W; let lo = sp.xs[0], hi = sp.xs[sp.xs.length - 1];
+  for (const s of W.states) if (s.dist) { lo = Math.min(lo, s.dist.xs[0]); hi = Math.max(hi, s.dist.xs[s.dist.xs.length - 1]); }
+  for (const s of W.states) if (s.v != null) { lo = Math.min(lo, s.v - 1); hi = Math.max(hi, s.v + 1); }
+  if (!sp.binary && sp.line != null) { lo = Math.min(lo, sp.line - 1); hi = Math.max(hi, sp.line + 1); }
+  W.lo = lo; W.hi = hi;
+}
+function stopWave() { if (!W) return; cancelAnimationFrame(W.raf); clearTimeout(W.timer); clearInterval(W.poll); W.playing = false; }
+function closeWave() { stopWave(); $("sheet").classList.remove("on"); W = null; history.replaceState(null, "", "#" + (document.querySelector("#tabs .on") || {dataset: {v: "circuit"}}).dataset.v); }
+// the distribution a state shows: {xs, ws}
+function distOf(s) {
+  const {sp} = W;
+  if (s.kind === "final") { const v = s.v != null ? s.v : (s.won === !!sp.zone(sp.binary ? 1 : W.hi) ? W.hi - (W.hi - W.lo) * .2 : W.lo + (W.hi - W.lo) * .2); return {xs: [v], ws: [1], spike: true}; }
+  if (s.dist) return s.dist;
+  const S = shaped(sp, s.p ?? .5, s.kind === "before" ? 0 : s.sharp);
+  return Array.isArray(S) ? {xs: sp.xs, ws: S} : {xs: sp.xs.map(x => x + S.sh), ws: S.ws};
+}
+function buildWave() {
+  const {tr, sp} = W, F = W.fin || W.fin2, live = W.live;
+  const has = k => W.states.some(s => s.kind === k);
+  $("pane").innerHTML = `<div class="hd"><button class="x" id="wx" aria-label="Close">×</button><div style="flex:1"><div class="k">Wavefunction · ${esc(tr.sub || tr.kind)}</div><div class="ttl">${esc(tr.label)}</div></div></div>
+    <div class="seg" style="margin-top:0" id="wseg"><button data-j="pre">Pregame</button><button data-j="live"${has("live") ? "" : ' disabled style="opacity:.4"'}>Live${live && live.state === "in" ? ' <span class="g">●</span>' : ""}</button><button data-j="final"${has("final") ? "" : ' disabled style="opacity:.4"'}>Final</button></div>
+    <div class="card" style="padding:12px 10px 10px">
+      <div class="row" style="padding:0 4px"><div class="k" id="wph"></div><span class="pill" id="wtag"></span></div>
+      <canvas id="wcv"></canvas>
+      <div class="axis" id="wax"></div>
+      <div class="tiles"><div><span class="k">Model</span><b id="tM"></b></div><div><span class="k">Price</span><b class="y" id="tP"></b></div><div><span class="k" id="tEk">Edge</span><b id="tE"></b></div></div>
+      <div class="narr" id="wcap" aria-live="polite"></div>
+      <div class="pb"><button id="wprev" aria-label="Back one step">⏮</button><button class="play" id="wplay" aria-label="Play">▶</button><button id="wnext" aria-label="Forward one step">⏭</button>
+        <input type="range" id="wk" min="0" max="${W.states.length - 1}" value="0" aria-label="Scrub through the story"><button id="wsp" class="spd">1×</button></div>
+      <div class="hint" style="padding:0 2px">${sp.real ? "The cloud is tonight's 10,000 simulated games" : "The cloud is a stand-in shape (tonight's sims aren't kept for this bet)"}, reshaped at each step to what the model believed then${live ? "; live, it is the real live distribution: what he has now plus the rest of the game" : ""}. Green zone: the bet wins.${live && live.state === "in" ? " Updates every 30 seconds." : ""}</div>
+    </div>
+    <div class="card"><div class="k" style="margin-bottom:4px">The story so far · tap a line to rewind</div><div id="wlog"></div></div>`;
+  const tk = sp.binary ? ["lose", "", "win"] : [0, .25, .5, .75, 1].map(f => Math.round(W.lo + (W.hi - W.lo) * f));
+  $("wax").innerHTML = tk.map(t => `<span>${t}</span>`).join("");
+  $("wx").onclick = closeWave;
+  $("wplay").onclick = () => W.playing ? pauseWave() : (W.k >= W.states.length - 1 ? (W.k = 0, showState(0, true)) : 0, playWave());
+  $("wprev").onclick = () => { pauseWave(); if (W.k > 0) showState(W.k - 1); };
+  $("wnext").onclick = () => { pauseWave(); if (W.k < W.states.length - 1) showState(W.k + 1); };
+  $("wsp").onclick = () => { W.speed = SPEEDS[(SPEEDS.indexOf(W.speed) + 1) % SPEEDS.length]; $("wsp").textContent = W.speed + "×"; };
+  $("wk").oninput = e => { pauseWave(); showState(+e.target.value, false, true); };
+  $("wseg").querySelectorAll("[data-j]").forEach(b => b.onclick = () => { if (b.disabled) return; pauseWave(); const j = b.dataset.j;
+    const i = j === "pre" ? 0 : j === "live" ? W.states.findIndex(s => s.kind === "live") : W.states.findIndex(s => s.kind === "final"); if (i >= 0) showState(i); });
+  initParticles();
+}
+function playWave() { if (!W) return; W.playing = true; $("wplay").textContent = "❚❚"; $("wplay").setAttribute("aria-label", "Pause"); stepLater(); }
+function pauseWave() { if (!W) return; W.playing = false; clearTimeout(W.timer); const b = $("wplay"); if (b) { b.textContent = "▶"; b.setAttribute("aria-label", "Play"); } }
+function stepLater() {
+  clearTimeout(W.timer);
+  if (!W.playing) return;
+  if (W.k >= W.states.length - 1) { if (!(W.live && W.live.state === "in")) pauseWave(); return; }   // live: wait at the edge for the next look
+  W.timer = setTimeout(() => { if (W && W.playing && W.k < W.states.length - 1) { showState(W.k + 1); stepLater(); } }, (W.k === 0 ? 1600 : 2300) / W.speed);
+}
+function showState(k, instant, scrub) {
+  W.k = k; const s = W.states[k], {sp} = W, F = W.fin || W.fin2;
+  const ph = s.kind === "before" ? "Superposition" : s.kind === "final" ? "Collapsed" : s.kind === "live" ? "Live · collapsing" : "Collapsing";
+  $("wph").textContent = `${ph} · ${sp.unit || ""}`;
+  const tag = $("wtag");
+  if (s.kind === "final") { tag.textContent = (s.won ? "hit" : "miss") + (s.v != null ? " · " + s.v : ""); tag.style.cssText = `background:${s.won ? "#3ddc9722" : "#ff5d7322"};color:${s.won ? "var(--win)" : "var(--loss)"}`; }
+  else { tag.textContent = s.kind === "before" ? "nothing measured yet" : s.kind === "live" ? (s.det || "live") : `step ${k} of ${W.states.length - 1}`; tag.style.cssText = `background:${s.kind === "live" ? "#3ddc9722" : "#D8587D22"};color:${s.kind === "live" ? "var(--win)" : "var(--pink)"}`; }
+  // tiles: model now, price, edge (live: change since tip)
+  const lastPre = [...W.states.slice(0, k + 1)].reverse().find(x => x.mk != null);
+  $("tM").textContent = s.kind === "final" ? (s.won ? "100%" : "0%") : P0(s.p ?? .5); $("tM").className = (s.p ?? .5) >= .5 ? "g" : "r";
+  $("tP").textContent = s.kind === "before" ? "–" : lastPre ? P0(lastPre.mk) : "–";
+  if ((s.kind === "live" || s.kind === "final") && W.tipP != null) { const d = (s.kind === "final" ? (s.won ? 1 : 0) : s.p) - (W.tipP ?? .5); $("tEk").textContent = "Since tip"; $("tE").textContent = (d >= 0 ? "+" : "") + Math.round(d * 100) + " pts"; $("tE").className = d >= 0 ? "g" : "r"; }
+  else { const e = lastPre && s.model != null ? s.model - lastPre.mk : null; $("tEk").textContent = "Edge"; $("tE").textContent = s.kind === "before" || e == null ? "–" : (e >= 0 ? "+" : "") + (e * 100).toFixed(1) + "%"; $("tE").className = e == null ? "" : e >= 0 ? "g" : "r"; }
+  const r = $("wk"); r.max = W.states.length - 1; if (!scrub) r.value = k;
+  typeCap(s.cap || "", instant || scrub);
+  $("wlog").innerHTML = W.states.slice(0, k + 1).map((x, i) => `<div class="lg${i === k ? " on" : ""}" data-i="${i}"><i>${i === 0 ? "◌" : x.kind === "live" ? "●" : x.kind === "final" ? "◆" : "·"}</i><span>${x.cap || ""}</span></div>`).reverse().join("");
+  $("wlog").querySelectorAll(".lg").forEach(el => el.onclick = () => { pauseWave(); showState(+el.dataset.i); });
+  moveParticles(distOf(s), s, instant);
+}
+function typeCap(html, instant) {
+  const el = $("wcap"); clearInterval(W.tw);
+  const plain = html.replace(/<[^>]+>/g, "");
+  if (instant || !plain) { el.innerHTML = html; return; }
+  let n = 0; el.textContent = "";
+  W.tw = setInterval(() => { n += Math.max(2, Math.round(plain.length / 40)); if (n >= plain.length) { clearInterval(W.tw); el.innerHTML = html; } else el.textContent = plain.slice(0, n) + "▍"; }, 22);
+}
+// ---- particles: each one keeps its place in the distribution (a quantile) and glides to its new spot
+const NP = 1100;
+function initParticles() {
+  let seed = 11; const r = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  W.parts = Array.from({length: NP}, (_, i) => ({u: (i + .5) / NP, h: Math.pow(r(), .85), j: r() - .5, x: null, y: null, tx: 0, ty: 0, c: "#7EC8E3", tc: "#7EC8E3", a: .5}));
+  for (let i = W.parts.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [W.parts[i].u, W.parts[j].u] = [W.parts[j].u, W.parts[i].u]; }
+  const cv = $("wcv"), dpr = Math.min(2.5, devicePixelRatio || 1); W.cw = cv.clientWidth || 340; W.ch = 230; cv.width = W.cw * dpr; cv.height = W.ch * dpr; W.ctx = cv.getContext("2d"); W.ctx.scale(dpr, dpr);
+}
+const Xp = v => 10 + (v - W.lo) / (W.hi - W.lo || 1) * (W.cw - 20);
+function moveParticles(d, s, instant) {
+  const base = W.ch - 16, n = d.xs.length, tot = d.ws.reduce((a, b) => a + b, 0) || 1, mx = Math.max(...d.ws) || 1, cdf = []; let c = 0;
+  for (let i = 0; i < n; i++) { c += d.ws[i] / tot; cdf.push(c); }
+  const step = n > 1 ? (d.xs[n - 1] - d.xs[0]) / (n - 1) : 1, disc = n > 1 && n < 60;
+  const F = s.kind === "final", {sp} = W;
+  for (const p of W.parts) {
+    let j = 0; while (j < n - 1 && cdf[j] < p.u) j++;
+    const v = d.xs[j] + (F ? p.j * .25 : p.j * step * (disc ? .7 : 1)), h = F ? (base - 30) * (.25 + .75 * p.h) : d.ws[j] / mx * (base - 26) * p.h * 1.05;
+    p.tx = Xp(v); p.ty = base - h - (F ? 0 : Math.abs(p.j) * 3);
+    const win = sp.zone(sp.binary ? (v > 0 ? 1 : -1) : d.xs[j]);
+    p.tc = F ? (s.won ? "#3ddc97" : "#ff5d73") : win ? "#D8587D" : "#7EC8E3"; p.ta = F ? .85 : .3 + .5 * p.h;
+    if (p.x == null || instant) { p.x = p.tx; p.y = p.ty; p.c = p.tc; p.a = p.ta; }
+  }
+  W.target = {d, s, mx, base}; animate(instant ? 0 : 750 / Math.sqrt(W.speed));
+}
+function animate(dur) {
+  cancelAnimationFrame(W.raf);
+  const from = W.parts.map(p => [p.x, p.y, p.a]), t0 = performance.now();
+  const frame = t => {
+    if (!W) return;
+    const f = dur ? Math.min(1, (t - t0) / dur) : 1, e = f < .5 ? 4 * f * f * f : 1 - Math.pow(-2 * f + 2, 3) / 2;
+    W.parts.forEach((p, i) => { p.x = from[i][0] + (p.tx - from[i][0]) * e; p.y = from[i][1] + (p.ty - from[i][1]) * e; p.a = from[i][2] + (p.ta - from[i][2]) * e; if (f > .5) p.c = p.tc; });
+    drawFrame(e);
+    if (f < 1) W.raf = requestAnimationFrame(frame);
+  };
+  W.raf = requestAnimationFrame(frame);
+}
+function drawFrame(e) {
+  const x = W.ctx, {sp} = W, {d, s, mx, base} = W.target, Wd = W.cw;
+  x.clearRect(0, 0, Wd, W.ch);
+  const lx = sp.binary ? Xp(0) : Xp(sp.line);
+  x.fillStyle = "#3ddc9714"; if (sp.zone(sp.binary ? 1 : W.hi)) x.fillRect(lx, 8, Wd - 10 - lx, base - 8); else x.fillRect(10, 8, lx - 10, base - 8);
+  x.globalCompositeOperation = "lighter";
+  for (const p of W.parts) { x.globalAlpha = p.a; x.fillStyle = p.c; x.beginPath(); x.arc(p.x, p.y, 1.5, 0, 7); x.fill(); }
   x.globalCompositeOperation = "source-over"; x.globalAlpha = 1;
-  // envelope
-  x.strokeStyle = after ? "#ffffff33" : "#D8587D"; x.lineWidth = 2.2; x.beginPath();
-  for (let i = 0; i < n; i++) { const px = X(sp.xs[i] + sh), py = base - ws[i] / max * (base - 26); i ? x.lineTo(px, py) : x.moveTo(px, py); } x.stroke();
-  if (W.phase !== "before" && !after) { const S0 = shaped(sp, .5, 0), w0 = Array.isArray(S0) ? S0 : S0.ws, s0 = Array.isArray(S0) ? 0 : S0.sh, m0 = Math.max(...w0) || 1; x.setLineDash([5, 6]); x.strokeStyle = "#7EC8E388"; x.lineWidth = 1.6; x.beginPath(); for (let i = 0; i < n; i++) { const px = X(sp.xs[i] + s0), py = base - w0[i] / m0 * (base - 26); i ? x.lineTo(px, py) : x.moveTo(px, py); } x.stroke(); x.setLineDash([]); }
-  // the line
+  if (!d.spike) {                                               // envelope of where the cloud is heading
+    x.globalAlpha = .35 + .65 * e; x.strokeStyle = s.kind === "live" ? "#3ddc97" : "#D8587D"; x.lineWidth = 2; x.beginPath();
+    d.xs.forEach((v, i) => { const px = Xp(v), py = base - d.ws[i] / mx * (base - 26); i ? x.lineTo(px, py) : x.moveTo(px, py); }); x.stroke(); x.globalAlpha = 1;
+  }
   x.strokeStyle = "#ffffffcc"; x.lineWidth = 1.6; x.setLineDash([3, 5]); x.beginPath(); x.moveTo(lx, 6); x.lineTo(lx, base + 4); x.stroke(); x.setLineDash([]);
-  x.font = "700 10px 'JetBrains Mono', monospace"; x.fillStyle = "#fff"; x.fillText(sp.binary ? "" : sp.lineLabel || "line " + sp.line, Math.min(lx + 5, Wd - 110), 18);
-  if (after && fin.v != null) { const fx = X(fin.v); x.strokeStyle = fin.won ? "#3ddc97" : "#ff5d73"; x.lineWidth = 3; x.shadowColor = x.strokeStyle; x.shadowBlur = 14; x.beginPath(); x.moveTo(fx, base); x.lineTo(fx, 22); x.stroke(); x.shadowBlur = 0; x.fillStyle = x.strokeStyle; x.fillText("final " + fin.v, Math.min(fx + 5, Wd - 64), 34); }
-  if (W.phase !== "before" && !after) { x.fillStyle = "#7EC8E3"; x.fillText("before", 14, 18); }
+  x.font = "700 10px 'JetBrains Mono', monospace"; x.fillStyle = "#fff"; if (!sp.binary) x.fillText(sp.lineLabel || "line " + sp.line, Math.min(lx + 5, Wd - 110), 18);
+  if (s.kind === "live" && W.live && W.live.kind === "prop" && s.cur != null) { const cx = Xp(s.cur); x.strokeStyle = "#E8B04A"; x.lineWidth = 2.5; x.beginPath(); x.moveTo(cx, base + 4); x.lineTo(cx, base - 18); x.stroke(); x.fillStyle = "#E8B04A"; x.fillText("now " + s.cur, Math.min(cx + 4, Wd - 60), base - 22); }
+  if (s.kind === "final" && s.v != null) { const fx = Xp(s.v); x.strokeStyle = s.won ? "#3ddc97" : "#ff5d73"; x.lineWidth = 3; x.shadowColor = x.strokeStyle; x.shadowBlur = 14; x.beginPath(); x.moveTo(fx, base); x.lineTo(fx, 22); x.stroke(); x.shadowBlur = 0; x.fillStyle = x.strokeStyle; x.fillText("final " + s.v, Math.min(fx + 5, Wd - 64), 34); }
+}
+// every 30 s while the game is on: a fresh look; if you are watching the edge, the story moves forward on its own
+async function pollWave() {
+  if (!W || !W.leg || document.hidden) return;
+  const x = await LW.leg(W.leg).catch(() => null); if (!x || !W) return;
+  const last = W.states.filter(s => s.kind === "live").pop(), atEnd = W.k >= W.states.length - 1;
+  if (x.state === "in") {
+    LW.record("b:" + (W.tr.kind === "yours" ? W.tr.id : W.tr.id), x.p, {period: x.box.period, clock: x.box.clock, cur: x.cur});
+    if (last && Math.abs(last.p - x.p) < .002 && last.cur === x.cur) return;
+    W.live = x; const st = liveState(x, null, W.tipP); st.cap = "Just now · " + st.cap;
+    const fi = W.states.findIndex(s => s.kind === "final"); if (fi >= 0) W.states.splice(fi, 0, st); else W.states.push(st);
+  } else if (x.state === "post" && !W.states.some(s => s.kind === "final")) {
+    clearInterval(W.poll); W.live = x;
+    W.states.push({kind: "final", p: x.p, v: x.cur, won: x.p === 1, cap: `<b>Final: ${x.cur} ${x.unit || ""}.</b> The wavefunction collapses on ${x.cur}: <b class="${x.p === 1 ? "g" : "r"}">${x.p === 1 ? "the bet hits" : "the bet misses"}</b>.`});
+  } else return;
+  axis(); $("wk").max = W.states.length - 1;
+  if (atEnd || W.playing) { showState(W.states.length - 1); }
 }
 
 // ================================================================= load, tabs, live

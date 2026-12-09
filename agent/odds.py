@@ -141,6 +141,13 @@ class Budget:
             self.allowance = min(self.backtest_left(), config.RUN_CAP * 10)
         elif self.job == "sharp":
             self.allowance = int(min(self.sharp_left(), self.sharp_day_left(), config.RUN_CAP))
+        elif self.job == "orion":                          # live props: the Overseer's daily allowance, inside today's budget
+            try:
+                from . import orion
+                cap = orion.params()["credits_day"]
+            except Exception:
+                cap = 0
+            self.allowance = int(max(0, min(config.RUN_CAP, left_today, cap - b.get("jobs_day", {}).get("orion", 0))))
         elif self.job == "scan":
             ahead = b["day_budget"] * min(1.0, self.pace() + config.PACE_HEADROOM) - b["spent_today"]
             self.allowance = int(max(0, min(config.RUN_CAP, left_today, ahead)))

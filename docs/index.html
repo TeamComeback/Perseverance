@@ -191,6 +191,13 @@ ul.sig{margin:4px 0 0;padding-left:16px;font-size:13px;color:var(--dim)} ul.sig 
 .pbar{height:6px;background:#0b0f17;border-radius:99px;margin-top:7px;overflow:hidden}
 .pbar i{display:block;height:100%;border-radius:99px;background:var(--dim);transition:width .6s}
 .pbar.win i{background:var(--win)} .pbar.lose i{background:var(--loss)} .pbar.even i{background:var(--gold)}
+/* live wavefunction strip on open bets and the player card (Dec 9 2026) */
+.lwv{margin-top:8px;border-top:1px dashed #ffffff18;padding-top:8px;cursor:pointer}
+.lwv .lwh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lwv .lwp{font:800 22px var(--mono)}.lwv .lwd{font-size:11.5px;color:var(--dim);line-height:1.35}
+.lwv .lwo{font-size:11.5px;color:var(--accent,#D8587D);font-weight:700;white-space:nowrap}
+.lwv .orl{margin-top:6px;font-size:12px;background:#3ddc9712;border:1px dashed #3ddc9755;border-radius:10px;padding:6px 8px}
+.lwc{margin-top:8px;font-size:12.5px;display:flex;justify-content:space-between;gap:8px;border-top:1px solid #ffffff14;padding-top:8px}
 .sbar{height:6px;background:#0b0f17;border-radius:99px;margin-top:5px;position:relative}
 .sbar i{display:block;height:100%;border-radius:99px;background:var(--you);transition:width .6s}
 .sbar u{position:absolute;top:-3px;width:2px;height:12px;background:var(--text);border-radius:1px}
@@ -712,7 +719,7 @@ input,select,textarea,input.search{font-size:16px!important}
   <section class="view" id="v-games"></section>
   <section class="view" id="v-sim"></section>
   <section class="view" id="v-bets"></section>
-  <section class="view" id="v-model"><div class="seg mseg" id="mSeg"></div><div class="mview" id="v-health"></div><div class="mview" id="v-book"></div><div class="mview" id="v-trends"></div><div class="mview" id="v-agent"></div><div class="mview" id="v-edge"></div><div class="mview" id="v-patterns"></div><div class="mview" id="v-professor"></div><div class="mview" id="v-sentinel"></div></section>
+  <section class="view" id="v-model"><div class="seg mseg" id="mSeg"></div><div class="mview" id="v-health"></div><div class="mview" id="v-book"></div><div class="mview" id="v-trends"></div><div class="mview" id="v-agent"></div><div class="mview" id="v-edge"></div><div class="mview" id="v-patterns"></div><div class="mview" id="v-professor"></div><div class="mview" id="v-sentinel"></div><div class="mview" id="v-orion"></div></section>
   <p class="note">Paper money only. A good paper run is not a reason to bet real money: small samples lie.</p>
 </div>
 
@@ -815,7 +822,54 @@ function saveL() {
   const s = JSON.stringify(L);
   try { localStorage.setItem(LKEY, s); } catch (e) {}
   idb.set(LKEY, s);
+  queueWatchSync();
 }
+// ---- Orion watch (Dec 9 2026): your bets live on this phone, so Orion (the agent) can't see them. With a GitHub token
+// (fine-grained: this repo only, Contents read/write) saved on this phone, every change to your open NBA bets writes
+// docs/data/orion_watch.json, which Orion reads every couple of minutes to look for better live numbers. No token: the
+// live cards still work; only the agent's phone alerts are off.
+const OW_TOKEN = "pz-orion-token";
+let _owT = 0;
+function queueWatchSync() { clearTimeout(_owT); _owT = setTimeout(() => syncWatch().catch(e => console.warn("[orion] sync failed: " + e.message)), 2500); }
+function watchPayload() {
+  const bets = (L ? L.book.bets : []).filter(b => b.status === "open" && b.legs.some(l => l.sport === "basketball_nba"));
+  return {updated: null, bets: bets.map(b => ({id: b.id, dec: b.dec, legs: b.legs.filter(l => l.sport === "basketball_nba").map(l => ({market: l.market, stat: l.stat || null, side: l.side || null,
+    point: l.point ?? null, dec: l.price || b.dec, player_id: l.player_id || null, player: l.player || null, espn_id: l.espn_id || null, outcome: l.outcome || null, home: l.home || null, away: l.away || null, commence: l.commence || null}))}))};
+}
+async function syncWatch(force) {
+  let tok = null; try { tok = localStorage.getItem(OW_TOKEN); } catch (e) {}
+  if (!tok) return false;
+  const P = watchPayload(), sig = JSON.stringify(P.bets);
+  if (!force && store.get("ow-sig", "") === sig) return true;
+  const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/docs/data/orion_watch.json`, H = {Authorization: "Bearer " + tok, Accept: "application/vnd.github+json"};
+  for (let i = 0; i < 3; i++) {
+    const cur = await fetch(url + "?ref=main", {headers: H, cache: "no-store"});
+    if (cur.status === 401 || cur.status === 403) { store.set("ow-err", "GitHub refused the token (" + cur.status + ")"); return false; }
+    const sha = cur.ok ? (await cur.json()).sha : undefined;
+    P.updated = new Date().toISOString();
+    const body = {message: `orion watch: ${P.bets.length} open NBA bet${P.bets.length === 1 ? "" : "s"}`, content: btoa(unescape(encodeURIComponent(JSON.stringify(P, null, 1)))), branch: "main", ...(sha ? {sha} : {})};
+    const r = await fetch(url, {method: "PUT", headers: {...H, "Content-Type": "application/json"}, body: JSON.stringify(body)});
+    if (r.ok) { store.set("ow-sig", sig); store.set("ow-at", P.updated); store.set("ow-err", ""); return true; }
+    if (r.status !== 409 && r.status !== 422) { store.set("ow-err", "GitHub said " + r.status); return false; }
+    await new Promise(x => setTimeout(x, 1200));                 // the agent just pushed: read the new version and try again
+  }
+  return false;
+}
+function orionWatchHtml() {
+  let tok = null; try { tok = localStorage.getItem(OW_TOKEN); } catch (e) {}
+  const n = watchPayload().bets.length, at = store.get("ow-at", null), err = store.get("ow-err", "");
+  if (!tok) return `<div class="card" style="padding:10px 12px"><b>Orion · better live numbers</b><div class="desc" style="margin-top:4px">Orion watches your open NBA bets during games and alerts your phone when a better live number shows up on the same player or team that the live model still likes. Your bets are saved on this phone, so Orion needs one-time access to the repository to see them: a GitHub fine-grained token for ${esc(OWNER)}/${esc(REPO)} only, with <b>Contents: Read and write</b>. It stays on this phone. The live cards work without it.</div><button class="btn" style="margin-top:8px" onclick="connectOrion()">Connect Orion</button></div>`;
+  return `<div class="card" style="padding:10px 12px"><div class="row" style="justify-content:space-between"><b>Orion is watching ${n} open NBA bet${n === 1 ? "" : "s"}</b><button class="btn ghost sm" onclick="disconnectOrion()">Disconnect</button></div><div class="desc" style="margin-top:4px">${err ? `<span class="neg">${esc(err)}</span> · ` : ""}${at ? "last shared " + ago(at) : "not shared yet"}. Alerts only for a better live number the model likes, on the same player and side, or the same team.</div></div>`;
+}
+async function connectOrion() {
+  const t = prompt("Paste a GitHub fine-grained token (repository: " + OWNER + "/" + REPO + ", permission: Contents read and write). It is saved on this phone only.");
+  if (!t || !t.trim()) return;
+  try { localStorage.setItem(OW_TOKEN, t.trim()); } catch (e) {}
+  const ok = await syncWatch(true);
+  toast(ok ? "Orion connected: it can see your open NBA bets" : "Couldn't save with that token: " + (store.get("ow-err", "") || "check its permissions"));
+  betList();
+}
+function disconnectOrion() { try { localStorage.removeItem(OW_TOKEN); } catch (e) {} store.set("ow-sig", ""); toast("Orion disconnected on this phone"); betList(); }
 async function loadL(repoManual) {
   let raw = null;
   try { raw = localStorage.getItem(LKEY); } catch (e) {}
@@ -1666,10 +1720,10 @@ document.addEventListener("click", e => { const g = e.target.closest && e.target
 // ===================================================== Model tab: health, trends, agent
 function renderModel() {
   const sub = store.get("msub", "health");
-  $("mSeg").innerHTML = [["health", "Health"], ["book", "Our book"], ["trends", "Trends"], ["edge", "Edge Lab"], ["patterns", "Patterns"], ["professor", "Professor"], ["sentinel", "Sentinel"], ["agent", "Agent"]].map(([k, l]) => `<button data-m="${k}" class="${k === sub ? "on" : ""}">${l}</button>`).join("");
+  $("mSeg").innerHTML = [["health", "Health"], ["book", "Our book"], ["trends", "Trends"], ["edge", "Edge Lab"], ["patterns", "Patterns"], ["professor", "Professor"], ["sentinel", "Sentinel"], ["orion", "Orion"], ["agent", "Agent"]].map(([k, l]) => `<button data-m="${k}" class="${k === sub ? "on" : ""}">${l}</button>`).join("");
   $("mSeg").querySelectorAll("button").forEach(b => b.onclick = () => { store.set("msub", b.dataset.m); renderModel(); });
   document.querySelectorAll("#v-model .mview").forEach(el => el.style.display = el.id === "v-" + sub ? "" : "none");
-  ({health: renderHealth, book: renderBook, trends: renderTrends, agent: renderAgent, edge: renderEdge, patterns: renderPatterns, professor: renderProfessor, sentinel: renderSentinel})[sub]();
+  ({health: renderHealth, book: renderBook, trends: renderTrends, agent: renderAgent, edge: renderEdge, patterns: renderPatterns, professor: renderProfessor, sentinel: renderSentinel, orion: renderOrion})[sub]();
 }
 // ---------- Our Book: the lines we post ourselves, frozen at 9am, noon, 3pm, 6pm and each tip, graded nightly ----------
 const OB_ORDER = ["9am", "noon", "3pm", "6pm", "tip"], OB_LBL = {"9am": "9 AM", noon: "Noon", "3pm": "3 PM", "6pm": "6 PM", tip: "Tip"};
@@ -3156,7 +3210,7 @@ function renderCard() {
         ${rw && rw.url ? `<a class="btn ghost sm" href="${rw.url}" target="_blank" rel="noopener">RotoWire profile</a>` : `<a class="btn ghost sm" href="https://www.rotowire.com/basketball/nba-lineups.php" target="_blank" rel="noopener">RotoWire lineups</a>`}
         <a class="btn ghost sm" href="${p.espn}" target="_blank" rel="noopener">ESPN</a>
       </div></div>
-    ${seasonHtml(p, pc)}<div id="clive">${cardLiveHtml(p, pc)}</div>
+    <div id="pcLW"></div>${seasonHtml(p, pc)}<div id="clive">${cardLiveHtml(p, pc)}</div>
     <div class="chips" id="cst">${ALL_STATS.map(k => `<button data-s="${k}" class="${k === s ? "on" : ""}">${STATN[k]}</button>`).join("")}</div>
     <div class="lineset"><button class="step" data-d="-1">−</button><div class="val">${pc.line}</div><button class="step" data-d="1">+</button>
       <div class="seg" id="side"><button data-v="Over" class="${pc.side === "Over" ? "on" : ""}">Over</button><button data-v="Under" class="${pc.side === "Under" ? "on" : ""}">Under</button></div>
@@ -3229,6 +3283,7 @@ function renderCard() {
   P.querySelectorAll("#cloc button[data-l]").forEach(b => b.onclick = () => { pc.loc = b.dataset.l; renderCard(); });
   P.querySelectorAll("#cmates button").forEach(b => b.onclick = () => { const i = b.dataset.m, v = pc.mates[i]; pc.mates[i] = !v ? "with" : v === "with" ? "without" : null; renderCard(); });
   startCardLive();
+  fillPcLW();
 }
 // ---------- player card: this season and tonight (framework Nov 15, part D) ----------
 // Season line from his game log (always). Live line from ESPN's free game summary while his game is on, refreshed every
@@ -3678,7 +3733,7 @@ function betList() {
   const all = sum(xs);
   const openDays = D.bfOpen || (D.bfOpen = new Set());          // every date starts closed
   const seg = (id, opts, cur) => `<div class="seg" id="${id}" style="display:flex;gap:4px">${opts.map(([k, l]) => `<button data-k="${k}" class="${String(cur) === String(k) ? "on" : ""}" style="flex:1">${l}</button>`).join("")}</div>`;
-  $("betList").innerHTML = `
+  $("betList").innerHTML = (F.who !== "agent" ? orionWatchHtml() : "") + `
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
       <b style="font-size:15px">Bets</b><button class="btn" style="border:0;font:inherit;font-weight:700;cursor:pointer;margin:0" onclick="openLogBet()">+ Log a bet</button></div>
     ${seg("bfWho", [["you", "Mine"], ["agent", "Agent"], ["both", "Both"]], F.who)}
@@ -4185,16 +4240,35 @@ function untilStr(ts) {
   if (m <= 0) return "any minute";
   return m < 60 ? m + "m" : m < 1440 ? Math.floor(m / 60) + "h " + (m % 60) + "m" : Math.floor(m / 1440) + "d " + Math.floor((m % 1440) / 60) + "h";
 }
+// The live wavefunction on a bet (Dec 9 2026): the chance it wins right now from the live model (docs/livewave.js, same math
+// as Orion), a small cloud, how the chance has moved since you bet, and Orion's better-number finds. Tap: the full story.
+async function orionFile() { if (!D._orion || Date.now() - D._orion.at > 60000) D._orion = {at: Date.now(), p: get("orion.json", null)}; return D._orion.p; }
+async function waveStrip(b, l, li, WX) {
+  if (typeof LW === "undefined" || l.sport !== "basketball_nba" || !(LW.statOf(l) || /^(spreads|totals)$/.test(l.market || ""))) return "";
+  const x = await LW.leg(l).catch(() => null); if (!x) return "";
+  WX && WX.push([x, l]);
+  const key = "b:mybet-" + b.id + "-" + li, mine = L && L.book.bets.includes(b);
+  if (x.state === "in" && mine) LW.record(key, x.p, {period: x.box.period, clock: x.box.clock, cur: x.cur});
+  const H = await LW.history(key, `b:${b.id}:${li}`), tip = H.length ? null : null;
+  const first = H.find(r => r[2] > 0), was = first ? first[1] : null;
+  const O = await orionFile(), al = ((O && O.alerts) || []).filter(a => String(a.key || "").startsWith(`orion-${b.id}-${li}-`)).slice(-2);
+  const pc = Math.round(x.p * 100), tone = x.state === "post" ? (x.p >= .5 ? "pos" : "neg") : x.p >= .5 ? "pos" : "neg";
+  const what = x.state === "pre" ? `Model chance before tip${x.real === false ? " (stand-in shape)" : ""}` : x.state === "post" ? "Collapsed at the final" : `Live chance · ${esc(x.detail)}${was != null ? ` · ${Math.round(was * 100)}% early` : ""}`;
+  return `<div class="lwv" data-wave="mybet-${b.id}-${li}" onclick="event.stopPropagation();location.href='quantum.html#bet='+encodeURIComponent(this.dataset.wave)">
+    <div class="lwh"><div><div class="lwd">${what}</div><div class="lwp ${tone}">${pc}%</div></div><div style="text-align:right">${LW.spark(H.concat(x.state === "in" ? [[new Date().toISOString(), x.p]] : []), 110, 26)}<div class="lwo">Wavefunction ›</div></div></div>
+    ${LW.miniSvg(x, 320, 58)}
+    ${al.map(a => `<div class="orl"><b>Orion:</b> ${esc(a.text)}</div>`).join("")}</div>`;
+}
 async function liveFor(b) {
   const legs = b.legs.filter(l => l.sport && l.commence);
   if (!legs.length) return "";
-  const parts = [];
+  const parts = [], WX = [];
   for (const l of legs) {
     const isProp = String(l.market).startsWith("player_") || l.stat;
     const startMs = new Date(l.commence).getTime(), now = Date.now();
     const label = legs.length > 1 ? `<div style="font-size:12px;margin-bottom:3px">${legText(l)}</div>` : "";
     if (now < startMs - 15 * 60000) {
-      parts.push(`<div class="leg">${label}<div class="t"><span class="st2">Starts in <b class="num" style="color:var(--text)">${untilStr(l.commence)}</b> · ${when(l.commence)}</span></div></div>`);
+      parts.push(`<div class="leg">${label}<div class="t"><span class="st2">Starts in <b class="num" style="color:var(--text)">${untilStr(l.commence)}</b> · ${when(l.commence)}</span></div>${await waveStrip(b, l, b.legs.indexOf(l), WX)}</div>`);
       continue;
     }
     let g = null, players = null;
@@ -4219,15 +4293,29 @@ async function liveFor(b) {
     } else if (!isProp) ev = evalLeg(l, g);
     parts.push(`<div class="leg">${label}<div class="t"><span>${badge} <span class="st2">${esc(g.state === "pre" ? when(l.commence) : g.detail)}</span></span><span class="sc">${sc}</span></div>` +
       `<div class="pbar ${ev ? ev.tone : ""}"><i style="width:${Math.max(2, pr.frac * 100)}%"></i></div>${statBar}` +
-      `<div class="s"><b class="${ev ? "tone-" + ev.tone : ""}">${ev ? esc(ev.txt) : ""}</b><span>${esc(pr.left)}</span></div></div>`);
+      `<div class="s"><b class="${ev ? "tone-" + ev.tone : ""}">${ev ? esc(ev.txt) : ""}</b><span>${esc(pr.left)}</span></div>${await waveStrip(b, l, b.legs.indexOf(l), WX)}</div>`);
   }
-  return parts.length ? `<div class="lv">${parts.join("")}</div>` : "";
+  let comb = "";
+  if (b.legs.length > 1 && WX.length === b.legs.length) {
+    const c = LW.combined(WX.map(w => w[0]), WX.map(w => w[1]));
+    if (c != null) { const p = typeof c === "number" ? c : c.p; comb = `<div class="lwc"><span>Whole ticket, live</span><b class="num ${p >= 1 / b.dec ? "pos" : "neg"}">${Math.round(p * 100)}%</b><span class="dim">${c.corr ? "same-game legs move together (tonight's sims)" : "legs treated as independent"} · needs ${Math.round(100 / b.dec)}%</span></div>`; }
+  }
+  return parts.length ? `<div class="lv">${parts.join("")}${comb}</div>` : "";
 }
 let _liveBusy = false;
+async function fillPcLW() {
+  const el = $("pcLW"); if (!el || !D.pc || typeof LW === "undefined") return;
+  const pid = String(D.pc.p.pid), bets = (L ? L.book.bets : []).filter(b => b.status === "open");
+  const hits = []; bets.forEach(b => b.legs.forEach((l, i) => { if (String(l.player_id || "") === pid) hits.push([b, l, i]); }));
+  if (!hits.length) { el.innerHTML = ""; return; }
+  const html = (await Promise.all(hits.map(async ([b, l, i]) => `<div class="lv" style="margin:10px 0 0"><div class="t"><span><b>Your bet</b> · ${esc(legText(l))}</span><span class="dim">${am(l.price || b.dec)}</span></div>${await waveStrip(b, l, i, null)}</div>`))).join("");
+  if (el.innerHTML !== html) el.innerHTML = html;
+}
 async function liveTick() {
   if (_liveBusy || document.hidden || !D.state) return; _liveBusy = true;
   const bets = D.state.book.bets.concat(D.manual.book.bets).filter(b => b.status === "open");
   try {
+    if ($("sheet").classList.contains("on")) await fillPcLW();
     await Promise.all([...document.querySelectorAll(".lvslot")].map(async el => {
       const b = bets.find(x => x.id === el.dataset.id); if (!b) return;
       const html = await liveFor(b);
@@ -4510,6 +4598,31 @@ async function renderSentinel() {
   $("v-sentinel").innerHTML = sentinelHtml(st, mind);
 }
 
+// Orion (agent/orion.py, Dec 9 2026): the live-props agent. While games are on it reprices every player prop from tonight's
+// sims plus the live box score, checks Kalshi's live ladders (free) and DraftKings' live prices (inside the credits the
+// Overseer gives it), and logs every gap as a shadow call graded after the final. Paper only. Reports to the Overseer.
+function orionHtml(o, ov) {
+  if (!o) return '<div class="empty">Orion wakes up with the first live NBA game (the agent runs every 15 minutes while games are on).</div>';
+  const P = o.params || (ov && ov.orion) || {}, R = o.record || {}, A = R.all || {}, dkR = R.dk || {}, day = Object.entries(o.days || {}).slice(-1)[0] || ["", {}];
+  const pc = (x, d = 1) => x == null ? "—" : (x * 100).toFixed(d) + "%", zf = z => z == null ? "—" : (z >= 0 ? "+" : "") + Number(z).toFixed(1);
+  const tile = (l, v, c) => `<div><span>${l}</span><b class="${c || ""}">${v}</b></div>`;
+  const rRow = (l, r) => `<div class="ti"><span><b style="color:var(--text)">${l}</b><br><span class="dim" style="font-size:12px">${r && r.n ? `${r.w}-${r.l} · hit ${pc(r.hit)} vs ${pc(r.need)} needed · z ${zf(r.z)}` : "no graded calls yet"}</span></span><b class="${r && r.n ? (r.roi > 0 ? "pos" : "neg") : ""}">${r && r.n ? (r.units >= 0 ? "+" : "") + r.units + "u" : ""}</b></div>`;
+  const gaps = (o.last_gaps || []).map(g => `<div class="ti"><span><b style="color:var(--text)">${esc(g.name || "")} ${g.side === "over" ? "Over" : "Under"} ${g.line} ${STATN[g.stat] || g.stat}</b><br><span class="dim" style="font-size:12px">${esc(g.game)} · ${g.cur} so far in ${Math.round(g.min)} min, ~${Math.round(g.ml)} left · live model ${pc(g.p, 0)} vs Kalshi ${pc(g.price_p, 0)}${g.dk ? ` · DraftKings ${am(g.dk)}` : ""}</span></span><b class="pos">+${(g.edge * 100).toFixed(0)}%</b></div>`).join("");
+  const al = (o.alerts || []).slice(-6).reverse().map(a => `<div class="ti"><span><span class="dim" style="font-size:12px">${ago(a.at)}</span><br>${esc(a.text)}</span></div>`).join("");
+  const fold = (t, tg, body, open) => `<details class="hfold"${open ? " open" : ""}><summary><h2 style="display:inline">${t}</h2> ${tg}</summary>${body}</details>`;
+  return `<div class="card"><div class="ti"><span><b style="color:var(--text)">Orion</b> <span class="tag">${esc(o.status || "")}</span> <span class="tag">${o.checked ? ago(o.checked) : ""}</span><br><span class="dim" style="font-size:12px">Live props, every couple of minutes while games are on. Shadow only: it never places a bet. Reports to the Overseer.</span></span></div>
+    <div class="ptw">${tile("Live calls graded", A.n || 0)}${tile("Hit vs needed", A.n ? pc(A.hit, 0) + " / " + pc(A.need, 0) : "—", A.hit > A.need ? "pos" : A.n ? "neg" : "")}${tile("ROI at Kalshi", A.n ? pc(A.roi) : "—", A.roi > 0 ? "pos" : A.n ? "neg" : "")}${tile("Tonight", (day[1].ticks || 0) + " looks")}</div>
+    <div class="desc">Set by the Overseer: looks every ${Math.round((P.gap_s || 150) / 60 * 10) / 10} min for up to ${P.loop_min ?? 9} min of each run, a gap needs ${pc(P.edge_min, 0)} after Kalshi's fee, better-number alerts need ${pc(P.alert_edge, 0)}, DraftKings live checks ${P.credits_day || 0} credits a day (${day[1].credits || 0} used ${day[0] ? "on " + day[0] : ""}). It earns a promotion to paper bets after 150+ graded calls beating the price at z 2.</div></div>
+    ${fold("Live gaps right now", `<span class="tag">${(o.last_gaps || []).length}</span>`, `<div class="card">${gaps || '<div class="desc">None at the bar on the last look.</div>'}<div class="desc">Each gap is frozen as a shadow call the first time Orion sees it and graded after the final.</div></div>`, true)}
+    ${fold("Record", "", `<div class="card">${rRow("Every live call (at Kalshi's price)", A)}${rRow("Where DraftKings' live price was checked", dkR)}${Object.entries(R.by_edge || {}).map(([k, r]) => rRow("Edge " + k, r)).join("")}${Object.entries(R.by_period || {}).map(([k, r]) => rRow(k.toUpperCase(), r)).join("")}${Object.entries(R.by_stat || {}).map(([k, r]) => rRow(STATN[k] || k, r)).join("")}</div>`, false)}
+    ${fold("Better-number alerts", `<span class="tag">${(o.alerts || []).length}</span>`, `<div class="card">${al || '<div class="desc">None yet. Connect Orion on My bets so it can see your open NBA bets.</div>'}</div>`, false)}`;
+}
+async function renderOrion() {
+  $("v-orion") && ($("v-orion").innerHTML = '<div class="empty">Loading…</div>');
+  const [o, ov] = await Promise.all([get("orion.json", null), get("overseer.json", null)]);
+  $("v-orion").innerHTML = orionHtml(o, ov);
+}
+
 // ---- Game stacks: per game, the script, the bets with the most DISTINCT reasons, and prop-only SGP ideas. Research only.
 // The stack and its SGPs stay in Patterns because they are a read on one GAME; the prop trends behind each leg are in Edge Lab.
 const PTB = {open: null}, PTS = {k: "all"};
@@ -4737,6 +4850,7 @@ async function softRefresh(manualTap) {
   $("updated").style.cursor = "pointer"; $("updated").title = "Tap to refresh now"; $("updated").onclick = () => softRefresh(true);
 })();
 </script>
+<script src="livewave.js"></script>
 <script src="legstory.js"></script>
 <script src="case.js"></script>
 <script src="story.js"></script>

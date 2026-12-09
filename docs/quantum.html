@@ -130,6 +130,14 @@ h1{font:800 26px var(--disp);letter-spacing:-.01em;margin:14px 0 2px;background:
 .op .d{font:700 11.5px var(--mono);text-align:right;white-space:nowrap}
 .op.fut{opacity:.38}.op.cur .dot{box-shadow:0 0 14px currentColor}
 .fb{display:flex;gap:8px;margin-top:10px;font-size:12.5px;color:var(--dim);background:#3ddc9712;border:1px dashed #3ddc9755;border-radius:14px;padding:10px 12px}
+.narr{min-height:62px;margin-top:10px;background:#0B071099;border:1px solid var(--line);border-left:3px solid var(--pink);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.5;color:var(--text)}
+.pb{display:flex;gap:8px;align-items:center;margin-top:10px}
+.pb button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--p2);flex:none;font-size:14px}
+.pb .play{background:var(--pink);border:0;box-shadow:0 0 16px #D8587D77;color:#fff}
+.pb .spd{width:auto;padding:0 12px;border-radius:99px;font:700 12px var(--mono)}
+.pb input{flex:1;min-width:0;accent-color:#D8587D}
+.lg{display:flex;gap:8px;padding:8px 0;border-bottom:1px solid #2c223666;font-size:12.5px;color:var(--dim);cursor:pointer;line-height:1.45}
+.lg:last-child{border:0}.lg.on{color:var(--text)}.lg i{font-style:normal;color:var(--pink);width:12px;flex:none}
 .foot{font-size:11.5px;color:var(--dim2);margin-top:16px;line-height:1.5}
 </style>
 </head>
@@ -167,6 +175,7 @@ h1{font:800 26px var(--disp);letter-spacing:-.01em;margin:14px 0 2px;background:
 
 <div class="sheet" id="sheet"><div class="pane" id="pane"></div></div>
 
+<script src="livewave.js"></script>
 <script src="quantum.js"></script>
 </body>
 </html>

@@ -17,6 +17,11 @@
  "bulletin": [
   {
    "at": "2026-12-09",
+   "by": "Trading",
+   "text": "Orion joins the trading floor: the live-props agent. It looks at every live game every couple of minutes, logs every gap against Kalshi and DraftKings as a shadow call, and alerts the owner when a better live number shows up on a bet he holds. The wavefunction now plays back with narration and goes live during games."
+  },
+  {
+   "at": "2026-12-09",
    "by": "Audit & Night School",
    "text": "The Sentinel joins: every input, every agent, graded against the books' price on every run. It proposes; the Overseer decides."
   },
@@ -159,7 +164,10 @@
     -1,
     4
    ],
-   "about": "Puts paper money down under the bylaws and keeps the books."
+   "about": "Puts paper money down under the bylaws and keeps the books.",
+   "desks": [
+    "orion"
+   ]
   },
   {
    "id": "front",
@@ -622,6 +630,18 @@
   "agents/sentinel.json": {
    "name": "Sentinel's mind (daily written review)",
    "fresh_h": 26
+  },
+  "orion.json": {
+   "name": "Orion: live gaps, shadow calls, record, better-number alerts",
+   "fresh_h": 48
+  },
+  "orion_live.json": {
+   "name": "Orion's live probability history per bet",
+   "fresh_h": 48
+  },
+  "orion_watch.json": {
+   "name": "Your open NBA bets, shared with Orion from your phone",
+   "fresh_h": 720
   }
  },
  "desks": [
@@ -2023,6 +2043,30 @@
     "sentinel_archive.json",
     "sentinel_veto.json",
     "sentinel_log.json"
+   ]
+  },
+  {
+   "id": "orion",
+   "company": "trading",
+   "title": "Orion",
+   "code": [
+    "agent/orion.py",
+    "docs/livewave.js"
+   ],
+   "job": "The live-props agent, with unrelenting ambition to beat the books live. While NBA games are on it looks every couple of minutes (as often as the Overseer allows): reprices every player's points, rebounds, assists and threes from tonight's sims plus the live box score, checks Kalshi's live ladders (free) and DraftKings' live prices (inside the Overseer's credit allowance), freezes every gap as a shadow call and grades it after the final. Watches the owner's open NBA bets and alerts his phone when a better live number shows up that the live model still likes. Reports to the Overseer; paper only.",
+   "reads": [
+    "sims.json",
+    "players.json",
+    "kalshi/*",
+    "orion_watch.json",
+    "manual.json",
+    "city_trace.json",
+    "overseer.json",
+    "budget.json"
+   ],
+   "writes": [
+    "orion.json",
+    "orion_live.json"
    ]
   }
  ],

@@ -11,7 +11,7 @@ let fails = 0; const ok = m => console.log("  ok   " + m), bad = m => { fails++;
 const read = f => JSON.parse(fs.readFileSync(path.join(DATA, f), "utf8"));
 
 console.log("1. scripts parse");
-for (const f of ["legstory.js", "case.js", "story.js", "refresh.js", "sim.js", "games.js", "city.js", "city3d.js", "quantum.js"]) { try { new Function(fs.readFileSync(path.join(DOCS, f), "utf8")); ok(f); } catch (e) { bad(`${f}: ${e.message}`); } }
+for (const f of ["legstory.js", "case.js", "story.js", "refresh.js", "sim.js", "games.js", "city.js", "city3d.js", "quantum.js", "livewave.js"]) { try { new Function(fs.readFileSync(path.join(DOCS, f), "utf8")); ok(f); } catch (e) { bad(`${f}: ${e.message}`); } }
 const html = fs.readFileSync(path.join(DOCS, "index.html"), "utf8");
 try { new Function(html.slice(html.indexOf("<script>\nconst $") + 8, html.indexOf("</script>\n<script src="))); ok("index.html inline script"); } catch (e) { bad("index.html inline script: " + e.message); }
 
@@ -385,13 +385,29 @@ catch (e) { bad("city map: " + ((e.stderr || "") + (e.stdout || "")).trim().repl
         const nd = await p.evaluate(() => /entangled with \d+/.test(document.querySelector("#node").textContent));
         await p.click('#tabs [data-v="circuit"]'); await p.waitForTimeout(200);
         let wave = "no bets traced";
-        if (c.meas) { await p.evaluate(() => document.querySelector("#meas .mrow").click()); await p.waitForTimeout(500);
-          const w = await p.evaluate(async () => { const r = {open: document.querySelector("#sheet").classList.contains("on"), cv: !!document.querySelector("#wcv"), steps: document.querySelectorAll("#pane .op").length};
-            document.querySelector('[data-ph="before"]').click(); await new Promise(x => setTimeout(x, 100)); r.before = document.querySelectorAll("#pane .op.fut").length === r.steps;
-            document.querySelector('[data-ph="during"]').click(); await new Promise(x => setTimeout(x, 100)); const k = document.querySelector("#wk"); r.slider = !!k; closeWave(); r.closed = !document.querySelector("#sheet").classList.contains("on"); return r; });
-          wave = w.open && w.cv && w.steps && w.before && w.slider && w.closed ? `wavefunction ${w.steps} steps, Before/During/After` : "BAD " + JSON.stringify(w); }
+        if (c.meas) { await p.evaluate(() => document.querySelector("#meas .mrow").click()); await p.waitForTimeout(1500);
+          const w = await p.evaluate(async () => { const r = {open: document.querySelector("#sheet").classList.contains("on"), cv: !!document.querySelector("#wcv"), states: W ? W.states.length : 0, k0: W ? W.k : -1};
+            await new Promise(x => setTimeout(x, 2600)); r.played = W && W.k > r.k0; r.cap = (document.querySelector("#wcap").textContent || "").length > 10;
+            document.querySelector("#wprev").click(); r.paused = W && !W.playing; r.log = document.querySelectorAll("#wlog .lg").length >= 1;
+            closeWave(); r.closed = !document.querySelector("#sheet").classList.contains("on"); return r; });
+          wave = w.open && w.cv && w.states > 1 && w.played && w.cap && w.paused && w.log && w.closed ? `wavefunction ${w.states} states, plays with narration, pauses` : "BAD " + JSON.stringify(w); }
         errs.length === n && link && c.runs && c.gates && gd && played && nodes >= 10 && nd && !/^BAD/.test(wave) ? ok(`Quantum: header link, ${c.runs} runs, ${c.gates} gates on ${c.wires} wires, replay, ${nodes} lattice nodes, ${c.tests} tests, ${wave}`)
           : bad(`Quantum: ${errs.slice(n).join(" | ")} link ${link} ${JSON.stringify(c)} gate ${gd} play ${played} nodes ${nodes} node ${nd} ${wave}`); }
+      // Live bet cards (Dec 9): an open NBA prop of yours gets the live wavefunction strip; Orion's tab renders
+      { const n = errs.length; await p.goto("http://localhost:8899/index.html#bets"); await p.waitForTimeout(1500);
+        const made = await p.evaluate(async () => { const S = await get("sims.json", null), g = S && Object.entries(S.games || {})[0]; if (!g) return false;
+          const pid = Object.keys(g[1].players)[0], pl = g[1].players[pid];
+          L.book.bets.push({id: "chk-lw", status: "open", source: "you", playbook: "manual", placed: new Date().toISOString(), stake: 5, dec: 1.9, legs: [{sport: "basketball_nba", market: "player_rebounds", stat: "reb", side: "Over", point: Math.round(pl.s.reb[0]) + .5, player_id: pid, espn_id: g[0], player: pl.name, price: 1.9, commence: g[1].start}]});
+          syncManual(); return true; });
+        let lw = "no sims file";
+        if (made) { await p.evaluate(() => { go("bets"); }); await p.waitForTimeout(800);
+          await p.evaluate(() => { const F = D.bf || {}; F.who = "you"; F.status = "open"; D.bfOpen = new Set([...document.querySelectorAll("details.bday")].map(d => d.dataset.day)); betList(); document.querySelectorAll("details.bday").forEach(d => d.open = true); }); await p.evaluate(() => liveTick()); await p.waitForTimeout(2500);
+          lw = await p.evaluate(() => { const el = document.querySelector('.lwv[data-wave="mybet-chk-lw-0"]'); return el ? (el.querySelector("svg") && /\d+%/.test(el.textContent) ? "ok" : "strip without cloud or chance") : "no strip"; });
+          await p.evaluate(() => { L.book.bets = L.book.bets.filter(b => b.id !== "chk-lw"); syncManual(); }); }
+        await p.evaluate(() => { go("model"); }); await p.waitForTimeout(300);
+        await p.evaluate(() => document.querySelector('#mSeg [data-m="orion"]').click()); await p.waitForTimeout(800);
+        const ot = await p.evaluate(() => (document.querySelector("#v-orion") || {}).textContent || "");
+        errs.length === n && (lw === "ok" || lw === "no sims file") && /Orion/.test(ot) ? ok(`live bet card: wavefunction strip ${lw}; Orion tab renders`) : bad(`live bet card: ${lw}; Orion tab ${ot.slice(0, 80)}; ${errs.slice(n).join(" | ")}`); }
       await b.close();
     } catch (e) { bad("ui: " + e.message); }
     srv.close();

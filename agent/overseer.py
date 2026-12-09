@@ -43,7 +43,7 @@ POST_SLATE_HOUR = 2.0             # ET: confirm last night's games are graded
 SPIKE_X = 2.0                     # a research job over this multiple of its normal daily credits is held
 SPIKE_MIN = 120                   # ...once it has used at least this many credits today
 HOLDABLE_FLAGS = {"sharp"}
-HOLDABLE_CREDITS = {"sharp", "backtest"}
+HOLDABLE_CREDITS = {"sharp", "backtest", "orion"}
 RULE_SET = "paper|min5|ten-books|sharp-never-bettable"
 
 # id, name, kind, desk, [(file, fast_h, idle_h)], credit job. fast_h applies while games are still to tip or live.
@@ -79,11 +79,12 @@ REGISTRY = [
     ("planner", "City Planner", "program", "planner", [("city_live.json", 3, 30)], None),
     ("sentinel", "Sentinel (victory against the books)", "program", "sentinel", [("sentinel.json", 3, 30)], None),
     ("sentinel_mind", "Sentinel's mind (daily review)", "claude", "sentinel", [("agents/sentinel.json", 26, 26)], None),
+    ("orion", "Orion (live props)", "program", "orion", [("orion.json", 30, 48)], "orion"),
 ]
 BY_ID = {r[0]: r for r in REGISTRY}
 TAGS = {"github": "dispatcher", "auto": "dispatcher", "live": "dk", "injwatch": "doctor", "props": "props", "scout": "scout",
         "kalshi": "kalshi", "sharp": "sharp", "briefing": "briefing", "backtest": "backtester", "research": "research",
-        "sim": "sim", "checks": "inspector", "city": "planner", "agents": "chief", "sentinel": "sentinel"}
+        "sim": "sim", "checks": "inspector", "city": "planner", "agents": "chief", "sentinel": "sentinel", "orion": "orion"}
 
 _ERR = []                         # (tag, line) captured while a run prints
 _REPORTS = {}                     # id -> {at, status, detail}: calls to report() this run
@@ -469,6 +470,42 @@ SENTINEL_MIN_N = {"study": 300, "press": 300, "avoid": 300, "runbook": 30, "self
 SENTINEL_MIN_Z = {"study": 2.0, "press": 2.0, "avoid": 2.0, "runbook": 2.0}
 
 
+def orion_params(now, prev=None):
+    """Orion's cadence and credits, set every pulse (owner, Dec 9: Orion runs as often as the credits and the Overseer
+    allow). Credits: 15% of today's Odds API budget, at most 150 a day, none when the cycle is short on credits or
+    when the Overseer is holding credit jobs. Edge bar: self-tuning inside 5-20% from Orion's own graded record."""
+    prev = dict(prev or {})
+    b = _load("budget.json", {}) or {}
+    rem, day = b.get("remaining"), b.get("day_budget") or 0
+    credits = int(min(150, 0.15 * day)) if (rem or 0) > 1500 and not credit_held("orion") else 0
+    o = _load("orion.json", {}) or {}
+    r = ((o.get("record") or {}).get("all")) or {}
+    bar = prev.get("edge_min", 0.08)
+    if r.get("n", 0) >= 150 and prev.get("tuned_n", 0) + 50 <= r["n"]:      # re-tune after every 50 new graded calls
+        if r.get("z", 0) < 0:
+            bar = min(0.20, round(bar + 0.01, 3))
+        elif r.get("z", 0) >= 2.5 and bar > 0.05:
+            bar = max(0.05, round(bar - 0.005, 3))
+        prev["tuned_n"] = r["n"]
+    prev.update(credits_day=credits, gap_s=prev.get("gap_s", 150), loop_min=prev.get("loop_min", 9), edge_min=bar,
+                alert_edge=prev.get("alert_edge", 0.05), dk_checks=prev.get("dk_checks", 3), on=True, set=store.iso(now))
+    return prev
+
+
+def decide_orion(now, st):
+    """Orion proposes nothing on its own: the Overseer watches its shadow record and asks the owner once it has earned
+    a promotion (150+ graded calls beating the price at z >= 2 with positive ROI)."""
+    o = _load("orion.json", {}) or {}
+    r = ((o.get("record") or {}).get("all")) or {}
+    esc, al = [], []
+    if r.get("n", 0) >= 150 and r.get("z", 0) >= 2 and r.get("roi", 0) > 0:
+        aid = "orion-promote"
+        esc.append((aid, f"Orion has earned a look: {r['n']} live calls, {r['w']}-{r['l']}, ROI {r['roi'] * 100:+.1f}%, z {r['z']}",
+                    "Shadow live-prop calls graded against Kalshi's live price. Approving means paper bets on its calls (say please build)."))
+        al.append((f"ov-orion-promote-{r['n'] // 50}", f"APPROVAL NEEDED (Orion): {r['n']} live calls beating the price, ROI {r['roi'] * 100:+.1f}%, z {r['z']}"))
+    return esc, al
+
+
 def decide_sentinel(now):
     """Decide every pending Sentinel proposal. Approve: the evidence clears the gate and the change is guidance, a study
     item or the Sentinel's own setting inside its bounds. Reject: evidence too thin, or a repeat of something already
@@ -634,6 +671,18 @@ def run_pass(now=None, mode="manual"):
             events.append({"at": store.iso(now), "kind": "sentinel", "component": "sentinel", "text": text[:300]})
     except Exception as e:
         print(f"[overseer] Sentinel decisions failed: {type(e).__name__}: {e}")
+
+    try:                                            # Orion reports to the Overseer: its cadence, credits and promotion
+        st["orion"] = orion_params(now, st.get("orion"))
+        o_esc, o_alerts = decide_orion(now, st)
+        for aid, title, detail in o_esc:
+            if aid not in {a["id"] for a in apps} and aid not in (st.get("approved") or []):
+                apps.append({"id": aid, "title": title, "detail": detail, "since": store.iso(now), "kind": "approval", "by": "orion"})
+        for key, text in o_alerts:
+            alerts.append((key, text))
+            events.append({"at": store.iso(now), "kind": "orion", "component": "orion", "text": text[:300]})
+    except Exception as e:
+        print(f"[overseer] Orion decisions failed: {type(e).__name__}: {e}")
 
     st.update(updated=store.iso(now), mode=mode, issues=[i for i in c.issues], components=c.comp, holds=holds, approvals=apps,
               metrics={**(st.get("metrics") or {}), **m})
