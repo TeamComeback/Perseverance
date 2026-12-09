@@ -1299,7 +1299,7 @@ if __name__ == "__main__":
      "research": research_run, "live": live_run, "injwatch": injwatch_run, "auto": auto_run, "manual-issue": manual_issue, "backtest": backtest_run,
      "sharp": lambda: sharp_run("snap"), "sharp-probe": lambda: sharp_run("probe"),
      "briefing": briefing_run, "scoreprobe": score_probe,
-     "overseer": lambda: None, "professor": lambda: __import__("agent.professor", fromlist=["run_engine"]).run_engine(),
+     "overseer": lambda: None, "sentinel": lambda: __import__("agent.sentinel", fromlist=["run_pass"]).run_pass(force=True, mode="sentinel"), "professor": lambda: __import__("agent.professor", fromlist=["run_engine"]).run_engine(),
      "probe": lambda: __import__("agent.probe", fromlist=["run"]).run()}[_mode]()
     except Exception as _e:
         overseer.crash(_mode, _e)
@@ -1316,6 +1316,10 @@ if __name__ == "__main__":
             print(f"[briefing] failed: {e}")
     if _mode in ("research", "auto", "nightly", "injwatch", "props", "props-backup", "cycle", "manual-issue", "briefing", "backtest"):
         run_checks()
+    if _mode not in ("probe", "sharp-probe", "scoreprobe", "overseer", "sentinel"):   # the Sentinel: victory against the books, every run, just before the Overseer
+        citynow.mark("sentinel", "Sentinel: scoring every input against the books' price", quiet=True)
+        from . import sentinel
+        sentinel.tick(_mode)
     if _mode not in ("probe", "sharp-probe", "scoreprobe"):          # the Overseer: a pulse after every run (local files only, 0 credits)
         citynow.mark("overseer", "Overseer: checking every agent's report", quiet=True)
         overseer.tick(_mode)

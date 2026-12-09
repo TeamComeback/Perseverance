@@ -637,6 +637,35 @@ How the model's self-improvement is watched, graded and shown (Model > Health > 
   (`agent/run.py: patterns_run, patterns_new_day`). A failure is caught and printed, never failing the agent run.
   `patterns.yml` stays as a backup.
 
+## The Sentinel (Dec 9): victory against the books (agent/sentinel.py)
+
+Owner: "an agent that is always working on the model ... ensuring every task and every statistical data input leads to a
+winner. Its sole purpose is victory against the books." The engine runs on every agent run, just before the Overseer
+(0 credits, local files, under a second). Model > Sentinel shows it.
+
+- **Archive** (`sentinel_archive.json`): every graded priced prop and game line from `case_log.json`, kept for good
+  (case_log keeps 30 days), with the reasons for and against it.
+- **Input ledger:** each reason scored against the price two ways: the raw lift (hit rate minus the chance the price
+  needs) and the marginal effect with every other reason held fixed (logistic fit on top of the price, ridge, Newton).
+  An out-of-sample check refits without the latest 7 days and scores them. Verdicts (beats the books / adds edge /
+  costing / warning works / warning misleads / dead weight / unclear / too early) need 300+ props and z 3, because about
+  50 reasons are tested at once.
+- **Silent veto** (`sentinel_veto.json`): before tip, back / veto / neutral on every priced prop from the reasons with
+  proven value only; frozen on first sight, graded after. Scored only, never blocks a bet.
+- **Agent report card:** every agent graded on its record vs the price it would have bet at.
+- **Market intel:** stat, side, price band and conviction band cells vs the average priced prop (so the vig alone does
+  not make a cell look bad).
+- **Proposals, the Overseer decides** (`overseer.decide_sentinel`): study, press, avoid, runbook and the Sentinel's own
+  thresholds (inside fixed bounds) are approved when the evidence clears the gate (300+ and |z| 2+; runbook 30+) and
+  rejected when it does not. Anything that would change a bet (for example letting the veto skip bets) is escalated to
+  the owner's approvals. Approved items become guidance shown in that agent's brief (`sentinel_guidance`), study items
+  for the Professor, and lean notes for the Strategist.
+- **Self-improvement:** each verdict is checked 14 days later; if fewer than half hold, it proposes raising its own bar,
+  and if 85%+ hold over 20+ checks, lowering it.
+- **The mind:** scheduled Claude runs (daily ~5:52am ET, Sundays ~2:27pm ET), runbook `agent/team/SENTINEL.md`, brief
+  `python3 -m agent.agents brief sentinel`, save `python3 -m agent.agents save sentinel /tmp/sentinel.json`.
+- Run by hand: `python3 -m agent.sentinel` (forces the fit) or the workflow's `sentinel` mode. Tests: `tests/test_sentinel.py`.
+
 ## Per-leg settled-bet analysis (Dec 7)
 After a bet settles, every leg gets its own analysis, computed from that leg's player, team, side and line using ESPN play-by-play, substitutions and the box score (`docs/legstory.js`, used by the page and, through node, by the agent in `agent/recap.py`).
 - Props: path to the number by quarter and when it crossed; minutes versus projection with the reason (foul trouble with the timestamp, garbage-time sit, early exit, or plain rotation); the stat driver (shots and efficiency, rebounds on the floor, teammates' shooting on his passes, threes by half); teammates and who was out; the pre-game read against what happened; one verdict badge.

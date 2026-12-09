@@ -712,7 +712,7 @@ input,select,textarea,input.search{font-size:16px!important}
   <section class="view" id="v-games"></section>
   <section class="view" id="v-sim"></section>
   <section class="view" id="v-bets"></section>
-  <section class="view" id="v-model"><div class="seg mseg" id="mSeg"></div><div class="mview" id="v-health"></div><div class="mview" id="v-book"></div><div class="mview" id="v-trends"></div><div class="mview" id="v-agent"></div><div class="mview" id="v-edge"></div><div class="mview" id="v-patterns"></div><div class="mview" id="v-professor"></div></section>
+  <section class="view" id="v-model"><div class="seg mseg" id="mSeg"></div><div class="mview" id="v-health"></div><div class="mview" id="v-book"></div><div class="mview" id="v-trends"></div><div class="mview" id="v-agent"></div><div class="mview" id="v-edge"></div><div class="mview" id="v-patterns"></div><div class="mview" id="v-professor"></div><div class="mview" id="v-sentinel"></div></section>
   <p class="note">Paper money only. A good paper run is not a reason to bet real money: small samples lie.</p>
 </div>
 
@@ -1666,10 +1666,10 @@ document.addEventListener("click", e => { const g = e.target.closest && e.target
 // ===================================================== Model tab: health, trends, agent
 function renderModel() {
   const sub = store.get("msub", "health");
-  $("mSeg").innerHTML = [["health", "Health"], ["book", "Our book"], ["trends", "Trends"], ["edge", "Edge Lab"], ["patterns", "Patterns"], ["professor", "Professor"], ["agent", "Agent"]].map(([k, l]) => `<button data-m="${k}" class="${k === sub ? "on" : ""}">${l}</button>`).join("");
+  $("mSeg").innerHTML = [["health", "Health"], ["book", "Our book"], ["trends", "Trends"], ["edge", "Edge Lab"], ["patterns", "Patterns"], ["professor", "Professor"], ["sentinel", "Sentinel"], ["agent", "Agent"]].map(([k, l]) => `<button data-m="${k}" class="${k === sub ? "on" : ""}">${l}</button>`).join("");
   $("mSeg").querySelectorAll("button").forEach(b => b.onclick = () => { store.set("msub", b.dataset.m); renderModel(); });
   document.querySelectorAll("#v-model .mview").forEach(el => el.style.display = el.id === "v-" + sub ? "" : "none");
-  ({health: renderHealth, book: renderBook, trends: renderTrends, agent: renderAgent, edge: renderEdge, patterns: renderPatterns, professor: renderProfessor})[sub]();
+  ({health: renderHealth, book: renderBook, trends: renderTrends, agent: renderAgent, edge: renderEdge, patterns: renderPatterns, professor: renderProfessor, sentinel: renderSentinel})[sub]();
 }
 // ---------- Our Book: the lines we post ourselves, frozen at 9am, noon, 3pm, 6pm and each tip, graded nightly ----------
 const OB_ORDER = ["9am", "noon", "3pm", "6pm", "tip"], OB_LBL = {"9am": "9 AM", noon: "Noon", "3pm": "3 PM", "6pm": "6 PM", tip: "Tip"};
@@ -4467,6 +4467,47 @@ async function renderProfessor() {
   $("v-professor") && ($("v-professor").innerHTML = '<div class="empty">Loading…</div>');
   const [lab, doc] = await Promise.all([get("professor_lab.json", null), get("agents/professor.json", null)]);
   $("v-professor").innerHTML = professorHtml(lab, doc);
+}
+
+// The Sentinel (agent/sentinel.py): works in the shadows for one thing, victory against the books. Every input behind every
+// priced prop is scored against the price, every agent is graded on the same scale, and its silent back/veto calls are graded.
+// It proposes; the Overseer makes the final call; anything touching a bet comes to you.
+function sentinelHtml(st, mind) {
+  if (!st) return '<div class="empty">The Sentinel starts with the next run of the agent (every 15 minutes while games are on).</div>';
+  const pc = (x, d = 1) => x == null ? "—" : (x * 100).toFixed(d) + "%", pts = x => x == null ? "—" : (x >= 0 ? "+" : "") + (x * 100).toFixed(1) + " pts";
+  const sg = x => x == null ? "dim" : x > 0 ? "pos" : x < 0 ? "neg" : "dim", zf = z => z == null ? "—" : (z >= 0 ? "+" : "") + Number(z).toFixed(1);
+  const fold = (title, tg, body, open) => `<details class="hfold"${open ? " open" : ""}><summary><h2 style="display:inline">${title}</h2> ${tg}</summary>${body}</details>`;
+  const V = st.victory || {}, p14 = V.props_14 || {}, A = st.attribution || {}, L = A.ledger || [], oos = A.oos || {};
+  const VC = {"beats the books": "good", "adds edge": "good", "warning works": "good", "costing": "bad", "warning misleads": "bad", "dead weight": "", "unclear": "", "too early": ""};
+  const tile = (l, v, cls) => `<div><span>${l}</span><b class="${cls || ""}">${v}</b></div>`;
+  const top = `<div class="card"><div class="ti"><span><b style="color:var(--text)">Sentinel</b> <span class="tag">${ago(st.updated)}</span><br><span class="dim" style="font-size:12px">${esc(mind && mind.summary ? mind.summary : (V.line || ""))}</span></span></div>
+    <div class="ptw">${tile("Props hit (14d)", pc(p14.hit), p14.lift > 0 ? "pos" : p14.lift < 0 ? "neg" : "")}${tile("Price needs", pc(p14.need))}${tile("Agent CLV", pc((V.agent || {}).clv), sg((V.agent || {}).clv))}${tile("Live huge ROI", pc((V.live_huge || {}).roi), sg((V.live_huge || {}).roi))}</div>
+    <div class="desc">${esc(st.headline || "")}. ${oos.rows ? `On ${oos.rows} props from days the fit never saw, the inputs <b class="${oos.gain_vs_base > 0 ? "pos" : "neg"}">${oos.gain_vs_base > 0 ? "added information the price missed" : "added nothing the price did not already know"}</b>.` : ""} Its own verdicts held ${st.hold_rate == null ? "(first check after 14 days)" : pc(st.hold_rate, 0) + " of the time 14 days later"}.</div></div>`;
+  const pend = (st.proposals || []).filter(p => ["pending", "escalated"].includes(p.status)), recent = (st.proposals || []).filter(p => !["pending", "escalated"].includes(p.status)).slice(-10).reverse();
+  const pRow = p => `<div class="ti"><span><b style="color:var(--text)">${esc(p.title)}</b> <span class="tag">${esc(p.kind)}</span><br><span class="dim" style="font-size:12px">${esc(p.evidence || "")}</span>${p.reason ? `<br><span style="font-size:12px">Overseer: ${esc(p.reason)}</span>` : ""}</span><b class="${p.status === "escalated" ? "mid" : p.status === "rejected" ? "bad" : p.status === "pending" ? "" : "good"}">${esc(p.status)}</b></div>`;
+  const props = `${pend.length ? `<div class="card">${pend.map(pRow).join("")}<div class="desc">Pending ones go to the Overseer at the end of this run. <b class="gold">Escalated</b> means it would change bets, so you decide (say please build).</div></div>` : ""}
+    ${fold("Proposals and the Overseer's calls", `<span class="tag">${(st.proposals || []).length}</span>`, `<div class="card">${recent.map(pRow).join("") || '<div class="desc">Nothing proposed yet.</div>'}</div>`, !pend.length)}`;
+  const lRow = x => `<div class="ti"><span><b style="color:var(--text)">${esc(x.name)}</b> <span class="dim">(${x.side === "for" ? "reason for" : "risk against"})</span><br><span class="dim" style="font-size:12px">${x.n} props · hit ${pc(x.hit)} vs ${pc(x.need)} needed (${pts(x.lift)}) · with the other reasons held fixed z ${zf(x.z_coef)}</span></span><b class="${VC[x.verdict] || ""}">${esc(x.verdict)}</b></div>`;
+  const order = ["beats the books", "adds edge", "warning works", "costing", "warning misleads", "unclear", "dead weight", "too early"];
+  const led = [...L].sort((a, b) => order.indexOf(a.verdict) - order.indexOf(b.verdict) || Math.abs(b.z_coef) - Math.abs(a.z_coef));
+  const ledger = fold("Input ledger", `<span class="tag">${L.length}</span>`, `<div class="card"><div class="desc">Every reason the model gives for or against a prop, scored against the price on ${A.rows || 0} graded props over ${A.days || 0} days. A verdict needs ${(st.tune || {}).min_n || 300}+ props and z ${(st.tune || {}).z_verdict || 3} (high on purpose: about ${L.length} inputs are tested at once, so luck would pass a lower bar). The average priced prop hits ${pc((A.base || {}).hit)} vs ${pc((A.base || {}).need)} needed.</div>${led.map(lRow).join("")}</div>`, true);
+  const cRow = c => `<div class="ti"><span><b style="color:var(--text)">${esc(c.name)}</b><br><span class="dim" style="font-size:12px">${c.n != null ? c.n + " graded" : ""}${c.hit != null && c.need != null ? ` · hit ${pc(c.hit)} vs ${pc(c.need)} needed` : ""}${c.roi != null ? ` · ROI ${pc(c.roi)}` : ""}${c.z != null ? ` · z ${zf(c.z)}` : ""}${c.note ? "<br>" + esc(c.note) : ""}</span></span><b class="${c.grade === "beating the books" ? "good" : c.grade === "losing to the books" ? "bad" : c.grade === "even with the books" ? "mid" : ""}">${esc(c.grade)}</b></div>`;
+  const notes = {}; ((mind && mind.agent_notes) || []).forEach(a => notes[a.agent] = a.note);
+  const card = fold("Agent report card", `<span class="tag">${(st.report || []).length}</span>`, `<div class="card"><div class="desc">Every agent on one scale: its record against the price it would have bet at. z of 2 or more either way is a real difference; under that it is even with the books.</div>${(st.report || []).map(c => cRow(c) + (notes[c.id] ? `<div class="desc">Sentinel: ${esc(notes[c.id])}</div>` : "")).join("")}</div>`, false);
+  const vr = (st.veto || {}).all || {}, vp = (st.veto || {}).plays || {}, pd = (st.veto || {}).pending || {};
+  const vRow = (l, r) => `<div class="ti"><span><b style="color:var(--text)">${l}</b><br><span class="dim" style="font-size:12px">${r && r.n ? `${r.w}-${r.l} · hit ${pc(r.hit)} vs ${pc(r.need)} needed · ROI ${pc(r.roi)}` : "no graded calls yet"}</span></span><b class="${r && r.n ? (r.roi > 0 ? "good" : "bad") : ""}">${r && r.n ? (r.units >= 0 ? "+" : "") + r.units + "u" : ""}</b></div>`;
+  const veto = fold("Silent veto record", `<span class="tag">${pd.n || 0} waiting</span>`, `<div class="card"><div class="desc">Before tip it writes a call on every priced prop from the inputs with proven value only: <b>back</b>, <b>veto</b> or neutral. Calls are frozen when first written and never block a bet. If vetoed props keep losing more than the rest, it will propose letting the veto skip bets, and that comes to you. Tonight: ${pd.back || 0} backed, ${pd.veto || 0} vetoed.</div>${vRow("Backed", vr.back)}${vRow("Neutral", vr.neutral)}${vRow("Vetoed", vr.veto)}${vRow("Every priced prop", vr.every)}${vp.every && vp.every.n ? vRow("Best-bet picks it backed", vp.back) + vRow("Best-bet picks it vetoed", vp.veto) : ""}</div>`, false);
+  const I = st.intel || {}, iRow = c => `<div class="ti"><span><b style="color:var(--text)">${esc(c.cell)}</b> <span class="dim">${esc(c.kind)}</span><br><span class="dim" style="font-size:12px">${c.n} props · hit ${pc(c.hit)} vs ${pc(c.need)} needed · ROI ${pc(c.roi)}</span></span><b class="${c.rel > 0 ? "good" : "bad"}">${pts(c.rel)}</b></div>`;
+  const intel = fold("Where the books beat us", "", `<div class="card"><div class="desc">${esc(I.note || "")}. The vs-average gap is on the right.</div><div class="desc"><b class="neg">Books win</b></div>${(I.worst || []).map(iRow).join("") || '<div class="desc">Nothing yet.</div>'}<div class="desc"><b class="pos">We win</b></div>${(I.best || []).map(iRow).join("") || '<div class="desc">Nothing beats the average yet.</div>'}</div>`, false);
+  const g = st.guidance || {}, gl = Object.entries(g).filter(([, v]) => v.length);
+  const guide = gl.length ? fold("Guidance in force", `<span class="tag">${gl.length}</span>`, `<div class="card">${gl.map(([k, v]) => `<div class="ti"><span><b style="color:var(--text)">${esc(k)}</b><br><span class="dim" style="font-size:12px">${v.slice(-3).map(x => esc(x.text)).join("<br>")}</span></span></div>`).join("")}<div class="desc">Approved by the Overseer and shown in that agent's brief at its next run.</div></div>`, false) : "";
+  const self = mind && mind.self_review ? `<div class="card"><div class="desc"><b>Self-review:</b> ${esc(mind.self_review)}</div></div>` : "";
+  return top + props + ledger + card + veto + intel + guide + self;
+}
+async function renderSentinel() {
+  $("v-sentinel") && ($("v-sentinel").innerHTML = '<div class="empty">Loading…</div>');
+  const [st, mind] = await Promise.all([get("sentinel.json", null), get("agents/sentinel.json", null)]);
+  $("v-sentinel").innerHTML = sentinelHtml(st, mind);
 }
 
 // ---- Game stacks: per game, the script, the bets with the most DISTINCT reasons, and prop-only SGP ideas. Research only.

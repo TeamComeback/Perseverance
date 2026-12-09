@@ -77,11 +77,13 @@ REGISTRY = [
     ("inspector", "Inspector (self-checks)", "program", "inspector", [("checks.json", 6, 30)], None),
     ("bookkeeper", "Bookkeeper (ledger)", "program", "bookkeeper", [("state.json", 3, 30)], None),
     ("planner", "City Planner", "program", "planner", [("city_live.json", 3, 30)], None),
+    ("sentinel", "Sentinel (victory against the books)", "program", "sentinel", [("sentinel.json", 3, 30)], None),
+    ("sentinel_mind", "Sentinel's mind (daily review)", "claude", "sentinel", [("agents/sentinel.json", 26, 26)], None),
 ]
 BY_ID = {r[0]: r for r in REGISTRY}
 TAGS = {"github": "dispatcher", "auto": "dispatcher", "live": "dk", "injwatch": "doctor", "props": "props", "scout": "scout",
         "kalshi": "kalshi", "sharp": "sharp", "briefing": "briefing", "backtest": "backtester", "research": "research",
-        "sim": "sim", "checks": "inspector", "city": "planner", "agents": "chief"}
+        "sim": "sim", "checks": "inspector", "city": "planner", "agents": "chief", "sentinel": "sentinel"}
 
 _ERR = []                         # (tag, line) captured while a run prints
 _REPORTS = {}                     # id -> {at, status, detail}: calls to report() this run
@@ -209,7 +211,7 @@ class _Ctx:
         self.issues.append({"id": iid, "family": fam, "component": comp, "sev": sev, "title": title, "detail": detail, "fix": fix})
 
 
-FIRST_REPORT_BY = {"professor": "2026-12-07T15:00:00Z"}      # a brand-new agent is not "missing" before its first scheduled run
+FIRST_REPORT_BY = {"professor": "2026-12-07T15:00:00Z", "sentinel_mind": "2026-12-10T12:30:00Z"}      # a brand-new agent is not "missing" before its first scheduled run
 
 
 def check_components(c):
@@ -461,6 +463,48 @@ def propose(aid, title, detail, by="agent"):
         store.save(STATE, st)
 
 
+# ------------------------------------------------------------------ the Sentinel's proposals (Overseer makes the final call)
+SENTINEL_AUTO = {"self", "study", "press", "avoid", "runbook"}      # guidance, study items and its own bounded settings
+SENTINEL_MIN_N = {"study": 300, "press": 300, "avoid": 300, "runbook": 30, "self": 10}
+SENTINEL_MIN_Z = {"study": 2.0, "press": 2.0, "avoid": 2.0, "runbook": 2.0}
+
+
+def decide_sentinel(now):
+    """Decide every pending Sentinel proposal. Approve: the evidence clears the gate and the change is guidance, a study
+    item or the Sentinel's own setting inside its bounds. Reject: evidence too thin, or a repeat of something already
+    applied. Escalate to the owner: anything that would change a bet, code, config or the books (bylaws).
+    Returns (escalations [(approval id, title, detail)], alerts [(key, text)])."""
+    st = _load("sentinel.json", None)
+    if not st or not st.get("proposals"):
+        return [], []
+    esc, alerts, decided = [], [], []
+    applied = {(p["kind"], p.get("target")) for p in st["proposals"] if p.get("status") == "applied"}
+    for p in st["proposals"]:
+        if p.get("status") != "pending":
+            continue
+        k, n, z = p.get("kind"), p.get("n") or 0, p.get("z")
+        if p.get("needs_owner") or k not in SENTINEL_AUTO:
+            p.update(status="escalated", decided=store.iso(now), decided_by="overseer", reason="it would change bets: the owner decides")
+            esc.append((f"sentinel-{p['id']}", "Sentinel: " + p["title"], p.get("evidence", "")))
+            alerts.append((f"ov-sentinel-{p['id']}", f"APPROVAL NEEDED (Sentinel): {p['title']}: {p.get('evidence', '')[:160]}"))
+            continue
+        if (k, p.get("target")) in applied and k != "self":
+            p.update(status="rejected", decided=store.iso(now), decided_by="overseer", reason="already applied")
+        elif n < SENTINEL_MIN_N.get(k, 0):
+            p.update(status="rejected", decided=store.iso(now), decided_by="overseer", reason=f"only {n} graded, the gate is {SENTINEL_MIN_N[k]}")
+        elif k in SENTINEL_MIN_Z and (z is None or abs(z) < SENTINEL_MIN_Z[k]):
+            p.update(status="rejected", decided=store.iso(now), decided_by="overseer", reason=f"z {z} is under the {SENTINEL_MIN_Z[k]} gate")
+        else:
+            p.update(status="approved", decided=store.iso(now), decided_by="overseer", reason="evidence clears the gate; guidance only, no bet changes")
+        decided.append(f"{p['status']} {p['title'][:70]}")
+    if decided or esc:
+        store.save("sentinel.json", st, compact=True)
+    approved = [d for d in decided if d.startswith("approved")]
+    if approved:
+        alerts.append((f"ov-sentinel-dec-{store.iso(now)[:13]}", "Overseer approved the Sentinel's: " + "; ".join(a[9:] for a in approved[:4])))
+    return esc, alerts
+
+
 # ------------------------------------------------------------------ fixes (Tier 1)
 def _dispatch(mode):
     token, repo = os.environ.get("GITHUB_TOKEN"), os.environ.get("GITHUB_REPOSITORY")
@@ -580,6 +624,17 @@ def run_pass(now=None, mode="manual"):
     except Exception as e:
         print(f"[overseer] learning layer failed: {type(e).__name__}: {e}")
 
+    try:                                            # the Sentinel proposes, the Overseer makes the final call (owner, Dec 9)
+        s_esc, s_alerts = decide_sentinel(now)
+        for aid, title, detail in s_esc:
+            if aid not in {a["id"] for a in apps} and aid not in (st.get("approved") or []):
+                apps.append({"id": aid, "title": title, "detail": detail, "since": store.iso(now), "kind": "approval", "by": "sentinel"})
+        for key, text in s_alerts:
+            alerts.append((key, text))
+            events.append({"at": store.iso(now), "kind": "sentinel", "component": "sentinel", "text": text[:300]})
+    except Exception as e:
+        print(f"[overseer] Sentinel decisions failed: {type(e).__name__}: {e}")
+
     st.update(updated=store.iso(now), mode=mode, issues=[i for i in c.issues], components=c.comp, holds=holds, approvals=apps,
               metrics={**(st.get("metrics") or {}), **m})
     sev = "red" if any(i["sev"] == "red" for i in c.issues) else "warn" if any(i["sev"] == "warn" for i in c.issues) else "ok"
@@ -659,6 +714,9 @@ def morning_report(c, st, log, now):
         lines.append(f"{len(errs)} error lines in 24h")
     if st.get("holds"):
         lines.append("holding: " + ", ".join(f"{k} ({v['kind']})" for k, v in st["holds"].items()))
+    sen = _load("sentinel.json", {}) or {}
+    if sen.get("headline"):
+        lines.append("Sentinel: " + sen["headline"])
     for a in st.get("approvals") or []:
         lines.append("NEEDS YOU: " + a["title"])
     return {"day": et_day(now), "at": store.iso(now), "status": st.get("status"), "text": " | ".join(lines), "lines": lines}

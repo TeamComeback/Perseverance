@@ -17,6 +17,11 @@
  "bulletin": [
   {
    "at": "2026-12-09",
+   "by": "Audit & Night School",
+   "text": "The Sentinel joins: every input, every agent, graded against the books' price on every run. It proposes; the Overseer decides."
+  },
+  {
+   "at": "2026-12-09",
    "by": "Storefront",
    "text": "Quantum replaces the city as the way to see the model: Circuit (every run, gate by gate, with a timeline to replay), Lattice (every company entangled, lit by the work) and Wavefunction (tap a bet: its cloud of outcomes tightens with each measurement and collapses at the result)."
   },
@@ -597,6 +602,26 @@
   "patterns/game_trends.json": {
    "name": "Trend of the game",
    "fresh_h": 30
+  },
+  "sentinel.json": {
+   "name": "Sentinel: input ledger, veto record, agent report card, proposals",
+   "fresh_h": 3
+  },
+  "sentinel_archive.json": {
+   "name": "Sentinel archive: every graded priced prop and its reasons",
+   "fresh_h": 30
+  },
+  "sentinel_veto.json": {
+   "name": "Sentinel's silent back/veto calls",
+   "fresh_h": 30
+  },
+  "sentinel_log.json": {
+   "name": "Sentinel's daily Victory Index",
+   "fresh_h": 30
+  },
+  "agents/sentinel.json": {
+   "name": "Sentinel's mind (daily written review)",
+   "fresh_h": 26
   }
  },
  "desks": [
@@ -1968,6 +1993,36 @@
    ],
    "writes": [
     "designer.json"
+   ]
+  },
+  {
+   "id": "sentinel",
+   "company": "audit",
+   "title": "Sentinel",
+   "code": [
+    "agent/sentinel.py"
+   ],
+   "job": "Works in the shadows for one thing: victory against the books. Every run it scores every input behind every priced prop against the price (does a bet backed by it beat what the book needs?), writes a silent back/veto call on tonight's props and grades it, grades every agent on the same scale, finds where the books beat us, and proposes changes. The Overseer makes the final call; anything touching a bet goes to the chairman. Grades its own verdicts 14 days later and retunes itself. Free data only.",
+   "reads": [
+    "case_log.json",
+    "best.json",
+    "state.json",
+    "scoreboard.json",
+    "live_track.json",
+    "simtop.json",
+    "matchtop.json",
+    "carpet.json",
+    "briefing_track.json",
+    "agents.json",
+    "edgelab.json",
+    "professor_lab.json",
+    "agents/sentinel.json"
+   ],
+   "writes": [
+    "sentinel.json",
+    "sentinel_archive.json",
+    "sentinel_veto.json",
+    "sentinel_log.json"
    ]
   }
  ],
