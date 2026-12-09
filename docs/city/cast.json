@@ -16,6 +16,11 @@
  },
  "bulletin": [
   {
+   "at": "2026-12-09",
+   "by": "Storefront",
+   "text": "Quantum replaces the city as the way to see the model: Circuit (every run, gate by gate, with a timeline to replay), Lattice (every company entangled, lit by the work) and Wavefunction (tap a bet: its cloud of outcomes tightens with each measurement and collapses at the result)."
+  },
+  {
    "at": "2026-11-17",
    "by": "Storefront",
    "text": "The city is now in 3D (drag to turn it, pinch to zoom) and shows each run live: which desks worked, in order, as soon as the run lands."
@@ -1680,19 +1685,27 @@
   {
    "id": "observatory",
    "company": "front",
-   "title": "Observatory Guide",
+   "title": "Quantum Observatory Guide",
    "code": [
+    "docs/quantum.html",
+    "docs/quantum.js",
     "docs/city.html",
     "docs/city.js",
     "docs/city3d.js"
    ],
-   "job": "This page: the city in 2D and 3D, the inside of every building with its workers at their desks, each run replayed desk by desk, bet traces and coherence.",
+   "job": "The Quantum page: each run as a circuit you can scrub and replay, the firm as an entangled lattice, and every bet as a wavefunction that collapses at the result; tests in progress shown before vs after. The old city view stays one tap away.",
    "reads": [
     "city_live.json",
     "city_trace.json",
     "city_now.json",
     "city_log.json",
-    "agents/shift.json"
+    "agents/shift.json",
+    "sims.json",
+    "calibration.json",
+    "overseer_experiments.json",
+    "professor_lab.json",
+    "overseer_ledger.json",
+    "overseer.json"
    ]
   },
   {

@@ -3,6 +3,7 @@
 //  2. the data files the dashboard needs exist and have the shapes it reads
 //  3. the sim engine runs: one game, 300 sims, sane scores
 //  4. the city map: docs/city/cast.json is valid and every module has a desk (tools/orgmap.js --check)
+//     --ui also checks the Quantum page (circuit, lattice, wavefunction)
 //  5. --ui: every tab renders headless at phone width with no page errors (needs Playwright; serves docs/ on :8899)
 const fs = require("fs"), path = require("path");
 const ROOT = path.resolve(__dirname, ".."), DOCS = path.join(ROOT, "docs"), DATA = path.join(DOCS, "data");
@@ -10,7 +11,7 @@ let fails = 0; const ok = m => console.log("  ok   " + m), bad = m => { fails++;
 const read = f => JSON.parse(fs.readFileSync(path.join(DATA, f), "utf8"));
 
 console.log("1. scripts parse");
-for (const f of ["legstory.js", "case.js", "story.js", "refresh.js", "sim.js", "games.js", "city.js", "city3d.js"]) { try { new Function(fs.readFileSync(path.join(DOCS, f), "utf8")); ok(f); } catch (e) { bad(`${f}: ${e.message}`); } }
+for (const f of ["legstory.js", "case.js", "story.js", "refresh.js", "sim.js", "games.js", "city.js", "city3d.js", "quantum.js"]) { try { new Function(fs.readFileSync(path.join(DOCS, f), "utf8")); ok(f); } catch (e) { bad(`${f}: ${e.message}`); } }
 const html = fs.readFileSync(path.join(DOCS, "index.html"), "utf8");
 try { new Function(html.slice(html.indexOf("<script>\nconst $") + 8, html.indexOf("</script>\n<script src="))); ok("index.html inline script"); } catch (e) { bad("index.html inline script: " + e.message); }
 
@@ -371,6 +372,26 @@ catch (e) { bad("city map: " + ((e.stderr || "") + (e.stdout || "")).trim().repl
             const two = await p.evaluate(() => document.querySelector("#city").style.display !== "none" && document.querySelector("#map3d").style.display === "none");
             s3.cv && s3.w > 300 && s3.svg === "none" && s3.ctl === 6 && inside && back3 && two ? ok(`city 3D: draws, a tapped tower opens ${inside} rooms, back to 3D, switch back to 2D`) : bad(`city 3D: ${JSON.stringify(s3)}, inside ${inside}, back ${back3}, 2D ${two}`); } }
         if (errs.length !== n) bad("city live/3D: " + errs.slice(n).join(" | ")); }
+      // Quantum: the header opens it; circuit gates, replay, lattice nodes, and a bet's wavefunction through Before / During / After
+      { const n = errs.length; await p.goto("http://localhost:8899/index.html#today"); await p.waitForTimeout(1500);
+        const link = await p.evaluate(() => !!document.querySelector('header a[href="quantum.html"]'));
+        await p.goto("http://localhost:8899/quantum.html"); await p.waitForTimeout(1800);
+        const c = await p.evaluate(() => ({runs: Q.runs.length, gates: document.querySelectorAll("#circ .gate").length, wires: document.querySelectorAll("#circ .names div").length, meas: document.querySelectorAll("#meas .mrow").length, tests: document.querySelectorAll("#tests .test").length}));
+        if (c.gates) { await p.click("#circ .gate"); await p.waitForTimeout(200); }
+        const gd = await p.evaluate(() => document.querySelector("#gdet").textContent.includes("gate 1 of"));
+        await p.click("#sPlay"); await p.waitForTimeout(1300); const played = await p.evaluate(() => !!Q.playing && document.querySelectorAll("#circ .gate.hot").length === 1); await p.click("#sPlay");
+        await p.click('#tabs [data-v="lattice"]'); await p.waitForTimeout(500);
+        const nodes = await p.evaluate(() => document.querySelectorAll("#lat .nd").length); await p.evaluate(() => document.querySelector('#lat .nd[data-n="lab"]').dispatchEvent(new MouseEvent("click", {bubbles: true}))); await p.waitForTimeout(300);
+        const nd = await p.evaluate(() => /entangled with \d+/.test(document.querySelector("#node").textContent));
+        await p.click('#tabs [data-v="circuit"]'); await p.waitForTimeout(200);
+        let wave = "no bets traced";
+        if (c.meas) { await p.evaluate(() => document.querySelector("#meas .mrow").click()); await p.waitForTimeout(500);
+          const w = await p.evaluate(async () => { const r = {open: document.querySelector("#sheet").classList.contains("on"), cv: !!document.querySelector("#wcv"), steps: document.querySelectorAll("#pane .op").length};
+            document.querySelector('[data-ph="before"]').click(); await new Promise(x => setTimeout(x, 100)); r.before = document.querySelectorAll("#pane .op.fut").length === r.steps;
+            document.querySelector('[data-ph="during"]').click(); await new Promise(x => setTimeout(x, 100)); const k = document.querySelector("#wk"); r.slider = !!k; closeWave(); r.closed = !document.querySelector("#sheet").classList.contains("on"); return r; });
+          wave = w.open && w.cv && w.steps && w.before && w.slider && w.closed ? `wavefunction ${w.steps} steps, Before/During/After` : "BAD " + JSON.stringify(w); }
+        errs.length === n && link && c.runs && c.gates && gd && played && nodes >= 10 && nd && !/^BAD/.test(wave) ? ok(`Quantum: header link, ${c.runs} runs, ${c.gates} gates on ${c.wires} wires, replay, ${nodes} lattice nodes, ${c.tests} tests, ${wave}`)
+          : bad(`Quantum: ${errs.slice(n).join(" | ")} link ${link} ${JSON.stringify(c)} gate ${gd} play ${played} nodes ${nodes} node ${nd} ${wave}`); }
       await b.close();
     } catch (e) { bad("ui: " + e.message); }
     srv.close();

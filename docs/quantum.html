@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B0710">
+<title>Perseverance · Quantum</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Quantum (Dec 8 2026, Designer): how the model works, drawn three ways.
+   Circuit = each run as a circuit (companies are wires, desks are gates, meters are where it measures).
+   Lattice = every company as an entangled node; links glow with the work flowing between them.
+   Wavefunction = one bet: a cloud of outcomes that each measurement tightens, then collapses at the result.
+   The page scrolls inside #app (iOS 26 fixed-bar bug, see index.html app shell). */
+:root{--bg:#0B0710;--p1:#1a1222;--p2:#120c18;--line:#2c2236;--text:#ECE6F2;--dim:#a79fb8;--dim2:#8d84a0;
+ --pink:#D8587D;--sky:#7EC8E3;--vio:#B9A4E6;--win:#3ddc97;--loss:#ff5d73;--gold:#E8B04A;
+ --mono:'JetBrains Mono',ui-monospace,monospace;--disp:'Bricolage Grotesque',system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:var(--bg);color:var(--text);font:14px/1.45 'Instrument Sans',Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+#app{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;
+ padding:max(12px,env(safe-area-inset-top)) max(14px,calc((100% - 760px)/2)) calc(110px + env(safe-area-inset-bottom));
+ background:radial-gradient(520px 320px at 50% -80px,#8E1B3C38,transparent 70%),radial-gradient(420px 320px at 100% 35%,#7EC8E314,transparent 70%),var(--bg)}
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55}
+#app>*{position:relative;z-index:1}
+a{color:var(--sky)}
+button{font:inherit;color:inherit;cursor:pointer}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.back{display:flex;align-items:center;gap:6px;text-decoration:none;color:var(--dim);font-size:13px;font-weight:600;background:var(--p2);border:1px solid var(--line);border-radius:99px;padding:7px 12px}
+.live{font:700 10px var(--mono);letter-spacing:.06em;color:var(--dim);display:flex;align-items:center;gap:6px}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--win);box-shadow:0 0 10px var(--win);animation:blink 2s infinite}
+@keyframes blink{50%{opacity:.35}}
+h1{font:800 26px var(--disp);letter-spacing:-.01em;margin:14px 0 2px;background:linear-gradient(90deg,#fff,#f3b6c9 60%,#9fdcf0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--dim);font-size:13px}
+.k{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim2);font-weight:700}
+.seg{display:flex;background:var(--p2);border:1px solid var(--line);border-radius:99px;padding:4px;margin:14px 0 4px}
+.seg button{flex:1;border:0;background:none;padding:9px 0;border-radius:99px;font-size:13px;font-weight:600;color:var(--dim2);min-height:40px}
+.seg button.on{background:var(--pink);color:#fff;box-shadow:0 0 18px #D8587D88}
+.card{background:linear-gradient(160deg,var(--p1),var(--p2));border:1px solid var(--line);border-radius:22px;padding:14px;margin-top:12px;position:relative;overflow:hidden}
+.mono{font-family:var(--mono)}
+.pill{display:inline-block;font:700 10px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:99px;white-space:nowrap}
+.g{color:var(--win)}.r{color:var(--loss)}.p{color:var(--pink)}.s{color:var(--sky)}.v{color:var(--vio)}.y{color:var(--gold)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.empty{color:var(--dim);font-size:13px;padding:8px 0}
+.view{display:none}.view.on{display:block}
+
+/* scrubber */
+.scrub{margin-top:12px}
+.scrub .ctl{display:flex;align-items:center;gap:8px}
+.scrub .ctl button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--p2);display:grid;place-items:center;flex:none}
+.scrub .ctl button.play{background:var(--pink);border:0;box-shadow:0 0 16px #D8587D77}
+.scrub input[type=range]{flex:1;-webkit-appearance:none;appearance:none;height:28px;background:none;margin:0}
+.scrub input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--sky),var(--vio) var(--pct,100%),var(--line) var(--pct,100%))}
+.scrub input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;margin-top:-9px;box-shadow:0 0 0 5px #D8587D55,0 0 18px var(--pink)}
+.scrub input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:var(--line)}
+.scrub input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 5px #D8587D55}
+.scrub .lab{display:flex;justify-content:space-between;font:600 10.5px var(--mono);color:var(--dim2);margin-top:2px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{font:600 11.5px var(--mono);background:var(--p2);border:1px solid var(--line);border-radius:99px;padding:4px 9px;color:var(--dim)}
+.chip b{color:var(--text)}
+
+/* circuit */
+.circ{display:grid;grid-template-columns:70px 1fr;margin:0 -6px}
+.circ .names div{height:46px;display:flex;align-items:center;font:700 9.5px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding-left:4px;line-height:1.1}
+.circ .sc{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.circ .sc::-webkit-scrollbar{display:none}
+.circ svg{display:block}
+.wire{stroke-width:2;fill:none}
+.wire.flow{stroke-dasharray:2 9;animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-22}}
+.gate{cursor:pointer}
+.gate rect{fill:#120c18;stroke-width:1.6;transition:all .2s}
+.gate text{font:700 10px var(--mono);text-anchor:middle;pointer-events:none}
+.gate.q{opacity:.38}
+.gate.sel rect{stroke-width:2.8;filter:url(#gl)}
+.gate.hot rect{fill:#2a1730;filter:url(#gl)}
+.gate.dim{opacity:.18}
+.nowl{stroke:#fff;stroke-opacity:.75;stroke-dasharray:2 4}
+.meter{cursor:pointer}
+.gdet{margin-top:10px;background:#0B071099;border-radius:14px;padding:10px 12px;font-size:13px;min-height:52px}
+.gdet .t{display:flex;gap:8px;align-items:flex-start;margin-top:6px}
+.gdet .t i{font-style:normal;font:700 10px var(--mono);color:var(--dim2);flex:none;padding-top:2px}
+.hint{font-size:11.5px;color:var(--dim2);margin-top:6px}
+
+/* diff + tests */
+.diff{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.diff>div{border-radius:14px;padding:10px;font-size:12px;background:#0B071099;color:var(--dim)}
+.diff b{display:block;font:700 19px var(--mono);margin:2px 0;color:var(--text)}
+.prog{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--vio),var(--pink))}
+.test{padding:10px 0;border-bottom:1px solid #2c223677}.test:last-child{border:0}
+.test .tt{font-size:13px;font-weight:600}.test .dd{font-size:12px;color:var(--dim)}
+
+/* measurements */
+.mrow{display:grid;grid-template-columns:1fr 92px 40px;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid #2c223677;cursor:pointer}
+.mrow:last-child{border:0}
+.mrow .nm{font-size:13px;font-weight:600;line-height:1.25}.mrow .nm span{display:block;font-weight:500;font-size:11px;color:var(--dim2);margin-top:2px}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;border-radius:99px}
+.more{display:block;width:100%;margin-top:8px;min-height:42px;border:1px solid var(--line);border-radius:14px;background:#ffffff06;color:var(--pink);font-weight:600}
+
+/* lattice */
+.lat svg{display:block;width:100%;height:auto}
+.lat .lk{fill:none;transition:stroke-opacity .3s}
+.lat .lk.act{stroke-dasharray:3 7;animation:flow 1.6s linear infinite}
+.lat .nd{cursor:pointer}
+.lat .nd text{font:700 9.5px var(--mono);text-anchor:middle;pointer-events:none}
+.lat .nd .nl{font:600 9.5px Inter,sans-serif;fill:var(--dim)}
+.wt{display:grid;grid-template-columns:1fr auto;gap:6px 10px;font-size:12.5px;margin-top:8px}
+.wt .n{font:700 12px var(--mono);text-align:right}
+.rip{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #2c223666;font-size:12.5px}.rip:last-child{border:0}
+.rip .tm{font:700 10.5px var(--mono);color:var(--dim2);width:58px;flex:none;padding-top:1px}
+
+/* wavefunction sheet */
+.sheet{position:fixed;inset:0;z-index:50;background:#05030acc;display:none;align-items:flex-end;justify-content:center;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.sheet.on{display:flex}
+.pane{background:var(--bg);border:1px solid var(--line);border-radius:26px 26px 0 0;width:100%;max-width:760px;height:94vh;height:94dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+ padding:0 14px calc(28px + env(safe-area-inset-bottom));background-image:radial-gradient(420px 260px at 50% -40px,#8E1B3C33,transparent 70%)}
+.pane .hd{position:sticky;top:0;z-index:2;background:linear-gradient(var(--bg) 80%,#0B071000);padding:14px 0 10px;display:flex;gap:10px;align-items:flex-start}
+.pane .x{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--p2);font-size:20px;line-height:1;flex:none}
+.pane .ttl{font:800 17px var(--disp);line-height:1.2}
+#wcv{display:block;width:100%;height:230px}
+.axis{display:flex;justify-content:space-between;font:600 10px var(--mono);color:var(--dim2);margin:2px 2px 0}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+.tiles div{background:#0B071099;border-radius:12px;padding:8px}
+.tiles b{display:block;font:700 18px var(--mono)}
+.op{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #2c223666;cursor:pointer;transition:opacity .2s}
+.op:last-child{border:0}
+.op .dot{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;font:700 9.5px var(--mono);border:1.5px solid;background:#120c18}
+.op .t{flex:1;font-size:12.5px;color:var(--dim)}.op .t b{display:block;color:var(--text);font-size:12.5px}
+.op .d{font:700 11.5px var(--mono);text-align:right;white-space:nowrap}
+.op.fut{opacity:.38}.op.cur .dot{box-shadow:0 0 14px currentColor}
+.fb{display:flex;gap:8px;margin-top:10px;font-size:12.5px;color:var(--dim);background:#3ddc9712;border:1px dashed #3ddc9755;border-radius:14px;padding:10px 12px}
+.foot{font-size:11.5px;color:var(--dim2);margin-top:16px;line-height:1.5}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+<div id="app">
+  <header>
+    <a class="back" href="index.html">‹ Perseverance</a>
+    <span class="live" id="live"><i></i>loading…</span>
+  </header>
+  <h1>Quantum</h1>
+  <div class="sub">How the model thinks, drawn three ways: each run as a circuit, the whole firm as an entangled lattice, and every bet as a wavefunction that collapses when the game ends.</div>
+  <div class="seg" id="tabs"><button data-v="circuit" class="on">Circuit</button><button data-v="lattice">Lattice</button></div>
+
+  <section class="view on" id="v-circuit">
+    <div class="scrub" id="scrub"></div>
+    <div class="card" style="padding:12px 10px 12px">
+      <div class="row" style="padding:0 4px"><div class="k">Run circuit · tap a gate</div><span class="pill" id="runtag" style="background:#7EC8E322;color:var(--sky)"></span></div>
+      <div class="circ" id="circ" style="margin-top:8px"></div>
+      <div class="gdet" id="gdet"></div>
+    </div>
+    <div class="card" id="tests"></div>
+    <div class="card" id="meas"></div>
+  </section>
+
+  <section class="view" id="v-lattice">
+    <div class="seg" id="lwin" style="margin-top:12px"><button data-w="prev">Run before</button><button data-w="last">Last run</button><button data-w="day" class="on">36 hours</button></div>
+    <div class="card lat" style="padding:6px" id="lat"></div>
+    <div class="card" id="node"></div>
+    <div class="card" id="ripple"></div>
+  </section>
+
+  <p class="foot">Read only: nothing on this page places, changes or approves a bet. Every gate, link and step is drawn from the agent's own run logs, bet traces and change ledger. <a href="city.html">The old city view</a> stays available.</p>
+</div>
+
+<div class="sheet" id="sheet"><div class="pane" id="pane"></div></div>
+
+<script src="quantum.js"></script>
+</body>
+</html>
