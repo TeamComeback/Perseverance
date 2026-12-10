@@ -39,7 +39,7 @@
    "p": 0.618,
    "p_sim": 0.741,
    "p_mkt": 0.581,
-   "p_kalshi": 0.586,
+   "p_kalshi": 0.587,
    "ev": -0.005,
    "verdict": "Pass \u00b7 Matchup story: matchup and matchup strength line up; main risk: thin margin.",
    "home": "LAC",
@@ -134,7 +134,7 @@
    "market": {
     "open": 2.5,
     "now": 2.5,
-    "kalshi": 0.586
+    "kalshi": 0.587
    },
    "started": false,
    "published": {
@@ -173,7 +173,7 @@
    "p": 0.599,
    "p_sim": 0.755,
    "p_mkt": 0.567,
-   "p_kalshi": 0.605,
+   "p_kalshi": 0.6,
    "ev": -0.012,
    "verdict": "Pass \u00b7 Form story: cushion and recent form line up; main risk: history.",
    "home": "GS",
@@ -273,7 +273,7 @@
    "market": {
     "open": 4.5,
     "now": 5.5,
-    "kalshi": 0.605
+    "kalshi": 0.6
    },
    "started": false,
    "published": {
@@ -447,15 +447,15 @@
    "start": "2026-12-11T00:00Z",
    "side": "Over",
    "point": 5.5,
-   "dec": 1.8,
-   "am": -125,
-   "conv": 36,
+   "dec": 1.78,
+   "am": -128,
+   "conv": 37,
    "tier": "Pass",
-   "p": 0.549,
+   "p": 0.557,
    "p_sim": 0.618,
-   "p_mkt": 0.519,
+   "p_mkt": 0.527,
    "p_kalshi": 0.525,
-   "ev": -0.012,
+   "ev": -0.009,
    "verdict": "Pass \u00b7 Form story: recent form and matchup line up; main risk: blowout.",
    "home": "WSH",
    "away": "IND",
@@ -543,15 +543,25 @@
     "risk": "Blowout risk: 41% of sims end 15+ points apart, when starters sit late."
    },
    "play_to": {
-    "floor_dec": 1.821,
-    "floor_am": -122,
+    "floor_dec": 1.795,
+    "floor_am": -126,
     "line": 5.5,
     "next": 6.5
    },
-   "watch": [],
+   "watch": [
+    {
+     "pid": "5142718",
+     "name": "AJ Dybantsa",
+     "team": "WSH",
+     "status": "Questionable",
+     "self": false,
+     "min": 34.5
+    }
+   ],
    "kill": [
     "The line reaching 6.5",
-    "The price at 5.5 going past \u2212122",
+    "The price at 5.5 going past \u2212126",
+    "A change in AJ Dybantsa (questionable): the model re-prices on the next run",
     "His minutes projection falling 15% or more"
    ],
    "market": {
@@ -578,7 +588,7 @@
    },
    "first_seen": "2026-12-10T11:45:23Z",
    "removed": null,
-   "status": "Holding"
+   "status": "Past play-to"
   },
   "p|3157465|reb|Under": {
    "key": "p|3157465|reb|Under",
@@ -853,8 +863,11 @@
     }
    },
    "first_seen": "2026-12-10T14:16:51Z",
-   "removed": null,
-   "status": "New"
+   "removed": {
+    "at": "2026-12-10T18:03:48Z",
+    "why": "no longer +EV at tonight's line (3.5 at -128)"
+   },
+   "status": "Removed"
   },
   "p|3202|reb|Under": {
    "key": "p|3202|reb|Under",
@@ -1000,6 +1013,274 @@
     }
    },
    "first_seen": "2026-12-10T14:16:51Z",
+   "removed": {
+    "at": "2026-12-10T18:03:48Z",
+    "why": "no longer +EV at tonight's line (5.5 at -139)"
+   },
+   "status": "Removed"
+  },
+  "p|6475|reb|Under": {
+   "key": "p|6475|reb|Under",
+   "kind": "prop",
+   "label": "Klay Thompson Under 2.5 rebounds",
+   "espn_id": "401937111",
+   "game": "CLE @ MIA",
+   "start": "2026-12-11T00:30Z",
+   "side": "Under",
+   "point": 2.5,
+   "dec": 1.65,
+   "am": -154,
+   "conv": 38,
+   "tier": "Pass",
+   "p": 0.602,
+   "p_sim": 0.782,
+   "p_mkt": 0.567,
+   "p_kalshi": 0.589,
+   "ev": -0.006,
+   "verdict": "Pass \u00b7 Form story: recent form carries it; main risk: history.",
+   "home": "MIA",
+   "away": "CLE",
+   "pid": "6475",
+   "name": "Klay Thompson",
+   "team": "MIA",
+   "opp": "CLE",
+   "stat": "reb",
+   "proj": 1.7,
+   "sim": 1.7,
+   "ob_ind": 1.5,
+   "avg10": 2.1,
+   "minutes": 24.2,
+   "for": [
+    {
+     "tag": "recent form",
+     "t": "Stayed under 2.5 in 6 of his last 10 (2 of the last 5).",
+     "rec": [
+      2727,
+      2406
+     ]
+    },
+    {
+     "tag": "the numbers",
+     "t": "Sim average 1.7, projection 1.7, last-10 average 2.1 against a line of 2.5; under in 78% of 10,000 simulated games.",
+     "rec": null
+    }
+   ],
+   "against": [
+    {
+     "tag": "minutes",
+     "t": "It misses when he plays long: 28.7 minutes in the games he went over vs 23.6 otherwise. He's projected for 24.2 tonight.",
+     "rec": [
+      2900,
+      2665
+     ]
+    },
+    {
+     "tag": "tonight's spot",
+     "t": "Against CLE: 1 of 4 under 2.5 (25% vs 70% lately).",
+     "rec": [
+      1654,
+      1583
+     ]
+    },
+    {
+     "tag": "history",
+     "t": "His history vs CLE: 2.5 rebounds/g in 2 games (+6%).",
+     "rec": [
+      868,
+      840
+     ]
+    }
+   ],
+   "story": {
+    "angle": "Form",
+    "lead": "Stayed under 2.5 in 6 of his last 10 (2 of the last 5).",
+    "risk": "His history vs CLE: 2.5 rebounds/g in 2 games (+6%)."
+   },
+   "play_to": {
+    "floor_dec": 1.661,
+    "floor_am": -151,
+    "line": 2.5,
+    "next": 1.5
+   },
+   "watch": [
+    {
+     "pid": "6475",
+     "name": "Klay Thompson",
+     "team": "MIA",
+     "status": "Ques",
+     "self": true,
+     "min": 24.2
+    },
+    {
+     "pid": "4432158",
+     "name": "Evan Mobley",
+     "team": "CLE",
+     "status": "Probable",
+     "self": false,
+     "min": 31.9
+    },
+    {
+     "pid": "3032977",
+     "name": "Giannis Antetokounmpo",
+     "team": "MIA",
+     "status": "Questionable",
+     "self": false,
+     "min": 31.6
+    }
+   ],
+   "kill": [
+    "The line reaching 1.5",
+    "The price at 2.5 going past \u2212151",
+    "Klay Thompson is listed ques: if he is ruled out the bet is off",
+    "A change in Evan Mobley (probable), Giannis Antetokounmpo (questionable): the model re-prices on the next run",
+    "His minutes projection falling 15% or more"
+   ],
+   "market": {
+    "open": 2.5,
+    "now": 2.5,
+    "kalshi": 0.589
+   },
+   "started": false,
+   "published": {
+    "at": "2026-12-10T18:03:48Z",
+    "edition": "update",
+    "point": 2.5,
+    "dec": 1.65,
+    "am": -154,
+    "conv": 38,
+    "tier": "Pass",
+    "p": 0.602,
+    "play_to": {
+     "floor_dec": 1.661,
+     "floor_am": -151,
+     "line": 2.5,
+     "next": 1.5
+    }
+   },
+   "first_seen": "2026-12-10T18:03:48Z",
+   "removed": null,
+   "status": "Past play-to"
+  },
+  "p|4432639|reb|Under": {
+   "key": "p|4432639|reb|Under",
+   "kind": "prop",
+   "label": "Jabari Smith Jr. Under 6.5 rebounds",
+   "espn_id": "401937117",
+   "game": "HOU @ LAC",
+   "start": "2026-12-11T03:30Z",
+   "side": "Under",
+   "point": 6.5,
+   "dec": 1.65,
+   "am": -154,
+   "conv": 35,
+   "tier": "Pass",
+   "p": 0.598,
+   "p_sim": 0.667,
+   "p_mkt": 0.567,
+   "p_kalshi": 0.573,
+   "ev": -0.013,
+   "verdict": "Pass \u00b7 Form story: recent form and similar players line up; main risk: tonight's spot.",
+   "home": "LAC",
+   "away": "HOU",
+   "pid": "4432639",
+   "name": "Jabari Smith Jr.",
+   "team": "HOU",
+   "opp": "LAC",
+   "stat": "reb",
+   "proj": 5.5,
+   "sim": 5.7,
+   "ob_ind": 5.5,
+   "avg10": 6.1,
+   "minutes": 29.9,
+   "for": [
+    {
+     "tag": "recent form",
+     "t": "Stayed under 6.5 in 8 of his last 10 (4 of the last 5).",
+     "rec": [
+      2727,
+      2406
+     ]
+    },
+    {
+     "tag": "blowout",
+     "t": "Blowout risk: 43% of sims end 15+ points apart, when starters sit late.",
+     "rec": [
+      1839,
+      1739
+     ]
+    },
+    {
+     "tag": "similar players",
+     "t": "Players with his profile: -4% rebounds vs LAC (44 close comps).",
+     "rec": [
+      1247,
+      1192
+     ]
+    },
+    {
+     "tag": "the numbers",
+     "t": "Sim average 5.7, projection 5.5 against a line of 6.5; under in 67% of 10,000 simulated games.",
+     "rec": null
+    }
+   ],
+   "against": [
+    {
+     "tag": "minutes",
+     "t": "It misses when he plays long: 36 minutes in the games he went over vs 29.8 otherwise. He's projected for 29.9 tonight.",
+     "rec": [
+      2900,
+      2665
+     ]
+    },
+    {
+     "tag": "tonight's spot",
+     "t": "Against LAC: 3 of 8 under 6.5 (38% vs 60% lately).",
+     "rec": [
+      1654,
+      1583
+     ]
+    }
+   ],
+   "story": {
+    "angle": "Form",
+    "lead": "Stayed under 6.5 in 8 of his last 10 (4 of the last 5).",
+    "risk": "Against LAC: 3 of 8 under 6.5 (38% vs 60% lately)."
+   },
+   "play_to": {
+    "floor_dec": 1.672,
+    "floor_am": -149,
+    "line": 6.5,
+    "next": 5.5
+   },
+   "watch": [],
+   "kill": [
+    "The line reaching 5.5",
+    "The price at 6.5 going past \u2212149",
+    "His minutes projection falling 15% or more"
+   ],
+   "market": {
+    "open": 6.5,
+    "now": 6.5,
+    "kalshi": 0.573
+   },
+   "started": false,
+   "published": {
+    "at": "2026-12-10T18:03:48Z",
+    "edition": "update",
+    "point": 6.5,
+    "dec": 1.65,
+    "am": -154,
+    "conv": 35,
+    "tier": "Pass",
+    "p": 0.598,
+    "play_to": {
+     "floor_dec": 1.672,
+     "floor_am": -149,
+     "line": 6.5,
+     "next": 5.5
+    }
+   },
+   "first_seen": "2026-12-10T18:03:48Z",
    "removed": null,
    "status": "Past play-to"
   }
@@ -1165,10 +1446,20 @@
     "line": null,
     "next": 234.5
    },
-   "watch": [],
+   "watch": [
+    {
+     "pid": "5142718",
+     "name": "AJ Dybantsa",
+     "team": "WSH",
+     "status": "Questionable",
+     "self": false,
+     "min": 34.5
+    }
+   ],
    "kill": [
     "The line reaching 234.5",
-    "The price at 233.5 going past +101"
+    "The price at 233.5 going past +101",
+    "A change in AJ Dybantsa (questionable): the model re-prices on the next run"
    ],
    "market": {
     "open": null,
@@ -1199,29 +1490,29 @@
   "g|401937108|spread|away": {
    "key": "g|401937108|spread|away",
    "kind": "spread",
-   "label": "CHI +8.5 (CHI @ ORL)",
+   "label": "CHI +9.5 (CHI @ ORL)",
    "espn_id": "401937108",
    "game": "CHI @ ORL",
    "start": "2026-12-11T00:00Z",
    "side": "away",
-   "point": 8.5,
-   "dec": 1.9,
-   "am": -111,
-   "conv": 30,
+   "point": 9.5,
+   "dec": 1.84,
+   "am": -119,
+   "conv": 29,
    "tier": "Pass",
-   "p": 0.51,
-   "p_sim": 0.577,
-   "p_mkt": 0.503,
+   "p": 0.526,
+   "p_sim": 0.603,
+   "p_mkt": 0.517,
    "p_kalshi": null,
-   "ev": -0.031,
-   "verdict": "Pass \u00b7 Model story: simulation and team model line up.",
+   "ev": -0.033,
+   "verdict": "Pass \u00b7 Model story: simulation and team model line up; main risk: line move.",
    "home": "ORL",
    "away": "CHI",
-   "why": "Sim: ORL by 5.4 on average (CHI 108.3, ORL 113.7) \u00b7 CHI +8.5 covers in 58% of sims vs 50% DraftKings",
+   "why": "Sim: ORL by 5.4 on average (CHI 108.3, ORL 113.7) \u00b7 CHI +9.5 covers in 60% of sims vs 52% DraftKings",
    "for": [
     {
      "tag": "simulation",
-     "t": "Covers in 58% of 10,000 simulated games.",
+     "t": "Covers in 60% of 10,000 simulated games.",
      "rec": [
       2927,
       2565
@@ -1229,21 +1520,30 @@
     },
     {
      "tag": "team model",
-     "t": "Team ratings with tonight's lineups make it ORL by 4.6, 3.9 better than this number.",
+     "t": "Team ratings with tonight's lineups make it ORL by 4.6, 4.9 better than this number.",
      "rec": null
     }
    ],
-   "against": [],
+   "against": [
+    {
+     "tag": "line move",
+     "t": "The line has moved against this side since it opened (-8.5 to -9.5).",
+     "rec": [
+      344,
+      308
+     ]
+    }
+   ],
    "story": {
     "angle": "Model",
-    "lead": "Covers in 58% of 10,000 simulated games.",
-    "risk": null
+    "lead": "Covers in 60% of 10,000 simulated games.",
+    "risk": "The line has moved against this side since it opened (-8.5 to -9.5)."
    },
    "play_to": {
-    "floor_dec": 1.961,
-    "floor_am": -104,
+    "floor_dec": 1.901,
+    "floor_am": -111,
     "line": null,
-    "next": 7.5
+    "next": 8.5
    },
    "watch": [
     {
@@ -1256,12 +1556,12 @@
     }
    ],
    "kill": [
-    "The line reaching 7.5",
-    "The price at 8.5 going past \u2212104"
+    "The line reaching 8.5",
+    "The price at 9.5 going past \u2212111"
    ],
    "market": {
     "open": null,
-    "now": 8.5,
+    "now": 9.5,
     "kalshi": null
    },
    "started": false,
@@ -1740,8 +2040,11 @@
     }
    },
    "first_seen": "2026-12-10T15:32:20Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-12-10T18:03:48Z",
+    "why": "line moved 220.5 \u2192 222.5"
+   },
+   "status": "Removed"
   },
   "g|401937110|spread|home": {
    "key": "g|401937110|spread|home",
@@ -1830,29 +2133,29 @@
   "g|401937111|total|Over": {
    "key": "g|401937111|total|Over",
    "kind": "total",
-   "label": "CLE @ MIA Over 234.5",
+   "label": "CLE @ MIA Over 233.5",
    "espn_id": "401937111",
    "game": "CLE @ MIA",
    "start": "2026-12-11T00:30Z",
    "side": "Over",
-   "point": 234.5,
-   "dec": 1.92,
-   "am": -109,
-   "conv": 29,
+   "point": 233.5,
+   "dec": 1.86,
+   "am": -116,
+   "conv": 30,
    "tier": "Pass",
-   "p": 0.502,
-   "p_sim": 0.556,
-   "p_mkt": 0.496,
+   "p": 0.52,
+   "p_sim": 0.597,
+   "p_mkt": 0.512,
    "p_kalshi": null,
-   "ev": -0.036,
+   "ev": -0.032,
    "verdict": "Pass \u00b7 Model story: simulation and team model line up; main risk: line move.",
    "home": "MIA",
    "away": "CLE",
-   "why": "Sim total 237.4 vs 234.5 \u00b7 over in 56% of sims vs 50% DraftKings",
+   "why": "Sim total 238.1 vs 233.5 \u00b7 over in 60% of sims vs 51% DraftKings",
    "for": [
     {
      "tag": "simulation",
-     "t": "Goes over in 56% of 10,000 simulated games.",
+     "t": "Goes over in 60% of 10,000 simulated games.",
      "rec": [
       2927,
       2565
@@ -1860,14 +2163,14 @@
     },
     {
      "tag": "team model",
-     "t": "Team ratings project 238.3 points, 3.8 on your side of 234.5.",
+     "t": "Team ratings project 238.3 points, 4.8 on your side of 233.5.",
      "rec": null
     }
    ],
    "against": [
     {
      "tag": "line move",
-     "t": "The line has moved against this side since it opened (237.5 to 234.5).",
+     "t": "The line has moved against this side since it opened (237.5 to 233.5).",
      "rec": [
       344,
       308
@@ -1876,16 +2179,24 @@
    ],
    "story": {
     "angle": "Model",
-    "lead": "Goes over in 56% of 10,000 simulated games.",
-    "risk": "The line has moved against this side since it opened (237.5 to 234.5)."
+    "lead": "Goes over in 60% of 10,000 simulated games.",
+    "risk": "The line has moved against this side since it opened (237.5 to 233.5)."
    },
    "play_to": {
-    "floor_dec": 1.992,
-    "floor_am": -101,
+    "floor_dec": 1.923,
+    "floor_am": -108,
     "line": null,
-    "next": 235.5
+    "next": 234.5
    },
    "watch": [
+    {
+     "pid": "4432158",
+     "name": "Evan Mobley",
+     "team": "CLE",
+     "status": "Probable",
+     "self": false,
+     "min": 31.9
+    },
     {
      "pid": "3032977",
      "name": "Giannis Antetokounmpo",
@@ -1895,30 +2206,30 @@
      "min": 31.6
     },
     {
-     "pid": "4432158",
-     "name": "Evan Mobley",
-     "team": "CLE",
-     "status": "Probable",
-     "self": false,
-     "min": 29.3
-    },
-    {
      "pid": "6475",
      "name": "Klay Thompson",
      "team": "MIA",
-     "status": "Questionable",
+     "status": "Ques",
      "self": false,
      "min": 24.2
+    },
+    {
+     "pid": "5041951",
+     "name": "Meleek Thomas",
+     "team": "CLE",
+     "status": "Doubtful",
+     "self": false,
+     "min": 20.9
     }
    ],
    "kill": [
-    "The line reaching 235.5",
-    "The price at 234.5 going past \u2212101",
-    "A change in Giannis Antetokounmpo (questionable), Evan Mobley (probable), Klay Thompson (questionable): the model re-prices on the next run"
+    "The line reaching 234.5",
+    "The price at 233.5 going past \u2212108",
+    "A change in Evan Mobley (probable), Giannis Antetokounmpo (questionable), Klay Thompson (ques): the model re-prices on the next run"
    ],
    "market": {
     "open": null,
-    "now": 234.5,
+    "now": 233.5,
     "kalshi": null
    },
    "started": false,
@@ -1939,11 +2250,8 @@
     }
    },
    "first_seen": "2026-12-10T16:47:01Z",
-   "removed": {
-    "at": "2026-12-10T17:16:58Z",
-    "why": "confidence fell 30 \u2192 28"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "New"
   }
  },
  "changes": [
@@ -2163,6 +2471,76 @@
    "kind": "removed",
    "text": "Removed: CLE @ MIA Over 234.5 \u2014 confidence fell 30 \u2192 28",
    "alert": false
+  },
+  {
+   "at": "2026-12-10T18:03:48Z",
+   "key": "p|6475|reb|Under",
+   "kind": "added",
+   "text": "Added: Klay Thompson Under 2.5 rebounds at \u2212154, conviction 38",
+   "alert": true
+  },
+  {
+   "at": "2026-12-10T18:03:48Z",
+   "key": "p|4395712|ast|Over",
+   "kind": "line",
+   "text": "Andrew Nembhard: line 5.5 at \u2212125 \u2192 5.5 at \u2212128 \u2014 past the play-to line; don't add at this number",
+   "alert": true
+  },
+  {
+   "at": "2026-12-10T18:03:48Z",
+   "key": "p|4432639|reb|Under",
+   "kind": "added",
+   "text": "Added: Jabari Smith Jr. Under 6.5 rebounds at \u2212154, conviction 35",
+   "alert": true
+  },
+  {
+   "at": "2026-12-10T18:03:48Z",
+   "key": "p|4601025|reb|Under",
+   "kind": "removed",
+   "text": "Removed: Pelle Larsson Under 3.5 rebounds \u2014 no longer +EV at tonight's line (3.5 at -128)",
+   "alert": true
+  },
+  {
+   "at": "2026-12-10T18:03:48Z",
+   "key": "p|3202|reb|Under",
+   "kind": "removed",
+   "text": "Removed: Kevin Durant Under 5.5 rebounds \u2014 no longer +EV at tonight's line (5.5 at -139)",
+   "alert": true
+  },
+  {
+   "at": "2026-12-10T18:03:48Z",
+   "key": "g|401937111|total|Over",
+   "kind": "back",
+   "text": "Back on the board: CLE @ MIA Over 233.5 at \u2212116",
+   "alert": false
+  },
+  {
+   "at": "2026-12-10T18:03:48Z",
+   "key": "g|401937111|total|Over",
+   "kind": "line",
+   "text": "CLE @ MIA Over 233.5: line 234.5 at \u2212109 \u2192 233.5 at \u2212116",
+   "alert": false
+  },
+  {
+   "at": "2026-12-10T18:03:48Z",
+   "key": "g|401937111|total|Over",
+   "kind": "injury",
+   "text": "Klay Thompson questionable \u2192 ques (CLE @ MIA Over 233.5 re-priced: 233.5 at \u2212116, conviction 30)",
+   "alert": false
+  },
+  {
+   "at": "2026-12-10T18:03:48Z",
+   "key": "g|401937108|spread|away",
+   "kind": "line",
+   "text": "CHI +9.5 (CHI @ ORL): line 8.5 at \u2212111 \u2192 9.5 at \u2212119",
+   "alert": false
+  },
+  {
+   "at": "2026-12-10T18:03:48Z",
+   "key": "g|401937117|total|Under",
+   "kind": "removed",
+   "text": "Removed: HOU @ LAC Under 220.5 \u2014 line moved 220.5 \u2192 222.5",
+   "alert": false
   }
  ],
  "narratives": [
@@ -2220,7 +2598,7 @@
    "source": "https://detroitjockcity.com/pistons-injury-report-paints-bleak-picture-ahead-thursday-clash-sixers-01m9egp8jfxr"
   }
  ],
- "alerts": 5,
+ "alerts": 6,
  "slate": {
   "games": 13,
   "to_tip": 13,
@@ -2237,6 +2615,16 @@
     "status": "Questionable"
    },
    {
+    "name": "AJ Dybantsa",
+    "team": "WSH",
+    "status": "Questionable"
+   },
+   {
+    "name": "Evan Mobley",
+    "team": "CLE",
+    "status": "Probable"
+   },
+   {
     "name": "Giannis Antetokounmpo",
     "team": "MIA",
     "status": "Questionable"
@@ -2247,11 +2635,6 @@
     "status": "Questionable"
    },
    {
-    "name": "Evan Mobley",
-    "team": "CLE",
-    "status": "Probable"
-   },
-   {
     "name": "Terrence Shannon Jr.",
     "team": "MIN",
     "status": "Questionable"
@@ -2259,10 +2642,10 @@
    {
     "name": "Klay Thompson",
     "team": "MIA",
-    "status": "Questionable"
+    "status": "Ques"
    }
   ],
-  "picks": 7
+  "picks": 9
  },
  "leans_record": {
   "w": 52,
@@ -2272,7 +2655,7 @@
  },
  "patterns_agent": {
   "day": "2026-12-10",
-  "updated": "2026-12-10T17:15:50Z",
+  "updated": "2026-12-10T18:00:58Z",
   "counts": {
    "Confident": 0,
    "Consider": 1,
@@ -2345,5 +2728,5 @@
   ]
  },
  "patterns_n": 10638,
- "updated": "2026-12-10T17:45:31Z"
+ "updated": "2026-12-10T18:03:48Z"
 }
