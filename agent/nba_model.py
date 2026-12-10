@@ -22,14 +22,23 @@ STATS = {"pts": "points", "reb": "rebounds", "ast": "assists", "tpm": "threes", 
          "ra": "reb+ast"}
 ODDS_KEY = {"pts": "player_points", "reb": "player_rebounds", "ast": "player_assists",
             "tpm": "player_threes", "pra": "player_points_rebounds_assists", "ra": "player_rebounds_assists"}
-COUNT_STATS = {"reb", "ast", "tpm", "ra"}
+COUNT_STATS = {"reb", "ast", "tpm", "ra", "stl", "blk", "tov"}
+# Shadow stats (Dec 9 2026): projected and graded every night, never bet until promoted. Turnovers are game-script context
+# only (the owner can't bet them). They live in the model's tables but stay out of STATS, so nothing that bets sees them.
+SHADOW_STATS = {"stl": "steals", "blk": "blocks", "tov": "turnovers"}
+MODEL_STATS = {**STATS, **SHADOW_STATS}
+SHADOW_ODDS = {"stl": "player_steals", "blk": "player_blocks"}
 ROLE_NAME = {"PG": "point guards", "SG": "shooting guards", "SF": "small forwards", "PF": "power forwards", "C": "centers"}
 PRIOR = {"dvp": 10.0, "sim": 8.0, "h2h": 5.0, "ha": 25.0}
 # How hard each stat leans on the matchup, calibrated walk-forward on 2025-26 (slope of actual vs predicted).
-STAT_CAL = {"pts": 0.70, "reb": 1.00, "ast": 0.70, "tpm": 0.55, "pra": 0.95, "ra": 1.00}   # ra: slope 1.06 walk-forward (Oct 2026)
+STAT_CAL = {"pts": 0.70, "reb": 1.00, "ast": 0.70, "tpm": 0.55, "pra": 0.95, "ra": 1.00,
+            "stl": 0.50, "blk": 0.50, "tov": 0.50}   # shadow stats: half strength until their own walk-forward fit   # ra: slope 1.06 walk-forward (Oct 2026)
 
 
 def _val(p, s):
+    if s in SHADOW_STATS:
+        v = nd.pv(p, {"stl": nd.P_STL, "blk": nd.P_BLK, "tov": nd.P_TOV}[s])
+        return v or 0.0
     if s == "pts":
         return p[nd.P_PTS]
     if s == "reb":
@@ -81,7 +90,7 @@ class Model:
                              "season": season, "sw": sw, "home": g["teams"][t]["home"], "gpos": p[nd.P_GPOS],
                              "min": p[nd.P_MIN], "start": p[nd.P_START], "tpa": p[nd.P_TPA], "fga": p[nd.P_FGA],
                              "fta": p[nd.P_FTA], "tov": p[nd.P_TOV],
-                             "mar": g["teams"][t]["score"] - g["teams"][o]["score"], **{s: _val(p, s) for s in STATS}})
+                             "mar": g["teams"][t]["score"] - g["teams"][o]["score"], **{s: _val(p, s) for s in MODEL_STATS}})
         self.rows = rows
         self._players()
         self._teams(team_games)
@@ -115,10 +124,10 @@ class Model:
                 sr = [r for r in rs if r["season"] == season]
                 m = sum(r["min"] for r in sr)
                 if m >= 120:
-                    srate[season] = {s: sum(r[s] for r in sr) / m for s in STATS}
+                    srate[season] = {s: sum(r[s] for r in sr) / m for s in MODEL_STATS}
             allm = sum(r["min"] for r in rs)
             P[pid] = {"pid": pid, "name": last["name"], "team": last["team"], "role": role, "per36": per36,
-                      "srate": srate, "rate_all": {s: sum(r[s] for r in rs) / allm for s in STATS},
+                      "srate": srate, "rate_all": {s: sum(r[s] for r in rs) / allm for s in MODEL_STATS},
                       "games": len(rs), "cur_games": sum(1 for r in rs if r["season"] == self.cur)}
         # profile z-scores for similarity
         keys = ("pts", "reb", "ast", "tpa", "fta", "fga")
@@ -165,14 +174,14 @@ class Model:
             if r["pid"] not in self.players or r["min"] < 6:
                 continue
             rr = {}
-            for s in STATS:
+            for s in MODEL_STATS:
                 e = self.rate(r["pid"], s, r["season"]) * r["min"]
                 rr[s] = max(0.25, min(3.0, (r[s] + 0.5) / (e + 0.5)))
             w = r["sw"] * min(r["min"], 40) / 36
             self.res_rows.append((r, rr, w))
         # Center: averaging log ratios of noisy counts drifts below zero, which would make every
         # matchup look like an under. Rescale so the league-average matchup is exactly neutral.
-        for st in STATS:
+        for st in MODEL_STATS:
             tw = sum(w for _, _, w in self.res_rows)
             c = math.exp(sum(w * math.log(rr[st]) for _, rr, w in self.res_rows) / tw) if tw else 1.0
             for _, rr, _ in self.res_rows:
@@ -186,12 +195,12 @@ class Model:
         self.dvp_tab = {}
         for o in self.teams:
             for role in ROLE_NAME:
-                for s in STATS:
+                for s in MODEL_STATS:
                     xs = [(rr[s], w) for r, rr, w in self.by_opp[o] if self.players[r["pid"]]["role"] == role]
                     self.dvp_tab[(o, role, s)] = self._shrunk(xs, PRIOR["dvp"])
         self.dvp_rank = {}
         for role in ROLE_NAME:
-            for s in STATS:
+            for s in MODEL_STATS:
                 order = sorted(self.teams, key=lambda o: self.dvp_tab[(o, role, s)][0], reverse=True)
                 for i, o in enumerate(order):
                     self.dvp_rank[(o, role, s)] = i + 1    # 1 = gives up the most
@@ -309,12 +318,12 @@ class Model:
         rk = self.dvp_rank.get((opp, p["role"], s), 0)
         sig = [
             {"k": "dvp", "v": round(dvp, 3), "n": round(n_dvp, 1), "rank": rk,
-             "txt": f"{opp} gives {ROLE_NAME[p['role']]} {_pct(dvp)} {STATS[s]} vs their norm "
+             "txt": f"{opp} gives {ROLE_NAME[p['role']]} {_pct(dvp)} {MODEL_STATS[s]} vs their norm "
                     + (f"(#{rk} softest of {self.n_teams})" if rk <= self.n_teams / 2 else f"(#{self.n_teams - rk + 1} toughest of {self.n_teams})")},
             {"k": "sim", "v": round(sim, 3), "n": n_close,
-             "txt": f"Players with his profile: {_pct(sim)} {STATS[s]} vs {opp} ({n_close} close comps)"},
+             "txt": f"Players with his profile: {_pct(sim)} {MODEL_STATS[s]} vs {opp} ({n_close} close comps)"},
             {"k": "h2h", "v": round(h2h, 3), "n": len(h2h_games),
-             "txt": (f"His history vs {opp}: {_avg(h2h_games, s)} {STATS[s]}/g in {len(h2h_games)} games ({_pct(h2h)})"
+             "txt": (f"His history vs {opp}: {_avg(h2h_games, s)} {MODEL_STATS[s]}/g in {len(h2h_games)} games ({_pct(h2h)})"
                      if h2h_games else f"No history vs {opp} yet")},
             {"k": "chances", "v": round(chances, 3),
              "txt": f"{opp} games have {_pct(chances)} rebounds up for grabs vs the league (missed shots and extra possessions)"},
@@ -385,7 +394,7 @@ def season_now(d=None):
 
 # ---------------- game environment ----------------
 # Elasticities from tests/environment.py (three walk-forward cuts on 2025-26), cut roughly in half to be safe.
-ENV_W = {"pts": 0.3, "reb": 0.3, "ast": 0.5, "tpm": 0.25, "pra": 0.3, "ra": 0.35}
+ENV_W = {"pts": 0.3, "reb": 0.3, "ast": 0.5, "tpm": 0.25, "pra": 0.3, "ra": 0.35, "stl": 0.0, "blk": 0.0, "tov": 0.0}
 
 
 def environment(model):

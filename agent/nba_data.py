@@ -21,6 +21,13 @@ except Exception:
 
 # player row layout inside a game
 P_ID, P_NAME, P_TEAM, P_GPOS, P_MIN, P_PTS, P_REB, P_AST, P_TPM, P_TPA, P_FGA, P_FTA, P_TOV, P_START = range(14)
+P_STL, P_BLK, P_PF, P_FTM = range(14, 18)     # added Dec 9 2026 (steals/blocks props in shadow, fouls and free throws
+ROW_LEN = 18                                   # for the referee link); older rows are backfilled by refresh()
+
+
+def pv(p, i):
+    """A player-row value that older rows may not have yet (None until backfilled)."""
+    return p[i] if len(p) > i else None
 
 
 def get(url, tries=3):
@@ -79,12 +86,15 @@ def save_shots(sdb, games=None):
             p.write_text(new)
 
 
-def refresh(season, workers=8, only_missing=True, log=print):
+def refresh(season, workers=8, only_missing=True, log=print, limit=None):
     """Re-fetch stored games to add fields added later (linescores, pregame line, shots)."""
     db = load(season)
     sdb = load_shots(season) if season >= SHOT_SEASON_MIN else None
     ids = [gid for gid, g in db["games"].items() if not only_missing or "ls" not in g
-           or (sdb is not None and gid not in sdb["games"])]
+           or (sdb is not None and gid not in sdb["games"])
+           or any(len(p) < ROW_LEN for p in g.get("players", []))]
+    if limit:
+        ids = ids[:limit]
     with ThreadPoolExecutor(workers) as ex:
         res = list(ex.map(lambda gid: (gid, _safe(parse_summary, gid)), ids))
     n = 0
@@ -171,7 +181,9 @@ def parse_summary(eid):
                                        (ath.get("position") or {}).get("abbreviation", ""), mins,
                                        _num(s[idx["PTS"]]), _num(s[idx["REB"]]), _num(s[idx["AST"]]),
                                        tpm, tpa, fga, fta, _num(s[idx["TO"]]) if "TO" in idx else 0,
-                                       1 if a.get("starter") else 0])
+                                       1 if a.get("starter") else 0,
+                                       _num(s[idx["STL"]]) if "STL" in idx else 0, _num(s[idx["BLK"]]) if "BLK" in idx else 0,
+                                       _num(s[idx["PF"]]) if "PF" in idx else 0, ftm])
     return out
 
 
@@ -293,9 +305,13 @@ def update(log=print):
     else:
         start = date(cur - 1, 10, 1)
     start = max(start, today - timedelta(days=21))
-    if start <= today:
-        return ingest(start, today, log=log)
-    return 0
+    n = ingest(start, today, log=log) if start <= today else 0
+    for s_ in (cur - 1, cur):                              # steals/blocks/fouls backfill, a slice a night (free)
+        try:
+            refresh(s_, limit=250, log=log)
+        except Exception as e:
+            log(f"[nba] backfill {s_} failed: {e}")
+    return n
 
 
 def all_games(seasons):

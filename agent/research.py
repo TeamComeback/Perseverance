@@ -46,7 +46,12 @@ def slate_all(d):
         c = e["competitions"][0]
         t = {x["homeAway"]: x for x in c["competitors"]}
         h, a = t["home"]["team"], t["away"]["team"]
+        note = " ".join(n.get("headline") or "" for n in (c.get("notes") or []))
         out.append({"espn_id": e["id"], "start": e["date"], "state": e["status"]["type"].get("state", "pre"),
+                    # Dec 9 2026: NBA Cup knockout games (and any neutral-site game). ESPN still calls one team "home"
+                    # at a neutral site (the Cup final), so home splits, home court and travel are switched off for it.
+                    "neutral": bool(c.get("neutralSite")), "event": note.strip(),
+                    "knockout": ("NBA Cup" in note or "In-Season" in note) and "Group" not in note,
                     "home": h["abbreviation"], "away": a["abbreviation"], "home_name": h["displayName"],
                     "away_name": a["displayName"], "home_nick": h.get("name", ""), "away_nick": a.get("name", ""),
                     "home_score": t["home"].get("score"), "away_score": t["away"].get("score")})
@@ -144,7 +149,7 @@ def context(log=print, refresh=True):
                     status = r["inj"]
                 proj = {}
                 for s in ALL_STATS:
-                    pr = model.project(pid, s, opp, home, W, mins=mins if mins > 0 else None)
+                    pr = model.project(pid, s, opp, None if g.get("neutral") else home, W, mins=mins if mins > 0 else None)
                     fs = (TUNE.get("stat_factor") or {}).get(s)
                     if fs and abs(fs - 1) >= 0.005:          # learned level correction (keeps the matchup lean)
                         pr["proj"] = round(pr["proj"] * fs, 2); pr["base"] = round(pr["base"] * fs, 2)
@@ -300,6 +305,8 @@ def situations(model, games, cards, day, log=print):
             spots[side] = {"pts": pts, "why": [[v, w] for v, w in why], "rest": f["rest"], "b2b": f["b2b"], "miles": f["miles"],
                            "miles7": f["miles7"], "tz": f["tz"], "alt": f["alt"], "road_trip": f["road_trip"], "games7": f["games7"]}
         spots["net_home"] = round(spots["home"]["pts"] - spots["away"]["pts"], 2)
+        if g.get("neutral"):                       # neither team is at home: travel/rest still shown, no home edge
+            spots["net_home"] = 0.0; spots["neutral"] = g.get("event") or "neutral site"
         card["spots"] = spots
         cr = refs.crew(db, gday.isoformat(), g["home"], g["away"])
         if cr:
@@ -308,14 +315,15 @@ def situations(model, games, cards, day, log=print):
 
 
 # ------------------------------------------------------------------ team model (display only)
-def team_projection(model, home, away, net_home=0.0):
+def team_projection(model, home, away, net_home=0.0, neutral=False):
     T = model.teams
     if home not in T or away not in T:
         return None
     lg_o = sum(t["ortg"] for t in T.values()) / len(T)
     pace = (T[home]["pace"] + T[away]["pace"]) / 2
-    hp = pace * (T[home]["ortg"] + T[away]["drtg"] - lg_o) / 100 + 1.4
-    ap = pace * (T[away]["ortg"] + T[home]["drtg"] - lg_o) / 100 - 1.4
+    hc = 0.0 if neutral else 1.4
+    hp = pace * (T[home]["ortg"] + T[away]["drtg"] - lg_o) / 100 + hc
+    ap = pace * (T[away]["ortg"] + T[home]["drtg"] - lg_o) / 100 - hc
     if net_home:                                    # schedule spots (back-to-back, eastward travel): half to each team's score
         hp += net_home / 2; ap -= net_home / 2
     return {"home": round(hp, 1), "away": round(ap, 1), "total": round(hp + ap, 1), "spread_home": round(ap - hp, 1),
@@ -369,7 +377,7 @@ def slate_flags(ctx, dates):
     flags, cards = {}, {}
     for g in ctx["games"]:
         gd = datetime.fromisoformat(g["start"][:10]).date()
-        tp = team_projection(ctx["model"], g["home"], g["away"])
+        tp = team_projection(ctx["model"], g["home"], g["away"], neutral=g.get("neutral", False))
         m = mk.get((_nick(g.get("home_name")), _nick(g.get("away_name")))) or {}
         sp, tot = m.get("spread_home"), m.get("total")
         imp = None
@@ -795,6 +803,8 @@ def build_shots(ctx, pids):
 def build_dvp(model):
     tab = {}
     for (o, role, s), (f, n) in model.dvp_tab.items():
+        if s not in nm.STATS:                    # shadow stats (steals, blocks, turnovers) stay off the bettable tables
+            continue
         tab.setdefault(o, {}).setdefault(role, {})[s] = [round(f, 3), model.dvp_rank.get((o, role, s), 0)]
     teams = {t: {k: (round(v, 1) if isinstance(v, float) else v) for k, v in d.items()} for t, d in model.teams.items()}
     return {"roles": nm.ROLE_NAME, "stats": {s: nm.STATS[s] for s in ALL_STATS}, "n_teams": model.n_teams,
@@ -1050,8 +1060,10 @@ def game_cards(ctx):
     out = []
     for g in ctx["games"]:
         card = (ctx.get("slate_cards") or {}).get(g["espn_id"]) or {}
-        tp = team_projection(ctx["model"], g["home"], g["away"], (card.get("spots") or {}).get("net_home") or 0.0)
+        tp = team_projection(ctx["model"], g["home"], g["away"], (card.get("spots") or {}).get("net_home") or 0.0,
+                             neutral=g.get("neutral", False))
         out.append({**{k: g[k] for k in ("espn_id", "start", "state", "home", "away", "home_name", "away_name")},
+                    "neutral": g.get("neutral", False), "event": g.get("event", ""), "knockout": g.get("knockout", False),
                     "model": tp, "vegas": (ctx.get("slate_cards") or {}).get(g["espn_id"]),
                     "spots": card.get("spots"), "refs": card.get("refs"),
                     "rates": _safe_rates(ctx, g)})

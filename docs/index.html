@@ -719,7 +719,7 @@ input,select,textarea,input.search{font-size:16px!important}
   <section class="view" id="v-games"></section>
   <section class="view" id="v-sim"></section>
   <section class="view" id="v-bets"></section>
-  <section class="view" id="v-model"><div class="seg mseg" id="mSeg"></div><div class="mview" id="v-health"></div><div class="mview" id="v-book"></div><div class="mview" id="v-trends"></div><div class="mview" id="v-agent"></div><div class="mview" id="v-edge"></div><div class="mview" id="v-patterns"></div><div class="mview" id="v-professor"></div><div class="mview" id="v-sentinel"></div><div class="mview" id="v-orion"></div></section>
+  <section class="view" id="v-model"><div class="seg mseg" id="mSeg"></div><div class="mview" id="v-health"></div><div class="mview" id="v-book"></div><div class="mview" id="v-trends"></div><div class="mview" id="v-agent"></div><div class="mview" id="v-edge"></div><div class="mview" id="v-patterns"></div><div class="mview" id="v-professor"></div><div class="mview" id="v-sentinel"></div><div class="mview" id="v-orion"></div><div class="mview" id="v-synapse"></div></section>
   <p class="note">Paper money only. A good paper run is not a reason to bet real money: small samples lie.</p>
 </div>
 
@@ -1720,10 +1720,10 @@ document.addEventListener("click", e => { const g = e.target.closest && e.target
 // ===================================================== Model tab: health, trends, agent
 function renderModel() {
   const sub = store.get("msub", "health");
-  $("mSeg").innerHTML = [["health", "Health"], ["book", "Our book"], ["trends", "Trends"], ["edge", "Edge Lab"], ["patterns", "Patterns"], ["professor", "Professor"], ["sentinel", "Sentinel"], ["orion", "Orion"], ["agent", "Agent"]].map(([k, l]) => `<button data-m="${k}" class="${k === sub ? "on" : ""}">${l}</button>`).join("");
+  $("mSeg").innerHTML = [["health", "Health"], ["book", "Our book"], ["trends", "Trends"], ["edge", "Edge Lab"], ["patterns", "Patterns"], ["professor", "Professor"], ["sentinel", "Sentinel"], ["orion", "Orion"], ["synapse", "Synapse"], ["agent", "Agent"]].map(([k, l]) => `<button data-m="${k}" class="${k === sub ? "on" : ""}">${l}</button>`).join("");
   $("mSeg").querySelectorAll("button").forEach(b => b.onclick = () => { store.set("msub", b.dataset.m); renderModel(); });
   document.querySelectorAll("#v-model .mview").forEach(el => el.style.display = el.id === "v-" + sub ? "" : "none");
-  ({health: renderHealth, book: renderBook, trends: renderTrends, agent: renderAgent, edge: renderEdge, patterns: renderPatterns, professor: renderProfessor, sentinel: renderSentinel, orion: renderOrion})[sub]();
+  ({health: renderHealth, book: renderBook, trends: renderTrends, agent: renderAgent, edge: renderEdge, patterns: renderPatterns, professor: renderProfessor, sentinel: renderSentinel, orion: renderOrion, synapse: renderSynapse})[sub]();
 }
 // ---------- Our Book: the lines we post ourselves, frozen at 9am, noon, 3pm, 6pm and each tip, graded nightly ----------
 const OB_ORDER = ["9am", "noon", "3pm", "6pm", "tip"], OB_LBL = {"9am": "9 AM", noon: "Noon", "3pm": "3 PM", "6pm": "6 PM", tip: "Tip"};
@@ -4584,6 +4584,40 @@ function professorHtml(lab, doc) {
     ${done.length ? fold("Promoted", `<span class="tag">${done.length}</span>`, `<div class="card">${done.map(x => card(x)).join("")}</div>`, false) : ""}
     ${fold("Activity", "", `<div class="card">${((lab && lab.log) || []).slice(-12).reverse().map(e => `<div class="ti"><span>${esc(e.text)}<br><span class="dim" style="font-size:12px">${esc(e.card)} · ${ago(e.at)}</span></span></div>`).join("") || '<div class="desc">No activity yet.</div>'}</div>`, false)}`;
 }
+// Synapse (agent/synapse.py, Dec 9 2026): new connections between data the model already has, every one in shadow first.
+const SYN_NAME = {opp_def: "Opponent's missing defender", refs_ft: "Referee crew → free-throw points", sharp_tt: "Sharp books' team total",
+  team_tt: "Team model's team total", ko_min: "NBA Cup knockout minutes", stl: "Steals props", blk: "Blocks props", tov: "Turnovers (game script)"};
+function synapseHtml(s) {
+  if (!s) return '<div class="empty">The Synapse starts with the next props run.</div>';
+  const sb = s.scoreboard || {}, tn = s.tonight || {}, h = s.h2_live, ht = s.history_test || {};
+  const vcls = v => /helps|beats/.test(v || "") ? "pos" : /no help|market/.test(v || "") ? "neg" : "dim";
+  const rows = Object.keys(SYN_NAME).map(k => {
+    const o = sb[k], n = (tn.by_kind || {})[k] || 0;
+    const right = o && o.right_way != null ? Math.round(o.right_way * 100) + "% right way" : "";
+    const miss = o && o.miss_live != null ? `miss ${o.miss_live} → ${o.miss_shadow}` : "";
+    const ll = o && o.lines ? `log loss model ${o.ll_model} · market ${o.ll_market} · blend ${o.ll_blend}` : "";
+    return `<div class="ur"><div><b>${SYN_NAME[k]}</b><div class="desc">${[n ? n + " tonight" : "", o ? o.n + " graded" : "not graded yet", right, miss, ll].filter(Boolean).join(" · ")}</div></div>
+      <span class="${vcls(o && o.verdict)}">${esc((o && o.verdict) || "collecting")}</span></div>`;
+  }).join("");
+  const hl = h ? `<div class="ur"><div><b>Second halves → halftime live price</b><div class="desc">${h.n} halftimes · log loss ${h.ll_base} without → ${h.ll_shadow} with each team's 2H tendency</div></div><span class="${vcls(h.verdict)}">${esc(h.verdict || "")}</span></div>` : "";
+  const hist = Object.entries(ht).map(([k, o]) => `<div class="ur"><div><b>${SYN_NAME[k]} history</b><div class="desc">${o.lines} closing lines · model ${o.ll_model} vs market ${o.ll_market} · paper ${o.paper_bets} bets, ${o.paper_roi == null ? "—" : (o.paper_roi * 100).toFixed(1) + "% ROI"}</div></div><span class="${vcls(o.verdict)}">${esc(o.verdict)}</span></div>`).join("");
+  const cup = (tn.cup || []).map(c => `<div class="ur"><div><b>${esc(c.away)} vs ${esc(c.home)}</b><div class="desc">${esc(c.event || "")}${c.neutral ? " · neutral site: no home court, no home splits" : ""}</div></div><span class="gold">knockout</span></div>`).join("");
+  const tov = (tn.script_tov || []).map(t => `${esc(t.team)} ${t.tov}`).join(" · ");
+  const cm = s.contribution || [], cnt = {};
+  cm.forEach(x => cnt[x.feeds] = (cnt[x.feeds] || 0) + 1);
+  const cmRows = cm.map(x => `<div class="ur"><div><b>${esc(x.name)}</b><div class="desc">${esc(x.file)} → ${esc(x.how || (x.readers || []).join(", ") || "nothing reads it yet")}</div></div><span class="${x.feeds === "bets" ? "pos" : x.feeds === "learning" ? "" : "neg"}">${esc(x.feeds)}</span></div>`).join("");
+  return `<div class="hint">New connections between data the model already has. Every link runs in shadow: projected each props run, graded each night. None touches a bet until its record clears the bar and you approve it.</div>
+    ${sec("syn-links", "Shadow links", Object.keys(sb).length + " graded", `<div class="ulist">${rows}${hl}</div>`, true)}
+    ${hist ? sec("syn-hist", "Steals and blocks: history test", "", `<div class="ulist">${hist}</div>`, true) : ""}
+    ${cup ? sec("syn-cup", "NBA Cup", "", `<div class="ulist">${cup}</div>`, true) : ""}
+    ${tov ? sec("syn-tov", "Projected turnovers tonight (game script)", "", `<div class="desc" style="padding:12px">${tov}</div>`, false) : ""}
+    ${sec("syn-map", "Who feeds the model", Object.entries(cnt).map(([k, v]) => v + " " + k).join(" · "), `<div class="ulist">${cmRows}</div>`, false)}`;
+}
+async function renderSynapse() {
+  $("v-synapse").innerHTML = '<div class="empty">Loading…</div>';
+  $("v-synapse").innerHTML = synapseHtml(await get("synapse.json", null));
+}
+
 async function renderProfessor() {
   $("v-professor") && ($("v-professor").innerHTML = '<div class="empty">Loading…</div>');
   const [lab, doc] = await Promise.all([get("professor_lab.json", null), get("agents/professor.json", null)]);

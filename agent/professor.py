@@ -513,8 +513,14 @@ def brief():
     strat = _load("agents/strategy.json", {}) or {}
     slog = (_load("agents/strategy_log.json", []) or [])[-10:]
     rows = live_rows()
+    try:
+        from . import synapse
+        syn = synapse.brief()
+    except Exception:
+        syn = None
     return {
         "role": "professor", "now": store.iso(store.now()),
+        "synapse": syn,    # Dec 9 2026: the shadow links' scoreboard and which agents feed nothing yet: build cards from it
         "how_it_works": "Design idea cards (see schema). The lab backtests them walk-forward on free data and, if they pass the rising bar, scores them in shadow on days they have never seen. You never run code that changes anything.",
         "datasets": {"live": {"rows": len(rows), "days": len({r['day'] for r in rows}), "columns": list(COLS), "categories": {"mk": ["ml", "spread", "total"], "side": ["home", "away", "over", "under"]},
                               "notes": "one row per game, market, side and period (first snapshot of the period, periods 1-4). mkt = DraftKings no-vig chance of the side, sim = the sim's chance, scr = the game-script chance, y = the side won. cl_p = pregame no-vig chance (moneylines only). Formulas: + - * / abs min max < > == and numbers, over those columns."}},

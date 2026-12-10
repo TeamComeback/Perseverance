@@ -186,15 +186,16 @@ def _recent(rows, day, n=10):
 
 
 # ------------------------------------------------------------------ prediction
-def predict(m, home, away, b2b_home=0.0, b2b_away=0.0):
+def predict(m, home, away, b2b_home=0.0, b2b_away=0.0, neutral=False):
     e, p = m["eff"], m["pace"]
     if home not in e["O"] or away not in e["O"]:
         return None
     be, bp = e["beta"], p["beta"]
     pace = (2 * p["mu"] + p["O"].get(home, 0) + p["D"].get(away, 0) + p["O"].get(away, 0) + p["D"].get(home, 0)) / 2 \
         + (bp["b2b"] + bp["ob2b"]) * (b2b_home + b2b_away) / 2
-    hp = e["mu"] + e["O"][home] + e["D"].get(away, 0) + be["home_s"] * 0.5 + be["b2b"] * b2b_home + be["ob2b"] * b2b_away
-    ap = e["mu"] + e["O"][away] + e["D"].get(home, 0) - be["home_s"] * 0.5 + be["b2b"] * b2b_away + be["ob2b"] * b2b_home
+    hs = 0.0 if neutral else 0.5                    # neutral site (NBA Cup final): no home court
+    hp = e["mu"] + e["O"][home] + e["D"].get(away, 0) + be["home_s"] * hs + be["b2b"] * b2b_home + be["ob2b"] * b2b_away
+    ap = e["mu"] + e["O"][away] + e["D"].get(home, 0) - be["home_s"] * hs + be["b2b"] * b2b_away + be["ob2b"] * b2b_home
     h, a = pace * hp / 100, pace * ap / 100
     return {"home": h, "away": a, "margin": h - a, "total": h + a, "pace": pace}
 
@@ -464,7 +465,7 @@ def tonight(m, RS, today, log=print):
         h, a = g["home"], g["away"]
         sp = (g.get("vegas") or {}).get("spots") or g.get("spots") or {}
         b2b = lambda side: 1.0 if (sp.get(side) or {}).get("rest") == 0 else 0.0
-        pr = predict(m, h, a, b2b("home"), b2b("away"))
+        pr = predict(m, h, a, b2b("home"), b2b("away"), neutral=bool(g.get("neutral")))
         if not pr:
             continue
         rh = roster.tonight(RS, h, by_team.get(h, {})) if RS else {"pts": 0, "out": [], "back": []}
