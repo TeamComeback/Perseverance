@@ -642,6 +642,30 @@
   "orion_watch.json": {
    "name": "Your open NBA bets, shared with Orion from your phone",
    "fresh_h": 720
+  },
+  "synapse.json": {
+   "name": "Synapse: shadow links scoreboard and who feeds the model",
+   "fresh_h": 30
+  },
+  "synapse_log.json": {
+   "name": "Synapse: every shadow projection, graded",
+   "fresh_h": 30
+  },
+  "synapse_2h.json": {
+   "name": "Synapse: second-half profiles and the 2H-Comeback import",
+   "fresh_h": 30
+  },
+  "synapse_hist.json": {
+   "name": "Synapse: historical steals/blocks lines (bought once)",
+   "fresh_h": 2000
+  },
+  "synapse_bt.json": {
+   "name": "Synapse: steals/blocks history test",
+   "fresh_h": 2000
+  },
+  "shadowmk/{today}.json": {
+   "name": "Steals and blocks lines (shadow)",
+   "fresh_h": 30
   }
  },
  "desks": [
@@ -2083,6 +2107,24 @@
    "writes": [
     "orion.json",
     "orion_live.json"
+   ]
+  },
+  {
+   "id": "synapse",
+   "company": "audit",
+   "title": "Synapse",
+   "code": [
+    "agent/synapse.py"
+   ],
+   "job": "Makes new connections between data the model already has, all in shadow first: the opponent's missing defender, referee crews into points, the sharp books' and the team model's team totals, NBA Cup knockout minutes, steals and blocks props, turnovers for game script, and second-half profiles (with the 2H-Comeback repo's data) in the halftime live price. Grades every link nightly and keeps the map of which agent feeds the model.",
+   "reads": [
+    "sharp.json",
+    "team_model.json"
+   ],
+   "writes": [
+    "synapse.json",
+    "synapse_log.json",
+    "synapse_2h.json"
    ]
   }
  ],

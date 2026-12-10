@@ -237,6 +237,8 @@ def _scan(state, manual, client, budget, want=None):
     for score, sport, n in brain.pick_sports(state, client, budget, want=want):
         cost = len(config.markets_for(sport).split(","))
         essential = bool(want) and want(sport) == "close"
+        if config.thin_other(sport, essential):          # Dec 17 split: non-NBA boards every other run
+            continue
         if not budget.can(cost, essential):
             continue
         try:
@@ -674,6 +676,13 @@ def props_run(backup=False, slot=None):
     run_sims()
     save_all(state, manual, budget)
     print(state["journal"][-1]["text"])
+    try:                                             # Synapse (Dec 9): steals/blocks lines (own small cap) + shadow links
+        citynow.mark("synapse", "Synapse: steals/blocks lines and the shadow links for tonight", quiet=True)
+        from . import synapse
+        synapse.shadow_pull(ctx)
+        synapse.record(ctx)
+    except Exception as e:
+        print(f"[synapse] failed: {e}")
 
 
 def backtest_run():
@@ -839,6 +848,12 @@ def nightly():
         h2h.build(log=print)
     except Exception as e:
         brain.note(state, "error", f"Head to head failed: {e}")
+    try:
+        citynow.mark("synapse", "Synapse: grading the shadow links, second halves, who feeds the model", quiet=True)
+        from . import synapse
+        synapse.nightly(log=print)
+    except Exception as e:
+        print(f"[synapse] nightly failed: {e}")
     try:
         citynow.mark("teacher", "Night school: learning from the graded bets")
         from . import learn
@@ -1320,7 +1335,8 @@ if __name__ == "__main__":
      "sharp": lambda: sharp_run("snap"), "sharp-probe": lambda: sharp_run("probe"),
      "briefing": briefing_run, "scoreprobe": score_probe,
      "overseer": lambda: None, "orion": orion_run, "sentinel": lambda: __import__("agent.sentinel", fromlist=["run_pass"]).run_pass(force=True, mode="sentinel"), "professor": lambda: __import__("agent.professor", fromlist=["run_engine"]).run_engine(),
-     "probe": lambda: __import__("agent.probe", fromlist=["run"]).run()}[_mode]()
+     "probe": lambda: __import__("agent.probe", fromlist=["run"]).run(),
+     "synapse-bt": lambda: __import__("agent.synapse", fromlist=["backtest_run"]).backtest_run()}[_mode]()
     except Exception as _e:
         overseer.crash(_mode, _e)
         raise

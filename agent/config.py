@@ -26,7 +26,13 @@ PAID_MIN_PLAN = 1000       # a key whose plan (used + remaining) is smaller is t
 RESERVE_CREDITS = 300      # never spend below this — the hard floor
 OTHER_APPS_FLOOR = 60      # other apps on the same key stop buying odds below this balance (none share the paid key)
 RUN_CAP = 150              # most credits one run may spend: a runaway guard
-BACKTEST_MONTHLY = 5000    # credits per billing cycle the Backtester may spend on historical odds (its own ledger)
+# Credit split (owner, Dec 9 2026). This cycle (ends Dec 17): the Backtester's cap is raised once to 7,600 so ~3,000 spare
+# credits buy the steals/blocks history (synapse.py), and the sharp reference is held to 1,200 (it uses ~65 a day) so the
+# daily budget for everything else stays whole. From Dec 17: Backtester 3,000, sharp 2,000, steals/blocks live pulls
+# inside the day budget (synapse.SHADOW_MK_DAILY), and non-NBA boards scanned every other run (thin_other()).
+_NEW_SPLIT = __import__("datetime").datetime.now(__import__("datetime").timezone.utc) >= __import__("datetime").datetime(2026, 12, 17, tzinfo=__import__("datetime").timezone.utc)
+BACKTEST_MONTHLY = 3000 if _NEW_SPLIT else 7600   # credits per billing cycle the Backtester may spend (its own ledger)
+SYNAPSE_BT_CREDITS = 3000  # most the one-time steals/blocks history may spend
 PACE_HEADROOM = 0.15       # a run may be this far ahead of the day's even pace
 DAY_START_ET, DAY_END_ET = 9, 25   # the betting day the pace is spread over (9am to 1am ET)
 # Cadence (multi-agent framework, Nov 17): the in-program agents ride the 15-minute outside timer
@@ -68,7 +74,7 @@ SHARP_BOOKS = ("circasports", "pinnacle", "novig", "prophetx", "lowvig", "betonl
 SHARP_NAMES = {"circasports": "Circa", "pinnacle": "Pinnacle", "novig": "Novig", "prophetx": "ProphetX",
                "lowvig": "LowVig", "betonlineag": "BetOnline"}
 SHARP_WEIGHTS = {"circasports": 3.0, "pinnacle": 3.0, "novig": 2.0, "prophetx": 2.0, "lowvig": 1.0, "betonlineag": 1.0}
-SHARP_MONTHLY = 3000       # credits per billing cycle the sharp-book reference may spend (its own ledger, like the Backtester's)
+SHARP_MONTHLY = 2000 if _NEW_SPLIT else 1200   # per billing cycle for the sharp-book reference (its own ledger, like the Backtester's)
 SHARP_DAILY = 150          # and per ET day
 SPREAD_K = 0.033           # win-probability change per point of spread near a pick'em (~0.4 / a 12-point game sd)
 TOTAL_K = 0.03             # and per point of total
@@ -176,3 +182,15 @@ PLAYBOOKS = {
 # ---- Optional overnight strategist (Claude) ---------------------------------
 ANTHROPIC_API_KEY = os.environ.get("ANTHROPIC_API_KEY", "")
 STRATEGIST_MODEL = os.environ.get("STRATEGIST_MODEL", "claude-sonnet-5-5")
+
+
+THIN_OTHER_FROM = "2026-12-17"   # non-NBA boards every other run from here (owner, Dec 9 2026); NBA and closing lines untouched
+
+
+def thin_other(sport, essential=False, now=None):
+    """True when this run should skip a non-NBA board: from THIN_OTHER_FROM, on odd quarter-hour slots, never a closing line."""
+    import datetime as _d
+    now = now or _d.datetime.now(_d.timezone.utc)
+    if essential or sport == "basketball_nba" or now.strftime("%Y-%m-%d") < THIN_OTHER_FROM:
+        return False
+    return ((now.hour * 60 + now.minute) // 15) % 2 == 1
