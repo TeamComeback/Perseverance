@@ -312,7 +312,7 @@
    "p": 0.617,
    "p_sim": 0.706,
    "p_mkt": 0.584,
-   "p_kalshi": 0.597,
+   "p_kalshi": 0.591,
    "ev": -0.013,
    "verdict": "Pass \u00b7 Spot story: venue and recent form line up; main risk: chances.",
    "home": "WSH",
@@ -430,7 +430,7 @@
    "market": {
     "open": 4.5,
     "now": 4.5,
-    "kalshi": 0.597
+    "kalshi": 0.591
    },
    "started": false,
    "published": {
@@ -450,11 +450,8 @@
     }
    },
    "first_seen": "2026-12-10T11:45:23Z",
-   "removed": {
-    "at": "2026-12-10T21:02:34Z",
-    "why": "the ranked board's side flipped"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "Past play-to"
   },
   "p|4395712|ast|Over": {
    "key": "p|4395712|ast|Over",
@@ -1298,8 +1295,11 @@
     }
    },
    "first_seen": "2026-12-10T18:03:48Z",
-   "removed": null,
-   "status": "New"
+   "removed": {
+    "at": "2026-12-10T21:47:18Z",
+    "why": "no longer +EV at tonight's line (5.5 at +116)"
+   },
+   "status": "Removed"
   }
  },
  "leans": {
@@ -1408,29 +1408,29 @@
   "g|401937109|total|Over": {
    "key": "g|401937109|total|Over",
    "kind": "total",
-   "label": "IND @ WSH Over 233.5",
+   "label": "IND @ WSH Over 232.5",
    "espn_id": "401937109",
    "game": "IND @ WSH",
    "start": "2026-12-11T00:00Z",
    "side": "Over",
-   "point": 233.5,
-   "dec": 1.93,
-   "am": -108,
-   "conv": 31,
+   "point": 232.5,
+   "dec": 1.86,
+   "am": -116,
+   "conv": 30,
    "tier": "Pass",
-   "p": 0.502,
-   "p_sim": 0.584,
-   "p_mkt": 0.493,
+   "p": 0.521,
+   "p_sim": 0.608,
+   "p_mkt": 0.512,
    "p_kalshi": null,
    "ev": -0.03,
    "verdict": "Pass \u00b7 Model story: simulation and line move line up; main risk: blowout.",
    "home": "WSH",
    "away": "IND",
-   "why": "Sim total 237.8 vs 233.5 \u00b7 over in 58% of sims vs 49% DraftKings",
+   "why": "Sim total 237.8 vs 232.5 \u00b7 over in 61% of sims vs 51% DraftKings",
    "for": [
     {
      "tag": "simulation",
-     "t": "Goes over in 58% of 10,000 simulated games.",
+     "t": "Goes over in 61% of 10,000 simulated games.",
      "rec": [
       2927,
       2565
@@ -1438,7 +1438,7 @@
     },
     {
      "tag": "line move",
-     "t": "The line has moved this way since it opened (231.5 to 233.5): you're with the money, at a worse number.",
+     "t": "The line has moved this way since it opened (231.5 to 232.5): you're with the money, at a worse number.",
      "rec": [
       402,
       466
@@ -1456,20 +1456,20 @@
     },
     {
      "tag": "team model",
-     "t": "Team ratings project 228.6 points, 4.9 the wrong side of 233.5.",
+     "t": "Team ratings project 228.6 points, 3.9 the wrong side of 232.5.",
      "rec": null
     }
    ],
    "story": {
     "angle": "Model",
-    "lead": "Goes over in 58% of 10,000 simulated games.",
+    "lead": "Goes over in 61% of 10,000 simulated games.",
     "risk": "41% of sims are blowouts, and benches slow the scoring late."
    },
    "play_to": {
-    "floor_dec": 1.992,
-    "floor_am": -101,
+    "floor_dec": 1.919,
+    "floor_am": -109,
     "line": null,
-    "next": 234.5
+    "next": 233.5
    },
    "watch": [
     {
@@ -1482,13 +1482,13 @@
     }
    ],
    "kill": [
-    "The line reaching 234.5",
-    "The price at 233.5 going past \u2212101",
+    "The line reaching 233.5",
+    "The price at 232.5 going past \u2212109",
     "A change in AJ Dybantsa (questionable): the model re-prices on the next run"
    ],
    "market": {
     "open": null,
-    "now": 233.5,
+    "now": 232.5,
     "kalshi": null
    },
    "started": false,
@@ -1510,7 +1510,7 @@
    },
    "first_seen": "2026-12-10T11:45:23Z",
    "removed": null,
-   "status": "Holding"
+   "status": "Past play-to"
   },
   "g|401937108|spread|away": {
    "key": "g|401937108|spread|away",
@@ -1710,8 +1710,11 @@
     }
    },
    "first_seen": "2026-12-10T11:45:23Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-12-10T21:47:18Z",
+    "why": "other plays ranked higher"
+   },
+   "status": "Removed"
   },
   "g|401937113|spread|away": {
    "key": "g|401937113|spread|away",
@@ -2368,6 +2371,90 @@
     "why": "line moved 214.5 \u2192 213.5"
    },
    "status": "Removed"
+  },
+  "g|401937110|spread|away": {
+   "key": "g|401937110|spread|away",
+   "kind": "spread",
+   "label": "NO -1.5 (NO @ BKN)",
+   "espn_id": "401937110",
+   "game": "NO @ BKN",
+   "start": "2026-12-11T00:30Z",
+   "side": "away",
+   "point": -1.5,
+   "dec": 1.97,
+   "am": -103,
+   "conv": 28,
+   "tier": "Pass",
+   "p": 0.488,
+   "p_sim": 0.524,
+   "p_mkt": 0.484,
+   "p_kalshi": null,
+   "ev": -0.038,
+   "verdict": "Pass \u00b7 Market story: line move carries it.",
+   "home": "BKN",
+   "away": "NO",
+   "why": "Sim: NO by 2.2 on average (NO 115.6, BKN 113.3) \u00b7 NO -1.5 covers in 52% of sims vs 48% DraftKings",
+   "for": [
+    {
+     "tag": "line move",
+     "t": "The line has moved this way since it opened (-1.5 to 1.5): you're with the money, at a worse number.",
+     "rec": [
+      402,
+      466
+     ]
+    }
+   ],
+   "against": [],
+   "story": {
+    "angle": "Market",
+    "lead": "The line has moved this way since it opened (-1.5 to 1.5): you're with the money, at a worse number.",
+    "risk": null
+   },
+   "play_to": {
+    "floor_dec": 2.049,
+    "floor_am": 105,
+    "line": null,
+    "next": -2.5
+   },
+   "watch": [
+    {
+     "pid": "5279130",
+     "name": "Nolan Traore",
+     "team": "BKN",
+     "status": "Out",
+     "self": false,
+     "min": 22.4
+    }
+   ],
+   "kill": [
+    "The line reaching -2.5",
+    "The price at -1.5 going past +105"
+   ],
+   "market": {
+    "open": null,
+    "now": -1.5,
+    "kalshi": null
+   },
+   "started": false,
+   "published": {
+    "at": "2026-12-10T21:47:18Z",
+    "edition": "update",
+    "point": -1.5,
+    "dec": 1.97,
+    "am": -103,
+    "conv": 28,
+    "tier": "Pass",
+    "p": 0.488,
+    "play_to": {
+     "floor_dec": 2.049,
+     "floor_am": 105,
+     "line": null,
+     "next": -2.5
+    }
+   },
+   "first_seen": "2026-12-10T21:47:18Z",
+   "removed": null,
+   "status": "Past play-to"
   }
  },
  "changes": [
@@ -2790,6 +2877,41 @@
    "kind": "removed",
    "text": "Removed: Aaron Nesmith Under 4.5 rebounds \u2014 the ranked board's side flipped",
    "alert": true
+  },
+  {
+   "at": "2026-12-10T21:47:18Z",
+   "key": "p|4396909|reb|Under",
+   "kind": "back",
+   "text": "Back on the board: Aaron Nesmith Under 4.5 rebounds at \u2212167",
+   "alert": false
+  },
+  {
+   "at": "2026-12-10T21:47:18Z",
+   "key": "p|4432639|reb|Under",
+   "kind": "removed",
+   "text": "Removed: Jabari Smith Jr. Under 6.5 rebounds \u2014 no longer +EV at tonight's line (5.5 at +116)",
+   "alert": true
+  },
+  {
+   "at": "2026-12-10T21:47:18Z",
+   "key": "g|401937109|total|Over",
+   "kind": "line",
+   "text": "IND @ WSH Over 232.5: line 233.5 at \u2212108 \u2192 232.5 at \u2212116 \u2014 past the play-to line; don't add at this number",
+   "alert": false
+  },
+  {
+   "at": "2026-12-10T21:47:18Z",
+   "key": "g|401937110|spread|away",
+   "kind": "added",
+   "text": "Added: NO -1.5 (NO @ BKN) at \u2212103, conviction 28",
+   "alert": false
+  },
+  {
+   "at": "2026-12-10T21:47:18Z",
+   "key": "g|401938765|spread|away",
+   "kind": "removed",
+   "text": "Removed: POR +1.5 (POR @ DAL) \u2014 other plays ranked higher",
+   "alert": false
   }
  ],
  "narratives": [
@@ -2913,11 +3035,6 @@
   "first": "2026-12-11T00:00Z",
   "questionable": [
    {
-    "name": "OG Anunoby",
-    "team": "NY",
-    "status": "Doubtful"
-   },
-   {
     "name": "RJ Barrett",
     "team": "TOR",
     "status": "Questionable"
@@ -2953,7 +3070,7 @@
  },
  "patterns_agent": {
   "day": "2026-12-10",
-  "updated": "2026-12-10T21:01:10Z",
+  "updated": "2026-12-10T21:45:52Z",
   "counts": {
    "Confident": 0,
    "Consider": 1,
@@ -3026,5 +3143,5 @@
   ]
  },
  "patterns_n": 10638,
- "updated": "2026-12-10T21:30:32Z"
+ "updated": "2026-12-10T21:47:18Z"
 }
