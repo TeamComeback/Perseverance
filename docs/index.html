@@ -4021,7 +4021,18 @@ function minutesHtml() {
     ${all ? `<div class="desc" style="margin-top:4px">All time: ${f1(all[1] / all[0])} min average miss over ${all[0]} player-games.</div>` : ""}
     ${mm.length ? `<div class="lbl">Biggest misses · ${esc(days[days.length - 1])}</div>` + mm.map(m => `<div class="ti"><span>${esc(m.n)} <span class="dim">· ${esc(m.g)}</span></span><b class="${m.dnp ? "neg" : m.a > m.p ? "pos" : "neg"}">${m.dnp ? `${f1(m.p)} → DNP` : `${f1(m.p)} → ${m.a}`}</b></div>`).join("") : ""}`;
 }
-// calibration shadow: how far to trust the sim vs DraftKings' number, learned nightly; shown only, never applied (agent/calib.py)
+// live calibration gate (Dec 10): spread and total use the calibrated chance on the live screen only while it beats DraftKings over the last 50 graded games
+function calGateHtml(C) {
+  const G = C.live; if (!G) return "";
+  const MKN = {spread: "Spread", total: "Total"};
+  const rows = Object.keys(G).map(k => { const g = G[k], ch = g.check || {};
+    return `<tr><td class="t">${MKN[k] || k}</td><td>${g.on ? '<b class="gold">ON</b>' : '<span class="dim">Off (raw sim)</span>'}</td><td>${ch.games || 0}</td><td class="${ch.cal != null && ch.cal <= ch.market ? "h" : "m"}">${ch.cal != null ? ch.cal.toFixed(4) : "—"}</td><td class="dim">${ch.market != null ? ch.market.toFixed(4) : "—"}</td><td class="dim">${ch.sim != null ? ch.sim.toFixed(4) : "—"}</td></tr>`; }).join("");
+  const sw = Object.keys(G).flatMap(k => (G[k].switches || []).map(x => ({...x, k}))).sort((a, b) => a.day < b.day ? 1 : -1).slice(0, 4);
+  return `<div class="lbl">Live gate · spread and total (owner approved Dec 10)</div>
+    <div class="scroll"><table class="tbl"><tr><th>Market</th><th>Live screen</th><th>Last games</th><th>Calibrated</th><th>DK</th><th>Raw sim</th></tr>${rows}</table></div>
+    <div class="desc">While a market is <b>ON</b>, the live value box uses the calibrated chance for its EV and verdict and shows the raw sim under it. It is on only while calibrated log loss is no worse than DraftKings' over the last ${C.rollback_games || 50} graded games, checked every night; it switches off and back on by itself.${sw.length ? " Switches: " + sw.map(x => `${esc(x.day.slice(5))} ${MKN[x.k] || x.k} ${x.on ? "on" : "off"}`).join(", ") + "." : ""}</div>`;
+}
+// calibration shadow: how far to trust the sim vs DraftKings' number, learned nightly (agent/calib.py); spread/total live behind the gate above
 function calibHtml() {
   const C = D.calib; if (!C || !C.w) return "";
   const MKN = {spread: "Spread", total: "Total", ml: "Moneyline"}, pc = x => Math.round(x * 100) + "%";
@@ -4031,8 +4042,9 @@ function calibHtml() {
     return `<tr><td class="t">${MKN[k] || k}</td><td>${b.n}</td><td><b>${pc(C.w[k])}</b></td><td class="dim">${b.sim.toFixed(3)}</td><td class="dim">${b.market.toFixed(3)}</td><td class="${b.cal < b.sim ? "h" : "m"}">${b.cal.toFixed(3)}</td></tr>`; }).join("");
   const sh = C.shadow || {};
   return `<div class="lbl">Calibration shadow · learning how far to trust the sim</div>
-    <div class="desc">Each night the agent learns how much of the sim's chance to keep and how much to take from DraftKings' own number, per market. <b>Sim weight</b> is that share. The log-loss columns (lower is better) score each day with a weight learned from the other days only. <b>Shadow only</b>: nothing on the live screen or in any bet uses it yet. ${C.ready ? '<b class="gold">Ready for you to look at promoting it.</b>' : `It becomes a promotion candidate after ${C.promote_at} graded games (${C.games} so far) if it keeps beating the raw sim.`}</div>
+    <div class="desc">Each night the agent learns how much of the sim's chance to keep and how much to take from DraftKings' own number, per market. <b>Sim weight</b> is that share. The log-loss columns (lower is better) score each day with a weight learned from the other days only. <b>Moneyline is shadow only</b>; spread and total are behind a live gate (below). ${C.ready ? '<b class="gold">Ready for you to look at promoting it.</b>' : `It becomes a promotion candidate after ${C.promote_at} graded games (${C.games} so far) if it keeps beating the raw sim.`}</div>
     <div class="scroll"><table class="tbl"><tr><th>Market</th><th>Snapshots</th><th>Sim weight</th><th>Sim</th><th>DK</th><th>Calibrated</th></tr>${bm}</table></div>
+    ${calGateHtml(C)}
     ${sh.raw && sh.cal ? `<div class="scroll"><table class="tbl"><tr><th>Bets with ${pc(C.edge)}+ edge</th><th>Bets</th><th>W-L</th><th>Hit</th><th>ROI</th></tr>
       <tr><td class="t">Raw sim says so</td><td>${rs(sh.raw)}</td></tr><tr><td class="t">Calibrated says so</td><td>${rs(sh.cal)}</td></tr></table></div>` : ""}`;
 }

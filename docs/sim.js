@@ -1237,10 +1237,10 @@ function priceHtml() {
   if (!m || !m.mg) return '<div class="desc">Waiting for the live sim.</div>';
   if (kind !== "ml" && isNaN(point)) return '<div class="desc">Enter the line, e.g. 5.5 or -5.5.</div>';
   if (!dec) return '<div class="desc">Enter the price, e.g. -110 or +150.</div>';
-  const p = pAt(m, kind, side, point), ev = p * dec - 1, need = 1 / dec;
+  const raw = pAt(m, kind, side, point), q = calP(kind, raw, Math.min(0.98, (1 / dec) / 1.045)), p = q != null ? q : raw, ev = p * dec - 1, need = 1 / dec;
   const g = (D.players.games || []).find(x => x.espn_id === S.gameId) || {};
   const label = kind === "tot" ? `${side === "over" ? "Over" : "Under"} ${f1(point)}` : kind === "ml" ? `${side === "home" ? g.home : g.away} ML` : `${side === "home" ? g.home : g.away} ${spS(point)}`;
-  return `<div style="margin-top:6px;font-size:14px">${esc(label)} ${am_(dec)}: sim <b>${pcS(p)}</b> vs ${pcS(need)} needed · <b class="${ev >= 0.05 ? "gold" : ev > 0 ? "h" : "dim"}">${ev > 0 ? "+" : ""}${Math.round(ev * 100)}% EV</b> ${ev >= 0.05 ? '<b class="gold">Confident</b>' : ev >= 0.02 ? '<span class="h">Consider</span>' : '<span class="dim">Pass</span>'}
+  return `<div style="margin-top:6px;font-size:14px">${esc(label)} ${am_(dec)}: ${q != null ? `calibrated <b>${pcS(p)}</b> (raw sim ${pcS(raw)})` : `sim <b>${pcS(p)}</b>`} vs ${pcS(need)} needed · <b class="${ev >= 0.05 ? "gold" : ev > 0 ? "h" : "dim"}">${ev > 0 ? "+" : ""}${Math.round(ev * 100)}% EV</b> ${ev >= 0.05 ? '<b class="gold">Confident</b>' : ev >= 0.02 ? '<span class="h">Consider</span>' : '<span class="dim">Pass</span>'}
     <button class="lbtn" data-lbet="${esc(lbetKey(kind, side, kind === "ml" ? null : point, dec, true))}">+ Log it</button></div>`;
 }
 function priceForm(H, A) {
@@ -1337,10 +1337,10 @@ function scriptFair(n, base, L) {
 // sharp.json (live looks at Circa/Pinnacle/...) and live_track.json (graded records): fetched at most once a minute while a game is open
 async function loadLiveRefs() {
   if (S.refsAt && Date.now() - S.refsAt < 60000) return; S.refsAt = Date.now();
-  const [sh, lt] = await Promise.all([get("sharp.json", null), get("live_track.json", null)]);
-  const before = JSON.stringify(S.sharpd && S.sharpd.updated) + (S.ltd && S.ltd.updated);
-  S.sharpd = sh; S.ltd = lt;
-  if (before !== JSON.stringify(sh && sh.updated) + (lt && lt.updated)) showLive();
+  const [sh, lt, cb] = await Promise.all([get("sharp.json", null), get("live_track.json", null), get("calibration.json", null)]);
+  const before = JSON.stringify(S.sharpd && S.sharpd.updated) + (S.ltd && S.ltd.updated) + (S.calib && S.calib.updated);
+  S.sharpd = sh; S.ltd = lt; S.calib = cb;
+  if (before !== JSON.stringify(sh && sh.updated) + (lt && lt.updated) + (cb && cb.updated)) showLive();
 }
 function scriptBoxHtml(n, c, A, H, L, sf) {
   const sg = S.sharpd && S.sharpd.games && S.sharpd.games[S.gameId], sc = sg && sg.close && sg.close.sp != null ? sg.close : null, base = sc || c;
@@ -1369,6 +1369,13 @@ const am_ = d => d == null ? "—" : d >= 2 ? "+" + Math.round((d - 1) * 100) : 
 const spS = v => v == null ? "—" : (v > 0 ? "+" : "") + f1(v);
 const pcS = p => p == null ? "—" : Math.round(p * 100) + "%";
 // The "is this live number worth it?" box: close vs live, pace, the sim's chance vs what the price needs.
+// Live calibration gate (agent/calib.py, owner approved Dec 10 2026): for spread and total, while the gate is on, the
+// chance used for EV and the verdict is w x sim + (1 - w) x DraftKings' no-vig chance; the raw sim is shown beside it.
+// The gate is on only while the calibrated chance beats DraftKings over the last 50 graded games (checked nightly).
+const CALK = {sp: "spread", tot: "total"};
+function calGate(kind) { const C = S.calib && S.calib.live && S.calib.live[CALK[kind]]; return C && C.on && C.w != null ? C : null; }
+function calP(kind, p, mp) { const C = calGate(kind); return C && p != null && mp != null ? C.w * p + (1 - C.w) * mp : null; }
+const nv2 = (a, b) => a && b ? (1 / a) / (1 / a + 1 / b) : null;
 function liveValueHtml(n, c, A, H) {
   const L = n.line || {}, m = S.nowSim && S.nowSim.key === liveKey(n) ? S.nowSim : null;
   const reg = n.period <= 4, el = reg ? (n.period - 1) * 720 + (720 - n.clock) : 2880;
@@ -1384,6 +1391,11 @@ function liveValueHtml(n, c, A, H) {
   add(`${A} ${spS(L.sp == null ? null : -L.sp)}`, has("sp") ? c.sp - L.sp : null, m && m.p_home_cover != null ? 1 - m.p_home_cover : null, L.sp_a, "sp", "away", L.sp == null ? null : -L.sp);
   add(`${H} ML`, null, m && m.p_home_win, L.ml_h, "ml", "home", null);
   add(`${A} ML`, null, m && m.p_home_win != null ? 1 - m.p_home_win : null, L.ml_a, "ml", "away", null);
+  const mpH = {sp: nv2(L.sp_h, L.sp_a), tot: nv2(L.ov, L.un)};
+  rows.forEach(r => { if (!CALK[r.kind] || r.p == null || mpH[r.kind] == null) return;
+    const q = calP(r.kind, r.p, r.side === "home" || r.side === "over" ? mpH[r.kind] : 1 - mpH[r.kind]);
+    if (q != null) { r.raw = r.p; r.p = q; r.cal = true; r.ev = r.price ? q * r.price - 1 : null; } });
+  const anyCal = rows.some(r => r.cal);
   const stale = staleWhy(n, m, H, c), ft = fairTotal(n, S.P), elN = gameEl(n), seen = S.lineSeen && S.lineSeen[S.gameId];
   const asOf = n.lineSrc === "you" ? `your line, entered at ${elLabel(n.lineAt)}` : n.lineSrc === "agent" ? `the agent's DraftKings copy from ${elLabel(n.lineAt)} (this phone's feed was older)`
     : seen && seen.key === lineSig(L) ? `DraftKings via ESPN, unchanged since ${seen.at}${elN - seen.el >= 60 ? ` (${Math.floor((elN - seen.el) / 60)}:${String(Math.floor((elN - seen.el) % 60)).padStart(2, "0")} of game time)` : ""}` : "DraftKings via ESPN";
@@ -1395,7 +1407,7 @@ function liveValueHtml(n, c, A, H) {
     : !L.tot && !L.sp ? '<div class="desc">DraftKings has no live line posted right now (often suspended during reviews and free throws).</div>'
     : !m ? `<div class="desc">${S.simBusy ? "Simulating the rest of the game from this score and clock…" : "Waiting for the sim."}</div>`
     : best && best.ev >= 0.02 && n.lineSrc === "you" && best.p >= 0.85 ? `<div class="stale">⚠ The sim gives <b>${esc(best.label)}</b> ${pcS(best.p)} at your line. Live books rarely leave a number that lopsided, so check the score, clock and line you entered before trusting the EV.</div>`
-    : best && best.ev >= 0.02 ? `<div style="font-size:14px;margin:2px 0 4px">Best live number: <b class="gold">${esc(best.label)} ${am_(best.price)}</b>. Sim ${pcS(best.p)} vs ${pcS(best.need)} needed to break even (<b>${best.ev > 0 ? "+" : ""}${Math.round(best.ev * 100)}% EV</b>).</div>`
+    : best && best.ev >= 0.02 ? `<div style="font-size:14px;margin:2px 0 4px">Best live number: <b class="gold">${esc(best.label)} ${am_(best.price)}</b>. ${best.cal ? `Calibrated ${pcS(best.p)} (raw sim ${pcS(best.raw)})` : `Sim ${pcS(best.p)}`} vs ${pcS(best.need)} needed to break even (<b>${best.ev > 0 ? "+" : ""}${Math.round(best.ev * 100)}% EV</b>).</div>`
     : '<div style="font-size:14px;margin:2px 0 4px">Nothing clears +2% EV right now: <b>pass</b> and check back.</div>';
   const lineRow = (lab, cv, lv, fmt) => cv == null || lv == null ? "" : `<span>${lab} ${fmt(cv)} → <b style="color:var(--text)">${fmt(lv)}</b>${lv !== cv ? ` <span class="gold">(${lv > cv ? "+" : ""}${f1(lv - cv)})</span>` : ""}</span>`;
   const proj = [pace != null ? `on pace for <b style="color:var(--text)">${Math.round(pace)}</b>` : "", m ? `sim projects <b style="color:var(--text)">${f1(m.avg_tot)}</b> (${esc(m.avg_mar >= 0 ? H : A)} by ${f1(Math.abs(m.avg_mar))})` : ""].filter(Boolean).join(" · ");
@@ -1410,7 +1422,8 @@ function liveValueHtml(n, c, A, H) {
       <div class="desc">From the box score alone, no feed: ${f1(ft.livePace)} possessions per 48 so far vs ${f1(ft.prePace)} expected (blended to ${f1(ft.pace)}); ${f1(ft.pppObs)} points per 100 after taking out shooting luck vs ${f1(ft.pppPre)} expected${ft.p3 != null ? `; threes falling at ${Math.round(ft.p3 * 100)}%${Math.abs(ft.luck) >= 4 ? `, worth ${ft.luck > 0 ? "+" : ""}${Math.round(ft.luck)} points of luck the model doesn't expect to repeat` : ""}` : ""}. The further into the game, the more it trusts what it has seen. It doesn't know about late-game fouling.</div></div>` : ""}
     <div class="scroll"><table class="tbl"><tr><th>Live bet${stale ? ' <span class="m">(stale)</span>' : ""}</th><th>DK</th><th>Move vs pregame</th><th>Sim</th>${sf ? "<th>Script</th>" : ""}<th>Need</th><th>EV</th><th></th></tr>
       ${rows.map(r => `<tr${r.ev != null && r.ev >= 0.05 ? ' class="hl"' : ""}><td class="t">${esc(r.label)}${r.ev != null && r.ev >= 0.02 ? " " + verdict(r.ev) : ""}</td><td>${am_(r.price)}</td><td class="${r.vs == null || r.vs === 0 ? "dim" : r.vs > 0 ? "h" : "m"}">${r.vs == null ? "—" : (r.vs > 0 ? "+" : "") + f1(r.vs)}</td>
-        <td><b>${pcS(r.p)}</b></td>${sf ? `<td class="${r.sc != null && r.need != null && r.sc - r.need >= 0.03 ? "gold" : "dim"}">${pcS(r.sc)}</td>` : ""}<td class="dim">${pcS(r.need)}</td><td class="${r.ev == null ? "dim" : r.ev >= 0.05 ? "gold" : r.ev > 0 ? "h" : "dim"}">${r.ev == null ? "—" : (r.ev > 0 ? "+" : "") + Math.round(r.ev * 100) + "%"}</td><td>${r.price ? `<button class="lbtn sm" data-lbet="${esc(lbetKey(r.kind, r.side, r.point, r.price, true))}" aria-label="Log this bet">+</button>` : ""}</td></tr>`).join("")}</table></div>
+        <td><b>${pcS(r.p)}</b>${r.cal ? `<div class="dim" style="font-size:11px">raw ${pcS(r.raw)}</div>` : ""}</td>${sf ? `<td class="${r.sc != null && r.need != null && r.sc - r.need >= 0.03 ? "gold" : "dim"}">${pcS(r.sc)}</td>` : ""}<td class="dim">${pcS(r.need)}</td><td class="${r.ev == null ? "dim" : r.ev >= 0.05 ? "gold" : r.ev > 0 ? "h" : "dim"}">${r.ev == null ? "—" : (r.ev > 0 ? "+" : "") + Math.round(r.ev * 100) + "%"}</td><td>${r.price ? `<button class="lbtn sm" data-lbet="${esc(lbetKey(r.kind, r.side, r.point, r.price, true))}" aria-label="Log this bet">+</button>` : ""}</td></tr>`).join("")}</table></div>
+    ${anyCal ? `<div class="desc" style="margin-top:4px"><b class="gold">Calibrated</b> ${["sp", "tot"].filter(calGate).map(k => k === "sp" ? "spread" : "total").join(" and ")}: the Sim column blends the sim with DraftKings' own number (sim weight ${["sp", "tot"].filter(calGate).map(k => Math.round(calGate(k).w * 100) + "%").join(" / ")}), learned nightly; the raw sim is under it. It stays on only while it beats DraftKings over the last 50 graded games.</div>` : ""}
     ${m && m.mg ? priceForm(H, A) : ""}
     ${useLineForm(H, A, L)}
     <div class="desc" style="margin-top:6px"><b>+</b> logs the bet in your book at DraftKings' live price. <b>Move vs pregame</b>: how many points the number for that side has moved since pregame (+ = better for that side). It is not value: the score changed too, so judge a bet by the Sim and EV columns. <b>Confident</b> means the sim's chance from this exact score and clock beats what DraftKings' price needs by 5%+ EV; <b>Consider</b> is 2-5%; <b>Pass</b> is below that. The sim knows the score, clock and each player's rates but not foul trouble or in-game injuries, so trust your read of the flow on those. Its live calls are graded every morning in Trends.</div>
@@ -1610,5 +1623,5 @@ function showMC() {
 
 RENDER.sim = renderSim;
 window.simEngine = {prep, calibrate, simGame, monteCarlo, setSeed, ensureAvg, loadAvgGame};
-window.SL = {coverHtml, lineBtns, editing, stop, pollLive, liveSimFromHere, liveValueHtml, liveBoxHtml, livePlaysHtml, showVs, prep, calibrate, am_, spS, pcS, lastName};
+window.SL = {calP, calGate, coverHtml, lineBtns, editing, stop, pollLive, liveSimFromHere, liveValueHtml, liveBoxHtml, livePlaysHtml, showVs, prep, calibrate, am_, spS, pcS, lastName};
 })();

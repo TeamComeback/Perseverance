@@ -704,3 +704,13 @@ Sections (Patterns, Sharp check, Against the spread, Head to head, Trends tonigh
 - Charts (Dec 10): the Matchup tab shows a quadrant (across = offense vs league, up = how much the other defense gives it up; circles = away offense, squares = home offense, gray marks in the even zone; filter to one offense; tap a mark for its numbers). Player cards show a heat grid (his skill | their D | verdict, darker = stronger pull) under a meter summing the lean for the bet side.
 - Labels: Feast (strength into weakness), Clash (strength into strength), Open door (they give up what he rarely does), Shut down (weak spot into their strength), Soft/Tough spot, Fast/Slow game. Gold = helps the side, red = works against it; rows that don't matter for the side fold away.
 - Tracked, not applied: `tools/svw_log.js` (run after the sims) logs each prop's gold-minus-red balance and grades past days against DraftKings results into `docs/data/svw_track.json`; the card shows the record. Promote it only if it beats the base rate.
+
+## Live calibration gate: spread and total (Dec 10, owner approved)
+`agent/calib.py` `LIVE = ("spread", "total")`. Each night (inside `dk.grade`) the gate checks the last 50 graded games per
+market: if the calibrated chance (out-of-sample, leave-one-day-out) has a log loss no worse than DraftKings' no-vig number,
+the market is **ON** and the live value box (`docs/sim.js` `calP`/`calGate`) uses `w x sim + (1 - w) x DraftKings` for its
+EV and verdict, with the raw sim shown under it; the "Price the line you see" form does the same (market chance from the
+entered price with a 4.5% two-way margin). Behind DraftKings -> off (raw sim) automatically; it turns back on by itself.
+Switches are logged in `calibration.json` `live.<market>.switches` and shown on Model > Trends (calibration card, "Live gate").
+Moneyline stays shadow only. Grading records (`live_track.json`) still grade the raw sim, so the two stay comparable.
+Tests: `python -m pytest tests/test_calib_gate.py -q`; `node tools/check.js --ui` (5g).

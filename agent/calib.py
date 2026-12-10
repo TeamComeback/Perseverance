@@ -6,7 +6,9 @@ happened) and learns how much to trust the sim against the market's own no-vig n
     calibrated chance = w * sim + (1 - w) * market      (w between 0 and 1, learned per market, shrunk to the overall w)
 
 This is the same blend the prop scoreboard already does for props, now for live spread / total / moneyline bets.
-SHADOW ONLY: nothing here changes a bet, a screen's verdict or a setting. It is graded two ways and shown in the live
+Moneyline: SHADOW only. Spread and total (Dec 10 2026): behind a LIVE GATE (see LIVE below), so the live screen's verdict
+and EV use the calibrated chance only while it beats DraftKings over the last 50 graded games. Nothing here places a bet
+or changes a setting. It is graded two ways and shown in the live
 tracker, so the owner can see whether the calibrated numbers would have done better before anything is promoted.
 The honest part: every day's rows are scored with a weight learned from the OTHER days (leave-one-day-out), so the
 shadow record can't flatter itself by having seen the answers.
@@ -27,6 +29,13 @@ PROMOTE_GAMES = 150           # graded games before the owner is asked to look a
 MIN_FIT = 40                  # snapshots a market needs before it gets its own weight
 PRIOR = 200                   # pseudo-snapshots pulling a market's weight toward the overall one
 EDGE = 0.05                   # what counts as "a bet" in the shadow record: 5%+ expected value
+# LIVE GATE (owner approved Dec 10 2026, spread and total): for these markets the live screen's verdict and EV use the
+# calibrated chance (raw sim shown beside it) ONLY while it earns it: each night, over the last ROLLBACK_GAMES graded
+# games, the calibrated chance (out-of-sample, leave-one-day-out) must have a log loss no worse than DraftKings' own
+# no-vig number. Pass -> on; fall behind -> back to the raw sim automatically; it switches on again by itself once it
+# pulls ahead. Every switch is logged in "switches". Moneyline stays shadow only.
+LIVE = ("spread", "total")
+ROLLBACK_GAMES = 50
 
 
 def _ll(p, y):
@@ -145,11 +154,41 @@ def build():
                 a["units"] = round(a["units"] + ((r[6] - 1) if r[7] else -1), 3)
                 a["p"] = round(a["p"] + p, 4)
                 a["need"] = round(a["need"] + 1 / r[6], 4)
+    recent = {}
+    for mk in MARKETS:
+        sub_games = sorted({(r[0], r[1]) for r, c in oos if r[2] == mk})[-ROLLBACK_GAMES:]
+        keep = set(sub_games)
+        sub = [(r, c) for r, c in oos if r[2] == mk and (r[0], r[1]) in keep]
+        if sub:
+            recent[mk] = {"games": len(sub_games), "n": len(sub), "from": sub_games[0][0],
+                          "cal": round(sum(_ll(c, r[7]) for r, c in sub) / len(sub), 4),
+                          "market": round(sum(_ll(r[5], r[7]) for r, c in sub) / len(sub), 4),
+                          "sim": round(sum(_ll(r[4], r[7]) for r, c in sub) / len(sub), 4)}
     n_games = len(games)
     ready = (n_games >= PROMOTE_GAMES and score["cal"] < score["sim"] and
              _hit(rec["cal"]) >= _hit(rec["raw"]))
     return {"updated": store.iso(store.now()), "w": w_now, "games": n_games, "snaps": len(rs), "days": len(days),
-            "score": score, "by_market": by, "shadow": rec, "edge": EDGE, "promote_at": PROMOTE_GAMES, "ready": bool(ready)}
+            "score": score, "by_market": by, "shadow": rec, "edge": EDGE, "promote_at": PROMOTE_GAMES, "ready": bool(ready),
+            "recent": recent}
+
+
+def live_state(prev, out, today):
+    """The live gate: a market uses the calibrated chance on the live screen only while, over its last ROLLBACK_GAMES
+    graded games, calibrated log loss <= DraftKings'. Not sticky: it turns itself back on when it earns it again."""
+    live = {}
+    for mk in LIVE:
+        old = (prev or {}).get(mk) or {}
+        chk = (out.get("recent") or {}).get(mk)
+        on = bool(chk and chk["games"] >= ROLLBACK_GAMES and chk["cal"] <= chk["market"])
+        st = {"on": on, "since": old.get("since") if old.get("on") == on and old.get("since") else today,
+              "w": (out.get("w") or {}).get(mk) if on else None, "check": chk,
+              "why": None if not chk else (f"calibrated {chk['cal']:.4f} vs DraftKings {chk['market']:.4f} over the last {chk['games']} games"
+                                           if chk["games"] >= ROLLBACK_GAMES else f"only {chk['games']} graded games so far"),
+              "switches": list(old.get("switches") or [])}
+        if old and old.get("on") != on:
+            st["switches"] = (st["switches"] + [{"day": today, "on": on, "why": st["why"]}])[-30:]
+        live[mk] = st
+    return live
 
 
 def _empty():
@@ -169,6 +208,10 @@ def run(log=print):
     day = out["updated"][:10]
     hist = [h for h in hist if h["day"] != day] + [{"day": day, "w": out["w"], "games": out["games"], "sim": out["score"]["sim"], "cal": out["score"]["cal"]}]
     out["history"] = hist[-120:]
+    out["live"] = live_state(store.load(FILE, {}).get("live"), out, day)
+    out["rollback_games"] = ROLLBACK_GAMES
     store.save(FILE, out)
+    for mk, st in out["live"].items():
+        log(f"[calib] live gate {mk}: {'ON, sim weight ' + str(st['w']) if st['on'] else 'off (raw sim)'} ({st['why']})")
     log(f"[calib] shadow: w {out['w']} on {out['games']} games; log loss sim {out['score']['sim']} market {out['score']['market']} calibrated {out['score']['cal']}")
     return out

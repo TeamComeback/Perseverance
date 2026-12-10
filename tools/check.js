@@ -190,9 +190,15 @@ catch (e) { bad("city map: " + ((e.stderr || "") + (e.stdout || "")).trim().repl
       } catch (e) { bad("edge table: " + e.message); }
       console.log("5g. calibration shadow card");
       try {
-        const r = await p.evaluate(async () => { D.calib = await get("calibration.json", null); const h = calibHtml(); return {has: !!D.calib && /Calibration shadow/.test(h), mk: (h.match(/<tr><td class="t">(Spread|Total|Moneyline)/g) || []).length, shadowOnly: /Shadow only/.test(h)}; });
-        r.has && r.mk >= 1 && r.shadowOnly ? ok(`calibration card renders (${r.mk} markets, marked shadow only)`) : bad("calibration card: " + JSON.stringify(r));
+        const r = await p.evaluate(async () => { D.calib = await get("calibration.json", null); const h = calibHtml(); return {has: !!D.calib && /Calibration shadow/.test(h), mk: (h.match(/<tr><td class="t">(Spread|Total|Moneyline)/g) || []).length, shadowOnly: /Moneyline is shadow only/.test(h), gate: !D.calib.live || /Live gate/.test(h)}; });
+        r.has && r.mk >= 1 && r.shadowOnly && r.gate ? ok(`calibration card renders (${r.mk} markets, moneyline shadow only, live gate shown)`) : bad("calibration card: " + JSON.stringify(r));
       } catch (e) { bad("calibration card: " + e.message); }
+      try {
+        const r = await p.evaluate(() => { const S0 = window.SIMV; const C = {live: {spread: {on: false, w: null}, total: {on: true, w: 0.4}}};
+          const keep = S0.calib; S0.calib = C;
+          const t = SL.calP("tot", 0.70, 0.50), sp = SL.calP("sp", 0.70, 0.50); S0.calib = keep; return {t, sp}; });
+        Math.abs(r.t - 0.58) < 1e-9 && r.sp === null ? ok("live gate: total ON blends 40% sim + 60% DraftKings (70%/50% -> 58%); spread OFF stays raw") : bad("live gate math: " + JSON.stringify(r));
+      } catch (e) { bad("live gate math: " + e.message); }
       console.log("5h. backtester overdue flag");
       try {
         const r = await p.evaluate(() => ({old: backtestHtml({updated: new Date(Date.now() - 264 * 3600e3).toISOString(), verdict: []}), fresh: backtestHtml({updated: new Date().toISOString(), verdict: []})}));
