@@ -310,7 +310,7 @@ catch (e) { bad("city map: " + ((e.stderr || "") + (e.stdout || "")).trim().repl
         }
       } catch (e) { bad("sim box: " + e.message); }
       // colors: green is only for winning / hitting, red only for losing / missing; Over and Under tags are neutral; the amber note color is not the pink brand color
-      console.log("5q. strength vs weakness: heat grid on the card, quadrant on the Matchup tab");
+      console.log("5q. strength vs weakness: heat grid on the card, team-colored list on the Matchup tab");
       try {
         const pid = await p.evaluate(() => { const r = propRows().find(x => x.line != null) || propRows()[0]; return r ? [r.pid, r.stat] : null; });
         if (!pid) ok("no props tonight (skipped)");
@@ -324,19 +324,14 @@ catch (e) { bad("city map: " + ((e.stderr || "") + (e.stdout || "")).trim().repl
         const gid = await p.evaluate(() => { const g = (D.players.games || [])[0]; return g && g.espn_id; });
         if (gid) {
           await p.evaluate(g => { go("games"); openGame(g, "match"); }, gid); await p.waitForTimeout(1500);
-          const fills = () => p.evaluate(() => [...document.querySelectorAll("#gBody .svwq .qd:not(.ev)")].map(x => x.style.fill).join(","));
-          const m = await p.evaluate(() => ({marks: document.querySelectorAll("#gBody .svwq .qd").length, circ: document.querySelectorAll("#gBody .svwq circle.qd").length, sq: document.querySelectorAll("#gBody .svwq rect.qd").length}));
-          const f1 = await fills();
-          await p.evaluate(() => { [...document.querySelectorAll("#gBody .svwc button")].find(x => /Total Under/.test(x.textContent)).click(); }); await p.waitForTimeout(500);
-          const f2 = await fills();
-          const u = await p.evaluate(() => { const b = [...document.querySelectorAll("#gBody .svwc button.on")].map(x => x.textContent).join("|"); const q = document.querySelector("#gBody .svwq .qd:not(.ev)") || document.querySelector("#gBody .svwq .qd"); if (q) q.dispatchEvent(new MouseEvent("click", {bubbles: true})); return {b, det: (document.querySelector("#gBody .svwdet b") || {}).textContent || ""}; });
-          m.marks >= 6 && m.circ && m.sq ? ok(`quadrant: ${m.circ} circles (away offense), ${m.sq} squares (home offense)`) : bad("quadrant marks: " + JSON.stringify(m));
-          /Total Under/.test(u.b) && (f1 !== f2 || !f1) ? ok("side picker switches to Under and recolors the marks") : bad(`side picker: on=${u.b} recolored=${f1 !== f2}`);
-          u.det ? ok(`tap a mark: "${u.det.slice(0, 50)}"`) : bad("tapping a quadrant mark shows nothing");
-          await p.evaluate(() => { [...document.querySelectorAll("#gBody .svwc button")].find(x => / offense$/.test(x.textContent)).click(); }); await p.waitForTimeout(400);
-          const one = await p.evaluate(() => ({c: document.querySelectorAll("#gBody .svwq circle.qd").length, s: document.querySelectorAll("#gBody .svwq rect.qd").length}));
-          one.c && !one.s ? ok("one-team filter shows only that offense") : bad("team filter: " + JSON.stringify(one));
-          await p.evaluate(() => { GAMESV.svwT = "both"; GAMESV.svw = "Over"; });
+          // Matchup tab (redesigned Dec 10): a list read top to bottom, tags in the team colors, gold rows where a team excels, the old map folded
+          const m = await p.evaluate(() => { const c = document.querySelector("#gBody .svw2"); if (!c) return null;
+            const tags = [...c.querySelectorAll(".svp")], cols = new Set(tags.map(t => t.style.color));
+            return {rows: c.querySelectorAll(".svr").length, sec: c.querySelectorAll(".svh").length, tags: tags.length, cols: cols.size, gold: c.querySelectorAll(".svr.ex .svx").length, ex: c.querySelectorAll(".svr.ex").length,
+              head: /Edge |Even matchup/.test((c.querySelector(".svv") || {}).textContent || ""), total: /For the total/.test(c.textContent), map: !!c.querySelector("details .svwq"), rank: /(best|worst|softest|toughest)/.test(c.textContent)}; });
+          m && m.sec === 2 && m.rows >= 2 && m.tags === m.rows && m.cols >= 1 && m.head && m.total && m.map && m.gold === m.ex
+            ? ok(`strength vs weakness list: ${m.rows} rows in 2 sections, ${m.cols} team color${m.cols === 1 ? "" : "s"}, ${m.ex} gold "excels" row${m.ex === 1 ? "" : "s"}, ranks ${m.rank ? "shown" : "missing"}, map folded`)
+            : bad("strength vs weakness list: " + JSON.stringify(m));
         }
       } catch (e) { bad("5q: " + e.message); }
       console.log("5d. color rules and line history");

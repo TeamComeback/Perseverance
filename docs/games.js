@@ -232,24 +232,77 @@ const FF = [["efg", "Effective FG%", 1, true], ["tov", "Turnovers per poss", -1,
   ["ftr", "Free throws per shot", 1, true], ["tpar", "3-point attempt rate", 0, true], ["tpp", "3-point %", 1, true]];
 const ZN = [["rim", "Rim"], ["paint", "Paint"], ["mid", "Mid-range"], ["corner3", "Corner 3"], ["above3", "Above-break 3"]];
 const pc1 = v => v == null ? "—" : (v * 100).toFixed(1) + "%";
-// Strength vs weakness (docs/svw.js): each offense against the other defense, gold/red for the side you pick
+// Strength vs weakness (docs/svw.js), redesigned Dec 10 2026 (owner: easier and simpler to read). A plain list, read top to
+// bottom: who has the edge overall, then "When AWAY has the ball" / "When HOME has the ball", one row per matchup with one
+// sentence of numbers and a tag in the color of the team it helps. Gold = a team EXCELS here: its strength runs into the
+// other team's weakness (Feast). Even matchups fold into one line. Rows the old labels called "Even" although the offense
+// is clearly good (or bad) at it against an average defense now count as a small push ("Strength" / "Weak spot").
+// The old quadrant stays under "Show the map". Display only: tracked, not used in the projection.
+const TEAM_COL = {ATL: ["#E8484C", "#C4D600"], BOS: ["#2FA866", "#BA9653"], BKN: ["#D0D3D6", "#8A8D91"], CHA: ["#1BA8BA", "#7A6BC9"],
+  CHI: ["#E0334F", "#D0D3D6"], CLE: ["#C2416A", "#E0A33B"], DAL: ["#3A86D8", "#B8C4CA"], DEN: ["#6FA8DC", "#E05A3A"], DET: ["#E0334F", "#3A7BD5"],
+  GSW: ["#4A7FD9", "#D0D3D6"], HOU: ["#E8484C", "#C4CED4"], IND: ["#3E6FC9", "#BEC0C2"], LAC: ["#E8484C", "#3F7FD9"], LAL: ["#9B6FD9", "#D0D3D6"],
+  MEM: ["#7D9FD1", "#5D76A9"], MIA: ["#D6334F", "#F9A01B"], MIL: ["#2E9E5B", "#EEE1C6"], MIN: ["#78BE20", "#4A8FD6"], NOP: ["#5A8FD6", "#C8102E"],
+  NYK: ["#F58426", "#3A7BD5"], OKC: ["#2F9BE0", "#EF6A3A"], ORL: ["#3A8FE0", "#C4CED4"], PHI: ["#3A7BD5", "#E0334F"], PHX: ["#E56020", "#7B5FC9"],
+  POR: ["#E8484C", "#D0D3D6"], SAC: ["#9B7FD1", "#A1A1A4"], SAS: ["#C4CED4", "#8A8D91"], TOR: ["#E0334F", "#A1A1A4"], UTA: ["#4FA3E0", "#D0D3D6"],
+  WAS: ["#E0334F", "#3A7BD5"]};
+function svwColors(A, H) {
+  const a = (TEAM_COL[A] || ["#7EC8E3"])[0], hp = TEAM_COL[H] || ["#D8587D", "#B9A4E6"];
+  const rgb = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)), d = (x, y) => Math.hypot(...rgb(x).map((v, i) => v - rgb(y)[i]));
+  return {[A]: a, [H]: d(a, hp[0]) < 90 ? (hp[1] && d(a, hp[1]) >= 90 ? hp[1] : "#D8587D") : hp[0]};
+}
+const SVW_KEY = {"Shooting (eFG%)": ["efg", 1], "Ball security": ["tov", -1], "Offensive rebounding": ["orb", 1], "Getting to the line": ["ftr", 1], "Three-point %": ["tpp", 1], "Three-point volume": ["tpar", 1]};
+const ordn = n => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
+// where a team ranks: offense "4th best", defense "3rd softest" / "2nd toughest" (whichever end it is nearer)
+function svwRank(T, team, area, side) {
+  const k = SVW_KEY[area]; let vals;
+  if (k) vals = Object.entries(T.teams).map(([t, v]) => [t, k[1] * (side === "off" ? v.off[k[0]] : v.def[k[0]])]);
+  else if (area === "Rim attack" && T.zones && T.zones._league) { const l = T.zones._league.rim;
+    vals = Object.entries(T.zones).filter(([t, v]) => t !== "_league" && v && v[side] && v[side].rim).map(([t, v]) => [t, (v[side].rim[0] / l[0]) * (v[side].rim[1] / l[1])]); }
+  if (!vals || vals.length < 10) return "";
+  vals.sort((x, y) => y[1] - x[1]); const i = vals.findIndex(v => v[0] === team) + 1, n = vals.length; if (!i) return "";
+  if (side === "off") return i <= n / 2 ? `${ordn(i)} best` : `${ordn(n + 1 - i)} worst`;
+  return i <= n / 2 ? `${ordn(i)} softest` : `${ordn(n + 1 - i)} toughest`;
+}
+const SVW_NAME = {"Shooting (eFG%)": "Shooting", "Ball security": "Ball care", "Offensive rebounding": "Offensive boards", "Getting to the line": "Free throws",
+  "Three-point %": "3-point %", "Three-point volume": "3-point volume", "Rim attack": "At the rim"};
 function svwTeamCard(g, T) {
   if (!window.SVW || !T || !T.league) return "";
-  const H = g.home, A = g.away, V = window.GAMESV;
-  const side = [H, A, "Over", "Under"].includes(V.svw) ? V.svw : "Over", show = [H, A].includes(V.svwT) ? V.svwT : "both";
-  const ra = SVW.team(T, A, H), rh = SVW.team(T, H, A), pc = SVW.pace(T, A, H), all = [...ra, ...rh, ...(pc ? [pc] : [])];
-  const t = SVW.tally(all, side);
-  const chip = (k, v, lab, cur) => `<button class="${v === cur ? "on" : ""}" onclick="GAMESV.${k}='${v}';gamesRedraw()">${lab}</button>`;
-  const paceChip = pc ? `<span class="svw ${SVW.helps(pc, side) > 0 ? "g" : SVW.helps(pc, side) < 0 ? "r" : "n"}">${pc.label}</span>` : "";
-  const list = (rows, off, def) => `<div class="lbl" style="margin:10px 0 2px">${off} offense vs ${def} defense</div>${SVW.html(rows, side, {}).replace(/<div class="desc" style="margin-bottom:4px">[\s\S]*?<\/div>/, "").replace(/<div class="desc" style="margin-top:6px">Gold = [\s\S]*$/, "")}`;
-  return `<div class="card"><div class="lbl" style="margin-top:0">Strength vs weakness</div>
-    <div class="desc">Each offense against how the other defense handles the same thing. Gold works for the side you pick, red works against it.</div>
-    <div class="chips svwc">${[A, H].map(v => chip("svw", v, v + " spread", side)).join("")}${["Over", "Under"].map(v => chip("svw", v, "Total " + v, side)).join("")}</div>
-    <div class="chips svwc">${chip("svwT", "both", "Both offenses", show)}${chip("svwT", A, A + " offense", show)}${chip("svwT", H, H + " offense", show)}</div>
-    <div class="desc" style="margin:2px 0 4px"><b class="gold">${t.gold} gold</b> · <b class="neg">${t.red} red</b> for the ${side === H || side === A ? side + " spread" : side}</div>
-    ${SVW.quad(all, side, [A, H], show, paceChip ? `<span>Pace ${paceChip}</span>` : "")}
-    <details class="svwe"><summary class="desc">Every factor, written out</summary>${list(ra, A, H)}${list(rh, H, A)}${pc ? `<div class="desc" style="margin-top:8px">Pace: ${pc.opp}</div>` : ""}</details>
-    <div class="desc" style="margin-top:6px">Across: how good the offense is at it vs the league. Up: how much the other defense gives it up. Circles = ${A} offense, squares = ${H} offense. Tracked, not used in the projection yet.</div></div>`;
+  const H = g.home, A = g.away, COL = svwColors(A, H);
+  const fix = rows => rows.map(r => {                     // a clear strength (or weakness) against an average defense is still a push
+    if (r.dir || r.x == null || Math.abs(r.x) < 2 || Math.abs(r.y) >= 1) return r;
+    return {...r, dir: Math.sign(r.x), label: r.x > 0 ? "Strength" : "Weak spot", adj: true};
+  });
+  const ra = fix(SVW.team(T, A, H)), rh = fix(SVW.team(T, H, A)), pc = SVW.pace(T, A, H), all = [...ra, ...rh];
+  const adv = r => r.dir > 0 ? r.team : r.def;           // the team a row helps
+  const cnt = {[A]: 0, [H]: 0}, wt = {[A]: 0, [H]: 0};
+  for (const r of all) if (r.dir) { cnt[adv(r)]++; wt[adv(r)] += Math.abs(r.dir); }
+  const lead = wt[A] === wt[H] ? null : wt[A] > wt[H] ? A : H, tw = wt[A] + wt[H] || 1;
+  const feasts = all.filter(r => r.label === "Feast");
+  const why = feasts.length ? `${feasts.map(r => `${r.team} ${(SVW_NAME[r.area] || r.area).toLowerCase()}`).join(" and ")}: a strength into the other team's weakness`
+    : (() => { const top = all.filter(r => Math.abs(r.dir) === 2)[0]; return top ? `${top.team}'s ${(SVW_NAME[top.area] || top.area).toLowerCase()} runs into a defense that takes it away` : ""; })();
+  const tot = [...all, ...(pc ? [pc] : [])], ov = tot.filter(r => SVW.helps(r, "Over") > 0).length, un = tot.filter(r => SVW.helps(r, "Over") < 0).length;
+  const sent = r => {
+    const offR = svwRank(T, r.team, r.area, "off"), defR = svwRank(T, r.def, r.area, "def");
+    const note = r.adj ? ` ${r.def}'s defense is about average there, so ${r.team}'s ${r.dir > 0 ? "strength" : "weakness"} decides it.` : "";
+    return `${esc(r.his)}${offR ? ` · ${offR}` : ""}. ${esc(r.opp)}${defR ? ` · ${defR}` : ""}.${note}`;
+  };
+  const rowH = r => { const t = adv(r), c = COL[t], ex = r.label === "Feast";
+    return `<div class="svr${ex ? " ex" : ""}"><div class="svt"><b>${esc(SVW_NAME[r.area] || r.area)}</b>${ex ? ` <span class="svx">★ ${esc(r.team)} excels</span>` : ""}<div class="desc">${sent(r)}</div></div>
+      <div class="svk"><span class="svp" style="color:${c};background:${c}22;border-color:${c}66">${esc(t)} edge</span><div class="svb">${[1, 2].map(i => `<i style="background:${i <= Math.abs(r.dir) ? c : "var(--line)"}"></i>`).join("")}</div></div></div>`; };
+  const sec = (rows, off, def) => { const live = rows.filter(r => r.dir).sort((x, y) => (y.label === "Feast") - (x.label === "Feast") || Math.abs(y.dir) - Math.abs(x.dir)), even = rows.filter(r => !r.dir);
+    return `<div class="svh"><b>When ${esc(off)} has the ball</b><span>${esc(off)} offense vs ${esc(def)} defense</span></div>
+      ${live.map(rowH).join("") || '<div class="desc">No clear edges either way.</div>'}
+      ${even.length ? `<div class="sve">Even: ${even.map(r => esc((SVW_NAME[r.area] || r.area).toLowerCase())).join(", ")}</div>` : ""}`; };
+  return `<div class="card svw2"><div class="lbl" style="margin-top:0">Strength vs weakness</div>
+    <div class="desc">Where each offense meets the other defense. Tags are in the color of the team the matchup helps; <b class="gold">★ gold</b> marks where a team excels: its strength runs into the other team's weakness.</div>
+    <div class="svv"><div class="row" style="justify-content:space-between;align-items:baseline"><b style="font-size:17px;color:${lead ? COL[lead] : "var(--text)"}">${lead ? "Edge " + esc(lead) : "Even matchup"}</b>
+      <span class="num"><b style="color:${COL[A]}">${esc(A)} ${cnt[A]}</b> · <b style="color:${COL[H]}">${esc(H)} ${cnt[H]}</b></span></div>
+      <div class="svtug"><i style="width:${(wt[A] / tw * 100).toFixed(0)}%;background:${COL[A]}"></i><i style="width:${(wt[H] / tw * 100).toFixed(0)}%;background:${COL[H]}"></i></div>
+      ${why ? `<div class="desc">Biggest: ${esc(why)}.</div>` : ""}
+      <div class="desc" style="margin-top:4px">For the total: <b style="color:var(--text)">${ov}</b> point to the Over, <b style="color:var(--text)">${un}</b> to the Under${pc ? ` · pace ${esc(pc.label.toLowerCase())}: ${esc(pc.opp.replace(" possessions (league", " possessions a game, league").replace(/\)$/, ""))}` : ""}.</div></div>
+    ${sec(ra, A, H)}${sec(rh, H, A)}
+    <div class="desc" style="margin-top:8px">One bar = a small push, two = a big one. Tracked, not used in the projection yet.</div>
+    <details class="svwe"><summary class="desc">Show the map</summary><div class="desc">Gold/red here are for the ${esc(A)} spread. Circles = ${esc(A)} offense, squares = ${esc(H)} offense.</div>${SVW.quad([...SVW.team(T, A, H), ...SVW.team(T, H, A)], A, [A, H], "both", "")}</details></div>`;
 }
 function matchSub(g) {
   const T = D.tm, H = g.home, A = g.away;
