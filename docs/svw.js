@@ -20,11 +20,11 @@
   const sg = (v, d) => (v >= 0 ? "+" : "") + (v * 100).toFixed(d || 0) + "%";
   const lvl = (v, cut) => v >= cut ? 1 : v <= -cut ? -1 : 0;
   function row(area, his, opp, hisTxt, oppTxt) {
-    if (!opp) return {area, label: "Even", dir: 0, his: hisTxt, opp: oppTxt};
+    if (!opp) return {area, label: "Even", dir: 0, his: hisTxt, opp: oppTxt, h: his, o: opp};
     const [label, dir] = LAB[his + "," + opp];
-    return {area, label, dir, his: hisTxt, opp: oppTxt};
+    return {area, label, dir, his: hisTxt, opp: oppTxt, h: his, o: opp};
   }
-  const env = (area, d, up, down, txt) => ({area, label: d > 0 ? up : d < 0 ? down : "Even", dir: d, his: "", opp: txt});
+  const env = (area, d, up, down, txt) => ({area, label: d > 0 ? up : d < 0 ? down : "Even", dir: d, his: "", opp: txt, env: true, o: d});
   const STATN = {pts: "points", reb: "rebounds", ast: "assists", tpm: "threes"};
   const COMP = {pts: ["pts"], reb: ["reb"], ast: ["ast"], tpm: ["tpm"], pra: ["pts", "reb", "ast"], ra: ["reb", "ast"]};
   const ROLE = {PG: "point guards", SG: "shooting guards", SF: "small forwards", PF: "power forwards", C: "centers"};
@@ -102,6 +102,7 @@
   // ---------------------------------------------------------------- a team's offense vs the other team's defense
   const FF = [["efg", "Shooting (eFG%)", 1, 0.015], ["tov", "Ball security", -1, 0.04], ["orb", "Offensive rebounding", 1, 0.04],
     ["ftr", "Getting to the line", 1, 0.06], ["tpp", "Three-point %", 1, 0.02], ["tpar", "Three-point volume", 1, 0.05]];
+  const SHORT = {efg: "Shooting", tov: "Ball care", orb: "O-boards", ftr: "FTs", tpp: "3P%", tpar: "3PA"};
   function team(tm, off, def) {
     const L = tm.league, O = tm.teams[off], Dd = tm.teams[def], rows = [];
     if (!L || !O || !Dd) return rows;
@@ -109,14 +110,14 @@
       const or = sgn * (O.off[k] - L[k]) / L[k], dr = sgn * (Dd.def[k] - L[k]) / L[k];
       rows.push(Object.assign(row(lab, lvl(or, cut), lvl(dr, cut),
         k === "tov" ? `${off} turns it over on ${pc(O.off.tov)} of trips (league ${pc(L.tov)})` : `${off} ${pc(O.off[k])} (league ${pc(L[k])})`,
-        k === "tov" ? `${def} forces ${pc(Dd.def.tov)}` : `${def} allows ${pc(Dd.def[k])}`), {team: off}));
+        k === "tov" ? `${def} forces ${pc(Dd.def.tov)}` : `${def} allows ${pc(Dd.def[k])}`), {team: off, def, short: SHORT[k], x: or / cut, y: dr / cut}));
     }
     const Z = tm.zones, zl = Z && Z._league;
     if (Z && Z[off] && Z[def] && zl && zl.rim) {
       const o = Z[off].off.rim, d = Z[def].def.rim, l = zl.rim;
       const or = (o[0] / l[0]) * (o[1] / l[1]) - 1, dr = (d[0] / l[0]) * (d[1] / l[1]) - 1;
       rows.push(Object.assign(row("Rim attack", lvl(or, 0.06), lvl(dr, 0.06), `${off} takes ${pc(o[0])} at the rim, makes ${pc(o[1])}`,
-        `${def} allows ${pc(d[0])} there, ${pc(d[1])} made (league ${pc(l[0])}, ${pc(l[1])})`), {team: off}));
+        `${def} allows ${pc(d[0])} there, ${pc(d[1])} made (league ${pc(l[0])}, ${pc(l[1])})`), {team: off, def, short: "Rim", x: or / 0.06, y: dr / 0.06}));
     }
     return rows;
   }
@@ -155,6 +156,65 @@
       `<div class="desc" style="margin-top:6px">Gold = works for the ${esc(side)}, red = works against it. Feast: his strength into their weakness · Clash: strength into strength · Open door: they give up what he rarely does · Shut down: his weak spot into their strength. Tracked, not used in the projection yet.${opts.track ? " " + opts.track : ""}</div>`;
   }
 
-  const api = {player, team, pace, helps, tally, html};
+  // ---------------------------------------------------------------- charts
+  const fillOf = h => h > 0 ? "var(--gold)" : h < 0 ? "var(--loss)" : "var(--dim)";
+  const sideName = side => side === "Over" || side === "Under" ? "the " + side : side + " spread";
+  const detail = r => `${r.team ? r.team + " offense · " : ""}${r.area} — ${r.label}|${[r.his, r.opp].filter(Boolean).join(" · ")}`;
+  // tap a dot / cell: show its numbers in the box under the chart (no globals needed)
+  function tap(el) {
+    const box = el.closest(".svwbox"), d = box && box.querySelector(".svwdet"); if (!d) return;
+    const [h, b] = (el.getAttribute("data-d") || "").split("|");
+    d.innerHTML = `<b>${esc(h)}</b><br>${esc(b)}`;
+    box.querySelectorAll(".sel").forEach(x => x.classList.remove("sel")); el.classList.add("sel");
+  }
+  function meter(net, side) {
+    const w = Math.min(50, Math.abs(net) * 6);
+    return `<div class="svwm"><div class="svwml"><span>works against</span><b>${net > 0 ? sideName(side).replace(/^the /, "") + " leans +" + net : net < 0 ? "against " + sideName(side).replace(/^the /, "") + " " + net : "no lean"}</b><span>works for</span></div>
+      <div class="svwmt"><i class="mid"></i><i class="bar" style="left:${net >= 0 ? 50 : 50 - w}%;width:${w}%;background:${net >= 0 ? "var(--gold)" : "var(--loss)"}"></i></div></div>`;
+  }
+  // Quadrant: across = how good the offense is at it (vs league), up = how much the other defense gives it up.
+  // Units are "clear-difference steps" (1 = the cutoff where a label kicks in), so every factor sits on one scale.
+  // teams: [away, home]; show: "both" or one team abbr.
+  function quad(rows, side, teams, show, extra) {
+    const pts = rows.filter(r => r.x != null && (show === "both" || r.team === show));
+    const W = 340, H = 300, P = 26, M = 3, cl = v => Math.max(-M, Math.min(M, v));
+    const sx = v => W / 2 + cl(v) / M * (W / 2 - P), sy = v => H / 2 - cl(v) / M * (H / 2 - P);
+    const zx = sx(1) - sx(0), zy = sy(0) - sy(1);
+    let s = `<svg class="svwq" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Quadrant: offense strength across, defense leak up"><title>Strength vs weakness quadrant</title>`;
+    s += `<rect x="${W / 2 - zx}" y="${H / 2 - zy}" width="${zx * 2}" height="${zy * 2}" rx="6" class="qz"/>`;
+    s += `<line x1="${P}" x2="${W - P}" y1="${H / 2}" y2="${H / 2}" class="qa"/><line y1="${P - 6}" y2="${H - P + 6}" x1="${W / 2}" x2="${W / 2}" class="qa"/>`;
+    const corner = (t, sub, x, y, a) => `<text x="${x}" y="${y}" text-anchor="${a}" class="qc">${t}</text><text x="${x}" y="${y + 13}" text-anchor="${a}" class="qs">${sub}</text>`;
+    s += corner("Feast", "strength vs weak D", W - 4, 14, "end") + corner("Open door", "weakness, D still leaks", 4, 14, "start")
+      + corner("Clash", "strength vs strong D", W - 4, H - 18, "end") + corner("Shut down", "weakness vs strong D", 4, H - 18, "start");
+    s += `<text x="${W / 2}" y="${H / 2 + zy + 12}" text-anchor="middle" class="qs">even zone</text>`;
+    const order = pts.slice().sort((a, b) => Math.abs(a.dir) - Math.abs(b.dir));       // strong pulls drawn on top
+    for (const r of order) {
+      const x = sx(r.x), y = sy(r.y), h = helps(r, side), even = !r.dir, sz = even ? 6 : 9, first = r.team === teams[0];
+      const at = `data-d="${esc(detail(r))}" onclick="SVW.tap(this)" class="qd${even ? " ev" : ""}" style="fill:${fillOf(h)}"`;
+      s += first ? `<circle cx="${x}" cy="${y}" r="${sz}" ${at}/>` : `<rect x="${x - sz}" y="${y - sz}" width="${sz * 2}" height="${sz * 2}" rx="2.5" ${at}/>`;
+      const lx = Math.max(4, Math.min(W - 4, x)), an = x < 70 ? "start" : x > W - 70 ? "end" : "middle", ax = an === "start" ? Math.max(4, x - sz) : an === "end" ? Math.min(W - 4, x + sz) : lx;
+      if (!even) s += `<text x="${ax}" y="${y - sz - 4}" text-anchor="${an}" class="ql">${show === "both" ? r.team + " " : ""}${esc(r.short)}</text>`;
+    }
+    s += "</svg>";
+    const legend = teams.map((t, i) => `<span>${i ? '<i class="sq"></i>' : '<i class="ci"></i>'}${t} offense vs ${teams[1 - i]} D</span>`).join("");
+    return `<div class="svwbox"><div class="svwlg">${legend}${extra || ""}</div><div class="svwlg"><span>→ offense better than league</span><span>↑ defense gives it up</span></div>${s}
+      <div class="svwdet">Tap a dot or square for the numbers. Small gray marks sit in the even zone.</div></div>`;
+  }
+  // Heat grid for a player: one row per check, his skill | their defense | verdict (colored for the side)
+  function grid(rows, side) {
+    const t = tally(rows, side);
+    const HIS = {1: ["Strength", "up"], 0: ["Average", ""], "-1": ["Weak spot", "dn"]}, OPP = {1: ["Gives it up", "up"], 0: ["Average", ""], "-1": ["Takes it away", "dn"]};
+    const cells = rows.map(r => {
+      const h = helps(r, side), st = Math.abs(r.dir) >= 2 ? "s2" : "s1";
+      const hs = r.env ? ["—", ""] : r.h == null || (!r.his && r.h === 0) ? ["—", ""] : HIS[r.h];
+      const os = r.env ? [r.o > 0 ? "Fast pace" : r.o < 0 ? "Slow pace" : "Average", ""] : OPP[r.o || 0];
+      return `<div class="svwg" data-d="${esc(detail(r))}" onclick="SVW.tap(this)"><span class="a">${esc(r.area)}</span><span class="c ${hs[1]}">${hs[0]}</span><span class="c ${os[1]}">${os[0]}</span>
+        <span class="v ${h > 0 ? "g " + st : h < 0 ? "r " + st : "n"}">${esc(r.label)}</span></div>`;
+    }).join("");
+    return `<div class="svwbox">${meter(t.net, side)}<div class="svwg hd"><span class="a"></span><span class="c">His skill</span><span class="c">Their D</span><span class="v">Verdict</span></div>${cells}
+      <div class="svwdet">Tap a row for his number and the defense's number.</div></div>`;
+  }
+
+  const api = {player, team, pace, helps, tally, html, quad, grid, meter, tap};
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.SVW = api;
 })(typeof window !== "undefined" ? window : this);

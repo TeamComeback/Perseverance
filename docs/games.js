@@ -235,13 +235,21 @@ const pc1 = v => v == null ? "—" : (v * 100).toFixed(1) + "%";
 // Strength vs weakness (docs/svw.js): each offense against the other defense, gold/red for the side you pick
 function svwTeamCard(g, T) {
   if (!window.SVW || !T || !T.league) return "";
-  const H = g.home, A = g.away, side = [H, A, "Over", "Under"].includes(GV.svw) ? GV.svw : "Over";
-  const rows = [...SVW.team(T, A, H), ...SVW.team(T, H, A)], pc = SVW.pace(T, A, H); if (pc) rows.push(pc);
-  const btn = v => `<button class="${v === side ? "on" : ""}" onclick="GAMESV.svw='${v}';gamesRedraw()">${v === H || v === A ? v + " spread" : "Total " + v}</button>`;
+  const H = g.home, A = g.away, V = window.GAMESV;
+  const side = [H, A, "Over", "Under"].includes(V.svw) ? V.svw : "Over", show = [H, A].includes(V.svwT) ? V.svwT : "both";
+  const ra = SVW.team(T, A, H), rh = SVW.team(T, H, A), pc = SVW.pace(T, A, H), all = [...ra, ...rh, ...(pc ? [pc] : [])];
+  const t = SVW.tally(all, side);
+  const chip = (k, v, lab, cur) => `<button class="${v === cur ? "on" : ""}" onclick="GAMESV.${k}='${v}';gamesRedraw()">${lab}</button>`;
+  const paceChip = pc ? `<span class="svw ${SVW.helps(pc, side) > 0 ? "g" : SVW.helps(pc, side) < 0 ? "r" : "n"}">${pc.label}</span>` : "";
+  const list = (rows, off, def) => `<div class="lbl" style="margin:10px 0 2px">${off} offense vs ${def} defense</div>${SVW.html(rows, side, {}).replace(/<div class="desc" style="margin-bottom:4px">[\s\S]*?<\/div>/, "").replace(/<div class="desc" style="margin-top:6px">Gold = [\s\S]*$/, "")}`;
   return `<div class="card"><div class="lbl" style="margin-top:0">Strength vs weakness</div>
-    <div class="desc">Each offense's four factors against how the other defense handles the same thing. Pick the side to color for.</div>
-    <div class="chips" style="margin:6px 0;display:flex;flex-wrap:wrap;gap:6px">${[A, H, "Over", "Under"].map(btn).join("")}</div>
-    ${SVW.html(rows, side === H || side === A ? side : side, {note: side === H || side === A ? "spread" : "game total"})}</div>`;
+    <div class="desc">Each offense against how the other defense handles the same thing. Gold works for the side you pick, red works against it.</div>
+    <div class="chips svwc">${[A, H].map(v => chip("svw", v, v + " spread", side)).join("")}${["Over", "Under"].map(v => chip("svw", v, "Total " + v, side)).join("")}</div>
+    <div class="chips svwc">${chip("svwT", "both", "Both offenses", show)}${chip("svwT", A, A + " offense", show)}${chip("svwT", H, H + " offense", show)}</div>
+    <div class="desc" style="margin:2px 0 4px"><b class="gold">${t.gold} gold</b> · <b class="neg">${t.red} red</b> for the ${side === H || side === A ? side + " spread" : side}</div>
+    ${SVW.quad(all, side, [A, H], show, paceChip ? `<span>Pace ${paceChip}</span>` : "")}
+    <details class="svwe"><summary class="desc">Every factor, written out</summary>${list(ra, A, H)}${list(rh, H, A)}${pc ? `<div class="desc" style="margin-top:8px">Pace: ${pc.opp}</div>` : ""}</details>
+    <div class="desc" style="margin-top:6px">Across: how good the offense is at it vs the league. Up: how much the other defense gives it up. Circles = ${A} offense, squares = ${H} offense. Tracked, not used in the projection yet.</div></div>`;
 }
 function matchSub(g) {
   const T = D.tm, H = g.home, A = g.away;

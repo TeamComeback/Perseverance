@@ -304,25 +304,35 @@ catch (e) { bad("city map: " + ((e.stderr || "") + (e.stdout || "")).trim().repl
         }
       } catch (e) { bad("sim box: " + e.message); }
       // colors: green is only for winning / hitting, red only for losing / missing; Over and Under tags are neutral; the amber note color is not the pink brand color
-      console.log("5q. strength vs weakness on the card and the Matchup tab");
+      console.log("5q. strength vs weakness: heat grid on the card, quadrant on the Matchup tab");
       try {
         const pid = await p.evaluate(() => { const r = propRows().find(x => x.line != null) || propRows()[0]; return r ? [r.pid, r.stat] : null; });
         if (!pid) ok("no props tonight (skipped)");
         else {
           await p.evaluate(x => { store.set("o-cg-match", true); openPlayer(x[0], x[1]); }, pid); await p.waitForTimeout(1500);
-          const c = await p.evaluate(() => { const d = document.querySelector('[data-id="c-svw"]'); return d ? {rows: d.querySelectorAll(".svwr").length, chips: d.querySelectorAll(".svw").length, head: (d.querySelector(".desc") || {}).textContent || ""} : null; });
-          c && c.rows > 0 && c.chips === c.rows && /gold.*red/.test(c.head) ? ok(`card: ${c.rows} strength/weakness rows, "${c.head.slice(0, 40)}"`) : bad("card strength vs weakness missing: " + JSON.stringify(c));
+          const c = await p.evaluate(() => { const d = document.querySelector('[data-id="c-svw"]'); if (!d) return null; const r = d.querySelectorAll(".svwg:not(.hd)"); if (r[0]) r[0].click();
+            return {rows: r.length, meter: !!d.querySelector(".svwmt .bar"), det: (d.querySelector(".svwdet b") || {}).textContent || ""}; });
+          c && c.rows > 0 && c.meter && c.det ? ok(`card heat grid: ${c.rows} rows, meter, tap shows "${c.det.slice(0, 40)}"`) : bad("card heat grid: " + JSON.stringify(c));
           await p.evaluate(() => history.back()); await p.waitForTimeout(300);
         }
         const gid = await p.evaluate(() => { const g = (D.players.games || [])[0]; return g && g.espn_id; });
         if (gid) {
           await p.evaluate(g => { go("games"); openGame(g, "match"); }, gid); await p.waitForTimeout(1500);
-          const m = await p.evaluate(() => ({rows: document.querySelectorAll("#gBody .svwr").length, btn: document.querySelectorAll("#gBody .chips button").length}));
-          await p.evaluate(() => { const b = [...document.querySelectorAll("#gBody .chips button")].find(x => /Under/.test(x.textContent)); if (b) b.click(); }); await p.waitForTimeout(500);
-          const u = await p.evaluate(() => { const c = [...document.querySelectorAll("#gBody .card")].find(x => x.querySelector(".svwr")); return !!c && /for the\s+Under/.test(c.innerText) && /Total Under/.test((c.querySelector("button.on") || {}).textContent || ""); });
-          m.rows >= 6 && m.btn >= 4 && u ? ok(`Matchup tab: ${m.rows} rows, side picker switches to Under`) : bad("Matchup tab strength vs weakness: " + JSON.stringify(m) + " under=" + u);
+          const fills = () => p.evaluate(() => [...document.querySelectorAll("#gBody .svwq .qd:not(.ev)")].map(x => x.style.fill).join(","));
+          const m = await p.evaluate(() => ({marks: document.querySelectorAll("#gBody .svwq .qd").length, circ: document.querySelectorAll("#gBody .svwq circle.qd").length, sq: document.querySelectorAll("#gBody .svwq rect.qd").length}));
+          const f1 = await fills();
+          await p.evaluate(() => { [...document.querySelectorAll("#gBody .svwc button")].find(x => /Total Under/.test(x.textContent)).click(); }); await p.waitForTimeout(500);
+          const f2 = await fills();
+          const u = await p.evaluate(() => { const b = [...document.querySelectorAll("#gBody .svwc button.on")].map(x => x.textContent).join("|"); const q = document.querySelector("#gBody .svwq .qd:not(.ev)") || document.querySelector("#gBody .svwq .qd"); if (q) q.dispatchEvent(new MouseEvent("click", {bubbles: true})); return {b, det: (document.querySelector("#gBody .svwdet b") || {}).textContent || ""}; });
+          m.marks >= 6 && m.circ && m.sq ? ok(`quadrant: ${m.circ} circles (away offense), ${m.sq} squares (home offense)`) : bad("quadrant marks: " + JSON.stringify(m));
+          /Total Under/.test(u.b) && (f1 !== f2 || !f1) ? ok("side picker switches to Under and recolors the marks") : bad(`side picker: on=${u.b} recolored=${f1 !== f2}`);
+          u.det ? ok(`tap a mark: "${u.det.slice(0, 50)}"`) : bad("tapping a quadrant mark shows nothing");
+          await p.evaluate(() => { [...document.querySelectorAll("#gBody .svwc button")].find(x => / offense$/.test(x.textContent)).click(); }); await p.waitForTimeout(400);
+          const one = await p.evaluate(() => ({c: document.querySelectorAll("#gBody .svwq circle.qd").length, s: document.querySelectorAll("#gBody .svwq rect.qd").length}));
+          one.c && !one.s ? ok("one-team filter shows only that offense") : bad("team filter: " + JSON.stringify(one));
+          await p.evaluate(() => { GAMESV.svwT = "both"; GAMESV.svw = "Over"; });
         }
-      } catch (e) { bad("5e: " + e.message); }
+      } catch (e) { bad("5q: " + e.message); }
       console.log("5d. color rules and line history");
       try {
         const cr = await p.evaluate(async () => { const cs = getComputedStyle(document.documentElement), v = k => cs.getPropertyValue(k).trim().toLowerCase();
