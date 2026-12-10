@@ -11,7 +11,7 @@ let fails = 0; const ok = m => console.log("  ok   " + m), bad = m => { fails++;
 const read = f => JSON.parse(fs.readFileSync(path.join(DATA, f), "utf8"));
 
 console.log("1. scripts parse");
-for (const f of ["legstory.js", "case.js", "story.js", "refresh.js", "sim.js", "games.js", "city.js", "city3d.js", "quantum.js", "livewave.js"]) { try { new Function(fs.readFileSync(path.join(DOCS, f), "utf8")); ok(f); } catch (e) { bad(`${f}: ${e.message}`); } }
+for (const f of ["legstory.js", "case.js", "story.js", "refresh.js", "sim.js", "games.js", "city.js", "city3d.js", "quantum.js", "livewave.js", "propwave.js"]) { try { new Function(fs.readFileSync(path.join(DOCS, f), "utf8")); ok(f); } catch (e) { bad(`${f}: ${e.message}`); } }
 const html = fs.readFileSync(path.join(DOCS, "index.html"), "utf8");
 try { new Function(html.slice(html.indexOf("<script>\nconst $") + 8, html.indexOf("</script>\n<script src="))); ok("index.html inline script"); } catch (e) { bad("index.html inline script: " + e.message); }
 
@@ -351,7 +351,9 @@ catch (e) { bad("city map: " + ((e.stderr || "") + (e.stdout || "")).trim().repl
         await p.route(/cdnjs\.cloudflare\.com/, r => three ? r.fulfill({status: 200, contentType: "text/javascript", body: three}) : r.abort());
         await p.goto("http://localhost:8899/city.html"); await p.waitForTimeout(1200);
         const steps = (() => { try { return read("city_now.json").steps.length; } catch (e) { return 0; } })();
+        const hasRp = await p.evaluate(() => !!document.querySelector("#rp"));
         if (!steps) ok("city live: no run log yet (the next agent run writes docs/data/city_now.json)");
+        else if (!hasRp) ok("city live: replay control not on the old city page (Quantum's Circuit replays runs now)");
         else { await p.evaluate(() => { const r = document.querySelector("#rp"); if (r && r.textContent.includes("stop")) r.click(); });
           await p.evaluate(() => document.querySelector("#rp").click()); await p.waitForTimeout(600);
           const rpl = await p.evaluate(() => [document.querySelector("#now").classList.contains("run"), document.querySelector("#now em").textContent, document.querySelectorAll(".bld.act").length]);
@@ -404,10 +406,18 @@ catch (e) { bad("city map: " + ((e.stderr || "") + (e.stdout || "")).trim().repl
           await p.evaluate(() => { const F = D.bf || {}; F.who = "you"; F.status = "open"; D.bfOpen = new Set([...document.querySelectorAll("details.bday")].map(d => d.dataset.day)); betList(); document.querySelectorAll("details.bday").forEach(d => d.open = true); }); await p.evaluate(() => liveTick()); await p.waitForTimeout(2500);
           lw = await p.evaluate(() => { const el = document.querySelector('.lwv[data-wave="mybet-chk-lw-0"]'); return el ? (el.querySelector("svg") && /\d+%/.test(el.textContent) ? "ok" : "strip without cloud or chance") : "no strip"; });
           await p.evaluate(() => { L.book.bets = L.book.bets.filter(b => b.id !== "chk-lw"); syncManual(); }); }
+        // the wavefunction on a player card: plays, narrates, follows the stat switcher
+        let cw = "no sims file";
+        if (made) { const pid = await p.evaluate(async () => { const S = await get("sims.json", null), g = Object.values(S.games)[0]; return Object.keys(g.players).find(k => g.players[k].h && g.players[k].h.reb); });
+          if (pid) { await p.evaluate(id => openPlayer(id, "reb"), pid); await p.waitForTimeout(1500);
+            cw = await p.evaluate(async () => { const r = {pw: !!document.querySelector("#pcWave .pw"), n: +(document.querySelector("#pwK") || {}).max || 0};
+              await new Promise(x => setTimeout(x, 2600)); r.played = +(document.querySelector("#pwK") || {}).value > 0; r.cap = (document.querySelector("#pwCap").textContent || "").length > 10;
+              const sw = document.querySelector('#cst button[data-s="pts"]'); if (!sw) return "BAD no stat chips " + JSON.stringify(r); sw.click(); await new Promise(x => setTimeout(x, 1200)); r.sw = /points|PTS/i.test((document.querySelector(".pwt") || {}).textContent || "");
+              history.back(); return r.pw && r.n > 3 && r.played && r.cap && r.sw ? "ok" : "BAD " + JSON.stringify(r); }); await p.waitForTimeout(400); } }
         await p.evaluate(() => { go("model"); }); await p.waitForTimeout(300);
-        await p.evaluate(() => document.querySelector('#mSeg [data-m="orion"]').click()); await p.waitForTimeout(800);
+        await p.evaluate(() => { const b = document.querySelector('#mSeg [data-m="orion"]'); if (b) b.click(); }); await p.waitForTimeout(800);
         const ot = await p.evaluate(() => (document.querySelector("#v-orion") || {}).textContent || "");
-        errs.length === n && (lw === "ok" || lw === "no sims file") && /Orion/.test(ot) ? ok(`live bet card: wavefunction strip ${lw}; Orion tab renders`) : bad(`live bet card: ${lw}; Orion tab ${ot.slice(0, 80)}; ${errs.slice(n).join(" | ")}`); }
+        errs.length === n && (lw === "ok" || lw === "no sims file") && (cw === "ok" || cw === "no sims file") && /Orion/.test(ot) ? ok(`live bet card: wavefunction strip ${lw}; player card wavefunction ${cw}; Orion tab renders`) : bad(`live bet card: ${lw}; card wave ${cw}; Orion tab ${ot.slice(0, 80)}; ${errs.slice(n).join(" | ")}`); }
       await b.close();
     } catch (e) { bad("ui: " + e.message); }
     srv.close();

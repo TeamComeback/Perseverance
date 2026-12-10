@@ -191,6 +191,24 @@ ul.sig{margin:4px 0 0;padding-left:16px;font-size:13px;color:var(--dim)} ul.sig 
 .pbar{height:6px;background:#0b0f17;border-radius:99px;margin-top:7px;overflow:hidden}
 .pbar i{display:block;height:100%;border-radius:99px;background:var(--dim);transition:width .6s}
 .pbar.win i{background:var(--win)} .pbar.lose i{background:var(--loss)} .pbar.even i{background:var(--gold)}
+/* the wavefunction on every player card (docs/propwave.js, Dec 9 2026) */
+.pw{background:linear-gradient(160deg,#1a1222,#120c18);border:1px solid #2c2236;border-radius:18px;padding:12px 10px 10px;margin:10px 0}
+.pwh{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:0 4px}
+.pwk{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:700}.pwt{font-weight:700;font-size:14px;margin-top:2px}
+.pwtag{font:700 10px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:#D8587D22;color:#D8587D;white-space:nowrap}
+.pwtag.w{background:#3ddc9722;color:#3ddc97}.pwtag.l{background:#ff5d7322;color:#ff5d73}
+#pwCv{display:block;width:100%;height:190px;margin-top:4px}
+.pwax{display:flex;justify-content:space-between;font:600 10px var(--mono);color:var(--dim);margin:0 4px}
+.pwtiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.pwtiles div{background:#0B071099;border-radius:12px;padding:7px 8px}.pwtiles span{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);font-weight:700}.pwtiles b{font:700 17px var(--mono)}
+.pwnarr{min-height:58px;margin-top:8px;background:#0B071099;border:1px solid #2c2236;border-left:3px solid #D8587D;border-radius:12px;padding:9px 11px;font-size:13px;line-height:1.5}
+.pwpb{display:flex;gap:8px;align-items:center;margin-top:8px}
+.pwpb button{width:40px;height:40px;border-radius:50%;border:1px solid #2c2236;background:#120c18;color:var(--text);flex:none;font-size:13px;cursor:pointer}
+.pwpb .pwplay{background:#D8587D;border:0;color:#fff;box-shadow:0 0 14px #D8587D77}.pwpb .pwspd{width:auto;padding:0 11px;border-radius:99px;font:700 12px var(--mono)}
+.pwpb input{flex:1;min-width:0;accent-color:#D8587D}
+.pwlogd{margin-top:8px}.pwlogd summary{font-size:12.5px;color:var(--dim);cursor:pointer;padding:4px 2px}
+.pwlg{display:flex;gap:8px;padding:7px 0;border-bottom:1px solid #2c223666;font-size:12.5px;color:var(--dim);cursor:pointer;line-height:1.45}.pwlg.on{color:var(--text)}.pwlg i{font-style:normal;color:#D8587D;width:12px;flex:none}
+.pwhint{font-size:11.5px;color:var(--dim);margin-top:8px;padding:0 2px;line-height:1.45}
 /* live wavefunction strip on open bets and the player card (Dec 9 2026) */
 .lwv{margin-top:8px;border-top:1px dashed #ffffff18;padding-top:8px;cursor:pointer}
 .lwv .lwh{display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -3224,6 +3242,7 @@ function renderCard() {
     <div class="lineset"><button class="step" data-d="-1">−</button><div class="val">${pc.line}</div><button class="step" data-d="1">+</button>
       <div class="seg" id="side"><button data-v="Over" class="${pc.side === "Over" ? "on" : ""}">Over</button><button data-v="Under" class="${pc.side === "Under" ? "on" : ""}">Under</button></div>
       ${priced ? `<span class="desc">Market: <b style="color:var(--text)">${priced.side} ${priced.line}</b> ${amS(priced.am)} ${esc(bookName(priced.book))}${priced.ev > 0 ? ' <span class="pos">' + pct(priced.ev) + "</span>" : ""}</span>` : (e => /^DraftKings/.test(e.src) ? `<span class="desc">${esc(e.src)}: <b style="color:var(--text)">${f1(e.line)}</b>. Change it to your book's number if it differs.</span>` : `<span class="desc">No line posted yet: starting at ${esc(e.src)} ${f1(e.line)}. Set it to your book's number.</span>`)(estLine({pid: p.pid, stat: s, base: pj.base}))}</div>
+    <div id="pcWave"></div>
     ${allCtl("card")}
     ${cardResearchHtml(p, s, pc.side)}
     ${sec("cg-bet", "The bet", esc(pc.side) + " " + pc.line + (cs && cs.conv != null ? " · " + cs.conv + " " + esc(cs.tier) : ""), `
@@ -3294,6 +3313,59 @@ function renderCard() {
   P.querySelectorAll("#cmates button").forEach(b => b.onclick = () => { const i = b.dataset.m, v = pc.mates[i]; pc.mates[i] = !v ? "with" : v === "with" ? "without" : null; renderCard(); });
   startCardLive();
   fillPcLW();
+  mountCardWave(pc, cs);
+}
+// The wavefunction for the prop on the card (stat switcher, line and side above it pick the prop). Measurements, in
+// order: projection, form, matchup, the case, the sims, DraftKings, Kalshi, the conviction call; then the live game.
+async function mountCardWave(pc, cs) {
+  const el = $("pcWave"); if (!el || typeof PW === "undefined" || typeof LW === "undefined") return;
+  try {
+    const p = pc.p, s = pc.stat, line = +pc.line, side = pc.side === "Under" ? "under" : "over", pj = p.proj[s] || {};
+    const zone = v => side === "over" ? v > line : v < line, sideLabel = `${side === "over" ? "the over" : "the under"} ${line}`;
+    const g = D.sims && D.sims.games && D.sims.games[p.game], sp = g && g.players && g.players[p.pid], h = sp && sp.h && sp.h[s];
+    let xs, ws, real = false;
+    const sd = Math.max(1, pj.sd || Math.sqrt(Math.max(pj.proj || 1, 1)) * 1.1), mu = pj.proj || line;
+    if (h) { xs = Object.keys(h).map(Number).sort((a, b) => a - b); ws = xs.map(k => h[k]); real = true; }
+    else { const d = LW.normDist(mu, sd, Math.max(0, mu - 4 * sd), mu + 4 * sd, 80); xs = d.xs; ws = d.ws; }
+    const pSide = pOv => side === "over" ? pOv : 1 - pOv, P0 = x => Math.round(x * 100) + "%";
+    const mv = (a, b) => a == null || b == null || Math.abs(a - b) < .005 ? "" : ` The cloud slides ${b > a ? "toward" : "away from"} ${sideLabel}: ${P0(a)} → <b>${P0(b)}</b>.`;
+    const S = [{kind: "before", p: .5, sharp: 0, cap: `Before any measurement every outcome is possible: ${esc(sideLabel)} sits at 50/50 and the cloud is spread wide.`}];
+    const push = (o, sharpUp) => { const L = S[S.length - 1]; const st = {kind: "pre", p: o.p ?? L.p, sharp: o.sharp ?? Math.min(1, L.sharp + (sharpUp || .08)), mk: o.mk, model: o.model, dist: o.dist};
+      st.cap = o.cap + (o.p != null ? mv(L.p, o.p) : st.sharp > L.sharp + .04 ? " More evidence: the cloud narrows." : ""); S.push(st); };
+    if (pj.proj != null) { const pp = pSide(1 - LW.phi((line - pj.proj) / sd));
+      push({p: pp, sharp: .4, model: pp, cap: `<b>Projection</b>: his norm is ${f1(pj.base)} for ${p.minutes.toFixed(0)} minutes; the matchup (×${(pj.mult || 1).toFixed(2)}) makes it <b>${f1(pj.proj)}</b>.`}); }
+    const all = p.logs, cs_ = Math.max(...all.map(r => r[12])), hit_ = xs_ => { const n = xs_.length, k = xs_.filter(r => hit(r, pc)).length; return n ? `${k}/${n}` : "—"; };
+    push({cap: `<b>Form at this line</b>: last 5 ${hit_(all.slice(-5))}, last 10 ${hit_(all.slice(-10))}, this season ${hit_(all.filter(r => r[12] === cs_))}, vs ${esc(p.opp)} ${hit_(all.filter(r => r[1] === p.opp))}.`}, .12);
+    if (p.dvp && p.dvp[s]) push({cap: `<b>Matchup</b>: ${esc(p.opp)} ranks #${p.dvp[s][1]} against ${esc(p.role)}s for ${STATN[s]} (1 = softest), ${pct(p.dvp[s][0] - 1, 0)} vs average.`}, .1);
+    if (cs) { for (const b of (cs.for || []).slice(0, 3)) push({cap: `<b>For · ${esc(b.tag)}</b>: ${esc(b.t)}.`}, .06);
+              for (const b of (cs.against || []).slice(0, 2)) push({cap: `<b>Against · ${esc(b.tag)}</b>: ${esc(b.t)}.`}, .06); }
+    if (h) { let t = 0, o = 0; xs.forEach((v, i) => { t += ws[i]; if (zone(v)) o += ws[i]; }); const ps = t ? o / t : .5, q = sp.s[s];
+      push({p: ps, sharp: 1, model: ps, dist: {xs, ws}, cap: `<b>10,000 sims</b>: ${esc(sideLabel)} cashes in ${P0(ps)}; a typical night is ${q[1]}–${q[9]}. The cloud takes its true shape.`}); }
+    const dk = ((D.dkday || {}).props || {})[p.pid + "|" + s];
+    if (dk && dk.c && dk.c[0] === line) { const nv = (1 / dk.c[1]) / (1 / dk.c[1] + 1 / dk.c[2]), mk = pSide(nv), dec = side === "over" ? dk.c[1] : dk.c[2];
+      push({mk, cap: `<b>DraftKings</b> ${side === "over" ? "Over" : "Under"} ${line} at ${am(dec)}: with the margin removed the price says <b>${P0(mk)}</b>.`}, 0); }
+    else if (dk && dk.c) push({cap: `<b>DraftKings</b> has his line at ${dk.c[0]}, not ${line}: no price at this line.`}, 0);
+    const kp = kalshiP(p.pid, s, line, pc.side); if (kp != null) push({cap: `<b>Kalshi</b> prices ${esc(sideLabel)} at <b>${P0(kp)}</b>.`}, 0);
+    if (cs && cs.p_conv != null) push({p: cs.p_conv, sharp: 1, model: cs.p_conv, dist: null, cap: `<b>Conviction ${cs.conv ?? ""} · ${esc(cs.tier || "")}</b>: the model, all in, gives ${esc(sideLabel)} <b>${P0(cs.p_conv)}</b>. ${esc(cs.verdict || "")}`});
+    else if (cs) push({cap: `<b>The call</b>: ${esc(cs.verdict || "")}`}, 0);
+    const lastMk = [...S].reverse().find(x => x.mk != null), lastModel = [...S].reverse().find(x => x.model != null);
+    if (lastMk && lastModel) { const e = lastModel.model - lastMk.mk; S.push({...S[S.length - 1], kind: "decision", cap: `<b>Decision.</b> Model ${P0(lastModel.model)} vs the price ${P0(lastMk.mk)}: edge <b class="${e >= 0 ? "pos" : "neg"}">${e >= 0 ? "+" : ""}${(e * 100).toFixed(1)}%</b>.`}); }
+    const M = {xs, ws, line, side, zone, sideLabel, unit: LW.STATN[s] || s, real, title: `${p.name} ${pc.side} ${line} ${LW.STATN[s] || s}`, states: S, histKey: `p:${p.pid}|${s}|${line}|${side}`};
+    // live: his game on or over
+    const gm = gameOf(p.game);
+    if (gm && (started(gm) || gm.state === "post")) {
+      const leg = {sport: "basketball_nba", stat: s, side: pc.side, point: line, player_id: p.pid, espn_id: p.game, player: p.name};
+      const x = await LW.leg(leg).catch(() => null);
+      if (x && x.kind === "prop") {
+        M.tipP = S[S.length - 1].p; M.leg = x.state === "in" ? leg : null; M.real = real || x.real;
+        for (const r of await LW.history(M.histKey, null)) if (r[2] > 0) S.push(PW.liveState(M, x, r));
+        if (x.state === "in") { S.push(PW.liveState(M, x)); LW.record(M.histKey, x.p, {period: x.box.period, clock: x.box.clock, cur: x.cur}); }
+        if (x.state === "post") S.push(PW.finalState(M, x));
+      }
+    }
+    if ($("pcWave") !== el) return;                       // the card moved on while we waited
+    PW.mount(el, M);
+  } catch (e) { console.log("card wave failed", e); el.innerHTML = ""; }
 }
 // ---------- player card: this season and tonight (framework Nov 15, part D) ----------
 // Season line from his game log (always). Live line from ESPN's free game summary while his game is on, refreshed every
@@ -4918,6 +4990,7 @@ async function softRefresh(manualTap) {
 })();
 </script>
 <script src="livewave.js"></script>
+<script src="propwave.js"></script>
 <script src="legstory.js"></script>
 <script src="case.js"></script>
 <script src="story.js"></script>
