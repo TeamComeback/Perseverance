@@ -598,9 +598,9 @@ function drawFrame(e) {
     x.globalAlpha = .35 + .65 * e; x.strokeStyle = s.kind === "live" ? "#3ddc97" : "#D8587D"; x.lineWidth = 2; x.beginPath();
     d.xs.forEach((v, i) => { const px = Xp(v), py = base - d.ws[i] / mx * (base - 26); i ? x.lineTo(px, py) : x.moveTo(px, py); }); x.stroke(); x.globalAlpha = 1;
   }
-  x.strokeStyle = "#ffffffcc"; x.lineWidth = 1.6; x.setLineDash([3, 5]); x.beginPath(); x.moveTo(lx, 6); x.lineTo(lx, base + 4); x.stroke(); x.setLineDash([]);
-  x.font = "700 10px 'JetBrains Mono', monospace"; x.fillStyle = "#fff"; if (!sp.binary) x.fillText(sp.lineLabel || "line " + sp.line, Math.min(lx + 5, Wd - 110), 18);
-  if (s.kind === "live" && W.live && W.live.kind === "prop" && s.cur != null) { const cx = Xp(s.cur); x.strokeStyle = "#E8B04A"; x.lineWidth = 2.5; x.beginPath(); x.moveTo(cx, base + 4); x.lineTo(cx, base - 18); x.stroke(); x.fillStyle = "#E8B04A"; x.fillText("now " + s.cur, Math.min(cx + 4, Wd - 60), base - 22); }
+  x.strokeStyle = "#E8B04A"; x.lineWidth = 2.2; x.shadowColor = "#E8B04A"; x.shadowBlur = 8; x.beginPath(); x.moveTo(lx, 6); x.lineTo(lx, base + 4); x.stroke(); x.shadowBlur = 0;   // the bet's line: gold
+  x.font = "700 10px 'JetBrains Mono', monospace"; x.fillStyle = "#E8B04A"; if (!sp.binary) x.fillText(sp.lineLabel || "line " + sp.line, Math.min(lx + 5, Wd - 110), 18);
+  if (s.kind === "live" && W.live && W.live.kind === "prop" && s.cur != null) { const cx = Xp(s.cur); x.strokeStyle = "#7EC8E3"; x.lineWidth = 2.5; x.beginPath(); x.moveTo(cx, base + 4); x.lineTo(cx, base - 18); x.stroke(); x.fillStyle = "#7EC8E3"; x.fillText("now " + s.cur, Math.min(cx + 4, Wd - 60), base - 22); }
   if (s.kind === "final" && s.v != null) { const fx = Xp(s.v); x.strokeStyle = s.won ? "#3ddc97" : "#ff5d73"; x.lineWidth = 3; x.shadowColor = x.strokeStyle; x.shadowBlur = 14; x.beginPath(); x.moveTo(fx, base); x.lineTo(fx, 22); x.stroke(); x.shadowBlur = 0; x.fillStyle = x.strokeStyle; x.fillText("final " + s.v, Math.min(fx + 5, Wd - 64), 34); }
 }
 // every 30 s while the game is on: a fresh look; if you are watching the edge, the story moves forward on its own

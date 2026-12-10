@@ -175,8 +175,8 @@ const LW = (() => {
     for (let i = 0; i < n; i++) { const cnt = Math.round(ws[i] / tot * 420), h = ws[i] / mx * (base - 10), win = x.zone(xs[i]), bw = Math.max(2, (W - 12) / Math.max(n, 12));
       for (let k = 0; k < cnt; k++) { c.globalAlpha = .3 + r() * .5; c.fillStyle = x.state === "post" ? (win ? "#3ddc97" : "#ff5d73") : win ? "#D8587D" : "#7EC8E3"; c.beginPath(); c.arc(X(xs[i]) + (r() - .5) * bw, base - Math.abs(r() + r() - 1) * h * 1.5, .7 + r() * 1.2, 0, 7); c.fill(); } }
     c.globalCompositeOperation = "source-over"; c.globalAlpha = 1;
-    c.strokeStyle = "#ffffffaa"; c.setLineDash([3, 4]); c.beginPath(); c.moveTo(lx, 2); c.lineTo(lx, base + 3); c.stroke(); c.setLineDash([]);
-    if (x.kind === "prop" && x.state !== "pre") { const cx = X(x.cur); c.strokeStyle = "#E8B04A"; c.lineWidth = 2; c.beginPath(); c.moveTo(cx, base + 3); c.lineTo(cx, base - 10); c.stroke(); }
+    c.strokeStyle = "#E8B04A"; c.lineWidth = 1.8; c.beginPath(); c.moveTo(lx, 2); c.lineTo(lx, base + 3); c.stroke();   // the line: gold
+    if (x.kind === "prop" && x.state !== "pre") { const cx = X(x.cur); c.strokeStyle = "#7EC8E3"; c.lineWidth = 2; c.beginPath(); c.moveTo(cx, base + 3); c.lineTo(cx, base - 10); c.stroke(); }
   }
   function spark(hist, w = 120, h = 28) {
     if (!hist || hist.length < 2) return "";
@@ -194,8 +194,8 @@ const LW = (() => {
       const col = x.state === "post" ? (win ? "#3ddc97" : "#ff5d73") : win ? "#D8587D" : "#7EC8E3";
       for (let k = 0; k < cnt; k++) dots += `<circle cx="${(X(xs[i]) + (r() - .5) * bw).toFixed(1)}" cy="${(base - Math.abs(r() + r() - 1) * hh * 1.5).toFixed(1)}" r="${(.8 + r()).toFixed(1)}" fill="${col}" fill-opacity="${(.35 + r() * .5).toFixed(2)}"/>`; }
     const zone = x.zone(hi) ? `<rect x="${lx}" y="2" width="${w - 4 - lx}" height="${base - 2}" fill="#3ddc97" fill-opacity=".09"/>` : `<rect x="4" y="2" width="${lx - 4}" height="${base - 2}" fill="#3ddc97" fill-opacity=".09"/>`;
-    const cur = x.kind === "prop" && x.state === "in" ? `<line x1="${X(x.cur)}" x2="${X(x.cur)}" y1="${base + 3}" y2="${base - 12}" stroke="#E8B04A" stroke-width="2"/>` : "";
-    return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" preserveAspectRatio="none" style="display:block">${zone}${dots}<line x1="${lx}" x2="${lx}" y1="1" y2="${base + 3}" stroke="#fff" stroke-opacity=".7" stroke-dasharray="3 4"/>${cur}</svg>`;
+    const cur = x.kind === "prop" && x.state === "in" ? `<line x1="${X(x.cur)}" x2="${X(x.cur)}" y1="${base + 3}" y2="${base - 12}" stroke="#7EC8E3" stroke-width="2"/>` : "";
+    return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" preserveAspectRatio="none" style="display:block">${zone}${dots}<line x1="${lx}" x2="${lx}" y1="1" y2="${base + 3}" stroke="#E8B04A" stroke-width="1.8"/>${cur}</svg>`;
   }
   return {miniSvg, remFrac, pmf, preOf, preGame, playerLive, finalDist, pOver, gameLive, normDist, phi, iphi, box, sims, orionLive, findGame, leg, combined, record, history, mini, spark, STATN, statOf, sideOf};
 })();
