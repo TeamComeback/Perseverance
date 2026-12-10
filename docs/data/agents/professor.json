@@ -1,10 +1,30 @@
 {
- "updated": "2026-12-09T10:35:05Z",
+ "updated": "2026-12-10T10:35:18Z",
  "by": "professor",
- "summary": "Daily light run: no new card and no card changed status. The live data is 29 days and 4,204 rows, and another card on the same ground would raise the bar (totals and spreads 1.987, moneylines 2.189) without a new hypothesis. live-stack-total is still an unproven idea (+0.0072 log-loss gain, z 1.12 vs bar 1.64; 97 bets at +13.7% ROI, z 1.47), so nothing sticks and no lab item needs approval. Calibrated sim is 0.0036 better than market, the prop model gap is 0.0306 (the prop-shrink gate needs 0.0289), agent CLV is +1.04% while ROI is -10.2% on equity $151.21, and the Newsroom and Skeptic shadows are at 126 of 150 graded calls (sharp-live 31 of 100). Housekeeping request: the change ledger still logs the same commit several times and counts 'Skeptic on shift' as a code change, which will muddy the Dec 23 before/after reviews.",
- "cards": [],
+ "summary": "Daily light run: no card changed status, and I registered one new card, live-total-pace-gap, with no dry runs, so its backtest bar is 1.987. It tests whether the live over price leans too far toward the early scoring pace compared with the pregame total; nothing is proven and nothing needs approval. Live data is unchanged at 29 days and 4,204 rows, and live-stack-total is still under the bar (z 1.12 vs 1.64). Agent CLV is +1.06% while ROI is -11.6% on equity $131.67, calibrated sim (0.6437) beats the market (0.6473), and the prop model still trails with a gap of 0.0302. Newsroom and Skeptic shadows are at 134 of 150 graded calls (sharp-live 44 of 100), and the change ledger still repeats ids and logs 'Skeptic on shift' as a code change, which should be cleaned before the Dec 24 reviews.",
+ "cards": [
+  {
+   "id": "live-total-pace-gap",
+   "title": "Live overs: scoring pace vs the pregame total",
+   "dataset": "live",
+   "filter": {
+    "mk": [
+     "total"
+    ],
+    "side": [
+     "over"
+    ]
+   },
+   "features": [
+    "tot_now - cl_tot*(1-left)"
+   ],
+   "metric": "ll",
+   "why": "Live totals overreact to early pace: when points run ahead of the pregame total's pace, the over wins less than priced (negative weight), and more when behind. Expect a log-loss gain over the DraftKings price.",
+   "dry_runs": 0
+  }
+ ],
  "retire": [],
- "strategist_notes": "Skeptic shadow holds are 1-12 (CLV -4.28% vs +3.11% on the rest), still under 30; check how many holds share a player or news item before counting them as independent. Longshot (50 bets, Backtester +5.32% CLV on 32) stakes the $5 floor, so sizing knobs add nothing yet. Props show no CLV gradient by edge, so prop_min_edge is not the lever. Learning loop moved value_dog, longshot and matchup_over on Dec 9; review due Dec 16.",
- "patterns_notes": "Patterns has 0 Confident, 1 Consider and 73 Building; nothing to call stale today. Head-to-head history shows no sign it predicts anything the line misses (spread z 0.04, total z -0.89), so do not promote H2H-based leads.",
+ "strategist_notes": "Skeptic shadow holds are 1-12 on 14 bets (CLV -4.58% vs +3.14% on the rest), under 30 and 134/150 graded: before the owner review, count holds that share a player or news item as one. Longshot stakes the $5 floor, so sizing knobs add nothing. Props show no CLV gradient by edge, so prop_min_edge is not the lever; the prop gap fell 0.0018 over 7 days, watch it before moving the weight.",
+ "patterns_notes": "Counts: 0 Confident, 1 Consider, 72 Building. The top five leads are all one trend (tpm under after clearing 8+ of 10: n=156, hit 51.3%, 17 live bets, not past correction); treat them as one lead, not five. Head-to-head still shows nothing the line misses (spread z 0.04, total z -0.78).",
  "hall_notes": []
 }
