@@ -2263,10 +2263,18 @@ new MutationObserver(() => { clearTimeout(_tidyT); _tidyT = setTimeout(tidyLists
 get("designer.json", null).then(x => { D.designer = x; tidyLists(); });
 get("professor_lab.json", null).then(x => { D.profLab = x; });
 get("overseer.json", null).then(x => { D.ovrDoc = x; });
+// When one of Tonight's lazily loaded lists arrives: redraw Tonight, or, if a player card is open on top of it, fill just
+// those sections in place. (Dec 10 fix: Sim top 5 and the matchup top 5s kept their "loading" flag after a data refresh
+// reset them, so they were never fetched again and sat on "Loading…".)
+function todayArrived(parts) {
+  if (store.get("tab") !== "today") return;
+  if (!$("sheet").classList.contains("on")) return renderToday();
+  for (const [id, meta, body] of parts) { const b = $("b-" + id), m = $("m-" + id); if (b) { b.innerHTML = body(); bindPlayerLinks(b); } if (m) m.textContent = meta(); }
+}
 function renderToday() {
-  if (D.matchtop === undefined && !D._mtl) { D._mtl = 1; get("matchtop.json", null).then(x => { D.matchtop = x; if (store.get("tab") === "today" && !$("sheet").classList.contains("on")) renderToday(); }); }
+  if (D.matchtop === undefined && !D._mtl) { D._mtl = 1; get("matchtop.json", null).then(x => { D.matchtop = x; D._mtl = 0; todayArrived([["t-mt-soft", () => matchTopMeta("soft"), () => matchTopHtml("soft")], ["t-mt-tough", () => matchTopMeta("tough"), () => matchTopHtml("tough")]]); }); }
   if (D.carpet === undefined && !D._cbl) { D._cbl = 1; get("carpet.json", null).then(x => { D.carpet = x; D._cbl = 0; if (store.get("tab") === "today" && !$("sheet").classList.contains("on")) renderToday(); }); }
-  if (D.simtop === undefined && !D._stl) { D._stl = 1; get("simtop.json", null).then(x => { D.simtop = x; if (store.get("tab") === "today" && !$("sheet").classList.contains("on")) renderToday(); }); }
+  if (D.simtop === undefined && !D._stl) { D._stl = 1; get("simtop.json", null).then(x => { D.simtop = x; D._stl = 0; todayArrived([["t-simtop", simTopMeta, simTopHtml]]); }); }
   const {state, manual, players, pz} = D;
   const games = (players.games || []);
   const open = state.book.bets.filter(b => b.status === "open").reverse();

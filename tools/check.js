@@ -310,6 +310,15 @@ catch (e) { bad("city map: " + ((e.stderr || "") + (e.stdout || "")).trim().repl
         }
       } catch (e) { bad("sim box: " + e.message); }
       // colors: green is only for winning / hitting, red only for losing / missing; Over and Under tags are neutral; the amber note color is not the pink brand color
+      console.log("5r. Tonight's lazy lists survive a data refresh (Dec 10: Sim top 5 / matchup top 5s stuck on Loading…)");
+      try {
+        await p.evaluate(() => go("today")); await p.waitForTimeout(1500);
+        const stuck = () => p.evaluate(() => ["t-simtop", "t-mt-soft", "t-mt-tough"].filter(id => { const b = document.getElementById("b-" + id); return b && /Loading…/.test(b.textContent); }));
+        await p.evaluate(() => { ["livetrack", "calib", "matchtop", "simtop", "carpet"].forEach(k => { D[k] = undefined; }); renderToday(); }); await p.waitForTimeout(2000);
+        await p.evaluate(() => { ["matchtop", "simtop"].forEach(k => { D[k] = undefined; }); renderToday(); }); await p.waitForTimeout(2000);
+        const st = await stuck();
+        !st.length ? ok("Sim top 5 and the matchup top 5s load again after two data refreshes") : bad("still loading after a refresh: " + st.join(", "));
+      } catch (e) { bad("5r: " + e.message); }
       console.log("5q. strength vs weakness: heat grid on the card, team-colored list on the Matchup tab");
       try {
         const pid = await p.evaluate(() => { const r = propRows().find(x => x.line != null) || propRows()[0]; return r ? [r.pid, r.stat] : null; });
