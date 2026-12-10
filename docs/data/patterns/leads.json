@@ -315,6 +315,90 @@
    "source": "TeamRankings BetIQ over/under results by line movement (https://betiq.teamrankings.com/nba/betting-trends/over-under-results-by-line-movement/)",
    "why": "A large upward move usually reflects injury or lineup news sharp money acted on; test whether the closing total still lags.",
    "added": "2026-12-06"
+  },
+  {
+   "id": "side:lead:fade_hot_dd_home_fav",
+   "mkt": "side",
+   "bet": "team",
+   "when": [
+    [
+     "home",
+     "eq",
+     0
+    ],
+    [
+     "sp",
+     "ge",
+     10
+    ],
+    [
+     "opp_streak",
+     "ge",
+     4
+    ]
+   ],
+   "label": "Road underdog of 10+ against a home favorite that has won 4+ straight",
+   "mech": "market",
+   "fam": "lead",
+   "source": "VSiN, Steve Makinen NBA trends, 2026-12-06 (https://vsin.com/nba/steve-makinens-nba-betting-trends-and-best-bets-for-sunday-december-6/); condition read from a page summary",
+   "why": "Public money piles onto a streaking big home favorite and inflates the number; the dog gets the extra points",
+   "added": "2026-12-10"
+  },
+  {
+   "id": "side:lead:road_4th_straight_vs_home_2d",
+   "mkt": "side",
+   "bet": "team",
+   "when": [
+    [
+     "home",
+     "eq",
+     0
+    ],
+    [
+     "road_run",
+     "eq",
+     3
+    ],
+    [
+     "opp_rest",
+     "eq",
+     3
+    ]
+   ],
+   "label": "Road team in its 4th straight road game against a host with 2 days off",
+   "mech": "market",
+   "fam": "lead",
+   "source": "VSiN, Steve Makinen NBA trends, 2026-12-06 (https://vsin.com/nba/steve-makinens-nba-betting-trends-and-best-bets-for-sunday-december-6/); condition read from a page summary",
+   "why": "The long road trip and rested host are obvious, so the line can overcharge for the travel spot",
+   "added": "2026-12-10"
+  },
+  {
+   "id": "side:lead:road_1off_vs_home_2off",
+   "mkt": "side",
+   "bet": "team",
+   "when": [
+    [
+     "home",
+     "eq",
+     0
+    ],
+    [
+     "rest",
+     "eq",
+     2
+    ],
+    [
+     "opp_rest",
+     "eq",
+     3
+    ]
+   ],
+   "label": "Road team with 1 day off against a home team with 2 days off",
+   "mech": "market",
+   "fam": "lead",
+   "source": "VSiN, Steve Makinen NBA Cup quarterfinals, 2025-12-09 (https://vsin.com/nba/steve-makinens-nba-betting-trends-and-best-bets-for-nba-cup-quarterfinals/); 'One Day Rest' read as 1 day off (rest = 2)",
+   "why": "A one-day rest gap in the host's favor looks bigger than it plays, so the road side gets extra points",
+   "added": "2026-12-10"
   }
  ]
 }
