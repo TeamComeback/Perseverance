@@ -250,5 +250,16 @@
    }
   ],
   "summary": "The record is 187 bets, 59-121-7, -$104.78 on $1,031.27 (-10.2% ROI), equity $151.21, yet overall CLV is still +1.04% on 186 closes (Backtester +1.21% on 133), so the losses read as longshot variance more than lost skill. Longshot fell from +$14.74 to -$10.26 on $250 over 50 bets but its clv_sum rose to +1.998 (about +4.0% per bet, Backtester +5.32% on 32); every stake is the $5 floor and all prices sit under the 8.0 max_dec cap, so sizing knobs would not change it and stay put, while arb (22), value_fav (19), value_dog (29) and matchup_over (19) are all under 30 and left alone. The Skeptic's shadow holds are 1-12 (-$56.25, CLV -4.28% vs +3.11% on the rest) on 13 bets, still too small but worth the owner's review."
+ },
+ {
+  "at": "2026-12-10T10:13:56Z",
+  "proposals": [
+   {
+    "param": "prop_max_bets",
+    "value": 3,
+    "why": "Same call as the last five nights and nothing has turned: matchup_under is still paused at 48 bets, -$106.65 on $240 (clv_sum -0.796 over 41 closes, about -1.9% per close; Backtester -1.94%), the prop side's 3,732 graded lines average -3.95% CLV with 7.1% positive and no gradient by edge (10%+ -3.98% vs under 3% -3.86%), and the scoreboard still has model log-loss above market in every stat (pra 0.753 vs 0.693) with only reb on watch (w 0.15, gain +0.0008), so trimming prop volume from 4 to 3 per run remains a cheap backstop if the pause lifts."
+   }
+  ],
+  "summary": "The record is 195 bets, 60-126-9, -$124.32 on $1,071.27 (-11.6% ROI), equity $131.67, but overall CLV holds at +1.06% on 194 closes (Backtester +1.21% on 133), so the slide is still mostly longshot variance: longshot went to -$25.26 on $265 over 53 bets while its clv_sum rose to +2.106 (about +4.0% per bet, Backtester +5.32% on 32), and every stake is the $5 floor, so sizing knobs stay put. value_dog just crossed 30 (32 bets, -$6.10, clv_sum +0.336, about +1.05% per close) with positive CLV, which argues for leaving it alone, while arb (22), value_fav (21) and matchup_over (19) remain under 30. The Skeptic's shadow holds are now 1-12 on 14 bets (-$56.25, CLV -4.58% vs +3.14% on the rest), still under 30 and worth the owner's review once checked for shared players or news."
  }
 ]
