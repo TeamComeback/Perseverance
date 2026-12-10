@@ -666,6 +666,10 @@
   "shadowmk/{today}.json": {
    "name": "Steals and blocks lines (shadow)",
    "fresh_h": 30
+  },
+  "proplog/*": {
+   "name": "Prop day log: each prop's line, prices, projection, minutes, sims and Kalshi chance when they change (player-card wavefunction timeline)",
+   "fresh_h": 30
   }
  },
  "desks": [
@@ -1265,7 +1269,8 @@
    "title": "Props Trader",
    "code": [
     "agent/props.py",
-    "agent/run.py#props_run"
+    "agent/run.py#props_run",
+    "agent/proplog.py"
    ],
    "job": "Runs the afternoon props session: finds matchup spots, buys odds only where they matter, bets.",
    "reads": [
@@ -1278,7 +1283,8 @@
     "props_ran.json",
     "lines.json",
     "state.json",
-    "agents/gaps.json"
+    "agents/gaps.json",
+    "proplog/*"
    ]
   },
   {

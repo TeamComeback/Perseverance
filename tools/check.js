@@ -465,13 +465,16 @@ catch (e) { bad("city map: " + ((e.stderr || "") + (e.stdout || "")).trim().repl
         if (made) { const pid = await p.evaluate(async () => { const S = await get("sims.json", null), g = Object.values(S.games)[0]; return Object.keys(g.players).find(k => g.players[k].h && g.players[k].h.reb); });
           if (pid) { await p.evaluate(id => openPlayer(id, "reb"), pid); await p.waitForTimeout(1500);
             cw = await p.evaluate(async () => { const r = {pw: !!document.querySelector("#pcWave .pw"), n: +(document.querySelector("#pwK") || {}).max || 0};
-              await new Promise(x => setTimeout(x, 2600)); r.played = +(document.querySelector("#pwK") || {}).value > 0; r.cap = (document.querySelector("#pwCap").textContent || "").length > 10;
+              await new Promise(x => setTimeout(x, 1500));
+              r.now = +(document.querySelector("#pwK") || {}).value === r.n; r.still = (document.querySelector("#pwPlay") || {}).textContent === "▶"; r.cap = (document.querySelector("#pwCap").textContent || "").length > 10;
+              const c = document.querySelector("#pwCv"), a1 = c.toDataURL().length; await new Promise(x => setTimeout(x, 600)); r.float = c.toDataURL().length !== a1;
+              document.querySelector("#pwPlay").click(); await new Promise(x => setTimeout(x, 2400)); r.played = +(document.querySelector("#pwK") || {}).value > 0 && +(document.querySelector("#pwK") || {}).value < r.n; document.querySelector("#pwPlay").click();
               const sw = document.querySelector('#cst button[data-s="pts"]'); if (!sw) return "BAD no stat chips " + JSON.stringify(r); sw.click(); await new Promise(x => setTimeout(x, 1200)); r.sw = /points|PTS/i.test((document.querySelector(".pwt") || {}).textContent || "");
-              history.back(); return r.pw && r.n > 3 && r.played && r.cap && r.sw ? "ok" : "BAD " + JSON.stringify(r); }); await p.waitForTimeout(400); } }
+              history.back(); return r.pw && r.n > 3 && r.now && r.still && r.float && r.played && r.cap && r.sw ? "ok (opens on now, floats, ▶ replays)" : "BAD " + JSON.stringify(r); }); await p.waitForTimeout(400); } }
         await p.evaluate(() => { go("model"); }); await p.waitForTimeout(300);
         await p.evaluate(() => { const b = document.querySelector('#mSeg [data-m="orion"]'); if (b) b.click(); }); await p.waitForTimeout(800);
         const ot = await p.evaluate(() => (document.querySelector("#v-orion") || {}).textContent || "");
-        errs.length === n && (lw === "ok" || lw === "no sims file") && (cw === "ok" || cw === "no sims file") && /Orion/.test(ot) ? ok(`live bet card: wavefunction strip ${lw}; player card wavefunction ${cw}; Orion tab renders`) : bad(`live bet card: ${lw}; card wave ${cw}; Orion tab ${ot.slice(0, 80)}; ${errs.slice(n).join(" | ")}`); }
+        errs.length === n && (lw === "ok" || lw === "no sims file") && (/^ok/.test(cw) || cw === "no sims file") && /Orion/.test(ot) ? ok(`live bet card: wavefunction strip ${lw}; player card wavefunction ${cw}; Orion tab renders`) : bad(`live bet card: ${lw}; card wave ${cw}; Orion tab ${ot.slice(0, 80)}; ${errs.slice(n).join(" | ")}`); }
       await b.close();
     } catch (e) { bad("ui: " + e.message); }
     srv.close();

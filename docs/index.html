@@ -208,6 +208,7 @@ ul.sig{margin:4px 0 0;padding-left:16px;font-size:13px;color:var(--dim)} ul.sig 
 .pwpb input{flex:1;min-width:0;accent-color:#D8587D}
 .pwlogd{margin-top:8px}.pwlogd summary{font-size:12.5px;color:var(--dim);cursor:pointer;padding:4px 2px}
 .pwlg{display:flex;gap:8px;padding:7px 0;border-bottom:1px solid #2c223666;font-size:12.5px;color:var(--dim);cursor:pointer;line-height:1.45}.pwlg.on{color:var(--text)}.pwlg i{font-style:normal;color:#D8587D;width:12px;flex:none}
+.pwday{margin-top:6px}.pwday .pwdl{display:flex;justify-content:space-between;font-size:11px;color:var(--dim);margin:0 2px 2px}.pwday .pwdl span:first-child{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:10px}
 .pwhint{font-size:11.5px;color:var(--dim);margin-top:8px;padding:0 2px;line-height:1.45}
 /* live wavefunction strip on open bets and the player card (Dec 9 2026) */
 .lwv{margin-top:8px;border-top:1px dashed #ffffff18;padding-top:8px;cursor:pointer}
@@ -3342,6 +3343,40 @@ function renderCard() {
   fillPcLW();
   mountCardWave(pc, cs);
 }
+// One state per change in the prop day log. Model = DraftKings model + price (pm), else the sims, at the card's line
+// (moved from DraftKings' line along a normal with the logged projection and sd when the two differ).
+function cardDayStates(rows, prev, o) {
+  const F = {t: 0, line: 1, over: 2, under: 3, proj: 4, sd: 5, min: 6, status: 7, pm: 8, cv: 9, sim: 10, kal: 11};
+  const P0 = x => Math.round(x * 100) + "%", sd = (x, k) => o.side === "over" ? x : 1 - x;
+  const pAt = r => { const b = r[F.pm] ?? r[F.sim]; if (b == null) return null; let po = b;
+    if (r[F.line] != null && r[F.line] !== o.line && r[F.proj] != null && r[F.sd]) po = b + (LW.phi((r[F.line] - r[F.proj]) / r[F.sd]) - LW.phi((o.line - r[F.proj]) / r[F.sd]));
+    return Math.max(.01, Math.min(.99, sd(po))); };
+  const mkAt = r => r[F.line] === o.line && r[F.over] && r[F.under] ? sd((1 / r[F.over]) / (1 / r[F.over] + 1 / r[F.under])) : null;
+  const out = []; let last = o.lastP;
+  for (const r of rows) {
+    const prev2 = prev, p = pAt(r) ?? last, mk = mkAt(r), tmS = new Date(r[F.t]).toLocaleTimeString([], {hour: "numeric", minute: "2-digit"}), parts = [];
+    if (!prev) parts.push(r[F.line] != null ? `opened at DraftKings: ${r[F.line]} at ${am(r[F.over])} / ${am(r[F.under])}${r[F.proj] != null ? `, projection ${r[F.proj]}` : ""}` : `first look${r[F.proj] != null ? `: projection ${r[F.proj]}` : ""}`);
+    else {
+      if (r[F.line] !== prev[F.line] && r[F.line] != null) parts.push(`DraftKings moved the line ${prev[F.line] ?? "–"} → <b>${r[F.line]}</b>`);
+      const pi = o.side === "over" ? F.over : F.under;
+      if (r[F.line] === prev[F.line] && r[pi] && prev[pi] && am(r[pi]) !== am(prev[pi])) parts.push(`the ${o.side} price ${am(prev[pi])} → <b>${am(r[pi])}</b>`);
+      if (r[F.status] !== prev[F.status]) parts.push(r[F.status] === "out" ? "<b>ruled out</b>" : r[F.status] ? `status: <b>${esc(r[F.status])}</b>` : "status cleared");
+      if (r[F.min] != null && prev[F.min] != null && Math.abs(r[F.min] - prev[F.min]) >= .5) parts.push(`minutes ${prev[F.min]} → <b>${r[F.min]}</b>`);
+      if (r[F.proj] != null && prev[F.proj] != null && Math.abs(r[F.proj] - prev[F.proj]) >= .05) parts.push(`projection ${prev[F.proj]} → <b>${r[F.proj]}</b>`);
+      if (r[F.sim] != null && prev[F.sim] != null && Math.abs(r[F.sim] - prev[F.sim]) >= .01) parts.push(`sims ${P0(sd(prev[F.sim]))} → ${P0(sd(r[F.sim]))}`);
+      if (r[F.kal] != null && prev[F.kal] != null && Math.abs(r[F.kal] - prev[F.kal]) >= .01) parts.push(`Kalshi ${P0(sd(prev[F.kal]))} → ${P0(sd(r[F.kal]))}`);
+      if (r[F.cv] != null && prev[F.cv] != null && r[F.cv] !== prev[F.cv]) parts.push(`conviction ${prev[F.cv]} → ${r[F.cv]}`);
+    }
+    prev = r;
+    if (!parts.length && Math.abs(p - last) < .005) continue;                        // nothing that matters for this prop
+    const mv = Math.abs(p - last) >= .005 ? ` The cloud slides ${p > last ? "toward" : "away from"} ${esc(o.sideLabel)}: ${P0(last)} → <b>${P0(p)}</b>.` : "";
+    const ed = mk != null ? ` Price ${P0(mk)}, edge <b class="${p - mk >= 0 ? "pos" : "neg"}">${p - mk >= 0 ? "+" : ""}${((p - mk) * 100).toFixed(1)}%</b>.` : "";
+    const off = r[F.line] != null && r[F.line] !== o.line && (!prev2 || prev2[F.line] !== r[F.line]) ? ` DraftKings is at ${r[F.line]} now, so there's no price at ${o.line}.` : "";
+    out.push({kind: "day", t: r[F.t], p, mk, noMk: mk == null && r[F.line] != null, model: p, sharp: 1, cap: `<b>${tmS}</b> · ${parts.length ? parts.join("; ") : "model + price updated"}.${mv}${ed}${off}`});
+    last = p;
+  }
+  return out;
+}
 // The wavefunction for the prop on the card (stat switcher, line and side above it pick the prop). Measurements, in
 // order: projection, form, matchup, the case, the sims, DraftKings, Kalshi, the conviction call; then the live game.
 async function mountCardWave(pc, cs) {
@@ -3378,6 +3413,10 @@ async function mountCardWave(pc, cs) {
     const lastMk = [...S].reverse().find(x => x.mk != null), lastModel = [...S].reverse().find(x => x.model != null);
     if (lastMk && lastModel) { const e = lastModel.model - lastMk.mk; S.push({...S[S.length - 1], kind: "decision", cap: `<b>Decision.</b> Model ${P0(lastModel.model)} vs the price ${P0(lastMk.mk)}: edge <b class="${e >= 0 ? "pos" : "neg"}">${e >= 0 ? "+" : ""}${(e * 100).toFixed(1)}%</b>.`}); }
     const M = {xs, ws, line, side, zone, sideLabel, unit: LW.STATN[s] || s, real, title: `${p.name} ${pc.side} ${line} ${LW.STATN[s] || s}`, states: S, histKey: `p:${p.pid}|${s}|${line}|${side}`};
+    // the day so far (agent/proplog.py): every change to this prop's inputs since the line opened
+    const logKey = `proplog/${D.players.date}/${p.game}.json`, pkey = p.pid + "|" + s;
+    const L0 = await get(logKey, null), rows0 = ((L0 && L0.props) || {})[pkey] || [];
+    S.push(...cardDayStates(rows0, null, {line, side, sideLabel, lastP: S[S.length - 1].p}));
     // live: his game on or over
     const gm = gameOf(p.game);
     if (gm && (started(gm) || gm.state === "post")) {
@@ -3391,7 +3430,17 @@ async function mountCardWave(pc, cs) {
       }
     }
     if ($("pcWave") !== el) return;                       // the card moved on while we waited
-    PW.mount(el, M);
+    const W = PW.mount(el, M);
+    // through the day: look for new rows every minute while the card is open; a change glides the cloud and says why
+    let known = rows0.length;
+    W.dayPoll = setInterval(async () => {
+      if (document.hidden || !el.isConnected) return;
+      const L1 = await get(logKey, null), rows = ((L1 && L1.props) || {})[pkey] || [];
+      if (rows.length <= known) return;
+      const prevP = (M.states.filter(x => x.kind === "day").pop() || M.states[M.states.length - 1]).p;
+      const add = cardDayStates(rows.slice(known), rows[known - 1] || null, {line, side, sideLabel, lastP: prevP}); known = rows.length;
+      PW.push(add, "Just now · ");
+    }, 60000);
   } catch (e) { console.log("card wave failed", e); el.innerHTML = ""; }
 }
 // ---------- player card: this season and tonight (framework Nov 15, part D) ----------

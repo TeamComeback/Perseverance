@@ -1356,6 +1356,12 @@ if __name__ == "__main__":
             briefing.tick()
         except Exception as e:
             print(f"[briefing] failed: {e}")
+    if _mode in ("auto", "cycle", "injwatch", "props", "props-backup", "live", "research"):
+        try:                                        # prop day log: each prop's inputs when they change (player-card wavefunction timeline)
+            from . import proplog
+            proplog.snap()
+        except Exception as e:
+            print(f"[proplog] failed: {type(e).__name__}: {e}")
     if _mode in ("research", "auto", "nightly", "injwatch", "props", "props-backup", "cycle", "manual-issue", "briefing", "backtest"):
         run_checks()
     if _mode not in ("probe", "sharp-probe", "scoreprobe", "overseer", "sentinel"):   # the Sentinel: victory against the books, every run, just before the Overseer
