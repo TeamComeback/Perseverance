@@ -1,0 +1,68 @@
+{
+ "summary": "We are not beating the books. Over the last 14 days priced props hit 52.0% against the 54.0% the price needs (4,862 props, z -2.79, -185.55 units), and all-time it is 51.2% vs 53.8% (10,638 props, z -5.35); the out-of-sample check says the inputs add nothing the price did not already know (gain vs price -0.00129 on 2,527 unseen rows). The agent book shows CLV +1.1% on 194 bets, the only early sign of an edge, but ROI is -11.6% and its z of -1.58 is even with the books. No input earns a verdict: 0 earning, 0 costing, 29 dead weight, and the big raw losers (projection z -3.57, simulation z -3.91, recent form z -3.34) have marginal z near 0, so they are just riding the base loss. The one real winner is Live edge (huge edges): 297-213, 58.2% vs 49.7% needed, +97.41 units, z 3.87 on 510.",
+ "proposals": [
+  {
+   "id": "mind-study-a:similar players-2026-12-10",
+   "kind": "study",
+   "target": "a:similar players",
+   "title": "The 'similar players' warning points the wrong way: bets it flags do better than average",
+   "evidence": "2,225 graded with the warning against: hit 53.5% vs 54.1% needed, lift +2.0 pts relative to the average priced prop, marginal coefficient z 2.65 (largest in the ledger).",
+   "n": 2225,
+   "z": 2.65,
+   "note": "Test whether the similar-players 'against' signal should stop counting as a warning, or be flipped, on days the fit never saw; ~50 inputs are tested so z 2.65 is below a verdict."
+  },
+  {
+   "id": "mind-study-a:minutes-2026-12-10",
+   "kind": "study",
+   "target": "a:minutes",
+   "title": "The 'minutes' warning fires on more than half of props and marginally points the wrong way",
+   "evidence": "5,494 graded with the warning against: hit 52.2% vs 54.1% needed, lift +0.7 pts relative to the average priced prop, marginal coefficient z 2.02.",
+   "n": 5494,
+   "z": 2.02,
+   "note": "Test whether the minutes warning is mis-tuned (too loose a trigger) rather than informative; borderline z, so a test only."
+  },
+  {
+   "id": "mind-avoid-pts Over-2026-12-10",
+   "kind": "avoid",
+   "target": "pts Over",
+   "title": "Points Overs lose to the books even after the vig is accounted for",
+   "evidence": "347 graded: hit 45.0% vs 53.2% needed, -54.13 units, ROI -15.6%, raw z -3.07, and 5.7 pts worse than the average priced prop (z_rel -2.11).",
+   "n": 347,
+   "z": -2.11,
+   "note": ""
+  }
+ ],
+ "agent_notes": [
+  {
+   "agent": "live_huge",
+   "note": "The only agent beating the books with a real sample: 510 bets, +8.6 pts over the price, z 3.87. The large-edge bucket below it is even (529 bets, z -0.78), so the edge lives only at the top of the scale; keep the bucket boundary where it is and keep grading."
+  },
+  {
+   "agent": "prop_model",
+   "note": "Model log loss 0.7171 vs market 0.6868 on 19,970 (z -8.55) and the best blend weight on the model is 0.05: the raw model should be treated as a small nudge to the market price, not a standalone probability. Runbook already applied on 12-09."
+  },
+  {
+   "agent": "tier_consider",
+   "note": "18-40, -23.75 units, z -3.12 on 58; runbook applied 12-09, so the next 30 graded bets are the test of whether the change worked."
+  },
+  {
+   "agent": "agent_book",
+   "note": "CLV +1.1% on 194 bets while ROI is -11.6% (z -1.58): beating the close but not the result yet, which is consistent with variance on a small sample; CLV is the number to watch."
+  },
+  {
+   "agent": "edgelab",
+   "note": "Best z 3.08 out of 600 rules tested is about what luck alone produces at that many tests; no candidate should be promoted before day 28 and an out-of-sample hold."
+  },
+  {
+   "agent": "briefing",
+   "note": "51-51 on 102 (z -0.78), but writer overrides were right 35 and wrong 26, so the overrides are the part adding value; the base card is what lags."
+  },
+  {
+   "agent": "skeptic",
+   "note": "Held bets lost 12 of 13 (z 2.02), would have saved $56.25; promising but far too small a sample to act on."
+  }
+ ],
+ "self_review": "This is my first report, with no verdict checks and no hold rate yet, so I proposed only tests and one avoid that clears the gate against the average priced prop, not the raw price. Next I will watch the veto record: back calls are 56-54 at -4.4 pts (z -0.93) while neutral calls are 37-17 at +13.4 pts (z 2.0) and no vetoes have fired at veto_margin 0.05, which may mean my back/veto calls are pointing the wrong way; once I have 20+ checks I will judge that threshold.",
+ "updated": "2026-12-10T10:54:21Z",
+ "by": "sentinel"
+}
