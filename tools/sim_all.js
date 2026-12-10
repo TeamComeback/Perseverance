@@ -191,7 +191,10 @@ function bestBetsSetup(pj, simlog) {
       }
       const two = cands.props.slice(-2).filter(x => x.pid === r.pid && x.stat === r.stat && x.case);
       if (two.length === 2) { const b = two[0].conv >= two[1].conv ? two[0] : two[1];
-        clogDay[r.pid + "|" + r.stat] = [g.espn_id, b.side, L, b.dec, b.conv, b.case.for.map(x => x.tag), b.case.against.map(x => x.tag), null]; }
+        clogDay[r.pid + "|" + r.stat] = [g.espn_id, b.side, L, b.dec, b.conv, b.case.for.map(x => x.tag), b.case.against.map(x => x.tag), null];
+        // row[9]: the shot-diet factor for this stat (agent/shotdiet.py; tracked, graded below into patterns.shots)
+        const sd = gp && gp.proj && gp.proj[r.stat] && (gp.proj[r.stat].signals || []).find(x => x.k === "shots");
+        if (sd && sd.v != null) clogDay[r.pid + "|" + r.stat][9] = sd.v; }
     }
   }
 
@@ -378,6 +381,13 @@ function bestBetsSetup(pj, simlog) {
       for (const t of row[5]) { (pat.tags[t] = pat.tags[t] || {f: [0, 0], a: [0, 0]}).f[win]++; }
       for (const t of row[6]) { (pat.tags[t] = pat.tags[t] || {f: [0, 0], a: [0, 0]}).a[win]++; }
       if (row[8]) (pat.angles[row[8]] = pat.angles[row[8]] || [0, 0])[win]++;      // which stories cash (Storyteller, Dec 8)
+      // shot diet (Dec 10, tracked): did the logged side win more when the shot diet pointed its way?
+      if (typeof row[9] === "number") {
+        const lean = Math.abs(row[9] - 1) < SHOT_MIN ? "neutral" : (row[9] > 1) === (row[1] === "Over") ? "with" : "against";
+        const sh = pat.shots = pat.shots || {with: [0, 0], against: [0, 0], neutral: [0, 0], strong_with: [0, 0], strong_against: [0, 0], since: d};
+        sh[lean][win]++;
+        if (Math.abs(row[9] - 1) >= 2 * SHOT_MIN) sh[lean === "with" ? "strong_with" : "strong_against"][win]++;
+      }
     }
     BEST.patterns = pat;
     try { rankedBoard(date, day.updated); } catch (e) { console.log("[ranked] failed: " + e.message); }
@@ -387,6 +397,7 @@ function bestBetsSetup(pj, simlog) {
   }
   return {price, finish};
 }
+const SHOT_MIN = 0.03;   // a shot-diet factor this far from 1 counts as pointing one way (patterns.shots)
 const f1 = v => (Math.round(v * 10) / 10).toFixed(1);
 // Game script for one prop (Storyteller, Dec 8): split his 10,000 sims by how the game goes for his team (wins by 10+,
 // within 9, loses by 10+) and read his hit rate at the line in each. Only kept when the scripts really differ.

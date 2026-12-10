@@ -679,6 +679,22 @@
    "via": "research"
   },
   {
+   "id": "shotchart",
+   "company": "wire",
+   "title": "Shot Chart Scout",
+   "code": [
+    "agent/shotdiet.py"
+   ],
+   "sources": [
+    "pbpstats"
+   ],
+   "job": "Lines up each player's shot diet (rim, midrange, corner and above-the-break threes) against where tonight's defense lets opponents shoot and what falls there. Tracked: shown and graded, not yet in the projection.",
+   "writes": [
+    "nba/pbp"
+   ],
+   "via": "research"
+  },
+  {
    "id": "doctor",
    "company": "wire",
    "title": "Team Doctor's Liaison",
@@ -2108,7 +2124,8 @@
   "chances": "matchup",
   "the numbers": "foreman",
   "game script": "team",
-  "our book": "fair"
+  "our book": "fair",
+  "shot diet": "shotchart"
  },
  "metrics": {
   "research": {

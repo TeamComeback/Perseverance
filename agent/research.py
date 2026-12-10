@@ -159,6 +159,11 @@ def context(log=print, refresh=True):
     except Exception as e:
         log(f"[research] lineup on/off data unavailable: {e}")
     try:
+        from . import shotdiet                     # shot diet vs shot defense: tracked only, never moves a projection
+        shotdiet.build(model, entries, day, log)
+    except Exception as e:
+        log(f"[research] shot diet unavailable: {e}")
+    try:
         situations(model, games, cards, day, log)
     except Exception as e:
         log(f"[research] schedule/referee context failed: {e}")
@@ -713,7 +718,7 @@ def build_players(ctx):
         out[pid] = {"pid": pid, "name": e["name"], "team": team, "opp": opp, "home": e["home"], "game": e["game"],
                     "start": e["start"], "state": e["state"], "role": e["role"], "pos": nm.ROLE_NAME.get(e["role"], ""),
                     "minutes": e["minutes"], "min_base": e.get("min_base"), "min_why": e.get("min_why", []),
-                    "pplay": e.get("pplay", 1.0), "pbp": e.get("pbp"), "onoff": e.get("onoff"),
+                    "pplay": e.get("pplay", 1.0), "pbp": e.get("pbp"), "shots": e.get("shots"), "onoff": e.get("onoff"),
                     "status": e["status"], "out": e["out"],
                     "rw": ({k: e["rw"].get(k) for k in ("starter", "pos", "status", "inj", "pct", "url", "note")} if e["rw"] else None),
                     "espn": f"https://www.espn.com/nba/player/_/id/{pid}",

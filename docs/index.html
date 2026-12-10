@@ -2430,6 +2430,7 @@ function bestHtml() {
         <b>Hit rates alone don't beat the price</b>: books move the line with form, so a 7-of-10 streak is already in the number. Hit rates count only when they agree with the matchup read.<br>
         ${(pt => pt && pt.n >= 40 ? `<b>Which reasons have actually paid</b> (${pt.n} graded props since ${pt.from}; every priced prop is logged, not only the picks): ${Object.entries(pt.tags).map(([t, v]) => [t, v.f[0] + v.f[1], v.f[0] / Math.max(1, v.f[0] + v.f[1]), v.a[0] + v.a[1], v.a[0] / Math.max(1, v.a[0] + v.a[1])]).filter(x => x[1] >= 15 || x[3] >= 15).sort((a, b) => b[2] - a[2]).map(x => `${esc(x[0])} ${x[1] >= 15 ? "for " + Math.round(x[2] * 100) + "%" : ""}${x[1] >= 15 && x[3] >= 15 ? " / " : ""}${x[3] >= 15 ? "against " + Math.round(x[4] * 100) + "%" : ""}`).join(" · ")}. "For 60%" means plays with that reason on their side won 60%; "against 45%" means plays won 45% despite it.<br>
         ${pt.angles && Object.keys(pt.angles).length ? `<b>Which stories have paid</b> (the Storyteller's angle on each priced prop, since Dec 8): ${Object.entries(pt.angles).sort((a, b) => (b[1][0] + b[1][1]) - (a[1][0] + a[1][1])).map(([k, v]) => `${esc(k)} ${v[0]}-${v[1]}`).join(" · ")}.<br>` : ""}
+        ${pt.shots ? (() => { const sh = pt.shots, r = v => v[0] + v[1] ? `${v[0]}-${v[1]} (${Math.round(v[0] / (v[0] + v[1]) * 100)}%)` : "0-0"; return `<b>Shot diet</b> (tracked since ${esc(sh.since)}; the side logged on each priced prop): shots point its way ${r(sh.with)} · point the other way ${r(sh.against)} · neutral ${r(sh.neutral)}. Strong reads (6%+): with ${r(sh.strong_with)}, against ${r(sh.strong_against)}.<br>`; })() : ""}
         <b>All priced props by conviction:</b> ${["Confident", "Consider", "Pass"].map(t => `${t} ${(pt.conv[t] || [0, 0])[0]}-${(pt.conv[t] || [0, 0])[1]}`).join(" · ")}.<br>` : `<b>Which reasons actually pay:</b> every priced prop's case is now logged and graded (not only the five picks). The table of which reasons win appears here after about 40 graded props.<br>`)(B.patterns)}
         <b>Record by confidence:</b> Confident ${rs(rt.Confident)} · Consider ${rs(rt.Consider)} · Pass ${rs(rt.Pass)}${R.dropped && R.dropped.w + R.dropped.l ? ` · dropped picks ${rs(R.dropped)}` : ""}.<br>
         <b>Model vs market weight</b> (how much the model's own number counts against DraftKings' no-vig price, learned from ${L.props_scored || 0} graded props): ${esc(wp)}. Where the model hasn't beaten the market yet, the weight stays low and its picks lean on the price.<br>
@@ -3258,9 +3259,10 @@ function renderCard() {
 
     </div>
     ${sec("cg-match", "Matchup", pct(pj.mult - 1, 0) + " vs his norm", () => `<div class="card" style="padding:0 14px">
-      ${sub("c-sig", "Matchup read", pct(pj.mult - 1, 0), `<div class="desc">Norm ${pj.base.toFixed(1)} for ${p.minutes.toFixed(0)} minutes × matchup ${pj.mult.toFixed(2)} = <b style="color:var(--text)">${pj.proj.toFixed(1)}</b> (spread ±${pj.sd})</div><ul class="sig">${pj.signals.map(x => `<li>${esc(x.txt)}</li>`).join("")}</ul>`, true)}
+      ${sub("c-sig", "Matchup read", pct(pj.mult - 1, 0), `<div class="desc">Norm ${pj.base.toFixed(1)} for ${p.minutes.toFixed(0)} minutes × matchup ${pj.mult.toFixed(2)} = <b style="color:var(--text)">${pj.proj.toFixed(1)}</b> (spread ±${pj.sd})</div><ul class="sig">${pj.signals.filter(x => x.k !== "shots").map(x => `<li>${esc(x.txt)}</li>`).join("")}</ul>`, true)}
       ${sub("c-dvp", "Defense vs position", esc(p.opp) + " vs " + esc(p.pos), dvpCard(p))}
       ${sub("c-h2h", "Head to head vs " + esc(p.opp), all.filter(r => r[1] === p.opp).length + " games", logTable(all.filter(r => r[1] === p.opp).reverse(), pc, true))}
+      ${p.shots ? sub("c-shots", "Shot diet vs " + esc(p.opp) + " · tracked", shotsHead(p, s), shotsHtml(p, s), false) : ""}
       ${p.pbp ? sub("c-pbp", "Opportunity profile · lineup data", p.pbp.usage ? Math.round(p.pbp.usage) + "% usage" : "", pbpHtml(p.pbp), false) : ""}
       ${p.min_why && p.min_why.length ? `<div class="desc" style="padding:8px 0 0">Minutes ${f1(p.minutes)} (usual ${f1(p.min_base)}): ${esc(p.min_why.join(" · "))}</div>` : ""}
       <div class="desc" style="padding:8px 0 0">Matchup strength <span class="gold">${cardRating(p, s, priced).n}/5</span> · ${esc(cardRating(p, s, priced).why.join(" · "))}</div>
@@ -3399,6 +3401,29 @@ function schedNote(x) {
   return `Schedule: tonight ${Math.round(Math.abs(rel) * 100)}% ${rel > 0 ? "easier" : "tougher"} than his last 40 opponents`;
 }
 
+// Shot diet vs shot defense (agent/shotdiet.py, pbpstats). Tracked: shown and graded, never applied to the projection.
+function shotsHead(p, s) {
+  const b = p.shots, f = s === "tpm" ? b.tpm : b.pts;
+  if (f == null || !["pts", "tpm", "pra"].includes(s)) return b.drive && b.drive.length ? esc(b.drive.join(" · ")) : "";
+  return Math.abs(f - 1) < 0.02 ? "neutral" : pct(f - 1, 0) + (s === "tpm" ? " threes" : " pts");
+}
+function shotsHtml(p, s) {
+  const b = p.shots, pc = v => v == null ? "–" : Math.round(v * 100) + "%", n = 30;
+  const rk = r => r <= 10 ? `<span class="pos">#${r}</span>` : r >= 21 ? `<span class="neg">#${r}</span>` : `#${r}`;
+  const rows = b.zones.map(z => {
+    const hot = b.drive.includes(z.z), fr = z.opp_freq - 1, ar = z.opp_acc - z.lg_acc;
+    return `<tr class="${hot ? "hl" : ""}"><td class="t">${esc(z.z)}</td><td><b>${pc(z.his)}</b> <small class="dim">${pc(z.his_acc)}</small></td>
+      <td class="${Math.abs(fr) < 0.03 ? "" : fr > 0 ? "pos" : "neg"}">${fr >= 0 ? "+" : ""}${Math.round(fr * 100)}%</td>
+      <td class="${Math.abs(ar) < 0.01 ? "" : ar > 0 ? "pos" : "neg"}">${pc(z.opp_acc)}</td><td>${rk(z.rank)}</td></tr>`;
+  }).join("");
+  const sm = b.sq != null && b.efg != null ? b.efg - b.sq : null;
+  const line = (lab, f) => f == null ? "" : `<span>${lab} <b class="${Math.abs(f - 1) < 0.02 ? "" : f > 1 ? "pos" : "neg"}">${Math.abs(f - 1) < 0.02 ? "neutral" : pct(f - 1, 0)}</b></span>`;
+  return `<div class="desc">Where his shots come from (this season + half of last, ${b.n} attempts) against where ${esc(b.opp)} lets opponents shoot and what falls there (pbpstats). Rank 1 = gives up the most in that zone, of ${n}. <b style="color:var(--text)">Tracked only</b>: shown and graded, not in the projection yet.</div>
+    <div class="row" style="gap:14px;margin:6px 0 2px;flex-wrap:wrap">${line("Points per shot", b.pts)}${line("Threes", b.tpm)}</div>
+    <table class="tbl"><tr><th>Zone</th><th>His shots <small>made</small></th><th>Att.</th><th>FG%</th><th>Rk</th></tr>${rows}</table>
+    <div class="desc" style="margin-top:4px">Att. = how many more (or fewer) attempts ${esc(b.opp)} allows in that zone than an average defense; FG% = what opponents shoot there against them (league: ${b.zones.map(z => esc(z.z) + " " + pc(z.lg_acc)).join(", ")}).</div>
+    <div class="desc" style="margin-top:6px">${b.sq != null ? `His shot quality: ${(b.sq * 100).toFixed(1)}% expected eFG${sm != null ? `, actual ${(b.efg * 100).toFixed(1)}% (${sm >= 0 ? "+" : ""}${(sm * 100).toFixed(1)} shot-making)` : ""}. ` : ""}${b.opp_sq != null ? `${esc(b.opp)} allows ${(b.opp_sq * 100).toFixed(1)}% expected eFG (league ${(b.lg_sq * 100).toFixed(1)}%): ${b.opp_sq > b.lg_sq ? "gives up better looks than average" : "holds opponents to tougher looks"}.` : ""}</div>`;
+}
 function dvpCard(p) {
   const T = (D.dvp && D.dvp.tab && D.dvp.tab[p.opp]) || null;
   const n = (D.dvp && D.dvp.n_teams) || 30;

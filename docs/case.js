@@ -5,7 +5,7 @@
 const SV = {pts: r => r[4], reb: r => r[5], ast: r => r[6], tpm: r => r[7], pra: r => r[4] + r[5] + r[6], ra: r => r[5] + r[6]};
 const SN = {pts: "points", reb: "rebounds", ast: "assists", tpm: "threes", pra: "PRA", ra: "reb+ast"};
 // signal kind -> the reason's name (Dec 8: teammate-out and venue signals were all filed as "matchup")
-const SIGTAG = {dvp: "matchup", sim: "similar players", h2h: "history", onoff: "teammate out", ha: "venue", chances: "chances"};
+const SIGTAG = {dvp: "matchup", sim: "similar players", h2h: "history", onoff: "teammate out", ha: "venue", chances: "chances", shots: "shot diet"};
 const STEP = {pts: 2, pra: 2, ra: 1, reb: 1, ast: 1, tpm: 1};
 const f1 = v => (Math.round(v * 10) / 10).toFixed(1).replace(/\.0$/, "");
 const pc = v => Math.round(v * 100) + "%";
@@ -102,7 +102,7 @@ function buildCase(x) {
   if (pj.proj != null && Math.abs(pj.proj - line) / Math.max(line, 1) >= 0.05)
     add((pj.proj > line) === over ? F : A, 1.5, "projection", `Model projects ${f1(pj.proj)} ${nm} against a line of ${line}.`);
   for (const s of pj.signals || []) {
-    if (s.v == null || Math.abs(s.v - 1) < 0.04 || !s.txt) continue;
+    if (s.v == null || Math.abs(s.v - 1) < (s.k === "shots" ? 0.03 : 0.04) || !s.txt) continue;   // shot diet (tracked) counts from 3%
     if (s.k === "chances" && !["reb", "ra", "pra"].includes(stat)) continue;
     add((s.v > 1) === over ? F : A, 1 + Math.min(1.2, Math.abs(s.v - 1) * 8), SIGTAG[s.k] || "matchup", s.txt + ".");
   }

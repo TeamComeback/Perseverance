@@ -6,7 +6,7 @@
 //   2. moves sentences that are word-for-word the same on 3+ cards into slate notes, shown once,
 //   3. ranks each reason by its weight times how rare it is tonight, so the reason that is special to this
 //      player, game or side leads and the ones on most cards sink (dimmed, never deleted),
-//   4. names the story's angle (Role, Matchup, Form, Spot, Script, Market, Minutes, Schedule, Model) and writes a
+//   4. names the story's angle (Role, Matchup, Shots, Form, Spot, Script, Market, Minutes, Schedule, Model) and writes a
 //      lead from the top distinctive reason plus the main risk.
 // It never changes a probability, a pick or a price. Every word it shows comes from the case's own sentences or
 // the card's own numbers. Shared by tools/sim_all.js (node), docs/refresh.js and the player card.
@@ -19,6 +19,7 @@ const ANGLE = {
   rest: "Schedule", schedule: "Schedule",
   blowout: "Script", "game script": "Script",
   matchup: "Matchup", "similar players": "Matchup", history: "Matchup", "matchup strength": "Matchup", chances: "Matchup", context: "Matchup",
+  "shot diet": "Shots",
   venue: "Spot", "tonight's spot": "Spot",
   "recent form": "Form", trend: "Form", season: "Form", cushion: "Form", "thin margin": "Form", "vs his lines": "Form",
   "second market": "Market", "line move": "Market", market: "Market", price: "Market", "our book": "Market", Vegas: "Market",
