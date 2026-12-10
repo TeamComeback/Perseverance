@@ -165,7 +165,7 @@
    "p": 0.599,
    "p_sim": 0.736,
    "p_mkt": 0.567,
-   "p_kalshi": 0.6,
+   "p_kalshi": 0.605,
    "ev": -0.012,
    "verdict": "Pass \u00b7 Form story: cushion and recent form line up; main risk: history.",
    "home": "GS",
@@ -265,7 +265,7 @@
    "market": {
     "open": 4.5,
     "now": 5.5,
-    "kalshi": 0.6
+    "kalshi": 0.605
    },
    "started": false,
    "published": {
@@ -864,7 +864,7 @@
    "p": 0.601,
    "p_sim": 0.658,
    "p_mkt": 0.57,
-   "p_kalshi": 0.59,
+   "p_kalshi": 0.585,
    "ev": -0.014,
    "verdict": "Pass \u00b7 Form story: cushion and recent form line up; main risk: tonight's spot.",
    "home": "LAC",
@@ -972,7 +972,7 @@
    "market": {
     "open": 4.5,
     "now": 5.5,
-    "kalshi": 0.59
+    "kalshi": 0.585
    },
    "started": false,
    "published": {
@@ -1008,21 +1008,21 @@
    "point": 6.5,
    "dec": 1.9,
    "am": -111,
-   "conv": 32,
+   "conv": 30,
    "tier": "Pass",
-   "p": 0.512,
-   "p_sim": 0.624,
+   "p": 0.509,
+   "p_sim": 0.589,
    "p_mkt": 0.5,
    "p_kalshi": null,
-   "ev": -0.026,
+   "ev": -0.033,
    "verdict": "Pass \u00b7 Model story: simulation and who's out line up.",
    "home": "LAL",
    "away": "UTAH",
-   "why": "Sim: LAL by 1.3 on average (UTAH 110.9, LAL 112.2) \u00b7 UTAH +6.5 covers in 62% of sims vs 50% DraftKings",
+   "why": "Sim: LAL by 2.7 on average (UTAH 109.8, LAL 112.5) \u00b7 UTAH +6.5 covers in 59% of sims vs 50% DraftKings",
    "for": [
     {
      "tag": "simulation",
-     "t": "Covers in 62% of 10,000 simulated games.",
+     "t": "Covers in 59% of 10,000 simulated games.",
      "rec": [
       2927,
       2565
@@ -1042,12 +1042,12 @@
    "against": [],
    "story": {
     "angle": "Model",
-    "lead": "Covers in 62% of 10,000 simulated games.",
+    "lead": "Covers in 59% of 10,000 simulated games.",
     "risk": null
    },
    "play_to": {
-    "floor_dec": 1.953,
-    "floor_am": -105,
+    "floor_dec": 1.965,
+    "floor_am": -104,
     "line": null,
     "next": 5.5
    },
@@ -1071,7 +1071,7 @@
    ],
    "kill": [
     "The line reaching 5.5",
-    "The price at 6.5 going past \u2212105"
+    "The price at 6.5 going past \u2212104"
    ],
    "market": {
     "open": null,
@@ -1117,7 +1117,7 @@
    "p_mkt": 0.493,
    "p_kalshi": null,
    "ev": -0.032,
-   "verdict": "Pass \u00b7 Model story: simulation and line move line up; main risk: team model.",
+   "verdict": "Pass \u00b7 Model story: simulation and line move line up; main risk: blowout.",
    "home": "WSH",
    "away": "IND",
    "why": "Sim total 237.3 vs 233.5 \u00b7 over in 57% of sims vs 49% DraftKings",
@@ -1157,7 +1157,7 @@
    "story": {
     "angle": "Model",
     "lead": "Goes over in 57% of 10,000 simulated games.",
-    "risk": "Team ratings project 228.6 points, 4.9 the wrong side of 233.5."
+    "risk": "41% of sims are blowouts, and benches slow the scoring late."
    },
    "play_to": {
     "floor_dec": 1.992,
@@ -1668,8 +1668,11 @@
     }
    },
    "first_seen": "2026-12-10T14:47:17Z",
-   "removed": null,
-   "status": "New"
+   "removed": {
+    "at": "2026-12-10T15:59:40Z",
+    "why": "other plays ranked higher"
+   },
+   "status": "Removed"
   },
   "g|401937117|total|Under": {
    "key": "g|401937117|total|Under",
@@ -1749,6 +1752,87 @@
     }
    },
    "first_seen": "2026-12-10T15:32:20Z",
+   "removed": null,
+   "status": "Past play-to"
+  },
+  "g|401937110|spread|home": {
+   "key": "g|401937110|spread|home",
+   "kind": "spread",
+   "label": "BKN -1.5 (NO @ BKN)",
+   "espn_id": "401937110",
+   "game": "NO @ BKN",
+   "start": "2026-12-11T00:30Z",
+   "side": "home",
+   "point": -1.5,
+   "dec": 1.99,
+   "am": -101,
+   "conv": 29,
+   "tier": "Pass",
+   "p": 0.483,
+   "p_sim": 0.511,
+   "p_mkt": 0.48,
+   "p_kalshi": null,
+   "ev": -0.038,
+   "verdict": "Pass \u00b7 Price story: the numbers are the case; main risk: team model.",
+   "home": "BKN",
+   "away": "NO",
+   "why": "Sim: BKN by 1.5 on average (NO 114.9, BKN 116.4) \u00b7 BKN -1.5 covers in 51% of sims vs 48% DraftKings",
+   "for": [],
+   "against": [
+    {
+     "tag": "team model",
+     "t": "Team ratings with tonight's lineups make it NO by 2.0, 3.5 worse than this number.",
+     "rec": null
+    }
+   ],
+   "story": {
+    "angle": "Price",
+    "lead": null,
+    "risk": "Team ratings with tonight's lineups make it NO by 2.0, 3.5 worse than this number."
+   },
+   "play_to": {
+    "floor_dec": 2.07,
+    "floor_am": 107,
+    "line": null,
+    "next": -2.5
+   },
+   "watch": [
+    {
+     "pid": "5279130",
+     "name": "Nolan Traore",
+     "team": "BKN",
+     "status": "Out",
+     "self": false,
+     "min": 22.4
+    }
+   ],
+   "kill": [
+    "The line reaching -2.5",
+    "The price at -1.5 going past +107"
+   ],
+   "market": {
+    "open": null,
+    "now": -1.5,
+    "kalshi": null
+   },
+   "started": false,
+   "published": {
+    "at": "2026-12-10T15:59:40Z",
+    "edition": "update",
+    "point": -1.5,
+    "dec": 1.99,
+    "am": -101,
+    "conv": 29,
+    "tier": "Pass",
+    "p": 0.483,
+    "play_to": {
+     "floor_dec": 2.07,
+     "floor_am": 107,
+     "line": null,
+     "next": -2.5
+    }
+   },
+   "first_seen": "2026-12-10T15:59:40Z",
    "removed": null,
    "status": "Past play-to"
   }
@@ -1886,6 +1970,20 @@
    "kind": "removed",
    "text": "Removed: POR @ DAL Over 226.5 \u2014 line moved 224.5 \u2192 226.5",
    "alert": false
+  },
+  {
+   "at": "2026-12-10T15:59:40Z",
+   "key": "g|401937110|spread|home",
+   "kind": "added",
+   "text": "Added: BKN -1.5 (NO @ BKN) at \u2212101, conviction 29",
+   "alert": false
+  },
+  {
+   "at": "2026-12-10T15:59:40Z",
+   "key": "g|401937114|spread|away",
+   "kind": "removed",
+   "text": "Removed: DEN +1.5 (DEN @ GS) \u2014 other plays ranked higher",
+   "alert": false
   }
  ],
  "narratives": [
@@ -2000,7 +2098,7 @@
  },
  "patterns_agent": {
   "day": "2026-12-10",
-  "updated": "2026-12-10T15:30:55Z",
+  "updated": "2026-12-10T15:58:14Z",
   "counts": {
    "Confident": 0,
    "Consider": 1,
@@ -2073,5 +2171,5 @@
   ]
  },
  "patterns_n": 10638,
- "updated": "2026-12-10T15:45:26Z"
+ "updated": "2026-12-10T15:59:40Z"
 }
