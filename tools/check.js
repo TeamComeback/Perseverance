@@ -319,7 +319,7 @@ catch (e) { bad("city map: " + ((e.stderr || "") + (e.stdout || "")).trim().repl
           await p.evaluate(g => { go("games"); openGame(g, "match"); }, gid); await p.waitForTimeout(1500);
           const m = await p.evaluate(() => ({rows: document.querySelectorAll("#gBody .svwr").length, btn: document.querySelectorAll("#gBody .chips button").length}));
           await p.evaluate(() => { const b = [...document.querySelectorAll("#gBody .chips button")].find(x => /Under/.test(x.textContent)); if (b) b.click(); }); await p.waitForTimeout(500);
-          const u = await p.evaluate(() => (document.querySelector("#gBody .svwr") ? document.querySelector("#gBody .card .desc b:last-of-type") : null) && /Under/.test(document.querySelector("#gBody").innerText));
+          const u = await p.evaluate(() => { const c = [...document.querySelectorAll("#gBody .card")].find(x => x.querySelector(".svwr")); return !!c && /for the\s+Under/.test(c.innerText) && /Total Under/.test((c.querySelector("button.on") || {}).textContent || ""); });
           m.rows >= 6 && m.btn >= 4 && u ? ok(`Matchup tab: ${m.rows} rows, side picker switches to Under`) : bad("Matchup tab strength vs weakness: " + JSON.stringify(m) + " under=" + u);
         }
       } catch (e) { bad("5e: " + e.message); }

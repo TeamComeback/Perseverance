@@ -237,7 +237,7 @@ function svwTeamCard(g, T) {
   if (!window.SVW || !T || !T.league) return "";
   const H = g.home, A = g.away, side = [H, A, "Over", "Under"].includes(GV.svw) ? GV.svw : "Over";
   const rows = [...SVW.team(T, A, H), ...SVW.team(T, H, A)], pc = SVW.pace(T, A, H); if (pc) rows.push(pc);
-  const btn = v => `<button class="${v === side ? "on" : ""}" onclick="GV.svw='${v}';gamesRedraw()">${v === H || v === A ? v + " spread" : "Total " + v}</button>`;
+  const btn = v => `<button class="${v === side ? "on" : ""}" onclick="GAMESV.svw='${v}';gamesRedraw()">${v === H || v === A ? v + " spread" : "Total " + v}</button>`;
   return `<div class="card"><div class="lbl" style="margin-top:0">Strength vs weakness</div>
     <div class="desc">Each offense's four factors against how the other defense handles the same thing. Pick the side to color for.</div>
     <div class="chips" style="margin:6px 0;display:flex;flex-wrap:wrap;gap:6px">${[A, H, "Over", "Under"].map(btn).join("")}</div>
