@@ -7,7 +7,7 @@
  *   Shut down  his weakness into their strength        (helps the Under, strongly)
  *   Soft spot / Tough spot   no clear skill either way, just a weak or strong defense
  *   Fast game / Slow game    environment (pace)
- * Colors follow the bet side: gold when the row helps your side win, red when it works against it.
+ * Colors follow the bet side: green when the row helps your side win, red when it works against it.
  *
  * Used by the player card (index.html), the game page's Matchup tab (games.js) and tools/svw_log.js (tracking), so the
  * rows are computed one way everywhere. Tracked, not applied: nothing here changes a projection or a pick.
@@ -127,7 +127,7 @@
     return env("Pace", Math.abs(d) >= 1.5 ? Math.sign(d) : 0, "Fast game", "Slow game", `${a} ${A.pace.toFixed(1)} and ${b} ${B.pace.toFixed(1)} possessions (league ${tm.params.pace_mu.toFixed(1)})`);
   }
 
-  // helps: +1 gold, -1 red, 0 neutral, for a side. side: "Over"/"Under" for props and totals, or a team abbr for a spread.
+  // helps: +1 green, -1 red, 0 neutral, for a side. side: "Over"/"Under" for props and totals, or a team abbr for a spread.
   function helps(r, side) {
     if (!r.dir) return 0;
     if (side !== "Over" && side !== "Under" && !r.team) return 0;     // pace etc. doesn't pick a spread side
@@ -148,16 +148,16 @@
     if (!rows.length) return '<div class="empty">Not enough data on this matchup yet.</div>';
     const t = tally(rows, side);
     const chip = r => { const h = helps(r, side); return `<span class="svw ${h > 0 ? "g" : h < 0 ? "r" : "n"}">${esc(r.label)}</span>`; };
-    const head = `<div class="desc" style="margin-bottom:4px"><b class="gold">${t.gold} gold</b> · <b class="neg">${t.red} red</b> for the <b style="color:var(--text)">${esc(side)}</b>${opts.note ? " · " + opts.note : ""}</div>`;
+    const head = `<div class="desc" style="margin-bottom:4px"><b class="pos">${t.gold} green</b> · <b class="neg">${t.red} red</b> for the <b style="color:var(--text)">${esc(side)}</b>${opts.note ? " · " + opts.note : ""}</div>`;
     const one = r => `<div class="svwr"><div class="svwh"><span class="t">${r.team ? esc(r.team) + " · " : ""}${esc(r.area)}</span>${chip(r)}</div>
       <div class="desc">${r.his ? esc(r.his) + "<br>" : ""}${esc(r.opp)}</div></div>`;
     const fold = rows.length > 6, live = fold ? rows.filter(r => helps(r, side)) : rows, even = fold ? rows.filter(r => !helps(r, side)) : [];
     return head + live.map(one).join("") + (even.length ? `<details class="svwe"><summary class="desc">${even.length} even or not in play for this side</summary>${even.map(one).join("")}</details>` : "") +
-      `<div class="desc" style="margin-top:6px">Gold = works for the ${esc(side)}, red = works against it. Feast: his strength into their weakness · Clash: strength into strength · Open door: they give up what he rarely does · Shut down: his weak spot into their strength. Tracked, not used in the projection yet.${opts.track ? " " + opts.track : ""}</div>`;
+      `<div class="desc" style="margin-top:6px">Green = works for the ${esc(side)}, red = works against it. Feast: his strength into their weakness · Clash: strength into strength · Open door: they give up what he rarely does · Shut down: his weak spot into their strength. Tracked, not used in the projection yet.${opts.track ? " " + opts.track : ""}</div>`;
   }
 
   // ---------------------------------------------------------------- charts
-  const fillOf = h => h > 0 ? "var(--gold)" : h < 0 ? "var(--loss)" : "var(--dim)";
+  const fillOf = h => h > 0 ? "var(--win)" : h < 0 ? "var(--loss)" : "var(--dim)";
   const sideName = side => side === "Over" || side === "Under" ? "the " + side : side + " spread";
   const detail = r => `${r.team ? r.team + " offense · " : ""}${r.area} — ${r.label}|${[r.his, r.opp].filter(Boolean).join(" · ")}`;
   // tap a dot / cell: show its numbers in the box under the chart (no globals needed)
@@ -170,7 +170,7 @@
   function meter(net, side) {
     const w = Math.min(50, Math.abs(net) * 6);
     return `<div class="svwm"><div class="svwml"><span>works against</span><b>${net > 0 ? sideName(side).replace(/^the /, "") + " leans +" + net : net < 0 ? "against " + sideName(side).replace(/^the /, "") + " " + net : "no lean"}</b><span>works for</span></div>
-      <div class="svwmt"><i class="mid"></i><i class="bar" style="left:${net >= 0 ? 50 : 50 - w}%;width:${w}%;background:${net >= 0 ? "var(--gold)" : "var(--loss)"}"></i></div></div>`;
+      <div class="svwmt"><i class="mid"></i><i class="bar" style="left:${net >= 0 ? 50 : 50 - w}%;width:${w}%;background:${net >= 0 ? "var(--win)" : "var(--loss)"}"></i></div></div>`;
   }
   // Quadrant: across = how good the offense is at it (vs league), up = how much the other defense gives it up.
   // Units are "clear-difference steps" (1 = the cutoff where a label kicks in), so every factor sits on one scale.

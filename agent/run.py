@@ -403,6 +403,11 @@ def run_sims():
             print(r2.stdout[-400:], r2.stderr[-400:])
         except Exception as e:
             print(f"[svw] failed: {e}")
+        try:                                   # form ladder study: L5-L20 shapes vs DraftKings closing lines (tracked only)
+            from . import form
+            form.run()
+        except Exception as e:
+            print(f"[form] failed: {e}")
         citynow.mark("editor", "Re-ranked the board from the new simulations")
         citynow.mark("picker", "Rechecked Best Bets against the new numbers")
         citynow.mark("setter", "Set our own lines from the simulations")

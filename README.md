@@ -714,3 +714,10 @@ entered price with a 4.5% two-way margin). Behind DraftKings -> off (raw sim) au
 Switches are logged in `calibration.json` `live.<market>.switches` and shown on Model > Trends (calibration card, "Live gate").
 Moneyline stays shadow only. Grading records (`live_track.json`) still grade the raw sim, so the two stay comparable.
 Tests: `python -m pytest tests/test_calib_gate.py -q`; `node tools/check.js --ui` (5g).
+
+## Form ladder (Dec 10)
+Player card → Matchup → "Form ladder · L5 to L20": L5, L10, L15, L20 and season side by side (average, hits at tonight's line for the bet side, minutes, per-36 rate, how soft or tough his opponents were at his position).
+- One shape label from `docs/form.js`: Role up/down (minutes moved 4+ vs L20), Heater/Slump (per-minute rate moved 15%+ with steady minutes), Soft-schedule heater/Tough-schedule slump (that move came against soft/tough defenses), Rising/Falling (L5 > L10 > L20 or the reverse, 8%+), Steady. Plus tonight's defense vs his last 10 opponents (Easier / Tougher / Similar).
+- `agent/form.py` grades every DraftKings prop in `dk_recent.json` with the same rules, using only games before that night (11,394 props on Dec 10), into `docs/data/form_study.json`; runs after the sims. `tests/test_form.py` checks the Python and JS rules agree.
+- Colors (owner rule, Dec 10): green = points toward the bet side, red = away from it, gold (★) only for a model advantage, i.e. the study's record for that label leans the bet's way by 2+ standard errors over the base rate. Strength vs weakness moved from gold to green for the same reason.
+- Tracked, not applied: no projection or pick reads it.

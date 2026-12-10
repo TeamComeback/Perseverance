@@ -287,14 +287,14 @@ function svwTeamCard(g, T) {
     return `${esc(r.his)}${offR ? ` · ${offR}` : ""}. ${esc(r.opp)}${defR ? ` · ${defR}` : ""}.${note}`;
   };
   const rowH = r => { const t = adv(r), c = COL[t], ex = r.label === "Feast";
-    return `<div class="svr${ex ? " ex" : ""}"><div class="svt"><b>${esc(SVW_NAME[r.area] || r.area)}</b>${ex ? ` <span class="svx">★ ${esc(r.team)} excels</span>` : ""}<div class="desc">${sent(r)}</div></div>
+    return `<div class="svr${ex ? " ex" : ""}"${ex ? ` style="border-left-color:${c};background:linear-gradient(90deg,${c}22,transparent 70%)"` : ""}><div class="svt"><b>${esc(SVW_NAME[r.area] || r.area)}</b>${ex ? ` <span class="svx" style="color:${c}">★ ${esc(r.team)} excels</span>` : ""}<div class="desc">${sent(r)}</div></div>
       <div class="svk"><span class="svp" style="color:${c};background:${c}22;border-color:${c}66">${esc(t)} edge</span><div class="svb">${[1, 2].map(i => `<i style="background:${i <= Math.abs(r.dir) ? c : "var(--line)"}"></i>`).join("")}</div></div></div>`; };
   const sec = (rows, off, def) => { const live = rows.filter(r => r.dir).sort((x, y) => (y.label === "Feast") - (x.label === "Feast") || Math.abs(y.dir) - Math.abs(x.dir)), even = rows.filter(r => !r.dir);
     return `<div class="svh"><b>When ${esc(off)} has the ball</b><span>${esc(off)} offense vs ${esc(def)} defense</span></div>
       ${live.map(rowH).join("") || '<div class="desc">No clear edges either way.</div>'}
       ${even.length ? `<div class="sve">Even: ${even.map(r => esc((SVW_NAME[r.area] || r.area).toLowerCase())).join(", ")}</div>` : ""}`; };
   return `<div class="card svw2"><div class="lbl" style="margin-top:0">Strength vs weakness</div>
-    <div class="desc">Where each offense meets the other defense. Tags are in the color of the team the matchup helps; <b class="gold">★ gold</b> marks where a team excels: its strength runs into the other team's weakness.</div>
+    <div class="desc">Where each offense meets the other defense. Tags are in the color of the team the matchup helps; <b style="color:var(--text)">★</b> marks where a team excels: its strength runs into the other team's weakness.</div>
     <div class="svv"><div class="row" style="justify-content:space-between;align-items:baseline"><b style="font-size:17px;color:${lead ? COL[lead] : "var(--text)"}">${lead ? "Edge " + esc(lead) : "Even matchup"}</b>
       <span class="num"><b style="color:${COL[A]}">${esc(A)} ${cnt[A]}</b> · <b style="color:${COL[H]}">${esc(H)} ${cnt[H]}</b></span></div>
       <div class="svtug"><i style="width:${(wt[A] / tw * 100).toFixed(0)}%;background:${COL[A]}"></i><i style="width:${(wt[H] / tw * 100).toFixed(0)}%;background:${COL[H]}"></i></div>
@@ -302,7 +302,7 @@ function svwTeamCard(g, T) {
       <div class="desc" style="margin-top:4px">For the total: <b style="color:var(--text)">${ov}</b> point to the Over, <b style="color:var(--text)">${un}</b> to the Under${pc ? ` · pace ${esc(pc.label.toLowerCase())}: ${esc(pc.opp.replace(" possessions (league", " possessions a game, league").replace(/\)$/, ""))}` : ""}.</div></div>
     ${sec(ra, A, H)}${sec(rh, H, A)}
     <div class="desc" style="margin-top:8px">One bar = a small push, two = a big one. Tracked, not used in the projection yet.</div>
-    <details class="svwe"><summary class="desc">Show the map</summary><div class="desc">Gold/red here are for the ${esc(A)} spread. Circles = ${esc(A)} offense, squares = ${esc(H)} offense.</div>${SVW.quad([...SVW.team(T, A, H), ...SVW.team(T, H, A)], A, [A, H], "both", "")}</details></div>`;
+    <details class="svwe"><summary class="desc">Show the map</summary><div class="desc">Green/red here are for the ${esc(A)} spread. Circles = ${esc(A)} offense, squares = ${esc(H)} offense.</div>${SVW.quad([...SVW.team(T, A, H), ...SVW.team(T, H, A)], A, [A, H], "both", "")}</details></div>`;
 }
 function matchSub(g) {
   const T = D.tm, H = g.home, A = g.away;

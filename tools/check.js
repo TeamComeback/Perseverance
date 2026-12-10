@@ -11,7 +11,7 @@ let fails = 0; const ok = m => console.log("  ok   " + m), bad = m => { fails++;
 const read = f => JSON.parse(fs.readFileSync(path.join(DATA, f), "utf8"));
 
 console.log("1. scripts parse");
-for (const f of ["legstory.js", "svw.js", "case.js", "story.js", "refresh.js", "sim.js", "games.js", "city.js", "city3d.js", "quantum.js", "livewave.js", "propwave.js"]) { try { new Function(fs.readFileSync(path.join(DOCS, f), "utf8")); ok(f); } catch (e) { bad(`${f}: ${e.message}`); } }
+for (const f of ["legstory.js", "svw.js", "form.js", "case.js", "story.js", "refresh.js", "sim.js", "games.js", "city.js", "city3d.js", "quantum.js", "livewave.js", "propwave.js"]) { try { new Function(fs.readFileSync(path.join(DOCS, f), "utf8")); ok(f); } catch (e) { bad(`${f}: ${e.message}`); } }
 const html = fs.readFileSync(path.join(DOCS, "index.html"), "utf8");
 try { new Function(html.slice(html.indexOf("<script>\nconst $") + 8, html.indexOf("</script>\n<script src="))); ok("index.html inline script"); } catch (e) { bad("index.html inline script: " + e.message); }
 
@@ -329,7 +329,23 @@ catch (e) { bad("city map: " + ((e.stderr || "") + (e.stdout || "")).trim().repl
         await p.evaluate(() => { store.set("o-t-carpet", true); renderToday(); }); await p.waitForTimeout(2500);
         const cb = await p.evaluate(() => { const L = [...document.querySelectorAll("#b-t-carpet .ur")]; return {n: L.length, game: L.filter(e => / @ /.test(e.textContent)).length, rate: L.filter(e => /Hit chance:|Hit \d+ of \d+ rungs/.test(e.textContent)).length, empty: !!document.querySelector("#b-t-carpet .empty")}; });
         !cb.n && cb.empty ? ok("Carpet Bombs: no ladders tonight") : cb.n && cb.game === cb.n && cb.rate === cb.n ? ok(`Carpet Bombs: all ${cb.n} ladders name their game and show their hit chance`) : bad("Carpet Bombs cards: " + JSON.stringify(cb));
-      } catch (e) { bad("5r: " + e.message); }
+      } catch (e) { bad("5s: " + e.message); }
+      console.log("5s. form ladder on the player card");
+      try {
+        const pid = await p.evaluate(() => { const r = propRows().find(x => x.line != null) || propRows()[0]; return r ? [r.pid, r.stat] : null; });
+        if (!pid) ok("no props tonight (skipped)");
+        else {
+          await p.evaluate(x => { store.set("o-cg-match", true); openPlayer(x[0], x[1]); }, pid); await p.waitForTimeout(1500);
+          const f = await p.evaluate(() => { const d = document.querySelector('[data-id="c-form"]'); if (!d) return null;
+            return {rows: [...d.querySelectorAll(".fltab tbody tr")].map(r => r.cells[0].firstChild.textContent), chips: [...d.querySelectorAll(".fl")].map(x => x.className + ":" + x.textContent),
+              gold: d.querySelectorAll(".fl.y").length, text: d.innerText}; });
+          const want = ["L5", "L10", "L15", "L20", "Season"];
+          f && want.every(w => f.rows.includes(w)) ? ok(`form ladder rows: ${f.rows.join(" ")}`) : bad("form ladder rows: " + JSON.stringify(f && f.rows));
+          f && (f.chips.length === 2 || /Needs 12\+ games/.test(f.text)) ? ok(`form chips: ${f.chips.map(c => c.split(":")[1]).join(" | ")}`) : bad("form chips: " + JSON.stringify(f && f.chips));
+          f && f.chips.every(c => !/\by\b/.test(c.split(":")[0]) || /★/.test(c)) ? ok("gold only on study-proven edges (★)") : bad("gold chip without a star");
+          await p.evaluate(() => history.back()); await p.waitForTimeout(300);
+        }
+      } catch (e) { bad("5s: " + e.message); }
       console.log("5q. strength vs weakness: heat grid on the card, team-colored list on the Matchup tab");
       try {
         const pid = await p.evaluate(() => { const r = propRows().find(x => x.line != null) || propRows()[0]; return r ? [r.pid, r.stat] : null; });
