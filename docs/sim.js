@@ -1233,7 +1233,7 @@ if (typeof document !== "undefined") document.addEventListener("click", e => {
 function priceIt(f) { const out = f.querySelector(".plout"); if (out) out.innerHTML = priceHtml(); }
 function priceHtml() {
   const m = S.nowSim, pl = S.pl || {}; if (!pl.k) return "";
-  const [kind, side] = pl.k.split("_"), point = parseFloat(pl.p), dec = decOf(pl.o);
+  const [kind, side] = pl.k.split("_"), point = parseFloat(String(pl.p || "").replace(/[−–]/, "-")), dec = decOf(String(pl.o || "").replace(/[–]/, "-"));
   if (!m || !m.mg) return '<div class="desc">Waiting for the live sim.</div>';
   if (kind !== "ml" && isNaN(point)) return '<div class="desc">Enter the line, e.g. 5.5 or -5.5.</div>';
   if (!dec) return '<div class="desc">Enter the price, e.g. -110 or +150.</div>';
@@ -1248,15 +1248,15 @@ function priceForm(H, A) {
   const opt = (v, l) => `<option value="${v}" ${pl.k === v ? "selected" : ""}>${esc(l)}</option>`;
   return `<div class="plf"><div class="lbl">Price the line you see in your app</div>
     <div class="plrow"><select class="plk">${opt("sp_away", A + " spread")}${opt("sp_home", H + " spread")}${opt("tot_over", "Over")}${opt("tot_under", "Under")}${opt("ml_away", A + " ML")}${opt("ml_home", H + " ML")}</select>
-      <input class="plp" type="number" step="0.5" inputmode="decimal" placeholder="Line" value="${esc(pl.p || "")}"><input class="plo" inputmode="text" placeholder="Odds" value="${esc(pl.o || "")}">
+      <span class="pmw"><button class="pmb" data-pm="plp" aria-label="Switch the line between + and −">±</button><input class="plp" type="text" inputmode="decimal" placeholder="Line" value="${esc(pl.p || "")}"></span><span class="pmw"><button class="pmb" data-pm="plo" aria-label="Switch the odds between + and −">±</button><input class="plo" type="text" inputmode="decimal" placeholder="Odds" value="${esc(pl.o || "")}"></span>
       <button class="btn ghost" data-plgo="1" style="padding:6px 10px;font-size:13px">Price</button></div><div class="plout">${S.pl && S.pl.o ? priceHtml() : ""}</div>
     <div class="desc">Uses the same live sims as the table, so the score and clock are the ones shown above. Re-prices on its own as the game moves.</div></div>`;
 }
 // Enter the spread and total you see in DraftKings: the whole table, the stale check and the EV re-price from your numbers.
 function useLineForm(H, A, L) {
-  const u = S.userLine[S.gameId], v = u && !u.expired ? u.line : {};
+  const u = S.userLine[S.gameId], dr = (S.ulDraft || {})[S.gameId], v = dr || (u && !u.expired ? u.line : {});
   return `<div class="plf ulf"><div class="lbl">Use the line in your app as the live line</div>
-    <div class="plrow"><span class="desc" style="align-self:center">${esc(H)}</span><input class="ulsp" type="text" inputmode="decimal" placeholder="Spread e.g. +3.5" value="${v.sp != null ? v.sp : ""}">
+    <div class="plrow"><span class="desc" style="align-self:center">${esc(H)}</span><span class="pmw"><button class="pmb" data-pm="ulsp" aria-label="Switch the spread between + and −">±</button><input class="ulsp" type="text" inputmode="decimal" placeholder="Spread e.g. +3.5" value="${v.sp != null ? v.sp : ""}"></span>
       <input class="ultot" type="text" inputmode="decimal" placeholder="Total e.g. 222.5" value="${v.tot != null ? v.tot : ""}">
       <button class="btn ghost" data-ulgo="1" style="padding:6px 10px;font-size:13px">Use</button>${u ? '<button class="btn ghost" data-ulgo="clear" style="padding:6px 10px;font-size:13px">Clear</button>' : ""}</div>
     <div class="desc">${esc(H)}'s spread as DraftKings shows it (${esc(H)} −3.5 means ${esc(H)} favored). Prices are assumed −110 unless the feed's price is close; good for 3 minutes of game time.</div></div>`;
@@ -1265,6 +1265,7 @@ if (typeof document !== "undefined") document.addEventListener("click", e => {
   const b = e.target.closest && e.target.closest("[data-ulgo]"); if (!b) return;
   e.preventDefault();
   const f = b.closest(".ulf"), gid = S.gameId, n = S.now;
+  if (S.ulDraft) delete S.ulDraft[gid];
   if (b.dataset.ulgo === "clear" || !n) { delete S.userLine[gid]; }
   else {
     const num = x => parseFloat(String(x).replace("−", "-").replace("+", "").trim());
@@ -1279,6 +1280,23 @@ if (typeof document !== "undefined") document.addEventListener("click", e => {
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
   S.nowSim = null; showLive(); if (window.gamesLiveHook) window.gamesLiveHook(); liveSimFromHere();
 });
+// iPhone's number pad has no + or − key: the ± button beside each signed box flips the sign (Dec 10, owner couldn't
+// enter a live spread). Whatever you type is kept as a draft, so the live redraws every few seconds don't wipe it.
+const pmFlip = v => { v = String(v || "").trim().replace(/^[−–]/, "-"); if (!v) return "-"; return v[0] === "-" ? "+" + v.slice(1) : v[0] === "+" ? "-" + v.slice(1) : "-" + v; };
+if (typeof document !== "undefined") {
+  document.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest("[data-pm]"); if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    const f = b.closest(".plf"), inp = f && f.querySelector("." + b.dataset.pm); if (!inp) return;
+    inp.value = pmFlip(inp.value); inp.dispatchEvent(new Event("input", {bubbles: true}));
+  }, true);
+  const keep = e => {
+    const f = e.target.closest && e.target.closest(".plf"); if (!f) return;
+    if (f.classList.contains("ulf")) { S.ulDraft = S.ulDraft || {}; S.ulDraft[S.gameId] = {sp: f.querySelector(".ulsp").value, tot: f.querySelector(".ultot").value}; }
+    else if (f.querySelector(".plk")) S.pl = {...(S.pl || {}), k: f.querySelector(".plk").value, p: f.querySelector(".plp").value, o: f.querySelector(".plo").value};
+  };
+  document.addEventListener("input", keep, true); document.addEventListener("change", keep, true);
+}
 // don't redraw a panel while you're typing in it
 const editing = () => typeof document !== "undefined" && document.activeElement && !!document.activeElement.closest && !!document.activeElement.closest(".plf");
 const liveKey = n => `${n.period}|${n.clock}|${n.score}|${n.line ? n.line.sp + "/" + n.line.tot : ""}`;
@@ -1623,5 +1641,5 @@ function showMC() {
 
 RENDER.sim = renderSim;
 window.simEngine = {prep, calibrate, simGame, monteCarlo, setSeed, ensureAvg, loadAvgGame};
-window.SL = {calP, calGate, coverHtml, lineBtns, editing, stop, pollLive, liveSimFromHere, liveValueHtml, liveBoxHtml, livePlaysHtml, showVs, prep, calibrate, am_, spS, pcS, lastName};
+window.SL = {priceForm, useLineForm, pmFlip, calP, calGate, coverHtml, lineBtns, editing, stop, pollLive, liveSimFromHere, liveValueHtml, liveBoxHtml, livePlaysHtml, showVs, prep, calibrate, am_, spS, pcS, lastName};
 })();

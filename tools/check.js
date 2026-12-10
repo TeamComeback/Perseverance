@@ -318,6 +318,13 @@ catch (e) { bad("city map: " + ((e.stderr || "") + (e.stdout || "")).trim().repl
         await p.evaluate(() => { ["matchtop", "simtop"].forEach(k => { D[k] = undefined; }); renderToday(); }); await p.waitForTimeout(2000);
         const st = await stuck();
         !st.length ? ok("Sim top 5 and the matchup top 5s load again after two data refreshes") : bad("still loading after a refresh: " + st.join(", "));
+        // live "Price the line" / "Use the line" (Dec 10): ± flips the sign (iPhone's number pad has no minus) and drafts survive a redraw
+        const pm = await p.evaluate(() => { const box = document.createElement("div"); box.innerHTML = SL.priceForm("MEM", "SA") + SL.useLineForm("MEM", "SA", {}); document.body.appendChild(box);
+          const f = box.querySelector(".plf:not(.ulf)"), ip = f.querySelector(".plp"), is = box.querySelector(".ulsp");
+          ip.value = "5.5"; ip.dispatchEvent(new Event("input", {bubbles: true})); f.querySelector('[data-pm="plp"]').click();
+          is.value = "3.5"; is.dispatchEvent(new Event("input", {bubbles: true})); box.querySelector('[data-pm="ulsp"]').click();
+          box.innerHTML = SL.priceForm("MEM", "SA") + SL.useLineForm("MEM", "SA", {}); const r = {line: box.querySelector(".plp").value, sp: box.querySelector(".ulsp").value, odds: SL.pmFlip("+150")}; box.remove(); return r; });
+        pm.line === "-5.5" && pm.sp === "-3.5" && pm.odds === "-150" ? ok("live line boxes: ± flips the sign and typed values survive a redraw") : bad("live ± / drafts: " + JSON.stringify(pm));
         // Carpet Bombs (Dec 10): every ladder names its game and shows its hit chance (or rungs hit) on the front
         await p.evaluate(() => { store.set("o-t-carpet", true); renderToday(); }); await p.waitForTimeout(2500);
         const cb = await p.evaluate(() => { const L = [...document.querySelectorAll("#b-t-carpet .ur")]; return {n: L.length, game: L.filter(e => / @ /.test(e.textContent)).length, rate: L.filter(e => /Hit chance:|Hit \d+ of \d+ rungs/.test(e.textContent)).length, empty: !!document.querySelector("#b-t-carpet .empty")}; });
