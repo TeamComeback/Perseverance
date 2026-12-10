@@ -11,7 +11,7 @@ let fails = 0; const ok = m => console.log("  ok   " + m), bad = m => { fails++;
 const read = f => JSON.parse(fs.readFileSync(path.join(DATA, f), "utf8"));
 
 console.log("1. scripts parse");
-for (const f of ["legstory.js", "case.js", "story.js", "refresh.js", "sim.js", "games.js", "city.js", "city3d.js", "quantum.js", "livewave.js", "propwave.js"]) { try { new Function(fs.readFileSync(path.join(DOCS, f), "utf8")); ok(f); } catch (e) { bad(`${f}: ${e.message}`); } }
+for (const f of ["legstory.js", "svw.js", "case.js", "story.js", "refresh.js", "sim.js", "games.js", "city.js", "city3d.js", "quantum.js", "livewave.js", "propwave.js"]) { try { new Function(fs.readFileSync(path.join(DOCS, f), "utf8")); ok(f); } catch (e) { bad(`${f}: ${e.message}`); } }
 const html = fs.readFileSync(path.join(DOCS, "index.html"), "utf8");
 try { new Function(html.slice(html.indexOf("<script>\nconst $") + 8, html.indexOf("</script>\n<script src="))); ok("index.html inline script"); } catch (e) { bad("index.html inline script: " + e.message); }
 
@@ -52,6 +52,21 @@ try {
   if (thin) console.log(`  note ${thin} basketball legs have no per-leg analysis yet (ESPN feed unavailable when built)`);
   const LS = require(path.join(DOCS, "legstory.js")); typeof LS.legStory === "function" ? ok("legStory exported") : bad("legStory missing");
 } catch (e) { bad("2b: " + e.message); }
+
+console.log("2d. strength vs weakness");
+try {
+  const SVW = require(path.join(DOCS, "svw.js")), pj = read("players.json"), tm = read("team_model.json");
+  const g = pj.games.find(x => fs.existsSync(path.join(DATA, "games", x.espn_id + ".json")));
+  if (!g) ok("no game file (skipped)");
+  else {
+    const gf = read(path.join("games", g.espn_id + ".json")), p = Object.values(gf.players).find(x => x.proj && x.proj.pts);
+    const rows = SVW.player(p, "pts", {tm, peers: Object.values(pj.players)}), t = SVW.team(tm, g.away, g.home);
+    rows.length && t.length >= 6 ? ok(`${p.name} points: ${rows.length} rows; ${g.away} offense vs ${g.home} defense: ${t.length} rows`) : bad(`svw rows: player ${rows.length}, team ${t.length}`);
+    const r = rows.find(x => x.dir); const flip = r ? SVW.helps(r, "Over") === -SVW.helps(r, "Under") : true;
+    flip ? ok("gold for the Over is red for the Under") : bad("svw colors don't flip with the side");
+    const tr = t.find(x => x.dir); tr && SVW.helps(tr, g.away) !== SVW.helps(tr, g.home) ? ok("team rows flip between the two spread sides") : tr ? bad("team rows don't flip by spread side") : ok("no directional team row tonight");
+  }
+} catch (e) { bad("2c: " + e.message); }
 
 console.log("3. sim engine");
 try {
@@ -289,6 +304,25 @@ catch (e) { bad("city map: " + ((e.stderr || "") + (e.stdout || "")).trim().repl
         }
       } catch (e) { bad("sim box: " + e.message); }
       // colors: green is only for winning / hitting, red only for losing / missing; Over and Under tags are neutral; the amber note color is not the pink brand color
+      console.log("5q. strength vs weakness on the card and the Matchup tab");
+      try {
+        const pid = await p.evaluate(() => { const r = propRows().find(x => x.line != null) || propRows()[0]; return r ? [r.pid, r.stat] : null; });
+        if (!pid) ok("no props tonight (skipped)");
+        else {
+          await p.evaluate(x => { store.set("o-cg-match", true); openPlayer(x[0], x[1]); }, pid); await p.waitForTimeout(1500);
+          const c = await p.evaluate(() => { const d = document.querySelector('[data-id="c-svw"]'); return d ? {rows: d.querySelectorAll(".svwr").length, chips: d.querySelectorAll(".svw").length, head: (d.querySelector(".desc") || {}).textContent || ""} : null; });
+          c && c.rows > 0 && c.chips === c.rows && /gold.*red/.test(c.head) ? ok(`card: ${c.rows} strength/weakness rows, "${c.head.slice(0, 40)}"`) : bad("card strength vs weakness missing: " + JSON.stringify(c));
+          await p.evaluate(() => history.back()); await p.waitForTimeout(300);
+        }
+        const gid = await p.evaluate(() => { const g = (D.players.games || [])[0]; return g && g.espn_id; });
+        if (gid) {
+          await p.evaluate(g => { go("games"); openGame(g, "match"); }, gid); await p.waitForTimeout(1500);
+          const m = await p.evaluate(() => ({rows: document.querySelectorAll("#gBody .svwr").length, btn: document.querySelectorAll("#gBody .chips button").length}));
+          await p.evaluate(() => { const b = [...document.querySelectorAll("#gBody .chips button")].find(x => /Under/.test(x.textContent)); if (b) b.click(); }); await p.waitForTimeout(500);
+          const u = await p.evaluate(() => (document.querySelector("#gBody .svwr") ? document.querySelector("#gBody .card .desc b:last-of-type") : null) && /Under/.test(document.querySelector("#gBody").innerText));
+          m.rows >= 6 && m.btn >= 4 && u ? ok(`Matchup tab: ${m.rows} rows, side picker switches to Under`) : bad("Matchup tab strength vs weakness: " + JSON.stringify(m) + " under=" + u);
+        }
+      } catch (e) { bad("5e: " + e.message); }
       console.log("5d. color rules and line history");
       try {
         const cr = await p.evaluate(async () => { const cs = getComputedStyle(document.documentElement), v = k => cs.getPropertyValue(k).trim().toLowerCase();

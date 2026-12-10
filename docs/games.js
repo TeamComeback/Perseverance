@@ -232,6 +232,17 @@ const FF = [["efg", "Effective FG%", 1, true], ["tov", "Turnovers per poss", -1,
   ["ftr", "Free throws per shot", 1, true], ["tpar", "3-point attempt rate", 0, true], ["tpp", "3-point %", 1, true]];
 const ZN = [["rim", "Rim"], ["paint", "Paint"], ["mid", "Mid-range"], ["corner3", "Corner 3"], ["above3", "Above-break 3"]];
 const pc1 = v => v == null ? "—" : (v * 100).toFixed(1) + "%";
+// Strength vs weakness (docs/svw.js): each offense against the other defense, gold/red for the side you pick
+function svwTeamCard(g, T) {
+  if (!window.SVW || !T || !T.league) return "";
+  const H = g.home, A = g.away, side = [H, A, "Over", "Under"].includes(GV.svw) ? GV.svw : "Over";
+  const rows = [...SVW.team(T, A, H), ...SVW.team(T, H, A)], pc = SVW.pace(T, A, H); if (pc) rows.push(pc);
+  const btn = v => `<button class="${v === side ? "on" : ""}" onclick="GV.svw='${v}';gamesRedraw()">${v === H || v === A ? v + " spread" : "Total " + v}</button>`;
+  return `<div class="card"><div class="lbl" style="margin-top:0">Strength vs weakness</div>
+    <div class="desc">Each offense's four factors against how the other defense handles the same thing. Pick the side to color for.</div>
+    <div class="chips" style="margin:6px 0;display:flex;flex-wrap:wrap;gap:6px">${[A, H, "Over", "Under"].map(btn).join("")}</div>
+    ${SVW.html(rows, side === H || side === A ? side : side, {note: side === H || side === A ? "spread" : "game total"})}</div>`;
+}
 function matchSub(g) {
   const T = D.tm, H = g.home, A = g.away;
   if (!T || !T.teams || !T.teams[H] || !T.teams[A]) return '<div class="empty">The team model arrives with the next research run.</div>';
@@ -325,7 +336,7 @@ function matchSub(g) {
   const paceD = pr.pace - P.pace_mu;
   const rk = (t, k) => T.teams[t].rank ? T.teams[t].rank[k] : "";
   const row = (lab, k, fmt, rkey) => `<tr><td class="t">${lab}</td><td>${fmt(ta[k])} <span class="dim">#${rk(A, rkey || k)}</span></td><td>${fmt(th[k])} <span class="dim">#${rk(H, rkey || k)}</span></td></tr>`;
-  return `<div class="card"><div class="lbl" style="margin-top:0">Team model · projected score</div>
+  return svwTeamCard(g, T) + `<div class="card"><div class="lbl" style="margin-top:0">Team model · projected score</div>
       <div style="font-size:18px;font-weight:700">${esc(A)} ${f1(pr.away)} – ${f1(pr.home)} ${esc(H)}</div>
       <div class="desc">${esc(pr.margin >= 0 ? H : A)} by ${f1(Math.abs(pr.margin))} · wins ${Math.round(Math.max(pr.win, 1 - pr.win) * 100)}% · total ${f1(pr.total)} · ${f1(pr.pace)} possessions<br>
       80% range: total ${Math.round(pr.total - z * P.sd_total)}–${Math.round(pr.total + z * P.sd_total)}, margin ${esc(H)} ${f1(pr.margin - z * P.sd_margin)} to ${f1(pr.margin + z * P.sd_margin)}${b2b("home") || b2b("away") ? ` · back-to-back included (${[b2b("away") ? A : "", b2b("home") ? H : ""].filter(Boolean).join(", ")})` : ""}</div>

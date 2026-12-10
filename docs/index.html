@@ -473,6 +473,8 @@ h2::before{content:"";width:14px;height:2px;border-radius:2px;background:var(--m
 details.sec>summary{font-family:var(--f-display);font-weight:700;font-size:15px;letter-spacing:-.005em}
 details.sec[open]>summary{border-bottom:1px solid var(--line)}
 .tag.good{color:var(--win,#3ddc97);border-color:currentColor}.tag.bad{color:var(--loss,#ff5d73);border-color:currentColor}
+.svwr{padding:6px 0;border-bottom:1px solid var(--line)} .svwr:last-of-type{border-bottom:0} .svwh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.svw{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;border:1px solid currentColor;white-space:nowrap} .svw.g{color:var(--gold);background:var(--gold-d)} .svw.r{color:var(--loss);background:var(--loss-d)} .svw.n{color:var(--dim)} .svwe summary{cursor:pointer;padding:6px 0} #gBody .chips button.on{color:var(--text);border-color:var(--text)}
 .tag{background:#ffffff08;font-family:var(--mono);font-size:10.5px}
 .btn{border-radius:12px;box-shadow:0 0 0 1px #ffffff14 inset,0 6px 18px #D8587D22}
 .btn.ghost{box-shadow:none;background:#ffffff0a}
@@ -3279,6 +3281,7 @@ function renderCard() {
     </div>
     ${sec("cg-match", "Matchup", pct(pj.mult - 1, 0) + " vs his norm", () => `<div class="card" style="padding:0 14px">
       ${sub("c-sig", "Matchup read", pct(pj.mult - 1, 0), `<div class="desc">Norm ${pj.base.toFixed(1)} for ${p.minutes.toFixed(0)} minutes × matchup ${pj.mult.toFixed(2)} = <b style="color:var(--text)">${pj.proj.toFixed(1)}</b> (spread ±${pj.sd})</div><ul class="sig">${pj.signals.filter(x => x.k !== "shots").map(x => `<li>${esc(x.txt)}</li>`).join("")}</ul>`, true)}
+      ${sub("c-svw", "Strength vs weakness", svwMeta(p, s, priced), svwCard(p, s, priced), true)}
       ${sub("c-dvp", "Defense vs position", esc(p.opp) + " vs " + esc(p.pos), dvpCard(p))}
       ${sub("c-h2h", "Head to head vs " + esc(p.opp), all.filter(r => r[1] === p.opp).length + " games", logTable(all.filter(r => r[1] === p.opp).reverse(), pc, true))}
       ${p.shots ? sub("c-shots", "Shot diet vs " + esc(p.opp) + " · tracked", shotsHead(p, s), shotsHtml(p, s), false) : ""}
@@ -3478,6 +3481,22 @@ function shotsHead(p, s) {
   const b = p.shots, f = s === "tpm" ? b.tpm : b.pts;
   if (f == null || !["pts", "tpm", "pra"].includes(s)) return b.drive && b.drive.length ? esc(b.drive.join(" · ")) : "";
   return Math.abs(f - 1) < 0.02 ? "neutral" : pct(f - 1, 0) + (s === "tpm" ? " threes" : " pts");
+}
+// Strength vs weakness (docs/svw.js): his skills against how tonight's defense handles the same thing, gold/red for the bet side
+function svwSide(p, s, priced) { const pj = p.proj[s]; return (priced && priced.side) || (pj && pj.mult < 1 ? "Under" : "Over"); }
+function svwRows(p, s) {
+  if (!window.SVW) return [];
+  if (D.tm === undefined && !D._tml) { D._tml = 1; get("team_model.json", null).then(x => { D.tm = x; }); }
+  if (D.svwTrack === undefined && !D._svtl) { D._svtl = 1; get("svw_track.json", null).then(x => { D.svwTrack = x; }); }
+  const peers = D.players && D.players.players ? Object.values(D.players.players) : [];
+  try { return SVW.player(p, s, {tm: D.tm, peers}); } catch (e) { return []; }
+}
+function svwMeta(p, s, priced) { const side = svwSide(p, s, priced), t = SVW.tally(svwRows(p, s), side); return `<span class="gold">${t.gold}</span> · <span class="neg">${t.red}</span> for the ${side}`; }
+function svwCard(p, s, priced) {
+  const side = svwSide(p, s, priced), T = D.svwTrack && D.svwTrack.record;
+  const r = x => x && x[0] + x[1] ? `${x[0]}-${x[1]} (${Math.round(x[0] / (x[0] + x[1]) * 100)}%)` : "no results yet";
+  const track = T ? `Tracking since ${esc(D.svwTrack.since)}: DraftKings props where one side had 2+ more gold rows went that side's way ${r(T.gold2)}; 1 more: ${r(T.gold1)}.` : "";
+  return SVW.html(svwRows(p, s), side, {note: priced ? "the market side" : "the model's lean", track});
 }
 function shotsHtml(p, s) {
   const b = p.shots, pc = v => v == null ? "–" : Math.round(v * 100) + "%", n = 30;
@@ -4934,7 +4953,7 @@ window.addEventListener("hashchange", () => { const v = location.hash.slice(1); 
 async function coreLoad() {
   const [state, manual, budget, bd, hist, pz, players, saved, dvp] = await Promise.all([
     get("state.json", null), get("manual.json", null), get("budget.json", {}), get("board.json", {events: []}), get("history.json", []),
-    get("props.json", {}), get("players.json", {games: [], players: {}}), get("saved.json", {items: []}), get("dvp.json", null), get("best.json", {days: {}}).then(x => D.best = x), get("ranked.json", null).then(x => D.rank = x), get("conv_switch.json", null).then(x => D.convsw = x), get("players.json", null).then(pj => pj && pj.date ? get(`dk/${pj.date}.json`, null).then(x => { if (x) D.dkday = {date: pj.date, ...x}; }) : null), get("scoreboard.json", {}).then(x => D.sb = x), get("kalshi_track.json", null).then(x => D.kt = x), get("book_flags.json", null).then(x => D.bf = x),
+    get("props.json", {}), get("players.json", {games: [], players: {}}), get("saved.json", {items: []}), get("dvp.json", null).then(x => { if (D.tm === undefined && !D._tml) { D._tml = 1; get("team_model.json", null).then(t => { if (D.tm === undefined) D.tm = t; }); } return x; }), get("best.json", {days: {}}).then(x => D.best = x), get("ranked.json", null).then(x => D.rank = x), get("conv_switch.json", null).then(x => D.convsw = x), get("players.json", null).then(pj => pj && pj.date ? get(`dk/${pj.date}.json`, null).then(x => { if (x) D.dkday = {date: pj.date, ...x}; }) : null), get("scoreboard.json", {}).then(x => D.sb = x), get("kalshi_track.json", null).then(x => D.kt = x), get("book_flags.json", null).then(x => D.bf = x),
       get("players.json", null).then(pj => pj && pj.date ? get(`kalshi/${pj.date}.json`, null).then(x => { if (x) D.kalshi = {date: pj.date, ...x}; }) : null),
       get("patterns/patterns.json", null).then(x => { if (x) { PTD = x; D.ptfits = {}; ((x.today.fits || {}).games || []).forEach(g => g.fits.forEach(f => { if (f.p) (D.ptfits[f.p] = D.ptfits[f.p] || []).push(f); })); } }),
       get("players.json", null).then(pj => pj && pj.date ? get(`briefing/${pj.date}.json`, null).then(x => { D.brief = x; }) : null), get("briefing_track.json", null).then(x => D.btrack = x)]);
@@ -4992,6 +5011,7 @@ async function softRefresh(manualTap) {
 <script src="livewave.js"></script>
 <script src="propwave.js"></script>
 <script src="legstory.js"></script>
+<script src="svw.js"></script>
 <script src="case.js"></script>
 <script src="story.js"></script>
 <script src="refresh.js"></script>

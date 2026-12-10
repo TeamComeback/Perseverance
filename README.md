@@ -696,3 +696,10 @@ On each game's Overview, right under the summary, plus one line on the game's ti
 
 ## Game page data fix (Dec 8 2026)
 Sections (Patterns, Sharp check, Against the spread, Head to head, Trends tonight) vanished on the first game opened and after every 5-minute soft refresh. The shared research loader only redrew the first screen to ask (and its game-page redraw pointed at a function it couldn't see); the soft refresh emptied sims and research before reloading them. Now every waiting screen is redrawn, and the refresh loads the new copy before swapping it in. `tools/check.js --ui` opens two games and refreshes, and fails if any section is lost.
+
+## Strength vs weakness (Dec 10)
+`docs/svw.js` sets what a player (or a team's offense) is good at against how tonight's opponent defends that same thing.
+- Player card → Matchup → "Strength vs weakness": shot zones (his volume zones vs what the defense gives up there), each stat vs players at his position against defense vs position, offensive glass, who his assists go to vs how that shot is defended, free throws, pace.
+- Game page → Matchup: each offense's four factors, three-point %/volume and rim attack against the other defense, plus pace, with a side picker (either spread, total Over/Under).
+- Labels: Feast (strength into weakness), Clash (strength into strength), Open door (they give up what he rarely does), Shut down (weak spot into their strength), Soft/Tough spot, Fast/Slow game. Gold = helps the side, red = works against it; rows that don't matter for the side fold away.
+- Tracked, not applied: `tools/svw_log.js` (run after the sims) logs each prop's gold-minus-red balance and grades past days against DraftKings results into `docs/data/svw_track.json`; the card shows the record. Promote it only if it beats the base rate.

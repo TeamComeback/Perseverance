@@ -397,6 +397,12 @@ def run_sims():
         r = subprocess.run(["node", str(config.ROOT / "tools" / "sim_all.js")], capture_output=True, text=True, timeout=900,
                            env={**os.environ, "PERSEVERANCE_DATA": str(config.DATA), "SIM_REASON": SIM_REASON or os.environ.get("SIM_REASON", "scheduled refresh")})
         print(r.stdout[-2000:], r.stderr[-2000:])
+        try:                                   # strength vs weakness: log tonight's gold/red per prop, grade past days (tracked only)
+            r2 = subprocess.run(["node", str(config.ROOT / "tools" / "svw_log.js")], capture_output=True, text=True, timeout=120,
+                                env={**os.environ, "PERSEVERANCE_DATA": str(config.DATA)})
+            print(r2.stdout[-400:], r2.stderr[-400:])
+        except Exception as e:
+            print(f"[svw] failed: {e}")
         citynow.mark("editor", "Re-ranked the board from the new simulations")
         citynow.mark("picker", "Rechecked Best Bets against the new numbers")
         citynow.mark("setter", "Set our own lines from the simulations")
