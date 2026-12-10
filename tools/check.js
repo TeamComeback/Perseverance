@@ -318,6 +318,10 @@ catch (e) { bad("city map: " + ((e.stderr || "") + (e.stdout || "")).trim().repl
         await p.evaluate(() => { ["matchtop", "simtop"].forEach(k => { D[k] = undefined; }); renderToday(); }); await p.waitForTimeout(2000);
         const st = await stuck();
         !st.length ? ok("Sim top 5 and the matchup top 5s load again after two data refreshes") : bad("still loading after a refresh: " + st.join(", "));
+        // Carpet Bombs (Dec 10): every ladder names its game and shows its hit chance (or rungs hit) on the front
+        await p.evaluate(() => { store.set("o-t-carpet", true); renderToday(); }); await p.waitForTimeout(2500);
+        const cb = await p.evaluate(() => { const L = [...document.querySelectorAll("#b-t-carpet .ur")]; return {n: L.length, game: L.filter(e => / @ /.test(e.textContent)).length, rate: L.filter(e => /Hit chance:|Hit \d+ of \d+ rungs/.test(e.textContent)).length, empty: !!document.querySelector("#b-t-carpet .empty")}; });
+        !cb.n && cb.empty ? ok("Carpet Bombs: no ladders tonight") : cb.n && cb.game === cb.n && cb.rate === cb.n ? ok(`Carpet Bombs: all ${cb.n} ladders name their game and show their hit chance`) : bad("Carpet Bombs cards: " + JSON.stringify(cb));
       } catch (e) { bad("5r: " + e.message); }
       console.log("5q. strength vs weakness: heat grid on the card, team-colored list on the Matchup tab");
       try {

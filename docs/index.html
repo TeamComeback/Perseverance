@@ -2153,37 +2153,103 @@ function simTopHtml() {
     <div class="desc" style="margin-top:6px">${d ? `Record so far: <b>${r.w}-${r.l}${r.push ? "-" + r.push : ""}</b> (${pc(r.w / d)} hit) at ${r.units >= 0 ? "+" : ""}${r.units} units flat. The sim promised ${pc(r.sim)}, the calibrated chance said ${pc(r.cal)}, and the prices needed ${pc(r.need)}.` : "No graded picks yet: yesterday's picks are graded each morning."}</div>`;
 }
 // Carpet Bombs (agent/carpet.py): ladder plays (the same prop or game line bought at several rungs in a row) found where the sim beats Kalshi's rung prices. Shadow test: paper only.
-function carpetMeta() { const S = D.carpet, r = S && S.record, a = r && r.arms && r.arms.ladder; return S ? `${(S.tonight || []).filter(c => c.result !== "graded").length} tonight${a ? ` · ${r.n} graded ${a.units >= 0 ? "+" : ""}${a.units}u` : ""}` : ""; }
-// Simplified Dec 9: one plain status per ladder (Still good / Edge gone / In play / Won / Lost), rungs as short chips, the numbers behind a tap.
+function carpetMeta() { const S = D.carpet, r = S && S.record, a = r && r.arms && r.arms.ladder, h = r && r.by_rung && r.by_rung["1"];
+  return S ? `${(S.tonight || []).filter(c => c.result !== "graded").length} tonight${a ? ` · ${r.n} graded${h ? ` · 1st rung hits ${Math.round(h.hit * 100)}%` : ""} · ${a.units >= 0 ? "+" : ""}${a.units}u` : ""}` : ""; }
+// Simplified Dec 9: one plain status per ladder. Dec 10 (owner): every ladder names its game (teams, tip time, live score
+// or final), spreads spell out the team and the opponent, the hit chance of each rung is on the front, prices say when
+// they were frozen, and "Gone" ladders say where Kalshi is now. Gone ones fold away at the bottom.
+const CB_STATN = {pts: "Points", reb: "Rebounds", ast: "Assists", tpm: "Threes", pra: "Pts+reb+ast", ra: "Reb+ast"};
+function carpetLoadExtras() {
+  const S = D.carpet; if (!S || D._cbx) return;
+  D._cbx = 1;
+  const all = [...(S.tonight || []), ...Object.values(S.recent || {}).flat()];
+  const dates = [...new Set(all.map(c => c.start).filter(Boolean).map(t => new Intl.DateTimeFormat("en-CA", {timeZone: "America/New_York"}).format(new Date(t)).replace(/-/g, "")))];
+  Promise.all([Promise.all(dates.map(d => scoreboard("basketball_nba", d).catch(() => null))), get(`kalshi/${S.day}.json`, null)]).then(([sbs, K]) => {
+    D.cbSb = {}; for (const L of sbs) for (const g of (L || [])) D.cbSb[g.id] = g;
+    D.cbK = K; D._cbx = 0; D._cbxAt = Date.now();
+    if (store.get("tab") !== "today") return;
+    const b = $("b-t-carpet"), m = $("m-t-carpet"); if (b) { b.innerHTML = carpetHtml(); bindCarpet(b); } if (m) m.textContent = carpetMeta();
+  });
+}
+function bindCarpet(root) {
+  bindPlayerLinks(root);
+  root.querySelectorAll("[data-cbgame]").forEach(el => el.onclick = () => window.openGame && openGame(el.dataset.cbgame));
+  root.querySelectorAll(".ur details").forEach(d => d.onclick = e => e.stopPropagation());
+}
 function carpetHtml() {
   const S = D.carpet;
   if (S === undefined) return '<div class="empty">Loading…</div>';
   if (!S) return '<div class="empty">Carpet Bombs start on the next research refresh.</div>';
+  if (!D.cbSb || Date.now() - (D._cbxAt || 0) > 60000) carpetLoadExtras();
   const r = S.record || {}, pc = x => Math.round(x * 100) + "%", u = x => (x >= 0 ? "+" : "") + x.toFixed(2) + "u";
   const am = d => d >= 2 ? "+" + Math.round((d - 1) * 100) : "-" + Math.round(100 / (d - 1));
-  const rungTxt = (c, x) => c.kind === "prop" ? x.line : c.kind === "total" ? x.line : c.side === "over" ? (-x.line > 0 ? "+" : "") + (-x.line) : (x.line > 0 ? "+" : "") + x.line;
+  const sg = x => (x > 0 ? "+" : "") + x;
+  const rungTxt = (c, x) => c.kind === "spread" ? sg(c.side === "over" ? -x.line : x.line) : x.line;
   const pnl = c => c.rungs.reduce((t, x, i) => t + (x.hit ? (c.units[i] || 0) * (x.dec - 1) : -(c.units[i] || 0)), 0);
+  const tmS = t => new Date(t).toLocaleTimeString([], {hour: "numeric", minute: "2-digit"});
+  const dayS = t => new Date(t).toLocaleDateString([], {weekday: "short", month: "short", day: "numeric"});
+  // the game: names, tip time, live score or final
+  const gameInfo = c => {
+    const sb = (D.cbSb || {})[c.game], pg = gameOf(c.game);
+    const hA = (sb && sb.home.abbr) || c.home || pg.home, aA = (sb && sb.away.abbr) || c.away || pg.away;
+    const nick = side => (sb && sb[side].nick) || ((pg[side + "_name"] || "").split(" ").slice(-1)[0]) || (side === "home" ? hA : aA);
+    let when = "";
+    if (sb && sb.state === "in") when = `<b class="pos">LIVE</b> ${esc(sb.detail)} · ${esc(aA)} ${sb.away.score}–${sb.home.score} ${esc(hA)}`;
+    else if (sb && sb.state === "post") when = `Final · ${esc(aA)} ${sb.away.score}–${sb.home.score} ${esc(hA)}`;
+    else if (c.start) when = `${dayS(c.start) === dayS(Date.now()) ? "Tonight" : dayS(c.start)} ${tmS(c.start)}`;
+    return {hA, aA, nick, when, line: `${esc(nick("away"))} @ ${esc(nick("home"))}${when ? " · " + when : ""}`};
+  };
+  const title = (c, G) => {
+    if (c.kind === "prop") return `${esc(c.name)} · ${CB_STATN[c.stat] || c.stat} ${c.side}`;
+    if (c.kind === "total") return `Game total ${c.side} · ${esc(G.aA)} @ ${esc(G.hA)}`;
+    const home = c.side === "over", tm = home ? G.nick("home") : G.nick("away"), op = home ? G.nick("away") : G.nick("home");
+    return `${esc(tm)} ${c.rungs.map(x => rungTxt(c, x)).join(" / ")} vs ${esc(op)}`;
+  };
+  // where Kalshi is now for each rung (same side), from today's Kalshi file
+  const nowMid = (c, x) => {
+    const K = D.cbK; if (!K) return null;
+    const lad = c.kind === "prop" ? ((K.props || {})[`${c.pid}|${c.stat}`] || {}).ladder : ((((K.games || {})[c.game] || {}).pre || {})[c.kind === "spread" ? "sp_ladder" : "tot_ladder"]);
+    const e = (lad || []).find(l => Math.abs(l[0] - x.line) < 1e-6); if (!e || e[1] == null) return null;
+    return c.side === "over" ? e[1] : 1 - e[1];
+  };
   const status = c => {
-    if (c.result === "graded") { const h = c.rungs.filter(x => x.hit).length, p = pnl(c);
-      return [p >= 0 ? "won" : "lost", `${p >= 0 ? "WON" : "LOST"} ${h}/${c.rungs.length} · ${u(p)}`, ""]; }
-    if (c.locked) return ["fin", "IN PLAY", c.still_on === false ? "The edge had faded before tip." : "The edge was still there at tip."];
-    if (c.still_on === false) return ["", "EDGE GONE", "Prices moved since it was flagged and the sim no longer beats them. Not a loss: skip it if you haven't bet it; if you already did, you got the better price."];
-    return ["won", "STILL GOOD", "The sim still beats the price on every rung."];
+    if (c.result === "graded") { const h = c.rungs.filter(x => x.hit).length, p = pnl(c); return [p >= 0 ? "won" : "lost", `${p >= 0 ? "WON" : "LOST"} ${u(p)}`]; }
+    if (c.locked) return ["fin", "IN PLAY"];
+    if (c.still_on === false) return ["", "GONE"];
+    return ["won", "STILL ON KALSHI"];
   };
   const card = c => {
-    const [cls, word, note] = status(c), tot = c.units.reduce((a, b) => a + b, 0);
-    const chips = c.rungs.map((x, i) => `<span style="display:inline-block;margin:3px 4px 0 0;padding:3px 7px;border-radius:8px;background:var(--panel2);font-size:12px${x.hit === true ? ";outline:1px solid var(--win)" : x.hit === false ? ";opacity:.55" : ""}"><b>${rungTxt(c, x)}</b> ${am(x.dec)} · ${c.units[i]}u</span>`).join("");
+    const [cls, word] = status(c), G = gameInfo(c), tot = c.units.reduce((a, b) => a + b, 0), graded = c.result === "graded";
+    const hits = c.rungs.filter(x => x.hit).length;
+    const rate = graded ? `<b class="${hits ? "pos" : "neg"}">Hit ${hits} of ${c.rungs.length} rungs</b>`
+      : `Hit chance: ${c.rungs.map(x => `<b>${rungTxt(c, x)}</b> ${pc(x.cal ?? x.sim)}`).join(" · ")}`;
+    const chips = c.rungs.map((x, i) => `<span style="display:inline-block;margin:3px 4px 0 0;padding:3px 7px;border-radius:8px;background:var(--panel2);font-size:12px${x.hit === true ? ";outline:1px solid var(--win)" : x.hit === false ? ";opacity:.55" : ""}"><b>${rungTxt(c, x)}</b> ${am(x.dec)} · ${c.units[i]}u${x.hit === true ? ' <span class="pos">✓</span>' : x.hit === false ? ' <span class="neg">✗</span>' : ""}</span>`).join("");
+    let note = c.first_seen ? `Prices from ${dayS(c.first_seen) === dayS(Date.now()) ? "" : dayS(c.first_seen) + " "}${tmS(c.first_seen)}, when it first showed up (frozen for the test).` : "";
+    if (!graded && c.still_on === false) {
+      const now = c.rungs.map(x => { const m = nowMid(c, x); return m == null ? null : `${rungTxt(c, x)} at ${Math.round(m * 100)}¢ (was ${Math.round(x.mid * 100)}¢)`; }).filter(Boolean);
+      note += ` <b>Gone:</b> the sim no longer beats the price${now.length ? `. Kalshi now: ${now.join(", ")}` : ""}. Skip it if you haven't bet it; if you did, you got the better price.`;
+    }
     const detail = c.rungs.map(x => `${rungTxt(c, x)}: sim ${pc(x.sim)} (calibrated ${pc(x.cal)}) vs price ${pc(x.cost)}`).join(" · ");
-    return `<div class="ur"><div class="l1"><span class="nm">${esc(c.kind === "spread" ? c.label.split(" ")[0] + " spread" : c.label.replace(/ (over|under) [\d. /]+$/, " $1"))}</span><span class="pill ${cls}">${word}</span></div>
+    const tap = c.kind === "prop" ? `data-pid="${esc(c.pid)}" data-stat="${esc(c.stat)}" data-side="${c.side === "over" ? "Over" : "Under"}" data-line="${c.rungs[0].line}"` : `data-cbgame="${esc(c.game)}"`;
+    return `<div class="ur" ${tap}><div class="l1"><span class="nm" style="white-space:normal;overflow:visible">${title(c, G)}</span><span class="pill ${cls}">${word}</span></div>
+      <div class="l2" style="white-space:normal">${c.kind === "prop" && c.team ? esc(c.team) + " · " : ""}${G.line}</div>
+      <div class="l2" style="white-space:normal;color:var(--text)">${rate}</div>
       <div>${chips}</div>${note ? `<div class="l2" style="white-space:normal">${note}</div>` : ""}
       <details><summary class="l2">Why · ${tot.toFixed(2)}u total</summary><div class="l2" style="white-space:normal">${detail}. All rungs ride on one game, so a broken script sinks them together.</div></details></div>`;
   };
   const tonight = (S.tonight || []).filter(c => c.result !== "graded"), A = r.arms;
-  const order = c => c.locked ? 2 : c.still_on === false ? 1 : 0;
+  const startT = c => Date.parse(c.start || 0) || 0;
+  const live = tonight.filter(c => c.still_on !== false || c.locked).sort((a, b) => (a.locked ? 1 : 0) - (b.locked ? 1 : 0) || startT(a) - startT(b));
+  const gone = tonight.filter(c => c.still_on === false && !c.locked);
+  const done = (S.tonight || []).filter(c => c.result === "graded");
   const recent = Object.entries(S.recent || {}).filter(([d]) => d < S.day).reverse().slice(0, 3);
+  const BR = r.by_rung || {}, ord = ["1st", "2nd", "3rd", "4th", "5th"];
+  const rungRate = Object.keys(BR).length ? `<div class="desc" style="margin-bottom:6px">Hit rate by rung: ${Object.entries(BR).map(([k, v]) => `${ord[k - 1] || k + "th"} <b>${pc(v.hit)}</b> (needed ${pc(v.need)})`).join(" · ")}</div>` : "";
   const scoreLine = A ? `<div class="desc" style="margin-bottom:6px"><b>${r.n}</b> ladders graded: <b class="${A.ladder.units >= 0 ? "pos" : "neg"}">${u(A.ladder.units)}</b> laddered vs ${u(A.first.units)} on the first rung only (same stake). ${r.verdict_ready ? "" : `Early: ${r.min_verdict} needed before it counts.`}</div>` : "";
-  return `${scoreLine}<div class="desc" style="margin-bottom:6px">Same bet at 3+ lines in a row, each at a longer price, where the sim beats every rung. Paper test only. <b>Still good</b> = edge holds now · <b>Edge gone</b> = prices caught up, pass · <b>In play</b> = game started.</div>
-    ${tonight.length ? `<div class="ulist">${tonight.sort((a, b) => order(a) - order(b)).map(card).join("")}</div>` : '<div class="empty">No ladders tonight yet.</div>'}
+  return `${scoreLine}${rungRate}<div class="desc" style="margin-bottom:6px">Same bet at 3+ lines in a row, each at a longer price, where the sim beats every rung. Paper test only. <b>Still on Kalshi</b> = the edge holds at today's prices · <b>Gone</b> = prices caught up, pass · <b>In play</b> = game started. Tap a ladder for the player or the game.</div>
+    ${live.length ? `<div class="ulist">${live.map(card).join("")}</div>` : '<div class="empty">No live ladders right now.</div>'}
+    ${done.length ? `<details style="margin-top:8px" open><summary class="desc">Finished tonight · ${done.length}</summary><div class="ulist">${done.map(card).join("")}</div></details>` : ""}
+    ${gone.length ? `<details style="margin-top:8px"><summary class="desc">${gone.length} gone (Kalshi's prices caught up)</summary><div class="ulist">${gone.map(card).join("")}</div></details>` : ""}
     ${recent.map(([d, L]) => `<details style="margin-top:8px"><summary class="desc">${new Date(d + "T12:00:00").toLocaleDateString([], {weekday: "short", month: "short", day: "numeric"})} · ${L.filter(c => c.result === "graded").length} graded · ${u(L.filter(c => c.result === "graded").reduce((t, c) => t + pnl(c), 0))}</summary><div class="ulist">${L.map(card).join("")}</div></details>`).join("")}`;
 }
 // Matchup top 5 (agent/matchtop.py): the softest (overs) and toughest (unders) defense-vs-position spots tonight, -120 or better. Research only.
@@ -2322,6 +2388,7 @@ function renderToday() {
   $("v-today").querySelectorAll(".callcard .go").forEach(el => el.onclick = () => openPlayer(el.dataset.pid, el.dataset.stat, el.dataset.side, el.dataset.line));
   const sa = $("seenAll"); if (sa) sa.onclick = () => { D._seen = snapNow(); store.set("seen", D._seen); renderToday(); };
   bindPlayerLinks($("v-today")); bindBest($("v-today")); fillMoves($("v-today"));
+  { const cb = $("b-t-carpet"); if (cb) bindCarpet(cb); }
 }
 // ------------------------------------------------------------------ best bets of the day (tools/sim_all.js -> best.json)
 // The case for and against a play (docs/case.js builds it): strongest points first, then the hit-rate ladder.
