@@ -217,7 +217,7 @@
      "fam": "situation",
      "x": "CHI lost by 27.0 last game",
      "label": "Team coming off a 15+ point loss",
-     "pick": "CHI +8.5",
+     "pick": "CHI +9.5",
      "proof": {
       "label": "No edge yet",
       "cls": "dim",
@@ -226,7 +226,7 @@
       "hit": 0.5300207039337475
      },
      "model": {
-      "txt": "model has CHI losing by 5.4 vs a +8.5 line",
+      "txt": "model has CHI losing by 5.4 vs a +9.5 line",
       "agree": true
      },
      "score": 3.02
@@ -239,7 +239,7 @@
      "fam": "streak",
      "x": "the two teams' last 10 went over 35% of the time",
      "label": "Both teams' last 10 hit the over 35% or less (continuation)",
-     "pick": "Under 222.5",
+     "pick": "Under 221.5",
      "proof": {
       "label": "No edge yet",
       "cls": "dim",
@@ -261,7 +261,7 @@
      "fam": "h2h",
      "x": "CHI lost the last meeting 103-127 (2026-04-11)",
      "label": "Team that lost the last meeting (revenge spot)",
-     "pick": "CHI +8.5",
+     "pick": "CHI +9.5",
      "proof": {
       "label": "No edge yet",
       "cls": "dim",
@@ -270,10 +270,54 @@
       "hit": 0.5075757575757576
      },
      "model": {
-      "txt": "model has CHI losing by 5.4 vs a +8.5 line",
+      "txt": "model has CHI losing by 5.4 vs a +9.5 line",
       "agree": true
      },
      "score": 0.65
+    },
+    {
+     "id": "side:steam_with",
+     "mkt": "side",
+     "bet": "team",
+     "team": "ORL",
+     "fam": "market",
+     "x": "Line moved 1 toward ORL since the open",
+     "label": "Team the line moved toward by 1+ point since the open (steam)",
+     "pick": "ORL -9.5",
+     "proof": {
+      "label": "Watching \u00b7 small sample",
+      "cls": "gold",
+      "txt": "15-8 (65%) in 23 past games, 3 since it was registered",
+      "n": 23,
+      "hit": 0.6521739130434783
+     },
+     "model": {
+      "txt": "model has ORL by 5.4 vs a -9.5 line",
+      "agree": false
+     },
+     "score": 0.53
+    },
+    {
+     "id": "side:steam_against",
+     "mkt": "side",
+     "bet": "team",
+     "team": "CHI",
+     "fam": "market",
+     "x": "Line moved 1 away from CHI since the open",
+     "label": "Team the line moved against by 1+ point since the open (contrarian)",
+     "pick": "CHI +9.5",
+     "proof": {
+      "label": "Watching \u00b7 small sample",
+      "cls": "gold",
+      "txt": "8-15 (35%) in 23 past games, 3 since it was registered",
+      "n": 23,
+      "hit": 0.34782608695652173
+     },
+     "model": {
+      "txt": "model has CHI losing by 5.4 vs a +9.5 line",
+      "agree": true
+     },
+     "score": 0.45
     },
     {
      "id": "side:lead:road_dog",
@@ -281,9 +325,9 @@
      "bet": "team",
      "team": "CHI",
      "fam": "lead",
-     "x": "CHI is a 8.5-point underdog tonight",
+     "x": "CHI is a 9.5-point underdog tonight",
      "label": "Road underdog (fading the home favorite)",
-     "pick": "CHI +8.5",
+     "pick": "CHI +9.5",
      "proof": {
       "label": "No edge yet",
       "cls": "dim",
@@ -292,7 +336,7 @@
       "hit": 0.5103359173126615
      },
      "model": {
-      "txt": "model has CHI losing by 5.4 vs a +8.5 line",
+      "txt": "model has CHI losing by 5.4 vs a +9.5 line",
       "agree": true
      },
      "score": 0.07
@@ -305,7 +349,7 @@
      "fam": "lead",
      "x": "ORL on 4 days rest, CHI on 2 days rest",
      "label": "Home team with 3+ days off against a road team with exactly 1 day off",
-     "pick": "ORL -8.5",
+     "pick": "ORL -9.5",
      "proof": {
       "label": "Watching \u00b7 small sample",
       "cls": "gold",
@@ -314,7 +358,7 @@
       "hit": 0.4642857142857143
      },
      "model": {
-      "txt": "model has ORL by 5.4 vs a -8.5 line",
+      "txt": "model has ORL by 5.4 vs a -9.5 line",
       "agree": false
      },
      "score": -0.07,
@@ -333,7 +377,7 @@
      "fam": "streak",
      "x": "the two teams' last 10 went over 35% of the time",
      "label": "Both teams' last 10 hit the over 35% or less (fade it)",
-     "pick": "Over 222.5",
+     "pick": "Over 221.5",
      "proof": {
       "label": "No edge yet",
       "cls": "dim",
@@ -346,32 +390,10 @@
       "agree": null
      },
      "score": -0.15
-    },
-    {
-     "id": "side:win_streak4",
-     "mkt": "side",
-     "bet": "team",
-     "team": "ORL",
-     "fam": "streak",
-     "x": "ORL has won 4 straight",
-     "label": "Team on a 4+ game winning streak",
-     "pick": "ORL -8.5",
-     "proof": {
-      "label": "No edge yet",
-      "cls": "dim",
-      "txt": "108-141 (43%) in 249 past games",
-      "n": 249,
-      "hit": 0.43373493975903615
-     },
-     "model": {
-      "txt": "model has ORL by 5.4 vs a -8.5 line",
-      "agree": false
-     },
-     "score": -0.6
     }
    ],
-   "n": 7,
-   "conflict": null,
+   "n": 9,
+   "conflict": "Trends split on the side: CHI vs ORL",
    "head": {
     "id": "side:bounce_back",
     "mkt": "side",
@@ -380,7 +402,7 @@
     "fam": "situation",
     "x": "CHI lost by 27.0 last game",
     "label": "Team coming off a 15+ point loss",
-    "pick": "CHI +8.5",
+    "pick": "CHI +9.5",
     "proof": {
      "label": "No edge yet",
      "cls": "dim",
@@ -389,7 +411,7 @@
      "hit": 0.5300207039337475
     },
     "model": {
-     "txt": "model has CHI losing by 5.4 vs a +8.5 line",
+     "txt": "model has CHI losing by 5.4 vs a +9.5 line",
      "agree": true
     },
     "score": 3.02
@@ -406,7 +428,7 @@
      "fam": "h2h",
      "x": "Under is 4-1 in the last 5 lined IND-WSH meetings (avg -16.5 vs the total)",
      "label": "Under hit 3 of 4 or more in the last meetings (continuation)",
-     "pick": "Under 232.5",
+     "pick": "Under 233.5",
      "proof": {
       "label": "No edge yet",
       "cls": "dim",
@@ -441,6 +463,28 @@
       "agree": true
      },
      "score": 0.83
+    },
+    {
+     "id": "total:tot_steam_over",
+     "mkt": "total",
+     "bet": "over",
+     "team": null,
+     "fam": "market",
+     "x": "Total moved up 2 since the open (231.5 \u2192 233.5)",
+     "label": "Total moved up 1.5+ since the open",
+     "pick": "Over 233.5",
+     "proof": {
+      "label": "Watching \u00b7 small sample",
+      "cls": "gold",
+      "txt": "4-1 (80%) in 5 past games",
+      "n": 5,
+      "hit": 0.8
+     },
+     "model": {
+      "txt": "model total 237.6 leans over",
+      "agree": true
+     },
+     "score": 0.77
     },
     {
      "id": "side:opp_letdown",
@@ -516,7 +560,7 @@
      "fam": "market",
      "x": "Total of 232+",
      "label": "Total of 232+",
-     "pick": "Over 232.5",
+     "pick": "Over 233.5",
      "proof": {
       "label": "No edge yet",
       "cls": "dim",
@@ -551,38 +595,10 @@
       "agree": false
      },
      "score": 0.15
-    },
-    {
-     "id": "side:lead:home_3plus_rest_vs_road_1d",
-     "mkt": "side",
-     "bet": "team",
-     "team": "WSH",
-     "fam": "lead",
-     "x": "WSH on 4 days rest, IND on 2 days rest",
-     "label": "Home team with 3+ days off against a road team with exactly 1 day off",
-     "pick": "WSH +5.5",
-     "proof": {
-      "label": "Watching \u00b7 small sample",
-      "cls": "gold",
-      "txt": "13-15 (46%) in 28 past games",
-      "n": 28,
-      "hit": 0.4642857142857143
-     },
-     "model": {
-      "txt": "model has WSH losing by 7 vs a +5.5 line",
-      "agree": false
-     },
-     "score": -0.07,
-     "also": [
-      {
-       "label": "Team with 3+ days off against an opponent with exactly 1 day off",
-       "proof": "24-28 (46%) in 52 past games, 1 since it was registered"
-      }
-     ]
     }
    ],
-   "n": 8,
-   "conflict": "Trends split on the side: IND vs WSH",
+   "n": 9,
+   "conflict": "Trends split on the total: over vs under",
    "head": {
     "id": "total:h2h_under_run",
     "mkt": "total",
@@ -591,7 +607,7 @@
     "fam": "h2h",
     "x": "Under is 4-1 in the last 5 lined IND-WSH meetings (avg -16.5 vs the total)",
     "label": "Under hit 3 of 4 or more in the last meetings (continuation)",
-    "pick": "Under 232.5",
+    "pick": "Under 233.5",
     "proof": {
      "label": "No edge yet",
      "cls": "dim",
@@ -831,8 +847,8 @@
       "hit": 0.6521739130434783
      },
      "model": {
-      "txt": "model has NO losing by 0.8 vs a -1.5 line",
-      "agree": false
+      "txt": "model has NO by 2.2: right on the number",
+      "agree": null
      },
      "score": 1.53
     },
@@ -853,10 +869,10 @@
       "hit": 0.34782608695652173
      },
      "model": {
-      "txt": "model has BKN by 0.8 vs a +1.5 line",
-      "agree": true
+      "txt": "model has BKN by -2.2: right on the number",
+      "agree": null
      },
-     "score": 1.45
+     "score": 1.15
     },
     {
      "id": "side:opp_ats_hot",
@@ -875,32 +891,10 @@
       "hit": 0.5138121546961326
      },
      "model": {
-      "txt": "model has BKN by 0.8 vs a +1.5 line",
-      "agree": true
+      "txt": "model has BKN by -2.2: right on the number",
+      "agree": null
      },
-     "score": 1.23
-    },
-    {
-     "id": "side:vs_fav_off_l2",
-     "mkt": "side",
-     "bet": "team",
-     "team": "BKN",
-     "fam": "situation",
-     "x": "NO has lost 2 straight \u00b7 BKN is a 1.5-point underdog tonight",
-     "label": "Underdog facing a favorite that lost its last 2+",
-     "pick": "BKN +1.5",
-     "proof": {
-      "label": "No edge yet",
-      "cls": "dim",
-      "txt": "117-118 (50%) in 235 past games",
-      "n": 235,
-      "hit": 0.4978723404255319
-     },
-     "model": {
-      "txt": "model has BKN by 0.8 vs a +1.5 line",
-      "agree": true
-     },
-     "score": 0.83
+     "score": 0.93
     },
     {
      "id": "side:fav_off_l2",
@@ -919,8 +913,8 @@
       "hit": 0.502127659574468
      },
      "model": {
-      "txt": "model has NO losing by 0.8 vs a -1.5 line",
-      "agree": false
+      "txt": "model has NO by 2.2: right on the number",
+      "agree": null
      },
      "score": 0.67
     },
@@ -941,10 +935,32 @@
       "hit": 0.36363636363636365
      },
      "model": {
-      "txt": "model total 229.7 leans over",
-      "agree": false
+      "txt": "model total 228.9: no lean",
+      "agree": null
      },
      "score": 0.61
+    },
+    {
+     "id": "side:vs_fav_off_l2",
+     "mkt": "side",
+     "bet": "team",
+     "team": "BKN",
+     "fam": "situation",
+     "x": "NO has lost 2 straight \u00b7 BKN is a 1.5-point underdog tonight",
+     "label": "Underdog facing a favorite that lost its last 2+",
+     "pick": "BKN +1.5",
+     "proof": {
+      "label": "No edge yet",
+      "cls": "dim",
+      "txt": "117-118 (50%) in 235 past games",
+      "n": 235,
+      "hit": 0.4978723404255319
+     },
+     "model": {
+      "txt": "model has BKN by -2.2: right on the number",
+      "agree": null
+     },
+     "score": 0.53
     },
     {
      "id": "side:opp_letdown",
@@ -963,8 +979,8 @@
       "hit": 0.4699792960662526
      },
      "model": {
-      "txt": "model has NO losing by 0.8 vs a -1.5 line",
-      "agree": false
+      "txt": "model has NO by 2.2: right on the number",
+      "agree": null
      },
      "score": 0.4
     },
@@ -985,8 +1001,8 @@
       "hit": 0.5075757575757576
      },
      "model": {
-      "txt": "model has NO losing by 0.8 vs a -1.5 line",
-      "agree": false
+      "txt": "model has NO by 2.2: right on the number",
+      "agree": null
      },
      "score": 0.35
     }
@@ -1010,8 +1026,8 @@
      "hit": 0.6521739130434783
     },
     "model": {
-     "txt": "model has NO losing by 0.8 vs a -1.5 line",
-     "agree": false
+     "txt": "model has NO by 2.2: right on the number",
+     "agree": null
     },
     "score": 1.53
    }
@@ -1027,7 +1043,7 @@
      "fam": "situation",
      "x": "MIA lost by 28.0 last game",
      "label": "Team coming off a 15+ point loss",
-     "pick": "MIA -1.5",
+     "pick": "MIA +1.5",
      "proof": {
       "label": "No edge yet",
       "cls": "dim",
@@ -1036,10 +1052,54 @@
       "hit": 0.5300207039337475
      },
      "model": {
-      "txt": "model has MIA losing by 0.1 vs a -1.5 line",
+      "txt": "model has MIA losing by 0.1 vs a +1.5 line",
+      "agree": true
+     },
+     "score": 3.09
+    },
+    {
+     "id": "side:steam_with",
+     "mkt": "side",
+     "bet": "team",
+     "team": "CLE",
+     "fam": "market",
+     "x": "Line moved 3 toward CLE since the open",
+     "label": "Team the line moved toward by 1+ point since the open (steam)",
+     "pick": "CLE -1.5",
+     "proof": {
+      "label": "Watching \u00b7 small sample",
+      "cls": "gold",
+      "txt": "15-8 (65%) in 23 past games, 3 since it was registered",
+      "n": 23,
+      "hit": 0.6521739130434783
+     },
+     "model": {
+      "txt": "model has CLE by 0.1 vs a -1.5 line",
       "agree": false
      },
-     "score": 2.79
+     "score": 1.53
+    },
+    {
+     "id": "side:steam_against",
+     "mkt": "side",
+     "bet": "team",
+     "team": "MIA",
+     "fam": "market",
+     "x": "Line moved 3 away from MIA since the open",
+     "label": "Team the line moved against by 1+ point since the open (contrarian)",
+     "pick": "MIA +1.5",
+     "proof": {
+      "label": "Watching \u00b7 small sample",
+      "cls": "gold",
+      "txt": "8-15 (35%) in 23 past games, 3 since it was registered",
+      "n": 23,
+      "hit": 0.34782608695652173
+     },
+     "model": {
+      "txt": "model has MIA losing by 0.1 vs a +1.5 line",
+      "agree": true
+     },
+     "score": 1.45
     },
     {
      "id": "side:h2h_fade_run",
@@ -1049,7 +1109,7 @@
      "fam": "h2h",
      "x": "CLE is 1-3 against the spread in the last 4 lined meetings",
      "label": "Team that failed to cover 3 of 4 or worse in the last meetings (bounce back)",
-     "pick": "CLE +1.5",
+     "pick": "CLE -1.5",
      "proof": {
       "label": "No edge yet",
       "cls": "dim",
@@ -1058,10 +1118,32 @@
       "hit": 0.5545454545454546
      },
      "model": {
-      "txt": "model has CLE by 0.1 vs a +1.5 line",
-      "agree": true
+      "txt": "model has CLE by 0.1 vs a -1.5 line",
+      "agree": false
      },
-     "score": 1.74
+     "score": 1.44
+    },
+    {
+     "id": "total:tot_steam_under",
+     "mkt": "total",
+     "bet": "under",
+     "team": null,
+     "fam": "market",
+     "x": "Total moved down 5 since the open (237.5 \u2192 232.5)",
+     "label": "Total moved down 1.5+ since the open",
+     "pick": "Under 232.5",
+     "proof": {
+      "label": "Watching \u00b7 small sample",
+      "cls": "gold",
+      "txt": "4-7 (36%) in 11 past games, 2 since it was registered",
+      "n": 11,
+      "hit": 0.36363636363636365
+     },
+     "model": {
+      "txt": "model total 237.9 leans over",
+      "agree": false
+     },
+     "score": 1.11
     },
     {
      "id": "total:h2h_over_run",
@@ -1071,7 +1153,7 @@
      "fam": "h2h",
      "x": "Over is 3-1 in the last 4 lined CLE-MIA meetings (avg +9.2 vs the total)",
      "label": "Over hit 3 of 4 or more in the last meetings (continuation)",
-     "pick": "Over 233.5",
+     "pick": "Over 232.5",
      "proof": {
       "label": "Watching \u00b7 small sample",
       "cls": "gold",
@@ -1086,36 +1168,14 @@
      "score": 0.94
     },
     {
-     "id": "total:tot_steam_under",
-     "mkt": "total",
-     "bet": "under",
-     "team": null,
-     "fam": "market",
-     "x": "Total moved down 4 since the open (237.5 \u2192 233.5)",
-     "label": "Total moved down 1.5+ since the open",
-     "pick": "Under 233.5",
-     "proof": {
-      "label": "Watching \u00b7 small sample",
-      "cls": "gold",
-      "txt": "4-7 (36%) in 11 past games, 2 since it was registered",
-      "n": 11,
-      "hit": 0.36363636363636365
-     },
-     "model": {
-      "txt": "model total 237.9 leans over",
-      "agree": false
-     },
-     "score": 0.86
-    },
-    {
      "id": "side:pickem_rested_road",
      "mkt": "side",
      "bet": "team",
      "team": "CLE",
      "fam": "schedule",
-     "x": "CLE is a 1.5-point underdog tonight \u00b7 CLE on 4 days rest, MIA on 2 days rest",
+     "x": "CLE is a 1.5-point favorite tonight \u00b7 CLE on 4 days rest, MIA on 2 days rest",
      "label": "Rested road team in a pick'em (spread within 2)",
-     "pick": "CLE +1.5",
+     "pick": "CLE -1.5",
      "proof": {
       "label": "Watching \u00b7 small sample",
       "cls": "gold",
@@ -1124,10 +1184,10 @@
       "hit": 0.5483870967741935
      },
      "model": {
-      "txt": "model has CLE by 0.1 vs a +1.5 line",
-      "agree": true
+      "txt": "model has CLE by 0.1 vs a -1.5 line",
+      "agree": false
      },
-     "score": 0.71
+     "score": 0.41
     },
     {
      "id": "side:revenge",
@@ -1137,7 +1197,7 @@
      "fam": "h2h",
      "x": "CLE lost the last meeting 119-124 (2026-11-29)",
      "label": "Team that lost the last meeting (revenge spot)",
-     "pick": "CLE +1.5",
+     "pick": "CLE -1.5",
      "proof": {
       "label": "No edge yet",
       "cls": "dim",
@@ -1146,58 +1206,14 @@
       "hit": 0.5075757575757576
      },
      "model": {
-      "txt": "model has CLE by 0.1 vs a +1.5 line",
-      "agree": true
+      "txt": "model has CLE by 0.1 vs a -1.5 line",
+      "agree": false
      },
-     "score": 0.65
-    },
-    {
-     "id": "total:over_high_total",
-     "mkt": "total",
-     "bet": "over",
-     "team": null,
-     "fam": "market",
-     "x": "Total of 232+",
-     "label": "Total of 232+",
-     "pick": "Over 233.5",
-     "proof": {
-      "label": "No edge yet",
-      "cls": "dim",
-      "txt": "249-258 (49%) in 507 past games, 6 since it was registered",
-      "n": 507,
-      "hit": 0.4911242603550296
-     },
-     "model": {
-      "txt": "model total 237.9 leans over",
-      "agree": true
-     },
-     "score": 0.2
-    },
-    {
-     "id": "side:lead:rest_3plus_vs_1day",
-     "mkt": "side",
-     "bet": "team",
-     "team": "CLE",
-     "fam": "lead",
-     "x": "CLE on 4 days rest, MIA on 2 days rest",
-     "label": "Team with 3+ days off against an opponent with exactly 1 day off",
-     "pick": "CLE +1.5",
-     "proof": {
-      "label": "No edge yet",
-      "cls": "dim",
-      "txt": "24-28 (46%) in 52 past games, 1 since it was registered",
-      "n": 52,
-      "hit": 0.46153846153846156
-     },
-     "model": {
-      "txt": "model has CLE by 0.1 vs a +1.5 line",
-      "agree": true
-     },
-     "score": 0.11
+     "score": 0.35
     }
    ],
-   "n": 10,
-   "conflict": "Trends split on the total: over vs under",
+   "n": 11,
+   "conflict": "Trends split on the side: CLE vs MIA",
    "head": {
     "id": "side:bounce_back",
     "mkt": "side",
@@ -1206,7 +1222,7 @@
     "fam": "situation",
     "x": "MIA lost by 28.0 last game",
     "label": "Team coming off a 15+ point loss",
-    "pick": "MIA -1.5",
+    "pick": "MIA +1.5",
     "proof": {
      "label": "No edge yet",
      "cls": "dim",
@@ -1215,10 +1231,10 @@
      "hit": 0.5300207039337475
     },
     "model": {
-     "txt": "model has MIA losing by 0.1 vs a -1.5 line",
-     "agree": false
+     "txt": "model has MIA losing by 0.1 vs a +1.5 line",
+     "agree": true
     },
-    "score": 2.79
+    "score": 3.09
    }
   },
   "401937112": {
@@ -1274,9 +1290,9 @@
      "bet": "over",
      "team": null,
      "fam": "market",
-     "x": "Total moved up 3 since the open (224.5 \u2192 227.5)",
+     "x": "Total moved up 4 since the open (224.5 \u2192 228.5)",
      "label": "Total moved up 1.5+ since the open",
-     "pick": "Over 227.5",
+     "pick": "Over 228.5",
      "proof": {
       "label": "Watching \u00b7 small sample",
       "cls": "gold",
@@ -1288,7 +1304,13 @@
       "txt": "model total 229.8 leans over",
       "agree": true
      },
-     "score": 1.02
+     "score": 1.28,
+     "also": [
+      {
+       "label": "Total moved up 4+ points since the open",
+       "proof": "2-0 (100%) in 2 past games"
+      }
+     ]
     },
     {
      "id": "side:opp_ats_hot",
@@ -1320,7 +1342,7 @@
      "fam": "h2h",
      "x": "Under is 3-1 in the last 4 lined TOR-MIL meetings (avg -0.5 vs the total)",
      "label": "Under hit 3 of 4 or more in the last meetings (continuation)",
-     "pick": "Under 227.5",
+     "pick": "Under 228.5",
      "proof": {
       "label": "No edge yet",
       "cls": "dim",
@@ -1534,10 +1556,10 @@
       "hit": 0.47368421052631576
      },
      "model": {
-      "txt": "model total 227.1: no lean",
-      "agree": null
+      "txt": "model total 228 leans over",
+      "agree": true
      },
-     "score": -0.39
+     "score": -0.09
     }
    ],
    "n": 5,
@@ -1620,7 +1642,7 @@
      "fam": "h2h",
      "x": "Over is 4-1 in the last 5 lined OKC-PHX meetings (avg +14.1 vs the total)",
      "label": "Over hit 3 of 4 or more in the last meetings (continuation)",
-     "pick": "Over 222.5",
+     "pick": "Over 223.5",
      "proof": {
       "label": "Watching \u00b7 small sample",
       "cls": "gold",
@@ -1629,8 +1651,8 @@
       "hit": 0.5135135135135135
      },
      "model": {
-      "txt": "model total 222.3: no lean",
-      "agree": null
+      "txt": "model total 222.3 leans under",
+      "agree": false
      },
      "score": 0.84
     },
