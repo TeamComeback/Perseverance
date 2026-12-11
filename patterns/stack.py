@@ -144,14 +144,21 @@ def bets_of_game(eid, cards, tempo, margin, sims_g, trends_by_id):
         pl = (sims_g.get("players") or {}).get(pid) or {}
         starter = (pl.get("min") or 0) >= 24
         net = round(sc[bet] - against, 2)
-        line, price, pmo, line0 = c0["line"], c0["price"], c0.get("pmo"), None
+        line, price, pmo, line0, price0 = c0["line"], c0["price"], c0.get("pmo"), None, None
         now = c0.get("now")
-        if now and len(now) >= 3 and now[0] is not None and (now[0] != line or now[1] != c0["price"]):
-            from .stats import nv
-            line0, line = line, now[0]
-            price = now[1] if bet == "over" else now[2]
-            pmo = nv(now[1], now[2])
-        out.append({"pid": pid, "player": c0["player"], "team": c0.get("team"), "stat": stat, "bet": bet, "line": line, "line0": line0, "price": price,
+        if now and len(now) >= 3 and now[0] is not None:
+            # Dec 11: compare the line, and the price on the BET's side only. The old check compared the over
+            # price to the bet price, so every under showed "moved from X" with the line unchanged.
+            p_now = now[1] if bet == "over" else now[2]
+            if now[0] != line or (p_now is not None and p_now != c0["price"]):
+                from .stats import nv
+                if now[0] != line:
+                    line0 = line
+                elif p_now is not None:
+                    price0 = c0["price"]
+                line, price = now[0], (p_now if p_now is not None else price)
+                pmo = nv(now[1], now[2])
+        out.append({"pid": pid, "player": c0["player"], "team": c0.get("team"), "stat": stat, "bet": bet, "line": line, "line0": line0, "price0": price0, "price": price,
                     "key": c0["key"], "pmo": pmo, "moved": c0.get("moved") if c0.get("gate") != "lifted" else None, "score": sc[bet], "against": against, "net": net,
                     "contested": against >= 0.6 * sc[bet], "mechs": sorted(by_mech), "starter": starter, "stale": c0.get("stale"),
                     "fit": fit_of(bet, tempo, margin, starter),
@@ -390,7 +397,7 @@ def build_board(day, cards, lines, sims_doc, trend_status=None):
         for b in bets[:6]:
             ps, pm = p_pair(b, sg) if sims_ok else (None, b.get("pmo"))
             top.append({"pid": b["pid"], "player": b["player"], "stat": b["stat"], "bet": b["bet"], "line": b["line"], "line0": b["line0"],
-                        "am": fmt_am(b["price"]), "score": b["score"], "against": b["against"], "net": b["net"], "contested": b["contested"],
+                        "am": fmt_am(b["price"]), "am0": fmt_am(b["price0"]) if b.get("price0") else None, "score": b["score"], "against": b["against"], "net": b["net"], "contested": b["contested"],
                         "mechs": b["mechs"], "fit": b["fit"], "p_sim": ps, "p_mkt": pm, "trends": b["trends"]})
         tt = [{"x": c["text"], "label": c["label"], "status": "Leaning" if c.get("lean") else c["status"], "bet": c["bet"]}
               for c in cards if c["eid"] == eid and c["mkt"] == "total" and c["status"] != "Retired"]

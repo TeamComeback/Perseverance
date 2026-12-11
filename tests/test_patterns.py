@@ -329,6 +329,19 @@ def test_script_mechanisms_do_not_stack_a_bet():
     assert b["mechs"] == ["form", "minutes"] and b["score"] == 1.2      # two form trends count once; environment sets the script, not the score
 
 
+def test_under_bet_shows_moved_only_when_its_own_line_or_price_moved():
+    # Dec 11: unders showed "moved from 1.5" with the line unchanged (the over price was compared to the under price).
+    from patterns import stack as SK
+    base = {"eid": "1", "mkt": "tpm", "pid": "p", "stat": "tpm", "status": "Building", "lean": False, "bet": "under", "mech": "form", "trend": "t",
+            "player": "X", "line": 1.5, "price": 1.85, "key": "k", "label": "t", "out": False}
+    same = SK.bets_of_game("1", [dict(base, now=[1.5, 2.0, 1.85])], "neutral", "moderate", {}, None)[0]
+    assert same["line0"] is None and same["price0"] is None and same["price"] == 1.85
+    priced = SK.bets_of_game("1", [dict(base, now=[1.5, 2.1, 1.75])], "neutral", "moderate", {}, None)[0]
+    assert priced["line0"] is None and priced["price0"] == 1.85 and priced["price"] == 1.75 and priced["line"] == 1.5
+    moved = SK.bets_of_game("1", [dict(base, now=[2.5, 1.9, 1.9])], "neutral", "moderate", {}, None)[0]
+    assert moved["line0"] == 1.5 and moved["line"] == 2.5 and moved["price"] == 1.9
+
+
 def test_recent_games_newest_first_and_live_flag():
     """Each trend keeps its 10 most recent fired games (newest first); LIVE only for games after registration."""
     from patterns import stats as S

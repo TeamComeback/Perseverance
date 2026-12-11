@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#0E0A0F">
 <title>Patterns · Perseverance</title>
 <style>
-:root{--bg:#0E0A0F;--panel:#171119;--panel2:#1E1620;--panel3:#271C2A;--line:#2F2232;--text:#F0E8EE;--dim:#A394A1;--dim2:#7C6E7B;
-  --win:#3ddc97;--loss:#ff5d73;--gold:#E8B04A;--sky:#7EC8E3;--you:#D8587D;--mono:ui-monospace,'JetBrains Mono',monospace}
+:root{--bg:#0E0A0F;--panel:#171119;--panel2:#1E1620;--panel3:#271C2A;--line:#2F2232;--text:#F0E8EE;--dim:#C9BFC7;--dim2:#A89BA6;
+  --win:#3ddc97;--loss:#ff5d73;--gold:#E8B04A;--sky:#7EC8E3;--over:#7EC8E3;--under:#B9A4E6;--you:#D8587D;--mono:ui-monospace,'JetBrains Mono',monospace}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}
 body{padding:max(12px,env(safe-area-inset-top)) 12px 40px;background:radial-gradient(900px 380px at 50% -140px,#8E1B3C22,transparent 70%),var(--bg)}
@@ -16,7 +16,7 @@ a{color:var(--you)}
 header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 10px}
 h1{font-size:16px;letter-spacing:.18em;margin:0;font-weight:700}
 .tag{font-size:11px;color:var(--dim);border:1px solid var(--line);padding:3px 8px;border-radius:99px;white-space:nowrap}
-h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:20px 2px 8px;font-weight:600}
+h2{font-size:16px;color:var(--text);margin:22px 2px 8px;font-weight:700}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px;margin-top:10px}
 .pos{color:var(--win)}.neg{color:var(--loss)}.gold{color:var(--gold)}.dim{color:var(--dim)}.sky{color:var(--sky)}
 .num{font-family:var(--mono);font-variant-numeric:tabular-nums}
@@ -52,6 +52,34 @@ table{border-collapse:collapse;width:100%;font-size:12.5px}td,th{padding:4px 6px
 .rgl{flex:none;font-size:9.5px;font-weight:800;letter-spacing:.05em;color:var(--you);border:1px solid var(--you);border-radius:5px;padding:0 4px;margin-top:2px}
 .sgc{margin-top:8px;padding:8px 10px;border-radius:9px;background:#E8B04A22;font-size:12.5px;line-height:1.4}
 .seg{display:flex;gap:6px;margin:6px 0}.seg button{flex:1;background:var(--panel);border:1px solid var(--line);color:var(--dim);border-radius:10px;padding:8px;font:inherit;font-weight:700;cursor:pointer}.seg button.on{color:var(--text);border-color:var(--you)}
+/* Dec 11: Patterns readability. Brighter secondary text, plain-case labels, and the prop-by-game cards (pb-). */
+#v-patterns .lbl,.ptx .lbl{text-transform:none;letter-spacing:0;font-size:12.5px;font-weight:700;color:var(--text)}
+#v-patterns .desc,#v-patterns .eld,.ptx .desc,.ptx .eld{line-height:1.45}
+.pbgm{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-top:10px;padding:12px}
+.pbgh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;cursor:pointer}
+.pbgt{font-size:16px;font-weight:800;color:var(--text)}.pbgt span{font-size:13px;font-weight:600;color:var(--dim)}
+.pbgs{font-size:13.5px;color:var(--text);margin-top:3px;line-height:1.35}
+.pbtop{font-size:12.5px;color:var(--dim);margin-top:4px}
+.pbtg{flex:none;font-size:18px;color:var(--dim);line-height:1}
+.pbch{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.pbch i{font-style:normal;font-size:12px;background:var(--panel2);border:1px solid var(--line);border-radius:99px;padding:2px 9px;color:var(--text)}
+.pbtt{font-size:12.5px;color:var(--dim);margin-top:7px}.pbtt b{color:var(--text)}
+.pbsh{font-size:13px;font-weight:700;color:var(--text);margin:12px 0 0}
+.pbb{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 11px;margin-top:8px}
+.pbh{display:flex;gap:10px;align-items:flex-start}
+.pbsc{flex:none;min-width:44px;text-align:center;border:1px solid var(--line);border-radius:9px;padding:3px 4px;font-weight:800;font-size:16px;font-family:var(--mono);line-height:1.15;color:var(--text)}.pbsc small{display:block;font-size:9.5px;font-weight:600;color:var(--dim);font-family:Inter,system-ui,sans-serif}
+.pbn{flex:1;min-width:0}.pbn>b{font-size:15.5px;color:var(--text)}
+.pbl{font-size:14px;margin-top:2px;color:var(--text)}
+.pbside{font-size:10.5px;font-weight:800;letter-spacing:.05em;border:1px solid;border-radius:5px;padding:0 5px;vertical-align:1px}.pbside.o{color:var(--over)}.pbside.u{color:var(--under)}
+.pbm{font-size:12.5px;color:var(--dim);margin-top:2px}
+.pbg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:9px}.pbg div{background:var(--panel);border-radius:9px;padding:5px 6px;text-align:center}.pbg span{display:block;font-size:11.5px;color:var(--dim)}.pbg b{font-size:16px;font-family:var(--mono);color:var(--text)}.pbg b.pos{color:var(--win)}.pbg b.neg{color:var(--loss)}
+.pbt{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}.pbf{font-size:12.5px;font-weight:700;border-radius:7px;padding:2px 8px;background:var(--panel);color:var(--text)}.pbf.pos{color:var(--win)}.pbf.neg{color:var(--loss)}
+.pbrh{font-size:12.5px;font-weight:700;color:var(--dim);margin-top:9px}
+.pbr{display:grid;grid-template-columns:76px 1fr auto;gap:8px;align-items:baseline;padding:6px 0;border-top:1px solid var(--line);font-size:13px}.pbrh+.pbr{border-top:0}
+.pbk{font-weight:700;color:var(--text)}.pbw{color:var(--text);line-height:1.35}
+.pbs{font-size:11px;color:var(--dim);border:1px solid var(--line);border-radius:99px;padding:0 7px;white-space:nowrap}.pbs.pos{color:var(--win);border-color:var(--win)}
+.pbmore{width:100%;margin-top:8px;background:none;border:1px dashed var(--line);color:var(--text);border-radius:10px;padding:9px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.pbhow{margin:2px 0 4px}.pbhow>summary{cursor:pointer;color:var(--text);font-size:13px;font-weight:600;list-style:none}.pbhow>summary::-webkit-details-marker{display:none}.pbhow>div{font-size:12.5px;color:var(--dim);line-height:1.5;margin-top:6px}
+.pbx{font-size:12.5px;margin-top:8px}
 </style>
 </head>
 <body>
@@ -147,22 +175,46 @@ const PB = {open: null};
 const stTxt = s => ({tpm: "3PM", ra: "R+A", pts: "PTS", reb: "REB", ast: "AST", pra: "PRA"})[s] || String(s).toUpperCase();
 const legTxt = l => `${esc(l.player)} ${l.bet} ${l.line} ${stTxt(l.stat)}`;
 const fitTxt = f => f === "fits" ? '<span class="pos">fits the script</span>' : f === "fights" ? '<span class="neg">fights the script</span>' : '<span class="dim">neutral</span>';
-function boardHtml() {
-  const B = (D.today || {}).board || [];
-  if (!B.length) return `<div class="card"><div class="empty">No game has bets with enough patterns yet today.</div></div>`;
-  let h = `<div class="note"><b>Research only, not plays.</b> A bet's pattern score counts each kind of reason once (form, minutes, matchup, fatigue, market), so two trends saying the same thing do not stack; reasons the other way subtract.</div>`;
-  h += B.map(g => {
-    const open = PB.open === g.eid;
-    return `<details class="card" ${open ? "open" : ""} ontoggle="if(this.open)PB.open='${g.eid}'"><summary><b>${esc(g.game)}</b> <span class="dim">${esc(g.script.label)}${g.bets.length ? " · top score " + g.bets[0].net : ""}${g.sgps.length ? " · " + g.sgps.length + " stack" + (g.sgps.length > 1 ? "s" : "") : ""}</span></summary>
-      <div class="note">${g.script.facts.map(esc).join(" · ")}</div>
-      ${g.total_trends.length ? `<div class="note"><b>Game total trends:</b> ${g.total_trends.map(t => esc(t.x) + " (" + t.status + ")").join(" · ")}</div>` : ""}
-      <h2 style="margin:10px 0 4px">Bets with the most patterns</h2>
-      ${g.bets.map(b => `<div style="padding:6px 0;border-top:1px solid var(--line)"><span class="badge b-${b.net >= 2 ? "Consider" : "Building"}">${b.net}</span> <b>${esc(b.player)} ${b.bet} ${b.line} ${stTxt(b.stat)}</b> <span class="dim">${b.am || ""}</span>${b.line0 != null ? ` <span class="gold">(moved from ${b.line0})</span>` : ""}
-        <div class="note">${b.mechs.length} reasons: ${b.mechs.map(esc).join(", ")} · ${fitTxt(b.fit)}${b.contested ? " · <span class='gold'>contested</span>" : ""}${b.p_sim != null ? ` · sim ${pc(b.p_sim, 0)} vs market ${b.p_mkt != null ? pc(b.p_mkt, 0) : "–"}` : ""}</div>
-        <div class="note">${b.trends.map(t => esc(t.label) + " (" + t.status + ")").join("<br>")}</div></div>`).join("")}
-</details>`;
+// ---- Top props by game (Dec 11): one card per game, plain-word script, then each bet as a labeled card.
+// Shared look in Perseverance > Patterns and docs/patterns.html. X = {stat, time, st (state with .open and .more), redraw, extra(g)}.
+const PB_MECH = {form: "Form", minutes: "Minutes", matchup: "Matchup", market: "Market", fatigue: "Fatigue", regression: "Regression", role: "Role", rest: "Rest", usage: "Usage"};
+const pbCap = s => { s = String(s || ""); return s.charAt(0).toUpperCase() + s.slice(1); };
+const pbPct = v => v == null ? "–" : Math.round(v * 100) + "%";
+function pbBet(b, X) {
+  const o = b.bet === "over", gap = b.p_sim != null && b.p_mkt != null ? Math.round((b.p_sim - b.p_mkt) * 100) : null;
+  const mv = b.line0 != null && b.line0 !== b.line ? `Line moved ${b.line0} → ${b.line}` : b.am0 && b.am0 !== b.am ? `Price moved ${b.am0} → ${b.am}` : "";
+  const fit = b.fit === "fits" ? '<span class="pbf pos">✓ Fits the game script</span>' : b.fit === "fights" ? '<span class="pbf neg">✗ Against the game script</span>' : '<span class="pbf">Neutral to the script</span>';
+  const st = t => `<span class="pbs${t.status === "Confident" ? " pos" : ""}">${esc(t.status)}</span>`;
+  const rs = (b.trends || []).map(t => `<div class="pbr"><span class="pbk">${esc(PB_MECH[t.mech] || pbCap(t.mech))}</span><span class="pbw">${esc(t.label)}</span>${st(t)}</div>`).join("");
+  return `<div class="pbb"><div class="pbh"><span class="pbsc">${b.net}<small>score</small></span><div class="pbn"><b>${esc(b.player)}</b>
+      <div class="pbl"><span class="pbside ${o ? "o" : "u"}">${o ? "OVER" : "UNDER"}</span> <b>${b.line}</b> ${X.stat(b.stat)} · <b>${esc(b.am || "")}</b></div>${mv ? `<div class="pbm">${mv}</div>` : ""}</div></div>
+    <div class="pbg"><div><span>Sim</span><b>${pbPct(b.p_sim)}</b></div><div><span>Book</span><b>${pbPct(b.p_mkt)}</b></div><div><span>Gap</span><b class="${gap > 0 ? "pos" : gap < 0 ? "neg" : ""}">${gap == null ? "–" : (gap > 0 ? "+" : "") + gap + "%"}</b></div></div>
+    <div class="pbt">${fit}${b.contested ? '<span class="pbf neg">Trends disagree</span>' : ""}</div>
+    ${rs ? `<div class="pbrh">Why · ${b.mechs.length} reason${b.mechs.length === 1 ? "" : "s"}</div>${rs}` : ""}</div>`;
+}
+function pbBoard(B, X) {
+  if (!B.length) return `<div class="empty">No game has prop bets with enough patterns yet today.</div>`;
+  const first = Math.max(0, B.findIndex(g => !g.started)), S = X.st;
+  const how = `<details class="pbhow"><summary>How scores work ▸</summary><div>Research only, not plays. A bet's score counts each <b>kind</b> of reason once (form, minutes, matchup, fatigue, market), so two trends saying the same thing do not stack; reasons pointing the other way subtract. <b>Sim</b> is the Monte Carlo sim's chance at this line (the raw sim runs overconfident, so treat big gaps with care), <b>Book</b> is DraftKings' no-vig chance, <b>Gap</b> is the difference. These bets are the legs the SGP tickets are built from.</div></details>`;
+  return how + B.map((g, i) => {
+    const open = S.open === g.eid || (S.open == null && i === first);
+    const [aw, hm] = String(g.game).split("@"), when = g.started ? "Started" : X.time(g.start);
+    const plain = pbCap(String(g.script.label || "").replace(/^Script points to an? /i, ""));
+    const b0 = g.bets[0], topTxt = b0 ? `Top: ${esc(b0.player)} ${b0.bet === "over" ? "OVER" : "UNDER"} ${b0.line} ${X.stat(b0.stat)} · score ${b0.net}` : "";
+    const head = `<div class="pbgh" onclick="${X.toggle(open ? "none" : g.eid)}"><div><div class="pbgt">${esc(aw)} @ ${esc(hm)} <span>· ${esc(when)}</span></div><div class="pbgs">${esc(plain)}</div>${open ? "" : `<div class="pbtop">${topTxt}</div>`}</div><span class="pbtg">${open ? "▾" : "▸"}</span></div>`;
+    if (!open) return `<div class="pbgm">${head}</div>`;
+    const chips = `<div class="pbch">${(g.script.facts || []).map(f => `<i>${esc(pbCap(f))}</i>`).join("")}</div>`;
+    const tt = g.total_trends.length ? `<div class="pbtt"><b>Game-total trends:</b> ${g.total_trends.map(t => `${esc(String(t.x).replace(g.game, "").trim())} (${esc(t.status)})`).join(" · ")}</div>` : "";
+    const more = S.more[g.eid], shown = more ? g.bets : g.bets.slice(0, 3), rest = g.bets.length - shown.length;
+    return `<div class="pbgm">${head}${chips}${tt}<div class="pbsh">Bets with the most reasons</div>${shown.map(b => pbBet(b, X)).join("")}
+      ${rest > 0 ? `<button class="pbmore" onclick="${X.more(g.eid)}">Show ${rest} more</button>` : ""}${X.extra ? X.extra(g) : ""}</div>`;
   }).join("");
-  return h;
+}
+const PB_MORE = {};
+function boardHtml() {
+  return pbBoard((D.today || {}).board || [], {stat: stTxt, time: ptTime, st: {open: PB.open, more: PB_MORE},
+    toggle: id => `PB.open='${id}';render()`, more: id => `PB_MORE['${id}']=1;render()`,
+    extra: () => `<div class="pbx">Full prop trends and records are in <a href="index.html#edge">Edge Lab</a>.</div>`});
 }
 function sgpLedger() {
   let h = "";
@@ -202,11 +254,12 @@ async function main(again) {
   const dm = D.data.markets, gl = D.data.game_lines, nSgp = (T.board || []).reduce((a, g) => a + g.sgps.length, 0);
   let h = `<div class="strip"><div><b class="pos">${c.Confident}</b><span>Confident</span></div><div><b class="gold">${c.Consider}</b><span>Consider</span></div>
     <div><b>${c.Building}</b><span>Building</span></div><div><b>${c.Watching}</b><span>Watching</span></div><div><b class="neg">${c.Retired}</b><span>Retired</span></div></div>`;
-  h += `<div class="note" style="margin-top:8px"><b>This page is for games:</b> sides, totals, each game's script and stack, and same-game parlays. Player-prop trends (3PM, R+A) are in <a href="index.html#edge">Edge Lab</a>${pcnt ? ` (${pcnt} Confident or Consider there)` : ""}.</div>`;
-  h += `<h2>Today's game trends: what fits tonight's games (research only) · ${((T.fits || {}).games || []).reduce((a, g) => a + g.fits.filter(f => isGame(f.m)).length, 0)} fits</h2>` + fitsHtml();
+  h += `<div class="note" style="margin-top:8px"><b>This page is for games:</b> today's game trends, then the top props by game, then same-game parlays. Player-prop trends (3PM, R+A) are in <a href="index.html#edge">Edge Lab</a>${pcnt ? ` (${pcnt} Confident or Consider there)` : ""}.</div>`;
+  h += `<h2>Today's game trends · ${((T.fits || {}).games || []).reduce((a, g) => a + g.fits.filter(f => isGame(f.m)).length, 0)} fits</h2>` + fitsHtml();
+  h += `<h2>Top props by game · ${(T.board || []).length} games</h2>` + boardHtml();
+  h += `<h2>SGP ideas today · ${nSgp} tickets</h2>` + sgpIdeas() + sgpLedger();
   h += `<h2>Today's high-conviction game trends</h2>`;
   h += cards.length ? cards.map(card).join("") : `<div class="card"><div class="empty"><b>Nothing clears the bar today, and that is the system working.</b> A trend only shows here when it beats the market's price, survives the correction for everything tested, has a reason behind it, and keeps winning on games played <i>after</i> it was registered. Trends started ${esc(D.start)}; each needs ${D.params.live_n} live bets to reach Confident.</div></div>`;
-  h += `<h2>SGP ideas today · ${nSgp} tickets</h2>` + sgpIdeas() + sgpLedger();
   const stk = (T.stacks || []).map(s => ({...s, cards: s.cards.filter(x => !/\s(RA|3PM|R\+A|PTS|REB|AST|PRA)$/i.test(String(x).trim()))})).filter(s => s.cards.length >= 2);
   if (stk.length) h += `<h2>Stacks and conflicts</h2>` + stk.map(s => `<div class="card"><b class="${s.kind === "conflict" ? "neg" : "pos"}">${s.kind === "conflict" ? "Conflict" : "Stack"}</b> · ${esc(s.game)}<div class="sub">${s.cards.map(esc).join(" · ")}</div><div class="note">${esc(s.note)}</div></div>`).join("");
   if (lean.length) {
@@ -230,7 +283,6 @@ async function main(again) {
     ${Object.entries(D.baselines).filter(([k]) => isGame(k.split(':')[0])).map(([k, v]) => `<tr><td>${esc(k)}</td><td class="num">${v.n}</td><td class="num">${pc(v.hit, 1)}</td><td class="num ${cls(v.roi)}">${sg(v.roi)}</td></tr>`).join("")}</table>
     <div class="note" style="margin-top:8px">A trend has to beat these, not zero. Break-even at -110 is 52.4%.</div></div>`;
   h += `<h2>Outside leads</h2><div class="card"><div class="note">${D.leads.registered} registered (caps: ${D.params.intake_day} a day, ${D.params.intake_week} a week, so intake cannot inflate the number of tests). A published record never counts: every lead starts its own clock the day it is added.</div>${(D.leads.recent || []).filter(l => isGame(l.mkt)).map(l => `<div class="sub" style="margin-top:6px"><b>${esc(l.label)}</b> · ${esc(l.source || "owner")} · ${esc(l.added)}</div>`).join("")}</div>`;
-  h += `<h2>Prop data by game: the bets behind each SGP (full prop trends are in Edge Lab) · ${(T.board || []).length} games</h2>` + boardHtml();
   h += `<h2>How conviction is scored</h2><div class="card"><div class="note">0-100: shrunk edge over break-even 30 · live record (games after registration) 25 · has a reason 8 · stable across splits 10 · market has not already moved 15 · context check 7 · agrees with Perseverance/Kalshi 5. <b>Confident</b> needs 70+, ${D.params.live_n}+ live bets, a surviving correction (false-discovery rate ${pc(D.params.fdr_q, 0)} across all ${D.trends.filter(t => t.tested).length} tested trends) and a positive live edge. <b>Consider</b> needs 50+, a nominal p under 0.15 and 10+ positive live bets. Everything is paper only.</div></div>`;
   $("#app").innerHTML = h;
 }

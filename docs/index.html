@@ -747,6 +747,35 @@ body{padding:0}
   padding:max(12px,env(safe-area-inset-top)) max(12px,calc((100% - 820px)/2)) calc(132px + env(safe-area-inset-bottom))}
 body.theater .wrap#app{overflow:hidden}
 input,select,textarea,input.search{font-size:16px!important}
+/* Dec 11: Patterns readability. Brighter secondary text, plain-case labels, and the prop-by-game cards (pb-). */
+#v-patterns,.ptx{--dim:#b4bdd2;--dim2:#98a2ba}
+#v-patterns .lbl,.ptx .lbl{text-transform:none;letter-spacing:0;font-size:12.5px;font-weight:700;color:var(--text)}
+#v-patterns .desc,#v-patterns .eld,.ptx .desc,.ptx .eld{line-height:1.45}
+.pbgm{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-top:10px;padding:12px}
+.pbgh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;cursor:pointer}
+.pbgt{font-size:16px;font-weight:800;color:var(--text)}.pbgt span{font-size:13px;font-weight:600;color:var(--dim)}
+.pbgs{font-size:13.5px;color:var(--text);margin-top:3px;line-height:1.35}
+.pbtop{font-size:12.5px;color:var(--dim);margin-top:4px}
+.pbtg{flex:none;font-size:18px;color:var(--dim);line-height:1}
+.pbch{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.pbch i{font-style:normal;font-size:12px;background:var(--panel2);border:1px solid var(--line);border-radius:99px;padding:2px 9px;color:var(--text)}
+.pbtt{font-size:12.5px;color:var(--dim);margin-top:7px}.pbtt b{color:var(--text)}
+.pbsh{font-size:13px;font-weight:700;color:var(--text);margin:12px 0 0}
+.pbb{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 11px;margin-top:8px}
+.pbh{display:flex;gap:10px;align-items:flex-start}
+.pbsc{flex:none;min-width:44px;text-align:center;border:1px solid var(--line);border-radius:9px;padding:3px 4px;font-weight:800;font-size:16px;font-family:var(--mono);line-height:1.15;color:var(--text)}.pbsc small{display:block;font-size:9.5px;font-weight:600;color:var(--dim);font-family:Inter,system-ui,sans-serif}
+.pbn{flex:1;min-width:0}.pbn>b{font-size:15.5px;color:var(--text)}
+.pbl{font-size:14px;margin-top:2px;color:var(--text)}
+.pbside{font-size:10.5px;font-weight:800;letter-spacing:.05em;border:1px solid;border-radius:5px;padding:0 5px;vertical-align:1px}.pbside.o{color:var(--over)}.pbside.u{color:var(--under)}
+.pbm{font-size:12.5px;color:var(--dim);margin-top:2px}
+.pbg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:9px}.pbg div{background:var(--panel);border-radius:9px;padding:5px 6px;text-align:center}.pbg span{display:block;font-size:11.5px;color:var(--dim)}.pbg b{font-size:16px;font-family:var(--mono);color:var(--text)}.pbg b.pos{color:var(--win)}.pbg b.neg{color:var(--loss)}
+.pbt{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}.pbf{font-size:12.5px;font-weight:700;border-radius:7px;padding:2px 8px;background:var(--panel);color:var(--text)}.pbf.pos{color:var(--win)}.pbf.neg{color:var(--loss)}
+.pbrh{font-size:12.5px;font-weight:700;color:var(--dim);margin-top:9px}
+.pbr{display:grid;grid-template-columns:76px 1fr auto;gap:8px;align-items:baseline;padding:6px 0;border-top:1px solid var(--line);font-size:13px}.pbrh+.pbr{border-top:0}
+.pbk{font-weight:700;color:var(--text)}.pbw{color:var(--text);line-height:1.35}
+.pbs{font-size:11px;color:var(--dim);border:1px solid var(--line);border-radius:99px;padding:0 7px;white-space:nowrap}.pbs.pos{color:var(--win);border-color:var(--win)}
+.pbmore{width:100%;margin-top:8px;background:none;border:1px dashed var(--line);color:var(--text);border-radius:10px;padding:9px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.pbhow{margin:2px 0 4px}.pbhow>summary{cursor:pointer;color:var(--text);font-size:13px;font-weight:600;list-style:none}.pbhow>summary::-webkit-details-marker{display:none}.pbhow>div{font-size:12.5px;color:var(--dim);line-height:1.5;margin-top:6px}
+.pbx{font-size:12.5px;margin-top:8px}
 </style>
 </head>
 <body>
@@ -4781,7 +4810,7 @@ async function renderEdge() {
   const prog = sec("el-hist", "Progress by day", hist.length + " days", `<div class="scroll"><table class="tbl"><tr><th>Day</th><th>Lines</th><th>Tested</th><th>Cand</th><th>Repl</th><th>Conf</th><th>Best z</th></tr>${hist.map(h => `<tr><td class="t">${esc(h.date.slice(5))}</td><td>${h.lines}</td><td>${h.tested}</td><td>${h.stage1}</td><td>${h.stage2}</td><td>${h.stage3}</td><td>${h.best_z}</td></tr>`).join("")}</table></div>`, false);
   const dead = (E.dead || []).length ? sec("el-dead", "Retired rules", E.dead.length + "", `<div class="desc" style="margin-bottom:6px">Looked good on old games, then lost on fresh ones. They stay here so nobody re-tries them.</div>${E.dead.map(t => elRule(t, R)).join("")}`, false) : "";
   const how = sec("el-how", "How to read this", "", `<div class="desc">Each rule is a plain statement, like "under when the line is 2+ above his last-10 average". <b>ROI</b> is what betting it every time would have returned after the book's cut. <b>z</b> measures profit beyond what the price already promised, so a rule has to beat the market, not just win. With about ${F.registered} rules tried, a few will look good by luck, which is why nothing counts until it survives the correction, both halves, and fresh games. A rule at <b>Ready</b> has shown an edge on one trial month of points props, nothing more. Ideas added by the researcher: <b>${F.ideas}</b>. Updated ${esc(E.updated.slice(0, 16).replace("T", " "))} UTC.</div>`, false);
-  el.innerHTML = head + sharpBoardSec(SH, SHS) + funnel + base + lead + elFitsSec(E) + (PP ? ptPropBlock(PP) : "") + picks + prog + dead + how;
+  el.innerHTML = head + sharpBoardSec(SH, SHS) + funnel + base + lead + elFitsSec(E) + (PP ? '<div class="ptx">' + ptPropBlock(PP) + '</div>' : "") + picks + prog + dead + how;
   if (PTX.scroll && String(PTX.scroll).startsWith("pp-")) { const id = PTX.scroll; PTX.scroll = null; setTimeout(() => ptOpen(id), 30); }
 }
 
@@ -5076,21 +5105,46 @@ function ptScriptsHtml(P) {
       <div class="eld" style="margin-top:4px">${g.script.facts.map(esc).join(" · ")}</div>${tt}</div>`;
   }).join("");
 }
-// Prop data by game (bottom of Patterns): the prop bets with the most distinct reasons per game. The prop trends themselves are in Edge Lab.
-function ptPropBoardHtml(P) {
-  const B = (P.today || {}).board || [];
+// ---- Top props by game (Dec 11): one card per game, plain-word script, then each bet as a labeled card.
+// Shared look in Perseverance > Patterns and docs/patterns.html. X = {stat, time, st (state with .open and .more), redraw, extra(g)}.
+const PB_MECH = {form: "Form", minutes: "Minutes", matchup: "Matchup", market: "Market", fatigue: "Fatigue", regression: "Regression", role: "Role", rest: "Rest", usage: "Usage"};
+const pbCap = s => { s = String(s || ""); return s.charAt(0).toUpperCase() + s.slice(1); };
+const pbPct = v => v == null ? "–" : Math.round(v * 100) + "%";
+function pbBet(b, X) {
+  const o = b.bet === "over", gap = b.p_sim != null && b.p_mkt != null ? Math.round((b.p_sim - b.p_mkt) * 100) : null;
+  const mv = b.line0 != null && b.line0 !== b.line ? `Line moved ${b.line0} → ${b.line}` : b.am0 && b.am0 !== b.am ? `Price moved ${b.am0} → ${b.am}` : "";
+  const fit = b.fit === "fits" ? '<span class="pbf pos">✓ Fits the game script</span>' : b.fit === "fights" ? '<span class="pbf neg">✗ Against the game script</span>' : '<span class="pbf">Neutral to the script</span>';
+  const st = t => `<span class="pbs${t.status === "Confident" ? " pos" : ""}">${esc(t.status)}</span>`;
+  const rs = (b.trends || []).map(t => `<div class="pbr"><span class="pbk">${esc(PB_MECH[t.mech] || pbCap(t.mech))}</span><span class="pbw">${esc(t.label)}</span>${st(t)}</div>`).join("");
+  return `<div class="pbb"><div class="pbh"><span class="pbsc">${b.net}<small>score</small></span><div class="pbn"><b>${esc(b.player)}</b>
+      <div class="pbl"><span class="pbside ${o ? "o" : "u"}">${o ? "OVER" : "UNDER"}</span> <b>${b.line}</b> ${X.stat(b.stat)} · <b>${esc(b.am || "")}</b></div>${mv ? `<div class="pbm">${mv}</div>` : ""}</div></div>
+    <div class="pbg"><div><span>Sim</span><b>${pbPct(b.p_sim)}</b></div><div><span>Book</span><b>${pbPct(b.p_mkt)}</b></div><div><span>Gap</span><b class="${gap > 0 ? "pos" : gap < 0 ? "neg" : ""}">${gap == null ? "–" : (gap > 0 ? "+" : "") + gap + "%"}</b></div></div>
+    <div class="pbt">${fit}${b.contested ? '<span class="pbf neg">Trends disagree</span>' : ""}</div>
+    ${rs ? `<div class="pbrh">Why · ${b.mechs.length} reason${b.mechs.length === 1 ? "" : "s"}</div>${rs}` : ""}</div>`;
+}
+function pbBoard(B, X) {
   if (!B.length) return `<div class="empty">No game has prop bets with enough patterns yet today.</div>`;
-  const note = `<div class="desc" style="margin-bottom:6px"><b>Research only, not plays.</b> The prop side of each game: bets with the most different kinds of reasons (these are the legs the SGP tickets are built from). A bet's pattern score counts each <i>kind</i> of reason once (form, minutes, matchup, fatigue, market...), so two trends saying the same thing do not stack; reasons the other way subtract. The prop trends themselves, their records and recent games are in <a href="#" onclick="ptToEdge();return false">Edge Lab</a>.</div>`;
-  return note + B.map(g => {
-    const open = PTB.open === g.eid, xp = ptPropFits(P, g.eid);
-    const head = `<div class="elh" style="cursor:pointer" onclick="PTB.open=${open ? "null" : `'${g.eid}'`};renderPatterns()"><span class="elt">${esc(g.game)}<div class="eld">${g.bets.length} prop bet${g.bets.length === 1 ? "" : "s"} with patterns${g.started ? " · <span class='gold'>started</span>" : ""}</div></span>
-      <span class="dim" style="margin-left:auto;text-align:right">${g.bets.length ? `top ${g.bets[0].net}` : ""} ${open ? "▾" : "▸"}</span></div>`;
-    if (!open) return `<div class="card" style="padding:10px 12px">${head}</div>`;
-    const bets = g.bets.map(b => `<div class="elr"><div class="elh"><span class="elb ${b.net >= 2 ? "mars" : ""}">${b.net}</span><span class="elt">${esc(b.player)} ${b.bet} ${b.line} ${ptStatTxt(b.stat)} <span class="dim">${b.am || ""}</span>${b.line0 != null && b.line0 !== b.line ? ` <span class="gold">(line moved from ${b.line0})</span>` : ""}
-        <div class="eld">${b.mechs.length} reasons: ${b.mechs.map(esc).join(", ")} · ${ptFit(b.fit)}${b.contested ? " · <span class='gold'>contested</span>" : ""}${b.p_sim != null ? ` · sim ${pl(b.p_sim, 0)} vs market ${b.p_mkt != null ? pl(b.p_mkt, 0) : "–"}` : ""}</div>
-        <div class="eld">${b.trends.map(t => `${esc(t.label)} <span class="dim">(${t.status})</span>`).join("<br>")}</div></span></div></div>`).join("");
-    return `<div class="card" style="padding:10px 12px">${head}<div class="lbl">Bets with the most patterns</div>${bets}${xp ? `<div class="eld" style="margin-top:6px"><a href="#" onclick="ptToEdge('${g.eid}');return false">All ${xp} prop-trend fits in this game → Edge Lab</a></div>` : ""}</div>`;
+  const first = Math.max(0, B.findIndex(g => !g.started)), S = X.st;
+  const how = `<details class="pbhow"><summary>How scores work ▸</summary><div>Research only, not plays. A bet's score counts each <b>kind</b> of reason once (form, minutes, matchup, fatigue, market), so two trends saying the same thing do not stack; reasons pointing the other way subtract. <b>Sim</b> is the Monte Carlo sim's chance at this line (the raw sim runs overconfident, so treat big gaps with care), <b>Book</b> is DraftKings' no-vig chance, <b>Gap</b> is the difference. These bets are the legs the SGP tickets are built from.</div></details>`;
+  return how + B.map((g, i) => {
+    const open = S.open === g.eid || (S.open == null && i === first);
+    const [aw, hm] = String(g.game).split("@"), when = g.started ? "Started" : X.time(g.start);
+    const plain = pbCap(String(g.script.label || "").replace(/^Script points to an? /i, ""));
+    const b0 = g.bets[0], topTxt = b0 ? `Top: ${esc(b0.player)} ${b0.bet === "over" ? "OVER" : "UNDER"} ${b0.line} ${X.stat(b0.stat)} · score ${b0.net}` : "";
+    const head = `<div class="pbgh" onclick="${X.toggle(open ? "none" : g.eid)}"><div><div class="pbgt">${esc(aw)} @ ${esc(hm)} <span>· ${esc(when)}</span></div><div class="pbgs">${esc(plain)}</div>${open ? "" : `<div class="pbtop">${topTxt}</div>`}</div><span class="pbtg">${open ? "▾" : "▸"}</span></div>`;
+    if (!open) return `<div class="pbgm">${head}</div>`;
+    const chips = `<div class="pbch">${(g.script.facts || []).map(f => `<i>${esc(pbCap(f))}</i>`).join("")}</div>`;
+    const tt = g.total_trends.length ? `<div class="pbtt"><b>Game-total trends:</b> ${g.total_trends.map(t => `${esc(String(t.x).replace(g.game, "").trim())} (${esc(t.status)})`).join(" · ")}</div>` : "";
+    const more = S.more[g.eid], shown = more ? g.bets : g.bets.slice(0, 3), rest = g.bets.length - shown.length;
+    return `<div class="pbgm">${head}${chips}${tt}<div class="pbsh">Bets with the most reasons</div>${shown.map(b => pbBet(b, X)).join("")}
+      ${rest > 0 ? `<button class="pbmore" onclick="${X.more(g.eid)}">Show ${rest} more</button>` : ""}${X.extra ? X.extra(g) : ""}</div>`;
   }).join("");
+}
+const PTB_MORE = {};
+function ptPropBoardHtml(P) {
+  return pbBoard((P.today || {}).board || [], {stat: ptStatTxt, time: ptTime, st: {open: PTB.open, more: PTB_MORE},
+    toggle: id => `PTB.open='${id}';renderPatterns()`, more: id => `PTB_MORE['${id}']=1;renderPatterns()`,
+    extra: g => { const xp = ptPropFits(P, g.eid); return xp ? `<div class="pbx"><a href="#" onclick="ptToEdge('${g.eid}');return false">All ${xp} prop-trend fits in this game → Edge Lab</a></div>` : ""; }});
 }
 function ptSgpLedger(P) {
   const L = P.sgp_ledger || {}, R = P.sgp_recent || [];
@@ -5153,17 +5207,17 @@ async function renderPatterns() {
     ${ptStrip(S.c, "pt")}
     <div class="row2"><span>Updated</span><span><b>${esc(P.updated.replace("T", " ").slice(5, 16))}Z</b> · ${esc(P.mode)} run</span></div>
     <div class="row2"><span>Standing on</span><span><b>${gl.games_with_lines.toLocaleString()}</b> games with saved lines</span></div>
-    <div class="seg" style="margin:8px 0 4px"><button onclick="ptOpen('pt-gfits')">Today's trends (${gf})</button><button onclick="ptOpen('pt-sgp-ideas')">SGPs (${nSgp})</button><button onclick="ptOpen('pt-s-Building')">All trends</button><button onclick="ptOpen('pt-propdata')">Props</button></div>
-    <div class="desc" style="margin-top:6px"><b>This tab is for games.</b> It leads with the side, spread and total trends that fit today's games, then the same-game parlays, then every game trend followed with its recent games. A trend only counts as Confident after it beats the market's price, survives the correction for every trend tried, and keeps winning on games played <i>after</i> it was registered (${P.params.live_n}+ bets). Paper only. <a href="patterns.html">Open the full page →</a></div>
-    <div class="desc" style="margin-top:6px"><b>Player props are in Edge Lab:</b> the 3PM and R+A trends (${pc_.Confident + pc_.Consider} Confident or Consider, ${pc_.Building + pc_.Watching} building or watching), prop fits and the points-prop rules. The prop side of each game is at the bottom of this page. <a href="#" onclick="ptToEdge();return false">Open Edge Lab →</a></div></div>`;
+    <div class="seg" style="margin:8px 0 4px"><button onclick="ptOpen('pt-gfits')">Trends (${gf})</button><button onclick="ptOpen('pt-propdata')">Props (${nB})</button><button onclick="ptOpen('pt-sgp-ideas')">SGPs (${nSgp})</button><button onclick="ptOpen('pt-s-Building')">All</button></div>
+    <div class="desc" style="margin-top:6px"><b>This tab is for games.</b> It leads with the side, spread and total trends that fit today's games, then the top props by game, then the same-game parlays, then every game trend followed with its recent games. A trend only counts as Confident after it beats the market's price, survives the correction for every trend tried, and keeps winning on games played <i>after</i> it was registered (${P.params.live_n}+ bets). Paper only. <a href="patterns.html">Open the full page →</a></div>
+    <div class="desc" style="margin-top:6px"><b>Player props are in Edge Lab:</b> the 3PM and R+A trends (${pc_.Confident + pc_.Consider} Confident or Consider, ${pc_.Building + pc_.Watching} building or watching), prop fits and the points-prop rules. The top props in each game are second on this page. <a href="#" onclick="ptToEdge();return false">Open Edge Lab →</a></div></div>`;
   const fitsS = sec("pt-gfits", "Today's game trends: what fits tonight's games", gf + " fits · " + nG + " games", ptFitsHtml(P, G), true);
   const sgpS = sec("pt-sgp-ideas", "SGP ideas today", nSgp + " tickets · " + ptSgpRec(P), ptSgpIdeas(P), true);
   const scriptS = sec("pt-scripts", "Game scripts", nB + " games", ptScriptsHtml(P), false);
   const sl = P.sgp_ledger || {};
   const sgpL = sec("pt-sgp", "SGP paper record", (((sl["2"] || {}).graded || 0) + ((sl["3"] || {}).graded || 0)) + " graded · " + ptSgpRec(P), ptSgpLedger(P), false);
-  const propS = sec("pt-propdata", "Prop data by game (full prop trends are in Edge Lab)", nB + " games", ptPropBoardHtml(P), PTB.open != null);
+  const propS = sec("pt-propdata", "Top props by game", nB + " games", ptPropBoardHtml(P), true);
   const gateS = sec("pt-gate", "Line gate", Object.values(P.gate || {}).filter(g => g.gate === "lifted").length + " lifted of " + Object.keys(P.gate || {}).length, ptGateHtml(P), false);
-  el.innerHTML = head + allCtl("patterns") + fitsS + S.today + sgpS + scriptS + sgpL + gateS + S.stacks + S.leanH + S.picks + S.list + S.base + S.leads + propS;
+  el.innerHTML = head + allCtl("patterns") + fitsS + propS + sgpS + S.today + scriptS + sgpL + gateS + S.stacks + S.leanH + S.picks + S.list + S.base + S.leads;
   if (PTX.scroll) { const id = PTX.scroll; PTX.scroll = null; setTimeout(() => ptOpen(id), 30); }
 }
 // ---- Prop trends (3PM and R+A), drawn in Edge Lab. Same Patterns engine and records; this is only where they are shown.
