@@ -1,44 +1,9 @@
 {
  "month": "2026-11-17",
- "remaining": 6184,
- "used": 13816,
- "runs": 2735,
+ "remaining": 6176,
+ "used": 13824,
+ "runs": 2736,
  "log": [
-  {
-   "ts": "2026-12-11T09:00:32Z",
-   "ep": "/sports",
-   "cost": 0,
-   "rem": 6184,
-   "job": "scan"
-  },
-  {
-   "ts": "2026-12-11T09:00:32Z",
-   "ep": "/sports/americanfootball_ncaaf/events",
-   "cost": 0,
-   "rem": 6184,
-   "job": "scan"
-  },
-  {
-   "ts": "2026-12-11T09:00:32Z",
-   "ep": "/sports/americanfootball_nfl/events",
-   "cost": 0,
-   "rem": 6184,
-   "job": "scan"
-  },
-  {
-   "ts": "2026-12-11T09:00:32Z",
-   "ep": "/sports/basketball_nba/events",
-   "cost": 0,
-   "rem": 6184,
-   "job": "scan"
-  },
-  {
-   "ts": "2026-12-11T09:00:32Z",
-   "ep": "/sports/basketball_ncaab/events",
-   "cost": 0,
-   "rem": 6184,
-   "job": "scan"
-  },
   {
    "ts": "2026-12-11T09:00:32Z",
    "ep": "/sports/icehockey_nhl/events",
@@ -423,30 +388,44 @@
    "cost": 0,
    "rem": 6184,
    "job": "scan"
+  },
+  {
+   "ts": "2026-12-11T09:36:18Z",
+   "ep": "/sports",
+   "cost": 0,
+   "rem": 6184,
+   "job": "scan"
+  },
+  {
+   "ts": "2026-12-11T09:36:32Z",
+   "ep": "/sports/cricket_international_t20/scores",
+   "cost": 2,
+   "rem": 6182,
+   "job": "props"
+  },
+  {
+   "ts": "2026-12-11T09:36:32Z",
+   "ep": "/sports/icehockey_liiga/scores",
+   "cost": 2,
+   "rem": 6180,
+   "job": "props"
+  },
+  {
+   "ts": "2026-12-11T09:36:37Z",
+   "ep": "/sports/basketball_nba/events",
+   "cost": 0,
+   "rem": 6180,
+   "job": "props"
+  },
+  {
+   "ts": "2026-12-11T09:36:37Z",
+   "ep": "/sports/basketball_nba/events/dbacd94b21acb42d8ed42a76ed0f7a73/odds",
+   "cost": 4,
+   "rem": 6176,
+   "job": "props"
   }
  ],
  "paid": [
-  {
-   "ts": "2026-12-07T03:45:24Z",
-   "ep": "/sports/soccer_italy_serie_a/odds",
-   "cost": 2,
-   "rem": 12769,
-   "job": "scan"
-  },
-  {
-   "ts": "2026-12-07T03:45:24Z",
-   "ep": "/sports/icehockey_nhl/odds",
-   "cost": 3,
-   "rem": 12766,
-   "job": "scan"
-  },
-  {
-   "ts": "2026-12-07T03:45:24Z",
-   "ep": "/sports/soccer_spain_la_liga/odds",
-   "cost": 2,
-   "rem": 12764,
-   "job": "scan"
-  },
   {
    "ts": "2026-12-07T03:45:24Z",
    "ep": "/sports/americanfootball_nfl/odds",
@@ -10925,6 +10904,27 @@
    "cost": 3,
    "rem": 6184,
    "job": "sharp"
+  },
+  {
+   "ts": "2026-12-11T09:36:32Z",
+   "ep": "/sports/cricket_international_t20/scores",
+   "cost": 2,
+   "rem": 6182,
+   "job": "props"
+  },
+  {
+   "ts": "2026-12-11T09:36:32Z",
+   "ep": "/sports/icehockey_liiga/scores",
+   "cost": 2,
+   "rem": 6180,
+   "job": "props"
+  },
+  {
+   "ts": "2026-12-11T09:36:37Z",
+   "ep": "/sports/basketball_nba/events/dbacd94b21acb42d8ed42a76ed0f7a73/odds",
+   "cost": 4,
+   "rem": 6176,
+   "job": "props"
   }
  ],
  "ext": [
@@ -10969,13 +10969,13 @@
    "rem": 6467
   }
  ],
- "own_month": 22002,
+ "own_month": 22010,
  "external_month": 2793,
  "monthly": 20000,
  "reserve": 300,
  "jobs_cycle": {
   "scan": 11076,
-  "props": 3633,
+  "props": 3641,
   "closer": 7,
   "backtest": 6622,
   "sharp": 577,
@@ -11009,18 +11009,19 @@
  "jobs_day": {
   "orion": 12,
   "scan": 192,
-  "sharp": 3
+  "sharp": 3,
+  "props": 8
  },
  "days_left": 6,
  "day_budget": 885,
- "spent_today": 204,
- "units_today": 26,
+ "spent_today": 212,
+ "units_today": 29,
  "set_aside": 139,
  "ext_rate": 23.1,
  "plan": 20000,
- "allowance": 0,
+ "allowance": 150,
  "locked": false,
- "updated": "2026-12-11T09:30:38Z",
+ "updated": "2026-12-11T09:36:46Z",
  "day": "2026-12-11",
  "sharp_used": 577,
  "sharp_cap": 1200
