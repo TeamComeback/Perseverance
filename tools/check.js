@@ -325,6 +325,12 @@ catch (e) { bad("city map: " + ((e.stderr || "") + (e.stdout || "")).trim().repl
           is.value = "3.5"; is.dispatchEvent(new Event("input", {bubbles: true})); box.querySelector('[data-pm="ulsp"]').click();
           box.innerHTML = SL.priceForm("MEM", "SA") + SL.useLineForm("MEM", "SA", {}); const r = {line: box.querySelector(".plp").value, sp: box.querySelector(".ulsp").value, odds: SL.pmFlip("+150")}; box.remove(); return r; });
         pm.line === "-5.5" && pm.sp === "-3.5" && pm.odds === "-150" ? ok("live line boxes: ± flips the sign and typed values survive a redraw") : bad("live ± / drafts: " + JSON.stringify(pm));
+        // leaving for a wavefunction and coming back lands on the same screen (Dec 10)
+        const rt = await p.evaluate(async () => { const pid = Object.keys(D.players.players || {})[0]; if (!pid) return "no players";
+          await openPlayer(pid, "pts"); sessionStorage.setItem("pz-return", JSON.stringify({at: Date.now(), tab: "props", y: 0, card: {pid, stat: "pts", side: "Over", line: D.pc.line, y: 0}, game: null}));
+          closeSheet(); go("today"); await restoreReturn(); await new Promise(x => setTimeout(x, 300));
+          const r = store.get("tab") === "props" && $("sheet").classList.contains("on") && D.pc.p.pid === pid && !sessionStorage.getItem("pz-return"); closeSheet(); return r; });
+        rt === true ? ok("back from a wavefunction: same tab and the same player card reopen") : bad("return from wavefunction: " + rt);
         // Carpet Bombs (Dec 10): every ladder names its game and shows its hit chance (or rungs hit) on the front
         await p.evaluate(() => { store.set("o-t-carpet", true); renderToday(); }); await p.waitForTimeout(2500);
         const cb = await p.evaluate(() => { const L = [...document.querySelectorAll("#b-t-carpet .ur")]; return {n: L.length, game: L.filter(e => / @ /.test(e.textContent)).length, rate: L.filter(e => /Hit chance:|Hit \d+ of \d+ rungs/.test(e.textContent)).length, empty: !!document.querySelector("#b-t-carpet .empty")}; });

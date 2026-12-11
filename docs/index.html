@@ -4591,6 +4591,24 @@ function untilStr(ts) {
 }
 // The live wavefunction on a bet (Dec 9 2026): the chance it wins right now from the live model (docs/livewave.js, same math
 // as Orion), a small cloud, how the chance has moved since you bet, and Orion's better-number finds. Tap: the full story.
+// Opening a wavefunction leaves the app for quantum.html. Remember exactly where you were (tab, scroll, the player card or
+// game you had open) so closing the wavefunction, or swiping back, lands you there and not on Quantum (owner, Dec 10).
+function openWaveFrom(id) {
+  const ret = {at: Date.now(), tab: store.get("tab", "today"), y: ($("app") || {}).scrollTop || 0,
+    card: $("sheet").classList.contains("on") && D.pc && D.pc.p ? {pid: D.pc.p.pid, stat: D.pc.stat, side: D.pc.side, line: D.pc.line, y: ($("pane") || {}).scrollTop || 0} : null,
+    game: window.GAMESV && GAMESV.view ? {id: GAMESV.view, sub: GAMESV.sub} : null};
+  try { sessionStorage.setItem("pz-return", JSON.stringify(ret)); } catch (e) {}
+  location.href = "quantum.html#bet=" + encodeURIComponent(id) + "&from=app";
+}
+async function restoreReturn() {
+  let r = null; try { r = JSON.parse(sessionStorage.getItem("pz-return") || "null"); sessionStorage.removeItem("pz-return"); } catch (e) {}
+  if (!r || Date.now() - r.at > 30 * 60e3) return false;
+  go(r.tab);
+  if (r.tab === "games" && r.game && window.openGame) { try { await openGame(r.game.id, r.game.sub); } catch (e) {} }
+  setTimeout(() => { const a = $("app"); if (a) a.scrollTop = r.y; }, 60);
+  if (r.card) { await openPlayer(r.card.pid, r.card.stat, r.card.side, r.card.line); setTimeout(() => { const pn = $("pane"); if (pn) pn.scrollTop = r.card.y; }, 400); }
+  return true;
+}
 async function orionFile() { if (!D._orion || Date.now() - D._orion.at > 60000) D._orion = {at: Date.now(), p: get("orion.json", null)}; return D._orion.p; }
 async function waveStrip(b, l, li, WX) {
   if (typeof LW === "undefined" || l.sport !== "basketball_nba" || !(LW.statOf(l) || /^(spreads|totals)$/.test(l.market || ""))) return "";
@@ -4603,7 +4621,7 @@ async function waveStrip(b, l, li, WX) {
   const O = await orionFile(), al = ((O && O.alerts) || []).filter(a => String(a.key || "").startsWith(`orion-${b.id}-${li}-`)).slice(-2);
   const pc = Math.round(x.p * 100), tone = x.state === "post" ? (x.p >= .5 ? "pos" : "neg") : x.p >= .5 ? "pos" : "neg";
   const what = x.state === "pre" ? `Model chance before tip${x.real === false ? " (stand-in shape)" : ""}` : x.state === "post" ? "Collapsed at the final" : `Live chance · ${esc(x.detail)}${was != null ? ` · ${Math.round(was * 100)}% early` : ""}`;
-  return `<div class="lwv" data-wave="mybet-${b.id}-${li}" onclick="event.stopPropagation();location.href='quantum.html#bet='+encodeURIComponent(this.dataset.wave)">
+  return `<div class="lwv" data-wave="mybet-${b.id}-${li}" onclick="event.stopPropagation();openWaveFrom(this.dataset.wave)">
     <div class="lwh"><div><div class="lwd">${what}</div><div class="lwp ${tone}">${pc}%</div></div><div style="text-align:right">${LW.spark(H.concat(x.state === "in" ? [[new Date().toISOString(), x.p]] : []), 110, 26)}<div class="lwo">Wavefunction ›</div></div></div>
     ${LW.miniSvg(x, 320, 58)}
     ${al.map(a => `<div class="orl"><b>Orion:</b> ${esc(a.text)}</div>`).join("")}</div>`;
@@ -4623,7 +4641,7 @@ async function liveFor(b) {
     let g = null, players = null;
     if (isProp && l.espn_id) { const sm = await summary(l.sport, l.espn_id); if (sm) { g = sm.g; players = sm.players; } }
     else { const sb = await scoreboard(l.sport, etDate(l.commence)); g = (sb || []).find(x => sameTeam(l.home, x.home) && sameTeam(l.away, x.away)) || null; }
-    if (!g) { parts.push(`<div class="leg">${label}<div class="t"><span class="st2">${now < startMs ? "Starting soon" : "Started " + ago(l.commence)} · live feed not available for this game</span></div></div>`); continue; }
+    if (!g) { parts.push(`<div class="leg">${label}<div class="t"><span class="st2">${now < startMs ? "Starting soon" : "Started " + ago(l.commence)} · live feed not available for this game</span></div>${await waveStrip(b, l, b.legs.indexOf(l), WX)}</div>`); continue; }
     const pr = progress(l.sport, g);
     const sc = `${esc(g.away.abbr || g.away.name)} <b>${g.away.score}</b> – ${esc(g.home.abbr || g.home.name)} <b>${g.home.score}</b>`;
     const badge = g.state === "in" ? '<span class="pill live">LIVE</span>' : g.state === "post" ? '<span class="pill fin">FINAL</span>' : '<span class="pill">SOON</span>';
@@ -5228,11 +5246,11 @@ async function softRefresh(manualTap) {
   try { const k = importBets(await get("manual_import.json", null)); if (k) setTimeout(() => toast(`Added ${k} bet${k > 1 ? "s" : ""} you took at the sportsbook`), 1200); } catch (e) {}
   try { tidy = tidyLedger(); if (tidy.removed || tidy.cash) setTimeout(() => toast(`Cleaned your ledger: ${tidy.removed ? tidy.removed + " duplicate bet" + (tidy.removed > 1 ? "s" : "") + " removed" : "balance recalculated"}`), 2600); } catch (e) { console.log("tidy", e); }
   $("updated").textContent = "updated " + ago(state.updated);
-  go((location.hash || "").slice(1) || store.get("tab", "today"));
+  if (!(await restoreReturn())) go((location.hash || "").slice(1) || store.get("tab", "today"));
   setInterval(liveTick, 30000);
   gradeAll(); setInterval(gradeAll, 120000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) { liveTick(); gradeAll(); if (Date.now() - _refAt > 5 * 60e3) softRefresh(); } });
-  window.addEventListener("pageshow", e => { if (e.persisted && Date.now() - _refAt > 5 * 60e3) softRefresh(); });
+  window.addEventListener("pageshow", e => { if (e.persisted) { try { sessionStorage.removeItem("pz-return"); } catch (x) {} } if (e.persisted && Date.now() - _refAt > 5 * 60e3) softRefresh(); });
   setInterval(() => { if (!document.hidden && Date.now() - _refAt > 5 * 60e3) softRefresh(); }, 60000);
   setInterval(() => { if (!_refBusy && D.state) $("updated").textContent = "updated " + ago(D.state.updated); }, 30000);
   $("updated").style.cursor = "pointer"; $("updated").title = "Tap to refresh now"; $("updated").onclick = () => softRefresh(true);

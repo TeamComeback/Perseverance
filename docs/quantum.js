@@ -426,6 +426,7 @@ function liveState(x, row, wasP) {
   return {kind: "live", p, dist, cur, cap, det, row};
 }
 async function openWave(id) {
+  const fa = fromApp();
   let tr = null;
   if (id.startsWith("mybet-")) {
     const m = id.match(/^mybet-(.+)-(\d+)$/), Lg = (() => { try { return JSON.parse(localStorage.getItem("pz-ledger-v1") || "null"); } catch (e) { return null; } })();
@@ -435,8 +436,8 @@ async function openWave(id) {
   stopWave();
   const fin = settleOf(tr), leg = legOf(tr);
   let sp = space(tr);
-  W = {tr, sp, fin, leg, states: [], k: 0, playing: false, speed: 1, follow: true, live: null, parts: null, raf: 0, timer: 0, poll: 0};
-  history.replaceState(null, "", "#bet=" + encodeURIComponent(id));
+  W = {fromApp: fa, tr, sp, fin, leg, states: [], k: 0, playing: false, speed: 1, follow: true, live: null, parts: null, raf: 0, timer: 0, poll: 0};
+  history.replaceState(null, "", "#bet=" + encodeURIComponent(id) + (fa ? "&from=app" : ""));
   $("sheet").classList.add("on");
   W.states = pregame(tr, sp);
   if (leg) {                                                     // live layer: the game's feed, Orion's history, this phone's
@@ -479,7 +480,10 @@ function axis() {
   W.lo = lo; W.hi = hi;
 }
 function stopWave() { if (!W) return; cancelAnimationFrame(W.raf); clearTimeout(W.timer); clearInterval(W.poll); W.playing = false; }
-function closeWave() { stopWave(); $("sheet").classList.remove("on"); W = null; history.replaceState(null, "", "#" + (document.querySelector("#tabs .on") || {dataset: {v: "circuit"}}).dataset.v); }
+// opened from the app (a bet card or a player card): closing goes back to that exact screen, not to Quantum
+const fromApp = () => /(^|[#&])from=app\b/.test(location.hash) || (W && W.fromApp);
+function backToApp() { if (history.length > 1 && document.referrer && new URL(document.referrer).origin === location.origin) history.back(); else location.href = "index.html"; }
+function closeWave() { if (fromApp()) return backToApp(); stopWave(); $("sheet").classList.remove("on"); W = null; history.replaceState(null, "", "#" + (document.querySelector("#tabs .on") || {dataset: {v: "circuit"}}).dataset.v); }
 // the distribution a state shows: {xs, ws}
 function distOf(s) {
   const {sp} = W;
@@ -641,7 +645,7 @@ async function load() {
   indexOrg(); buildRuns(); Q.ri = Q.runs.length - 1;
   renderScrub(); renderCircuit(); renderTests(); renderMeas(); setLive();
   const h = decodeURIComponent(location.hash.slice(1));
-  if (h === "lattice") go("lattice"); else if (h.startsWith("bet=")) openWave(h.slice(4));
+  if (h === "lattice") go("lattice"); else if (h.startsWith("bet=")) openWave(h.slice(4).split("&")[0]);
 }
 // live: a new run shows up on its own; if you were on the latest run you follow it
 setInterval(async () => {
