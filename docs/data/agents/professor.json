@@ -1,30 +1,35 @@
 {
- "updated": "2026-12-10T10:35:18Z",
+ "updated": "2026-12-11T10:35:05Z",
  "by": "professor",
- "summary": "Daily light run: no card changed status, and I registered one new card, live-total-pace-gap, with no dry runs, so its backtest bar is 1.987. It tests whether the live over price leans too far toward the early scoring pace compared with the pregame total; nothing is proven and nothing needs approval. Live data is unchanged at 29 days and 4,204 rows, and live-stack-total is still under the bar (z 1.12 vs 1.64). Agent CLV is +1.06% while ROI is -11.6% on equity $131.67, calibrated sim (0.6437) beats the market (0.6473), and the prop model still trails with a gap of 0.0302. Newsroom and Skeptic shadows are at 134 of 150 graded calls (sharp-live 44 of 100), and the change ledger still repeats ids and logs 'Skeptic on shift' as a code change, which should be cleaned before the Dec 24 reviews.",
+ "summary": "Live totals pace-gap was rejected (log-loss gain -0.0218, z -1.95, bar 1.987). I registered one new card, live-spread-surprise-gap, with no dry runs: does the live spread price over-react when the home score runs ahead of or behind the pregame spread? Nothing has stuck and nothing needs approval; calibrated sim scores 0.6456 vs market 0.6495, but agent ROI is -12.4% with CLV +0.89%. Build request: the change ledger still repeats one id and logs on-shift commits as code changes, which should be fixed before the Dec 25 reviews.",
  "cards": [
   {
-   "id": "live-total-pace-gap",
-   "title": "Live overs: scoring pace vs the pregame total",
+   "id": "live-spread-surprise-gap",
+   "title": "Live spreads: score surprise vs the pregame spread",
    "dataset": "live",
    "filter": {
     "mk": [
-     "total"
+     "spread"
     ],
     "side": [
-     "over"
+     "home"
     ]
    },
    "features": [
-    "tot_now - cl_tot*(1-left)"
+    "margin + cl_sp*(1-left)"
    ],
    "metric": "ll",
-   "why": "Live totals overreact to early pace: when points run ahead of the pregame total's pace, the over wins less than priced (negative weight), and more when behind. Expect a log-loss gain over the DraftKings price.",
+   "why": "Hypothesis: live spreads over-react to the score vs the pregame spread, so a home side behind that pace covers more than priced. Expect a negative weight and out-of-sample log-loss gain over the live price.",
    "dry_runs": 0
   }
  ],
  "retire": [],
- "strategist_notes": "Skeptic shadow holds are 1-12 on 14 bets (CLV -4.58% vs +3.14% on the rest), under 30 and 134/150 graded: before the owner review, count holds that share a player or news item as one. Longshot stakes the $5 floor, so sizing knobs add nothing. Props show no CLV gradient by edge, so prop_min_edge is not the lever; the prop gap fell 0.0018 over 7 days, watch it before moving the weight.",
- "patterns_notes": "Counts: 0 Confident, 1 Consider, 72 Building. The top five leads are all one trend (tpm under after clearing 8+ of 10: n=156, hit 51.3%, 17 live bets, not past correction); treat them as one lead, not five. Head-to-head still shows nothing the line misses (spread z 0.04, total z -0.78).",
- "hall_notes": []
+ "strategist_notes": "No setting is supported by new lab evidence: live-total-pace-gap failed out of sample (z -1.95), so do not lean on early scoring pace. Skeptic shadow is at 141 of 150 graded calls; before the owner review, count holds sharing a player or news item as one. Prop model gap is 0.0302, down 0.0018 over 7 days: watch before moving the weight.",
+ "patterns_notes": "",
+ "hall_notes": [
+  {
+   "id": "live-total-pace-gap",
+   "lesson": "Early scoring pace vs the pregame total added nothing over the live over price: it hurt out of sample (gain -0.0218, z -1.95). Do not flip the sign into a new card on the same rows."
+  }
+ ]
 }
