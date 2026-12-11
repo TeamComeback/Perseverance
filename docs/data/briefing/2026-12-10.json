@@ -37,7 +37,7 @@
    "conv": 37,
    "tier": "Pass",
    "p": 0.644,
-   "p_sim": 0.741,
+   "p_sim": 0.758,
    "p_mkt": 0.606,
    "p_kalshi": 0.611,
    "ev": -0.008,
@@ -81,7 +81,7 @@
     },
     {
      "tag": "similar players",
-     "t": "Players with his profile: -13% rebounds vs HOU (168 close comps).",
+     "t": "Players with his profile: -13% rebounds vs HOU (167 close comps).",
      "rec": [
       1247,
       1192
@@ -1167,11 +1167,11 @@
    "conv": 36,
    "tier": "Pass",
    "p": 0.596,
-   "p_sim": 0.667,
+   "p_sim": 0.668,
    "p_mkt": 0.564,
    "p_kalshi": 0.565,
    "ev": -0.011,
-   "verdict": "Pass \u00b7 Form story: recent form and similar players line up; main risk: tonight's spot.",
+   "verdict": "Pass \u00b7 Form story: recent form and blowout line up; main risk: tonight's spot.",
    "home": "LAC",
    "away": "HOU",
    "pid": "4432639",
@@ -1195,18 +1195,10 @@
     },
     {
      "tag": "blowout",
-     "t": "Blowout risk: 43% of sims end 15+ points apart, when starters sit late.",
+     "t": "Blowout risk: 44% of sims end 15+ points apart, when starters sit late.",
      "rec": [
       1839,
       1739
-     ]
-    },
-    {
-     "tag": "similar players",
-     "t": "Players with his profile: -4% rebounds vs LAC (44 close comps).",
-     "rec": [
-      1247,
-      1192
      ]
     },
     {
@@ -1696,7 +1688,7 @@
     "now": 2.5,
     "kalshi": 0.415
    },
-   "started": false,
+   "started": true,
    "published": {
     "at": "2026-12-11T00:54:25Z",
     "edition": "update",
@@ -1715,7 +1707,7 @@
    },
    "first_seen": "2026-12-11T00:54:25Z",
    "removed": null,
-   "status": "Past play-to"
+   "status": "Started"
   }
  },
  "leans": {
@@ -1730,21 +1722,21 @@
    "point": 5.5,
    "dec": 1.94,
    "am": -106,
-   "conv": 31,
+   "conv": 32,
    "tier": "Pass",
-   "p": 0.5,
-   "p_sim": 0.583,
+   "p": 0.501,
+   "p_sim": 0.597,
    "p_mkt": 0.491,
    "p_kalshi": null,
-   "ev": -0.03,
+   "ev": -0.027,
    "verdict": "Pass \u00b7 Model story: simulation and team model line up.",
    "home": "LAL",
    "away": "UTAH",
-   "why": "Sim: LAL by 2.0 on average (UTAH 110.5, LAL 112.5) \u00b7 UTAH +5.5 covers in 58% of sims vs 49% DraftKings",
+   "why": "Sim: LAL by 1.4 on average (UTAH 111.0, LAL 112.4) \u00b7 UTAH +5.5 covers in 60% of sims vs 49% DraftKings",
    "for": [
     {
      "tag": "simulation",
-     "t": "Covers in 58% of 10,000 simulated games.",
+     "t": "Covers in 60% of 10,000 simulated games.",
      "rec": [
       2927,
       2565
@@ -1772,12 +1764,12 @@
    "against": [],
    "story": {
     "angle": "Model",
-    "lead": "Covers in 58% of 10,000 simulated games.",
+    "lead": "Covers in 60% of 10,000 simulated games.",
     "risk": null
    },
    "play_to": {
-    "floor_dec": 2.0,
-    "floor_am": 100,
+    "floor_dec": 1.996,
+    "floor_am": -100,
     "line": null,
     "next": 4.5
    },
@@ -1801,7 +1793,7 @@
    ],
    "kill": [
     "The line reaching 4.5",
-    "The price at 5.5 going past +100"
+    "The price at 5.5 going past \u2212100"
    ],
    "market": {
     "open": null,
@@ -1924,7 +1916,18 @@
    },
    "first_seen": "2026-12-10T11:45:23Z",
    "removed": null,
-   "status": "Started"
+   "status": "Lost",
+   "result": {
+    "res": "loss",
+    "units": -1,
+    "actual": 211
+   },
+   "result_final": {
+    "res": "loss",
+    "units": -1,
+    "actual": 211
+   },
+   "clv": null
   },
   "g|401937108|spread|away": {
    "key": "g|401937108|spread|away",
@@ -2747,7 +2750,13 @@
     "at": "2026-12-10T19:47:16Z",
     "why": "line moved 214.5 \u2192 213.5"
    },
-   "status": "Removed"
+   "status": "Lost",
+   "result": {
+    "res": "loss",
+    "units": -1,
+    "actual": 203
+   },
+   "clv": null
   },
   "g|401937110|spread|away": {
    "key": "g|401937110|spread|away",
@@ -3842,7 +3851,7 @@
  "alerts": 6,
  "slate": {
   "games": 13,
-  "to_tip": 5,
+  "to_tip": 4,
   "first": "2026-12-11T00:00Z",
   "questionable": [],
   "picks": 12
@@ -3855,7 +3864,7 @@
  },
  "patterns_agent": {
   "day": "2026-12-10",
-  "updated": "2026-12-11T01:53:40Z",
+  "updated": "2026-12-11T02:31:25Z",
   "counts": {
    "Confident": 0,
    "Consider": 1,
@@ -3864,17 +3873,6 @@
    "Retired": 0
   },
   "cards": [
-   {
-    "text": "Dillon Brooks under 1.5 TPM",
-    "tier": "Consider",
-    "mkt": "tpm",
-    "label": "Cleared this line in 8+ of his last 10 (fade it)",
-    "score": 75.5,
-    "n": 156,
-    "hit": 0.5128205128205128,
-    "live_n": 17,
-    "mech": "regression"
-   },
    {
     "text": "Kentavious Caldwell-Pope under 0.5 TPM",
     "tier": "Consider",
@@ -3920,6 +3918,17 @@
     "mech": "regression"
    },
    {
+    "text": "Dillon Brooks under 1.5 TPM",
+    "tier": "Consider",
+    "mkt": "tpm",
+    "label": "Cleared this line in 8+ of his last 10 (fade it)",
+    "score": 66.5,
+    "n": 156,
+    "hit": 0.5128205128205128,
+    "live_n": 17,
+    "mech": "regression"
+   },
+   {
     "text": "Alex Sarr under 0.5 TPM",
     "tier": "Consider",
     "mkt": "tpm",
@@ -3939,5 +3948,5 @@
   ]
  },
  "patterns_n": 10638,
- "updated": "2026-12-11T02:23:14Z"
+ "updated": "2026-12-11T02:41:08Z"
 }
