@@ -806,7 +806,23 @@ const STATL = {ra:"Rebounds + assists", ast:"Assists", tpm:"Threes made", pra:"P
 const PROP_STATS = ["ra", "ast", "tpm", "pra"], ALL_STATS = ["ra", "ast", "tpm", "pra", "pts", "reb"];
 const ODDS_KEY = {pts:"player_points", reb:"player_rebounds", ast:"player_assists", tpm:"player_threes", pra:"player_points_rebounds_assists", ra:"player_rebounds_assists"};
 const when = ts => new Date(ts).toLocaleString([], {weekday:"short", hour:"numeric", minute:"2-digit"});
-const tod = ts => new Date(ts).toLocaleTimeString([], {hour:"numeric", minute:"2-digit"});
+// Dec 10 2026 (load speed): building a date formatter is slow and the page formatted thousands of times per load (72% of
+// its start-up work). Formatters are now built once per format and reused; the text on screen is identical.
+(() => {
+  const C = new Map(), need = {toLocaleTimeString: ["hour", "minute", "second"], toLocaleDateString: ["weekday", "year", "month", "day"],
+    toLocaleString: ["weekday", "year", "month", "day", "hour", "minute", "second"]};
+  for (const m of Object.keys(need)) {
+    const orig = Date.prototype[m];
+    Date.prototype[m] = function (loc, o) {
+      if (!o || isNaN(this) || !need[m].some(k => k in o)) return orig.call(this, loc, o);
+      const k = m + JSON.stringify([loc, o]); let f = C.get(k);
+      if (!f) { try { f = new Intl.DateTimeFormat(loc, o); } catch (e) { return orig.call(this, loc, o); } C.set(k, f); }
+      return f.format(this);
+    };
+  }
+})();
+const _TODM = new Map();
+const tod = ts => { const k = String(ts); let v = _TODM.get(k); if (v === undefined) { v = new Date(ts).toLocaleTimeString([], {hour:"numeric", minute:"2-digit"}); if (_TODM.size > 5000) _TODM.clear(); _TODM.set(k, v); } return v; };
 const ago = ts => { const m = Math.max(0, (Date.now() - new Date(ts)) / 60000); return m < 1 ? "just now" : m < 60 ? Math.round(m) + "m ago" : m < 1440 ? Math.round(m/60) + "h ago" : Math.round(m/1440) + "d ago"; };
 const md = d => { const [y, m, dd] = d.split("-"); return +m + "/" + +dd; };
 const seasonLbl = s => (s - 1) + "-" + String(s).slice(2);
@@ -1269,8 +1285,41 @@ document.addEventListener("click", e => {
 document.addEventListener("click", e => { const a = e.target.closest("[data-leg]"); if (a && D._legs[a.dataset.leg]) { e.preventDefault(); openLogBet(D._legs[a.dataset.leg].pref); } });
 document.addEventListener("toggle", e => { const d = e.target; if (d.dataset && d.dataset.id) { store.set("o-" + d.dataset.id, d.open); fillLazy(d); } }, true);
 
+// Dec 10 2026 (load speed): data/stamp.json lists a short hash of every data file (written right before each commit).
+// A file is asked for by its hash, so one that has not changed is reused from the phone's cache instead of downloaded
+// again; a stamp older than 25 minutes falls back to the old once-a-minute address. The same file asked for by several
+// parts of the page at once is downloaded once.
+let _stampP = null, _stampAt = 0;
+function stampNow() {
+  if (!_stampP || Date.now() - _stampAt > 55000) {
+    _stampAt = Date.now();
+    _stampP = fetch("data/stamp.json?t=" + Math.floor(Date.now() / 30000)).then(r => r.ok ? r.json() : null).catch(() => null);
+  }
+  return _stampP;
+}
+const _inflight = new Map();
 async function get(name, fallback) {
-  try { const r = await fetch("data/" + name + "?t=" + Math.floor(Date.now() / 60000)); return r.ok ? await r.json() : fallback; } catch(e) { return fallback; }
+  const st = await stampNow();
+  const h = st && st.h && st.at && Date.now() - Date.parse(st.at) < 25 * 60000 ? st.h[name] : null;
+  const url = "data/" + name + "?" + (h ? "v=" + h : "t=" + Math.floor(Date.now() / 60000));
+  let pr = _inflight.get(url);
+  if (!pr) {
+    pr = fetch(url).then(r => r.ok ? r.json() : undefined).catch(() => undefined);
+    _inflight.set(url, pr); setTimeout(() => _inflight.delete(url), 20000);
+  }
+  const x = await pr;
+  return x === undefined ? fallback : x;
+}
+// The page reads light copies of the heaviest files (agent/store.py, tools/sim_all.js) and falls back to the full ones.
+const getLite = (lite, full, fallback) => get(lite, undefined).then(x => x === undefined ? get(full, fallback) : x);
+// Settled bets' per-game recaps come separately (bet_recaps.json), after Tonight is drawn.
+let _recapsP = null;
+function attachRecaps(state) {
+  if (!state || !state.book) return;
+  const need = (state.book.bets || []).some(b => b.review && b.review.recaps_ref && !b.review.recaps);
+  if (!need) return;
+  _recapsP = _recapsP || new Promise(res => setTimeout(res, 1500)).then(() => get("bet_recaps.json", {}));
+  _recapsP.then(R => { (state.book.bets || []).forEach(b => { const r = b.review; if (r && r.recaps_ref && !r.recaps && R[String(b.id)]) r.recaps = R[String(b.id)]; }); _recapsP = null; });
 }
 const D = {_legs: {}};
 
@@ -5128,8 +5177,8 @@ window.addEventListener("hashchange", () => { const v = location.hash.slice(1); 
 
 async function coreLoad() {
   const [state, manual, budget, bd, hist, pz, players, saved, dvp] = await Promise.all([
-    get("state.json", null), get("manual.json", null), get("budget.json", {}), get("board.json", {events: []}), get("history.json", []),
-    get("props.json", {}), get("players.json", {games: [], players: {}}), get("saved.json", {items: []}), get("dvp.json", null).then(x => { if (D.tm === undefined && !D._tml) { D._tml = 1; get("team_model.json", null).then(t => { if (D.tm === undefined) D.tm = t; }); } return x; }), get("best.json", {days: {}}).then(x => D.best = x), get("ranked.json", null).then(x => D.rank = x), get("conv_switch.json", null).then(x => D.convsw = x), get("players.json", null).then(pj => pj && pj.date ? get(`dk/${pj.date}.json`, null).then(x => { if (x) D.dkday = {date: pj.date, ...x}; }) : null), get("scoreboard.json", {}).then(x => D.sb = x), get("kalshi_track.json", null).then(x => D.kt = x), get("book_flags.json", null).then(x => D.bf = x),
+    getLite("state_lite.json", "state.json", null).then(x => { attachRecaps(x); return x; }), get("manual.json", null), getLite("budget_page.json", "budget.json", {}), get("board.json", {events: []}), get("history.json", []),
+    get("props.json", {}), get("players.json", {games: [], players: {}}), get("saved.json", {items: []}), get("dvp.json", null).then(x => { if (D.tm === undefined && !D._tml) { D._tml = 1; get("team_model.json", null).then(t => { if (D.tm === undefined) D.tm = t; }); } return x; }), getLite("best_today.json", "best.json", {days: {}}).then(x => D.best = x), get("ranked.json", null).then(x => D.rank = x), get("conv_switch.json", null).then(x => D.convsw = x), get("players.json", null).then(pj => pj && pj.date ? get(`dk/${pj.date}.json`, null).then(x => { if (x) D.dkday = {date: pj.date, ...x}; }) : null), get("scoreboard.json", {}).then(x => D.sb = x), get("kalshi_track.json", null).then(x => D.kt = x), get("book_flags.json", null).then(x => D.bf = x),
       get("players.json", null).then(pj => pj && pj.date ? get(`kalshi/${pj.date}.json`, null).then(x => { if (x) D.kalshi = {date: pj.date, ...x}; }) : null),
       get("patterns/patterns.json", null).then(x => { if (x) { PTD = x; D.ptfits = {}; ((x.today.fits || {}).games || []).forEach(g => g.fits.forEach(f => { if (f.p) (D.ptfits[f.p] = D.ptfits[f.p] || []).push(f); })); } }),
       get("players.json", null).then(pj => pj && pj.date ? get(`briefing/${pj.date}.json`, null).then(x => { D.brief = x; }) : null), get("briefing_track.json", null).then(x => D.btrack = x)]);

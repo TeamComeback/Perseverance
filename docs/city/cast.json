@@ -670,6 +670,30 @@
   "proplog/*": {
    "name": "Prop day log: each prop's line, prices, projection, minutes, sims and Kalshi chance when they change (player-card wavefunction timeline)",
    "fresh_h": 30
+  },
+  "ui_perf.json": {
+   "name": "Designer: nightly phone load time",
+   "fresh_h": 30
+  },
+  "stamp.json": {
+   "name": "Content stamp (which data files changed)",
+   "fresh_h": 2
+  },
+  "state_lite.json": {
+   "name": "Ledger, light copy for the page",
+   "fresh_h": 3
+  },
+  "bet_recaps.json": {
+   "name": "Settled bets' game recaps (loaded after Tonight)",
+   "fresh_h": 30
+  },
+  "budget_page.json": {
+   "name": "Credit budget, light copy for the page",
+   "fresh_h": 3
+  },
+  "best_today.json": {
+   "name": "Today's best bets, light copy for the page",
+   "fresh_h": 30
   }
  },
  "desks": [
@@ -2055,9 +2079,11 @@
    "company": "audit",
    "title": "Designer",
    "code": [
-    "agent/designer.py"
+    "agent/designer.py",
+    "tools/ui_perf.js",
+    "tools/stamp.py"
    ],
-   "job": "Keeps the dashboard easy to read as the model learns more. Never removes data: long lists fold to a few rows with a Show all button, and the Designer sets how many from how much there is. Also hunts for data that no screen shows yet and proposes better ways to look at it.",
+   "job": "Keeps the dashboard easy to read as the model learns more. Never removes data: long lists fold to a few rows with a Show all button, and the Designer sets how many from how much there is. Also hunts for data that no screen shows yet and proposes better ways to look at it. Also times the page nightly on a mid-range phone (tools/ui_perf.js) and stamps every data file so phones reuse what didn't change (tools/stamp.py).",
    "reads": [
     "agents/designer.json"
    ],

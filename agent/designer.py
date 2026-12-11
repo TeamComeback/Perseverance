@@ -78,7 +78,9 @@ def run_engine():
     rules["caps"] = caps
     hist = (doc.get("history") or [])[-30:]
     hist.append({"at": a["at"], "cap": rules["cap"], "long": len(a["long_lists"]), "no_screen": len(a["no_screen"])})
+    perf = store.load("ui_perf.json", None) or {}
     store.save(OUT, {"updated": a["at"], "rules": rules, "audit": a, "proposals": claude.get("proposals", []),
+                     "load": {"latest": perf.get("latest"), "flag": perf.get("flag"), "budget_ms": perf.get("budget_ms")},
                      "notes": claude.get("notes"), "history": hist})
     print(f"[designer] cap {rules['cap']}, {len(a['long_lists'])} long list(s), {len(a['no_screen'])} data file(s) with no screen")
 
@@ -86,7 +88,9 @@ def run_engine():
 def brief():
     d = store.load(OUT, {}) or {}
     return {"audit": d.get("audit") or audit(), "rules": d.get("rules"), "history": d.get("history", [])[-14:],
-            "phone_audit": store.load("ui_audit.json", None), "last": store.load(FILE, None), "bounds": BOUNDS,
+            "phone_audit": store.load("ui_audit.json", None),
+            "load_test": store.load("ui_perf.json", None),   # Dec 10: nightly phone load time; keep Tonight under 3.5s
+            "last": store.load(FILE, None), "bounds": BOUNDS,
             "schema": {"rules": {"cap": "int inside bounds", "caps": {"<section id>": "int inside bounds"}},
                        "proposals": [{"title": "a better way to look at X", "why": "numbers", "where": "tab/section"}],
                        "notes": "two or three sentences"}}
