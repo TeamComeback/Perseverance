@@ -52,6 +52,45 @@ def save(name: str, obj, compact=False) -> None:
         else:
             json.dump(obj, f, indent=1, sort_keys=False)
     os.replace(tmp, config.DATA / name)
+    fn = _PAGE_COPIES.get(name)
+    if fn:
+        try:
+            fn(obj)
+        except Exception as e:                       # a page copy must never break the agent's own save
+            print(f"[store] page copy of {name} failed: {e}")
+
+
+# ---- page copies (Dec 10 2026: load speed) ----------------------------------
+# The dashboard reads lighter copies of the two heaviest files. The full files stay exactly as they were for every agent.
+#   state_lite.json  state.json without each settled bet's per-leg game recaps (62% of its size), compact
+#   bet_recaps.json  those recaps by bet id; the page loads it after Tonight is drawn
+#   budget_page.json budget.json without the paid-call log the page never shows
+def _compact(name, obj):
+    tmp = config.DATA / (name + ".tmp")
+    with open(tmp, "w") as f:
+        json.dump(obj, f, separators=(",", ":"))
+    os.replace(tmp, config.DATA / name)
+
+
+def _state_page(state):
+    book = dict(state.get("book") or {})
+    bets, recaps = [], {}
+    for b in book.get("bets") or []:
+        rv = b.get("review")
+        if isinstance(rv, dict) and rv.get("recaps"):
+            recaps[str(b.get("id"))] = rv["recaps"]
+            b = {**b, "review": {**{k: v for k, v in rv.items() if k != "recaps"}, "recaps_ref": 1}}
+        bets.append(b)
+    book["bets"] = bets
+    _compact("state_lite.json", {**state, "book": book})
+    _compact("bet_recaps.json", recaps)
+
+
+def _budget_page(b):
+    _compact("budget_page.json", {k: v for k, v in b.items() if k != "paid"})
+
+
+_PAGE_COPIES = {"state.json": _state_page, "budget.json": _budget_page}
 
 
 # ---- GitHub issue helpers (no-ops outside Actions) --------------------------

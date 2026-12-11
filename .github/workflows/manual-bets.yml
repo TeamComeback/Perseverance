@@ -44,6 +44,7 @@ jobs:
         run: |
           git config user.name "perseverance-bot"
           git config user.email "perseverance-bot@users.noreply.github.com"
+          python3 tools/stamp.py || true
           git add docs/data data/nba data/archive 2>/dev/null || git add docs/data
           git diff --cached --quiet || git commit -m "manual: #${{ github.event.issue.number }}"
           # a concurrent push shouldn't lose this run: replay on the newest main (this run's files win a conflict), retry

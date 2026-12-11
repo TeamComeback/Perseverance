@@ -393,6 +393,8 @@ function bestBetsSetup(pj, simlog) {
     try { rankedBoard(date, day.updated); } catch (e) { console.log("[ranked] failed: " + e.message); }
     BEST.record = rec; BEST.updated = day.updated; BEST.date = date;
     fs.writeFileSync(path.join(DATA, "best.json"), JSON.stringify(BEST));
+    // Dec 10 2026 (load speed): the page only reads today's day, so it gets a copy with just that (best.json keeps every day)
+    fs.writeFileSync(path.join(DATA, "best_today.json"), JSON.stringify({...BEST, days: {[date]: BEST.days[date]}}));
     console.log(`[best] ${day.props.length} props + ${day.games.length} game lines (${[...day.props, ...day.games].filter(x => x.plus).length} priced +EV); weights: props ${JSON.stringify(learned.w_props)}, games ${learned.w_game}, total bias ${learned.total_bias}`);
   }
   return {price, finish};

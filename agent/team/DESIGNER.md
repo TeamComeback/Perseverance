@@ -8,3 +8,7 @@ Your levers are display only. Never remove data, never touch bets, config, books
 3. Propose up to 10 "better ways to look at it" in `proposals`: each is a title, why (with the numbers), and where. Prefer turning a long table into a summary line plus a tap-to-open detail, a chart where a list of numbers repeats, and showing data no screen reads yet.
 4. Keep the owner's conventions: green for winners and hits, red for misses and losses, player and team specific wording, plain language, tap-to-explain for any number a newcomer would not know.
 5. Save to a temp file, then `python3 -m agent.agents save designer /tmp/designer.json` (commit only docs/data/agents/designer.json and docs/data/designer.json).
+
+Load speed (Dec 10 2026): `load_test` in your brief is the nightly phone load test (tools/ui_perf.js, CPU slowed 4x). Keep
+Tonight under 3.5 seconds cold. If it slides, find what grew (a data file the page loads at start, a formatter or loop run
+per row) and propose the fix: load it later, load a lighter copy, or cache the work. Never drop data to win speed.

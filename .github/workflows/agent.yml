@@ -68,7 +68,15 @@ jobs:
               *) MODE=cycle ;;
             esac
           fi
+          echo "RUN_MODE=$MODE" >> $GITHUB_ENV
           python -m agent.run "$MODE"
+      - name: Phone load test (nightly, for the Designer)
+        # Dec 10 2026: how long Tonight takes to appear on a mid-range phone (CPU slowed 4x). docs/data/ui_perf.json
+        if: env.RUN_MODE == 'nightly'
+        continue-on-error: true
+        timeout-minutes: 6
+        run: |
+          npm i --no-save --silent playwright@1 && npx playwright install chromium >/dev/null && node tools/ui_perf.js
       - name: Update the city map
         # Perseverance City (docs/city.html): freshness, desk shifts, coherence and bet traces. Local files only, no credits.
         continue-on-error: true
@@ -81,6 +89,7 @@ jobs:
         run: |
           git config user.name "perseverance-bot"
           git config user.email "perseverance-bot@users.noreply.github.com"
+          python3 tools/stamp.py || true   # content stamp: lets the page reuse files that did not change (Dec 10)
           git add docs/data docs/city/org.json data/nba data/archive data/backtest
           git diff --cached --quiet || git commit -m "agent: $(date -u +%FT%RZ)"
           # a concurrent push shouldn't lose this run: replay on the newest main (this run's files win a conflict), retry
