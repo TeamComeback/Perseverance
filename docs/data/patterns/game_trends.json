@@ -12,7 +12,7 @@
      "fam": "h2h",
      "x": "BOS is 0-3 against the spread in the last 3 lined meetings",
      "label": "Team that failed to cover 3 of 4 or worse in the last meetings (bounce back)",
-     "pick": "BOS +2.5",
+     "pick": "BOS +1.5",
      "proof": {
       "label": "No edge yet",
       "cls": "dim",
@@ -21,7 +21,7 @@
       "hit": 0.5391304347826087
      },
      "model": {
-      "txt": "model has BOS losing by 5.1 vs a +2.5 line",
+      "txt": "model has BOS losing by 5.1 vs a +1.5 line",
       "agree": false
      },
      "score": 2.24
@@ -34,7 +34,7 @@
      "fam": "h2h",
      "x": "SA is 3-0 against the spread in the last 3 lined meetings",
      "label": "Team that covered 3 of 4 or better in the last meetings (continuation)",
-     "pick": "SA -2.5",
+     "pick": "SA -1.5",
      "proof": {
       "label": "No edge yet",
       "cls": "dim",
@@ -43,7 +43,7 @@
       "hit": 0.4608695652173913
      },
      "model": {
-      "txt": "model has SA by 5.1 vs a -2.5 line",
+      "txt": "model has SA by 5.1 vs a -1.5 line",
       "agree": true
      },
      "score": 1.26
@@ -71,14 +71,36 @@
      "score": 0.79
     },
     {
+     "id": "side:steam_with",
+     "mkt": "side",
+     "bet": "team",
+     "team": "BOS",
+     "fam": "market",
+     "x": "Line moved 1 toward BOS since the open",
+     "label": "Team the line moved toward by 1+ point since the open (steam)",
+     "pick": "BOS +1.5",
+     "proof": {
+      "label": "Watching \u00b7 small sample",
+      "cls": "gold",
+      "txt": "20-12 (62%) in 32 past games, 12 since it was registered",
+      "n": 32,
+      "hit": 0.625
+     },
+     "model": {
+      "txt": "model has BOS losing by 5.1 vs a +1.5 line",
+      "agree": false
+     },
+     "score": 0.61
+    },
+    {
      "id": "side:dog_off_w3",
      "mkt": "side",
      "bet": "team",
      "team": "BOS",
      "fam": "situation",
-     "x": "BOS has won 4 straight \u00b7 BOS is a 2.5-point underdog tonight",
+     "x": "BOS has won 4 straight \u00b7 BOS is a 1.5-point underdog tonight",
      "label": "Underdog on a 3+ game winning streak",
-     "pick": "BOS +2.5",
+     "pick": "BOS +1.5",
      "proof": {
       "label": "No edge yet",
       "cls": "dim",
@@ -87,10 +109,32 @@
       "hit": 0.4772727272727273
      },
      "model": {
-      "txt": "model has BOS losing by 5.1 vs a +2.5 line",
+      "txt": "model has BOS losing by 5.1 vs a +1.5 line",
       "agree": false
      },
      "score": 0.48
+    },
+    {
+     "id": "side:steam_against",
+     "mkt": "side",
+     "bet": "team",
+     "team": "SA",
+     "fam": "market",
+     "x": "Line moved 1 away from SA since the open",
+     "label": "Team the line moved against by 1+ point since the open (contrarian)",
+     "pick": "SA -1.5",
+     "proof": {
+      "label": "Watching \u00b7 small sample",
+      "cls": "gold",
+      "txt": "12-20 (38%) in 32 past games, 12 since it was registered",
+      "n": 32,
+      "hit": 0.375
+     },
+     "model": {
+      "txt": "model has SA by 5.1 vs a -1.5 line",
+      "agree": true
+     },
+     "score": 0.39
     },
     {
      "id": "side:revenge",
@@ -100,7 +144,7 @@
      "fam": "h2h",
      "x": "BOS lost the last meeting 105-126 (2026-11-29)",
      "label": "Team that lost the last meeting (revenge spot)",
-     "pick": "BOS +2.5",
+     "pick": "BOS +1.5",
      "proof": {
       "label": "No edge yet",
       "cls": "dim",
@@ -109,7 +153,7 @@
       "hit": 0.5078769692423106
      },
      "model": {
-      "txt": "model has BOS losing by 5.1 vs a +2.5 line",
+      "txt": "model has BOS losing by 5.1 vs a +1.5 line",
       "agree": false
      },
      "score": 0.38
@@ -135,53 +179,9 @@
       "agree": null
      },
      "score": 0.08
-    },
-    {
-     "id": "side:opp_letdown",
-     "mkt": "side",
-     "bet": "team",
-     "team": "BOS",
-     "fam": "situation",
-     "x": "SA won by 18.0 last game",
-     "label": "Team facing an opponent coming off a 15+ point win",
-     "pick": "BOS +2.5",
-     "proof": {
-      "label": "No edge yet",
-      "cls": "dim",
-      "txt": "228-258 (47%) in 486 past games, 11 since it was registered",
-      "n": 486,
-      "hit": 0.4691358024691358
-     },
-     "model": {
-      "txt": "model has BOS losing by 5.1 vs a +2.5 line",
-      "agree": false
-     },
-     "score": -0.2
-    },
-    {
-     "id": "side:win_streak4",
-     "mkt": "side",
-     "bet": "team",
-     "team": "BOS",
-     "fam": "streak",
-     "x": "BOS has won 4 straight",
-     "label": "Team on a 4+ game winning streak",
-     "pick": "BOS +2.5",
-     "proof": {
-      "label": "No edge yet",
-      "cls": "dim",
-      "txt": "109-143 (43%) in 252 past games, 3 since it was registered",
-      "n": 252,
-      "hit": 0.43253968253968256
-     },
-     "model": {
-      "txt": "model has BOS losing by 5.1 vs a +2.5 line",
-      "agree": false
-     },
-     "score": -0.6
     }
    ],
-   "n": 8,
+   "n": 10,
    "conflict": "Trends split on the side: BOS vs SA",
    "head": {
     "id": "side:h2h_fade_run",
@@ -191,7 +191,7 @@
     "fam": "h2h",
     "x": "BOS is 0-3 against the spread in the last 3 lined meetings",
     "label": "Team that failed to cover 3 of 4 or worse in the last meetings (bounce back)",
-    "pick": "BOS +2.5",
+    "pick": "BOS +1.5",
     "proof": {
      "label": "No edge yet",
      "cls": "dim",
@@ -200,7 +200,7 @@
      "hit": 0.5391304347826087
     },
     "model": {
-     "txt": "model has BOS losing by 5.1 vs a +2.5 line",
+     "txt": "model has BOS losing by 5.1 vs a +1.5 line",
      "agree": false
     },
     "score": 2.24
