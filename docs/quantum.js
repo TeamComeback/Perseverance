@@ -200,7 +200,7 @@ function renderMeas() {
   const all = Q.measAll ? L.concat(earlier) : L;
   const row = t => { const {m, mk} = modelP(t), p = m ?? mk;
     return `<div class="mrow" data-id="${esc(t.id)}"><div class="nm">${esc(t.label)}<span>${esc(t.sub || "")}${t.day !== day ? " · " + dET(t.day + "T17:00Z") : ""}</span></div>
-      <div><div class="bar"><i style="width:${p != null ? (p * 100).toFixed(0) : 0}%;background:${t.status === "won" ? "var(--win)" : t.status === "lost" ? "var(--loss)" : "linear-gradient(90deg,var(--vio),var(--pink))"}"></i></div><div style="display:flex;justify-content:space-between;margin-top:4px;font:700 10.5px var(--mono);color:var(--dim)"><span>${p != null ? pct(p) : "n/a"}</span>${stChip(t.status)}</div></div>
+      <div><div class="bar"><i style="width:${p != null ? (p * 100).toFixed(0) : 0}%;background:${t.status === "won" ? "var(--win)" : t.status === "lost" ? "var(--loss)" : "linear-gradient(90deg,var(--vio),var(--pink))"}"></i></div><div style="display:flex;justify-content:space-between;margin-top:4px;font:700 12px var(--mono);color:var(--dim)"><span>${p != null ? pct(p) : "n/a"}</span>${stChip(t.status)}</div></div>
       <div style="text-align:right;color:var(--pink);font-size:18px">›</div></div>`; };
   let mine = [];                                    // your open NBA bets, from this phone's ledger
   try { const Lg = JSON.parse(localStorage.getItem("pz-ledger-v1") || "null"); (Lg ? Lg.book.bets : []).filter(b => b.status === "open").forEach(b => b.legs.forEach((l, i) => { if (l.sport === "basketball_nba" && (LW.statOf(l) || /^(spreads|totals)$/.test(l.market || ""))) mine.push({b, l, i}); })); } catch (e) {}
@@ -248,8 +248,8 @@ function renderLattice() {
   }
   for (const c of cos) { if (!A[c]) continue; const [x, y] = pos[c]; s += `<path d="M${x},${y} L${cx},${cy}" stroke="${colOf(c)}" stroke-opacity="${Q.node && Q.node !== c ? .06 : .22}" stroke-width="1" stroke-dasharray="1 5"/>`; }
   s += `<circle cx="${cx}" cy="${cy}" r="50" fill="url(#core)"><animate attributeName="r" values="46;54;46" dur="4s" repeatCount="indefinite"/></circle>
-    <text x="${cx}" y="${cy - 3}" text-anchor="middle" style="font:800 11px Inter,sans-serif;fill:#fff;letter-spacing:.12em">DECISION</text>
-    <text x="${cx}" y="${cy + 12}" text-anchor="middle" style="font:700 9.5px 'JetBrains Mono';fill:#fff">${picks.length} picks${conf ? ` · ${conf} Confident` : ""}</text>`;
+    <text x="${cx}" y="${cy - 3}" text-anchor="middle" style="font:800 12.5px Inter,sans-serif;fill:#fff;letter-spacing:.12em">DECISION</text>
+    <text x="${cx}" y="${cy + 12}" text-anchor="middle" style="font:700 12px 'JetBrains Mono';fill:#fff">${picks.length} picks${conf ? ` · ${conf} Confident` : ""}</text>`;
   for (const c of cos) { const [x, y] = pos[c], col = colOf(c), on = Q.node === c, a = A[c] || 0, lab = SHORT[c] || c, below = y > cy + 10;
     s += `<g class="nd" data-n="${c}">${on ? `<circle cx="${x}" cy="${y}" r="36" fill="url(#halo)"/>` : ""}<circle cx="${x}" cy="${y}" r="24" fill="transparent"/>
       <circle cx="${x}" cy="${y}" r="${on ? 19 : 15 + Math.min(4, a / 6)}" fill="#120c18" stroke="${col}" stroke-width="${on ? 2.6 : 1.5}" stroke-opacity="${a || on ? 1 : .45}"${on || a ? ' filter="url(#lg)"' : ""}/>
@@ -603,7 +603,7 @@ function drawFrame(e) {
     d.xs.forEach((v, i) => { const px = Xp(v), py = base - d.ws[i] / mx * (base - 26); i ? x.lineTo(px, py) : x.moveTo(px, py); }); x.stroke(); x.globalAlpha = 1;
   }
   x.strokeStyle = "#E8B04A"; x.lineWidth = 2.2; x.shadowColor = "#E8B04A"; x.shadowBlur = 8; x.beginPath(); x.moveTo(lx, 6); x.lineTo(lx, base + 4); x.stroke(); x.shadowBlur = 0;   // the bet's line: gold
-  x.font = "700 10px 'JetBrains Mono', monospace"; x.fillStyle = "#E8B04A"; if (!sp.binary) x.fillText(sp.lineLabel || "line " + sp.line, Math.min(lx + 5, Wd - 110), 18);
+  x.font = "700 12px 'JetBrains Mono', monospace"; x.fillStyle = "#E8B04A"; if (!sp.binary) x.fillText(sp.lineLabel || "line " + sp.line, Math.min(lx + 5, Wd - 110), 18);
   if (s.kind === "live" && W.live && W.live.kind === "prop" && s.cur != null) { const cx = Xp(s.cur); x.strokeStyle = "#7EC8E3"; x.lineWidth = 2.5; x.beginPath(); x.moveTo(cx, base + 4); x.lineTo(cx, base - 18); x.stroke(); x.fillStyle = "#7EC8E3"; x.fillText("now " + s.cur, Math.min(cx + 4, Wd - 60), base - 22); }
   if (s.kind === "final" && s.v != null) { const fx = Xp(s.v); x.strokeStyle = s.won ? "#3ddc97" : "#ff5d73"; x.lineWidth = 3; x.shadowColor = x.strokeStyle; x.shadowBlur = 14; x.beginPath(); x.moveTo(fx, base); x.lineTo(fx, 22); x.stroke(); x.shadowBlur = 0; x.fillStyle = x.strokeStyle; x.fillText("final " + s.v, Math.min(fx + 5, Wd - 64), 34); }
 }

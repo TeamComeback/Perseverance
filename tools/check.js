@@ -299,7 +299,7 @@ catch (e) { bad("city map: " + ((e.stderr || "") + (e.stdout || "")).trim().repl
         if (!sc) ok("sim box: no simmed player tonight (skipped)");
         else {
           await p.evaluate(x => openPlayer(x.pid, x.stat), sc); await p.waitForTimeout(1500);
-          const a = await p.evaluate(() => { const b = document.querySelector(".simb"); return b ? {txt: b.innerText, over: b.querySelectorAll(".kv .v")[2].textContent, bars: b.querySelectorAll(".sbars i").length} : null; });
+          const a = await p.evaluate(() => { const b = document.querySelector(".simb"); const d = b && b.closest("details"); if (d) d.open = true; return b ? {txt: b.innerText, over: b.querySelectorAll(".kv .v")[2].textContent, bars: b.querySelectorAll(".sbars i").length} : null; });
           await p.evaluate(() => { for (let i = 0; i < 6; i++) document.querySelector('.lineset .step[data-d="1"]').click(); }); await p.waitForTimeout(700);
           const b2 = await p.evaluate(() => { const b = document.querySelector(".simb"); return b ? b.querySelectorAll(".kv .v")[2].textContent : null; });
           a && /range/i.test(a.txt) && a.bars > 3 ? ok(`sim box on the card: ${a.over} over, ${a.bars} bars`) : bad("sim box missing or empty: " + JSON.stringify(a));
@@ -376,6 +376,25 @@ catch (e) { bad("city map: " + ((e.stderr || "") + (e.stdout || "")).trim().repl
             : bad("strength vs weakness list: " + JSON.stringify(m));
         }
       } catch (e) { bad("5q: " + e.message); }
+      console.log("5u. readable card (Dec 11): team-color header, the call up top, 4 key numbers, readable text");
+      try {
+        const pid = await p.evaluate(() => { const r = propRows().find(x => x.line != null) || propRows()[0]; return r ? [r.pid, r.stat] : null; });
+        if (!pid) ok("no props tonight (skipped)");
+        else {
+          await p.evaluate(x => openPlayer(x[0], x[1]), pid); await p.waitForTimeout(1500);
+          const u = await p.evaluate(() => { const P = $("pane"), call = P.querySelector(".pcall");
+            const small = [...P.querySelectorAll("*")].filter(e => e.childElementCount === 0 && e.textContent.trim() && e.offsetParent && parseFloat(getComputedStyle(e).fontSize) < 11.5 && !e.closest("svg,canvas")).length;
+            const caps = [...P.querySelectorAll(".lbl,.kv .k,.seas .k")].filter(e => getComputedStyle(e).textTransform === "uppercase").length;
+            return {team: P.classList.contains("team"), tc: getComputedStyle(P).getPropertyValue("--tch").trim(), call: !!call, keys: P.querySelectorAll(".pkeys > div").length,
+              model: call ? /Model/.test(call.textContent) && /Book/.test(call.textContent) && /Edge/.test(call.textContent) : false, full: /The full case/.test(P.textContent), small, caps}; });
+          u.team && u.tc && u.call && u.keys === 4 && u.model && u.full && u.small === 0 && u.caps === 0
+            ? ok(`card: team header ${u.tc}, call box (model · book · edge), 4 key numbers, nothing under 11.5px, no all-caps labels`)
+            : bad("readable card: " + JSON.stringify(u));
+          await p.evaluate(() => history.back()); await p.waitForTimeout(300);
+          const gone = await p.evaluate(() => $("pane").classList.contains("team"));
+          !gone ? ok("team color cleared when the card closes") : bad("team color stuck after close");
+        }
+      } catch (e) { bad("5u: " + e.message); }
       console.log("5d. color rules and line history");
       try {
         const cr = await p.evaluate(async () => { const cs = getComputedStyle(document.documentElement), v = k => cs.getPropertyValue(k).trim().toLowerCase();
@@ -500,7 +519,7 @@ catch (e) { bad("city map: " + ((e.stderr || "") + (e.stdout || "")).trim().repl
             cw = await p.evaluate(async () => { const r = {pw: !!document.querySelector("#pcWave .pw"), n: +(document.querySelector("#pwK") || {}).max || 0};
               await new Promise(x => setTimeout(x, 1500));
               r.now = +(document.querySelector("#pwK") || {}).value === r.n; r.still = (document.querySelector("#pwPlay") || {}).textContent === "▶"; r.cap = (document.querySelector("#pwCap").textContent || "").length > 10;
-              const c = document.querySelector("#pwCv"), a1 = c.toDataURL().length; await new Promise(x => setTimeout(x, 600)); r.float = c.toDataURL().length !== a1;
+              const c = document.querySelector("#pwCv"); c.scrollIntoView({block: "center"}); await new Promise(x => setTimeout(x, 300)); const a1 = c.toDataURL().length; await new Promise(x => setTimeout(x, 600)); r.float = c.toDataURL().length !== a1;
               document.querySelector("#pwPlay").click(); await new Promise(x => setTimeout(x, 2400)); r.played = +(document.querySelector("#pwK") || {}).value > 0 && +(document.querySelector("#pwK") || {}).value < r.n; document.querySelector("#pwPlay").click();
               const sw = document.querySelector('#cst button[data-s="pts"]'); if (!sw) return "BAD no stat chips " + JSON.stringify(r); sw.click(); await new Promise(x => setTimeout(x, 1200)); r.sw = /points|PTS/i.test((document.querySelector(".pwt") || {}).textContent || "");
               history.back(); return r.pw && r.n > 3 && r.now && r.still && r.float && r.played && r.cap && r.sw ? "ok (opens on now, floats, ▶ replays)" : "BAD " + JSON.stringify(r); }); await p.waitForTimeout(400); } }

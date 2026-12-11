@@ -201,7 +201,7 @@ function spotsHtml(g) {
   const v = g.vegas || {}, sp = v.spots, rf = v.refs; if (!sp && !rf) return "";
   const side = sd => { const x = sp[sd], ab = g[sd];
     return `<div class="ti"><span><b style="color:var(--text)">${esc(ab)}</b> · ${x.why && x.why.length ? esc(x.why.map(w => w[1]).join(", ")) : "normal spot"}
-      <br><span class="dim" style="font-size:11.5px">${x.rest == null ? "" : x.rest === 0 ? "played last night · " : x.rest + " day" + (x.rest > 1 ? "s" : "") + " rest · "}${(x.miles7 || 0).toLocaleString()} miles in 7 days · ${x.games7 || 0} games in 7 days${x.road_trip >= 2 ? " · road game " + x.road_trip : ""}</span></span>
+      <br><span class="dim" style="font-size:12.5px">${x.rest == null ? "" : x.rest === 0 ? "played last night · " : x.rest + " day" + (x.rest > 1 ? "s" : "") + " rest · "}${(x.miles7 || 0).toLocaleString()} miles in 7 days · ${x.games7 || 0} games in 7 days${x.road_trip >= 2 ? " · road game " + x.road_trip : ""}</span></span>
       <b class="${x.pts < -0.05 ? "neg" : x.pts > 0.05 ? "pos" : "dim"}">${x.pts ? (x.pts > 0 ? "+" : "") + f1(x.pts) : "0"}</b></div>`; };
   const net = sp ? sp.net_home : 0;
   return `<h2>Schedule spot and referees</h2><div class="card">
@@ -238,13 +238,7 @@ const pc1 = v => v == null ? "—" : (v * 100).toFixed(1) + "%";
 // other team's weakness (Feast). Even matchups fold into one line. Rows the old labels called "Even" although the offense
 // is clearly good (or bad) at it against an average defense now count as a small push ("Strength" / "Weak spot").
 // The old quadrant stays under "Show the map". Display only: tracked, not used in the projection.
-const TEAM_COL = {ATL: ["#E8484C", "#C4D600"], BOS: ["#2FA866", "#BA9653"], BKN: ["#D0D3D6", "#8A8D91"], CHA: ["#1BA8BA", "#7A6BC9"],
-  CHI: ["#E0334F", "#D0D3D6"], CLE: ["#C2416A", "#E0A33B"], DAL: ["#3A86D8", "#B8C4CA"], DEN: ["#6FA8DC", "#E05A3A"], DET: ["#E0334F", "#3A7BD5"],
-  GSW: ["#4A7FD9", "#D0D3D6"], HOU: ["#E8484C", "#C4CED4"], IND: ["#3E6FC9", "#BEC0C2"], LAC: ["#E8484C", "#3F7FD9"], LAL: ["#9B6FD9", "#D0D3D6"],
-  MEM: ["#7D9FD1", "#5D76A9"], MIA: ["#D6334F", "#F9A01B"], MIL: ["#2E9E5B", "#EEE1C6"], MIN: ["#78BE20", "#4A8FD6"], NOP: ["#5A8FD6", "#C8102E"],
-  NYK: ["#F58426", "#3A7BD5"], OKC: ["#2F9BE0", "#EF6A3A"], ORL: ["#3A8FE0", "#C4CED4"], PHI: ["#3A7BD5", "#E0334F"], PHX: ["#E56020", "#7B5FC9"],
-  POR: ["#E8484C", "#D0D3D6"], SAC: ["#9B7FD1", "#A1A1A4"], SAS: ["#C4CED4", "#8A8D91"], TOR: ["#E0334F", "#A1A1A4"], UTA: ["#4FA3E0", "#D0D3D6"],
-  WAS: ["#E0334F", "#3A7BD5"]};
+const TEAM_COL = window.TEAM_COL || {};
 function svwColors(A, H) {
   const a = (TEAM_COL[A] || ["#7EC8E3"])[0], hp = TEAM_COL[H] || ["#D8587D", "#B9A4E6"];
   const rgb = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)), d = (x, y) => Math.hypot(...rgb(x).map((v, i) => v - rgb(y)[i]));
@@ -373,7 +367,7 @@ function matchSub(g) {
   const ffRaw = (off, def) => { if (!off || !def) return null; let t = 0; for (const [k] of FF) { const v = ptsOf(k, off[k], def[k], L[k]); if (v != null) t += v; } return t; };
   const ffSum = (off, def) => { const t = ffRaw(off, def); return t == null ? null : t * KF; };
   const ffT = (off, def, ot, dt) => !off || !def ? '<div class="desc">No games in this window yet.</div>' : `<table class="tbl mff"><tr><th>${esc(ot)} off. vs ${esc(dt)} def.</th><th>${esc(ot)}</th><th>${esc(dt)} allows</th><th style="width:28%">Edge to</th></tr>
-    ${FF.map(([k, lab, dir, pct]) => `<tr><td class="t">${lab}<div class="dim" style="font-size:10.5px">league ${pct ? pc1(L[k]) : f1(L[k])}</div></td><td>${pct ? pc1(off[k]) : f1(off[k])}</td><td>${pct ? pc1(def[k]) : f1(def[k])}</td>${bar(k, off[k], def[k], L[k], dir, ot, dt)}</tr>`).join("")}</table>
+    ${FF.map(([k, lab, dir, pct]) => `<tr><td class="t">${lab}<div class="dim" style="font-size:12px">league ${pct ? pc1(L[k]) : f1(L[k])}</div></td><td>${pct ? pc1(off[k]) : f1(off[k])}</td><td>${pct ? pc1(def[k]) : f1(def[k])}</td>${bar(k, off[k], def[k], L[k], dir, ot, dt)}</tr>`).join("")}</table>
     ${(t => t == null ? "" : `<div class="desc" style="margin-top:4px">${esc(ot)}'s offense vs ${esc(dt)}'s defense: ${Math.abs(t) < 0.3 ? "about even" : `${chip(t > 0 ? ot : dt)} <b style="color:var(--text)">≈ +${f1(Math.abs(t))} points</b> from shooting, turnovers, rebounding and free throws`}.</div>`)(ffSum(off, def, ot, dt))}`;
   const ffNum = v => v == null ? null : v;
   const fx = x => x && {efg: x.efg, tov: x.tov, orb: x.orb, ftr: ffNum(x.ftr), tpar: x.tpar, tpp: x.tpp};
@@ -449,7 +443,7 @@ function boxSub(g, n) {
 function ourVsBooks(g, c, title) {
   const id = g.espn_id, A = g.away, H = g.home, o = window.ourGame ? ourGame(id) : null; if (!o) return "";
   const K = kOf(id), k = K && K.pre;
-  const row = (lbl, ours, sub, dk, ka) => `<tr><td class="t">${lbl}</td><td><b>${ours}</b>${sub ? `<div class="dim" style="font-size:11px">${sub}</div>` : ""}</td><td>${dk}</td><td>${ka}</td></tr>`;
+  const row = (lbl, ours, sub, dk, ka) => `<tr><td class="t">${lbl}</td><td><b>${ours}</b>${sub ? `<div class="dim" style="font-size:12.5px">${sub}</div>` : ""}</td><td>${dk}</td><td>${ka}</td></tr>`;
   const gaps = [];
   if (c && c.sp != null) { const t = vsBookSp(o.sp, c.sp, H, A); if (t && !/same/.test(t)) gaps.push(`Spread: ${t} (${esc(H)} ${spS(c.sp)} covers in ${Math.round(o.coverAt(c.sp) * 100)}% of sims)`); }
   if (c && c.tot != null && o.tot != null) { const t = vsBookOU(o.tot, c.tot); if (t && !/same/.test(t)) gaps.push(`Total: ${t} (over ${f1(c.tot)} in ${Math.round(o.overAt(c.tot) * 100)}% of sims)`); }

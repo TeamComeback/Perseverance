@@ -156,7 +156,7 @@ const PW = (() => {
     x.globalCompositeOperation = "source-over"; x.globalAlpha = 1;
     if (!d.spike) { x.globalAlpha = .35 + .65 * e; x.strokeStyle = s.kind === "live" ? "#3ddc97" : "#D8587D"; x.lineWidth = 2; x.beginPath(); d.xs.forEach((v, i) => { const px = X(v), py = base - d.ws[i] / mx * (base - 22); i ? x.lineTo(px, py) : x.moveTo(px, py); }); x.stroke(); x.globalAlpha = 1; }
     x.strokeStyle = "#E8B04A"; x.lineWidth = 2.2; x.shadowColor = "#E8B04A"; x.shadowBlur = 8; x.beginPath(); x.moveTo(lx, 4); x.lineTo(lx, base + 4); x.stroke(); x.shadowBlur = 0;   // the prop's line: gold
-    x.font = "700 10px 'JetBrains Mono', ui-monospace, monospace"; x.fillStyle = "#E8B04A"; x.fillText("line " + M.line, Math.min(lx + 5, W - 70), 16);
+    x.font = "700 12px 'JetBrains Mono', ui-monospace, monospace"; x.fillStyle = "#E8B04A"; x.fillText("line " + M.line, Math.min(lx + 5, W - 70), 16);
     if (s.kind === "live" && s.cur != null) { const cx = X(s.cur); x.strokeStyle = "#7EC8E3"; x.lineWidth = 2.5; x.beginPath(); x.moveTo(cx, base + 4); x.lineTo(cx, base - 16); x.stroke(); x.fillStyle = "#7EC8E3"; x.fillText("now " + s.cur, Math.min(cx + 4, W - 56), base - 20); }
     if (s.kind === "final") { const fx = X(s.v); x.strokeStyle = s.won ? "#3ddc97" : "#ff5d73"; x.lineWidth = 3; x.shadowColor = x.strokeStyle; x.shadowBlur = 12; x.beginPath(); x.moveTo(fx, base); x.lineTo(fx, 20); x.stroke(); x.shadowBlur = 0; x.fillStyle = x.strokeStyle; x.fillText("final " + s.v, Math.min(fx + 5, W - 60), 30); }
   }
