@@ -25,15 +25,15 @@
    "start": "2026-12-12T01:00Z",
    "side": "Under",
    "point": 6.5,
-   "dec": 2.07,
-   "am": 107,
+   "dec": 2.06,
+   "am": 106,
    "conv": 32,
    "tier": "Pass",
-   "p": 0.469,
+   "p": 0.472,
    "p_sim": 0.572,
-   "p_mkt": 0.451,
+   "p_mkt": 0.454,
    "p_kalshi": null,
-   "ev": -0.029,
+   "ev": -0.028,
    "verdict": "Pass \u00b7 Model story: simulation and recent form line up; main risk: availability.",
    "home": "BOS",
    "away": "SA",
@@ -94,8 +94,8 @@
     "risk": "Not certain to play (90%); a late scratch voids it."
    },
    "play_to": {
-    "floor_dec": 2.132,
-    "floor_am": 113,
+    "floor_dec": 2.119,
+    "floor_am": 112,
     "line": null,
     "next": 5.5
    },
@@ -111,7 +111,7 @@
    ],
    "kill": [
     "The line reaching 5.5",
-    "The price at 6.5 going past +113",
+    "The price at 6.5 going past +112",
     "A change in Victor Wembanyama (questionable): the model re-prices on the next run",
     "His minutes projection falling 15% or more"
    ],
@@ -279,29 +279,29 @@
   "g|401909456|spread|away": {
    "key": "g|401909456|spread|away",
    "kind": "spread",
-   "label": "SA -1.5 (SA @ BOS)",
+   "label": "SA -2.5 (SA @ BOS)",
    "espn_id": "401909456",
    "game": "SA @ BOS",
    "start": "2026-12-12T01:00Z",
    "side": "away",
-   "point": -1.5,
-   "dec": 1.86,
-   "am": -116,
+   "point": -2.5,
+   "dec": 1.95,
+   "am": -105,
    "conv": 30,
    "tier": "Pass",
-   "p": 0.52,
-   "p_sim": 0.598,
-   "p_mkt": 0.512,
+   "p": 0.497,
+   "p_sim": 0.573,
+   "p_mkt": 0.488,
    "p_kalshi": null,
-   "ev": -0.032,
-   "verdict": "Pass \u00b7 Model story: simulation carries it; main risk: line move.",
+   "ev": -0.031,
+   "verdict": "Pass \u00b7 Model story: simulation carries it; main risk: model record.",
    "home": "BOS",
    "away": "SA",
-   "why": "Sim: SA by 5.1 on average (SA 109.6, BOS 104.5) \u00b7 SA -1.5 covers in 60% of sims vs 51% DraftKings",
+   "why": "Sim: SA by 5.1 on average (SA 109.6, BOS 104.5) \u00b7 SA -2.5 covers in 57% of sims vs 49% DraftKings",
    "for": [
     {
      "tag": "simulation",
-     "t": "Covers in 60% of 10,000 simulated games.",
+     "t": "Covers in 57% of 10,000 simulated games.",
      "rec": [
       3199,
       2789
@@ -309,14 +309,6 @@
     }
    ],
    "against": [
-    {
-     "tag": "line move",
-     "t": "The line has moved against this side since it opened (2.5 to 1.5).",
-     "rec": [
-      377,
-      335
-     ]
-    },
     {
      "tag": "model record",
      "t": "Game lines are the hardest market to beat: in the backtest our team ratings went 696-709 against DraftKings' spreads. Treat this as a lean.",
@@ -328,14 +320,14 @@
    ],
    "story": {
     "angle": "Model",
-    "lead": "Covers in 60% of 10,000 simulated games.",
-    "risk": "The line has moved against this side since it opened (2.5 to 1.5)."
+    "lead": "Covers in 57% of 10,000 simulated games.",
+    "risk": "Game lines are the hardest market to beat: in the backtest our team ratings went 696-709 against DraftKings' spreads. Treat this as a lean."
    },
    "play_to": {
-    "floor_dec": 1.923,
-    "floor_am": -108,
+    "floor_dec": 2.012,
+    "floor_am": 101,
     "line": null,
-    "next": -2.5
+    "next": -3.5
    },
    "watch": [
     {
@@ -356,13 +348,13 @@
     }
    ],
    "kill": [
-    "The line reaching -2.5",
-    "The price at -1.5 going past \u2212108",
+    "The line reaching -3.5",
+    "The price at -2.5 going past +101",
     "A change in Victor Wembanyama (questionable), Dylan Harper (questionable): the model re-prices on the next run"
    ],
    "market": {
     "open": null,
-    "now": -1.5,
+    "now": -2.5,
     "kalshi": null
    },
    "started": false,
@@ -384,7 +376,7 @@
    },
    "first_seen": "2026-12-11T11:45:26Z",
    "removed": null,
-   "status": "Holding"
+   "status": "Past play-to"
   }
  },
  "changes": [
@@ -407,6 +399,20 @@
    "key": "g|401909456|spread|away",
    "kind": "line",
    "text": "SA -1.5 (SA @ BOS): line -2.5 at \u2212105 \u2192 -1.5 at \u2212116",
+   "alert": false
+  },
+  {
+   "at": "2026-12-11T15:01:10Z",
+   "key": "p|4351852|reb|Under",
+   "kind": "line",
+   "text": "Mitchell Robinson: line 6.5 at +107 \u2192 6.5 at +106",
+   "alert": false
+  },
+  {
+   "at": "2026-12-11T15:01:10Z",
+   "key": "g|401909456|spread|away",
+   "kind": "line",
+   "text": "SA -2.5 (SA @ BOS): line -1.5 at \u2212116 \u2192 -2.5 at \u2212105 \u2014 past the play-to line; don't add at this number",
    "alert": false
   }
  ],
@@ -539,5 +545,5 @@
   ]
  },
  "patterns_n": 11526,
- "updated": "2026-12-11T14:54:46Z"
+ "updated": "2026-12-11T15:01:10Z"
 }
