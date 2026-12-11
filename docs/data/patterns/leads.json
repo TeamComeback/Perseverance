@@ -399,6 +399,52 @@
    "source": "VSiN, Steve Makinen NBA Cup quarterfinals, 2025-12-09 (https://vsin.com/nba/steve-makinens-nba-betting-trends-and-best-bets-for-nba-cup-quarterfinals/); 'One Day Rest' read as 1 day off (rest = 2)",
    "why": "A one-day rest gap in the host's favor looks bigger than it plays, so the road side gets extra points",
    "added": "2026-12-10"
+  },
+  {
+   "id": "side:lead:road_big_fav_on_w4",
+   "mkt": "side",
+   "bet": "team",
+   "when": [
+    [
+     "streak",
+     "ge",
+     4
+    ],
+    [
+     "home",
+     "eq",
+     0
+    ],
+    [
+     "sp",
+     "le",
+     -7.5
+    ]
+   ],
+   "label": "Road favorite of 7.5+ on a 4+ game winning streak",
+   "mech": "form",
+   "fam": "lead",
+   "source": "VSiN, Steve Makinen NBA trends Thursday December 11, 2025 edition (https://vsin.com/nba/steve-makinens-nba-betting-trends-and-best-bets-for-thursday-december-11/); condition read from a page summary",
+   "why": "A team strong and hot enough to be a big road favorite may keep outplaying a line that home court has trimmed.",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "side:lead:fade_win_streak7",
+   "mkt": "side",
+   "bet": "team",
+   "when": [
+    [
+     "opp_streak",
+     "ge",
+     7
+    ]
+   ],
+   "label": "Team facing an opponent on a 7+ game winning streak",
+   "mech": "market",
+   "fam": "lead",
+   "source": "VSiN, Steve Makinen NBA trends Thursday December 11, 2025 edition (https://vsin.com/nba/steve-makinens-nba-betting-trends-and-best-bets-for-thursday-december-11/); winning-streak half of a published win-or-loss streak fade, read from a page summary",
+   "why": "A long winning streak draws public money and can push the line past the team's real strength.",
+   "added": "2026-12-11"
   }
  ]
 }
