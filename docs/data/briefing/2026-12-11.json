@@ -638,6 +638,20 @@
    "kind": "line",
    "text": "SA -2.5 (SA @ BOS): line -1.5 at \u2212116 \u2192 -2.5 at \u2212109 \u2014 past the play-to line; don't add at this number",
    "alert": false
+  },
+  {
+   "at": "2026-12-11T19:43:33Z",
+   "key": "p|4351852|reb|Under",
+   "kind": "override",
+   "text": "Writer flags Mitchell Robinson Under 6.5 rebounds: Wembanyama is officially questionable with a left knee contusion for the Cup Final; if he sits, Boston's rebounding chances rise and this under gets harder, so wait for his status before tip.",
+   "alert": false
+  },
+  {
+   "at": "2026-12-11T19:43:33Z",
+   "key": "g|401909456|spread|away",
+   "kind": "override",
+   "text": "Writer flags SA -2.5 (SA @ BOS): The Cup Final is played at a neutral site (Hinkle Fieldhouse, Indianapolis), not in Boston, and Dylan Harper is questionable with a right ankle sprain, so check how the sim treated venue and Harper before leaning SA.",
+   "alert": false
   }
  ],
  "narratives": [
@@ -660,9 +674,58 @@
     }
    ],
    "changes_at_write": 0
+  },
+  {
+   "edition": "midday",
+   "at": "2026-12-11T19:43:33Z",
+   "author": "claude",
+   "headline": "Cup Final midday: Robinson's line drops to 6.5, Castle added then pulled, SA -2.5 back past play-to; Wembanyama still questionable",
+   "briefing": "Since the morning edition the board has churned without growing: Mitchell Robinson's rebound line came down from 7.5 to 6.5 and now sits at +103, Derrick White is back at 3.5 \u2212137 after a brief move to \u2212141, and Stephon Castle Over 6.5 assists was added at \u2212111 and then removed when the price slid to -102. The one game is SA @ BOS in the NBA Cup Final, and both remaining props are Celtics rebound unders that the report itself rates Pass (conviction 33). The SA -2.5 lean has bounced between -2.5 and -1.5 all day and is back at -2.5 \u2212109, past its play-to, so do not add there; game lines are 55-69 since 2026-11-11 and remain leans only. The record argues for small expectations: morning picks are 42-61-0 (-20.08u), though closing-line moves on morning picks run 65 toward and 33 against. What can still change before tip is Victor Wembanyama (questionable, left knee contusion) and Dylan Harper (questionable, right ankle sprain); either decision reshapes the Spurs frontcourt and backcourt the model priced.",
+   "cards": {
+    "p|4351852|reb|Under": "The morning number was 7.5, and the market has since come a full rebound toward us at 6.5, which is the kind of move the report wants but also means most of the value is gone: play-to is +108 and the current price is +103. The game-script split is the real story: he goes under in 63% of sims where it stays within 9 but 46% when BOS wins by 10+. What makes this wrong is Wembanyama sitting, which would open the glass for Boston's bigs, plus the 90% availability on Robinson himself.",
+    "p|3078576|reb|Under": "White's case rests on his own pattern against posted lines, under in 9 of 13 tracked games and 7 of his last 10 under 3.5, with a 40% blowout rate that could shorten his night. The warning is loud and specific: against SA he is 0 of 5 under 3.5, averaging 6.3 rebounds per game in 3 meetings, so this opponent has broken the pattern before. The line has held at 3.5 all day and the price is back at \u2212137, still past the \u2212131 play-to."
+   },
+   "leans_note": "SA -2.5 at \u2212109 has the sim at 56% versus DraftKings 50%, but it is past the play-to and game lines are 55-69 on the season, so treat it as a lean only.",
+   "patterns_note": "Patterns has 0 Confident trends and 1 Consider-tier list for tonight, led by Derrick White under 1.5 TPM (score 78, 164 old bets at 51% hit), plus a cluster of under-R+A trends keyed to a game total of 216 or less (249 old bets, 56% hit, 111 live); 74 trends are still building, and none of this is a play by itself.",
+   "sources": [
+    {
+     "title": "Eurohoops: Wemby questionable for NBA Cup Final, 'I intend to play'",
+     "url": "https://www.eurohoops.net/en/nba-news/2047701/victor-wembanyama-talks-injury-status-cup-final-san-antonio-spurs-nba/"
+    },
+    {
+     "title": "Heavy: Celtics get major break ahead of NBA Cup Final against Spurs",
+     "url": "https://heavy.com/sports/nba/boston-celtics/celtics-nba-cup-final-spurs-injuries/"
+    },
+    {
+     "title": "BasketballNews: Spurs vs Celtics injury report for NBA Cup Final",
+     "url": "https://www.basketballnews.com/news/basketballnews-nba-active-news-san-antonio-spurs-vs-boston-celtics-injury-report-reveals-victor-wembanyamas-status-for-nba-cup-final/"
+    },
+    {
+     "title": "ClutchPoints: Castle on Harper's ankle before the NBA Cup Final",
+     "url": "https://clutchpoints.com/nba/san-antonio-spurs/spurs-news-stephon-castle-dylan-harper-injury-prediction-nba-cup-final-celtics"
+    }
+   ],
+   "changes_at_write": 13
   }
  ],
- "overrides": [],
+ "overrides": [
+  {
+   "at": "2026-12-11T19:43:33Z",
+   "edition": "midday",
+   "key": "p|4351852|reb|Under",
+   "action": "flag",
+   "reason": "Wembanyama is officially questionable with a left knee contusion for the Cup Final; if he sits, Boston's rebounding chances rise and this under gets harder, so wait for his status before tip.",
+   "source": "https://www.eurohoops.net/en/nba-news/2047701/victor-wembanyama-talks-injury-status-cup-final-san-antonio-spurs-nba/"
+  },
+  {
+   "at": "2026-12-11T19:43:33Z",
+   "edition": "midday",
+   "key": "g|401909456|spread|away",
+   "action": "flag",
+   "reason": "The Cup Final is played at a neutral site (Hinkle Fieldhouse, Indianapolis), not in Boston, and Dylan Harper is questionable with a right ankle sprain, so check how the sim treated venue and Harper before leaning SA.",
+   "source": "https://clutchpoints.com/nba/san-antonio-spurs/spurs-news-stephon-castle-dylan-harper-injury-prediction-nba-cup-final-celtics"
+  }
+ ],
  "alerts": 4,
  "slate": {
   "games": 1,
@@ -769,5 +832,5 @@
   ]
  },
  "patterns_n": 11526,
- "updated": "2026-12-11T19:30:36Z"
+ "updated": "2026-12-11T19:43:33Z"
 }
