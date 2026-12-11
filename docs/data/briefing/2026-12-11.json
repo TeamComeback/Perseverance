@@ -25,16 +25,16 @@
    "start": "2026-12-12T01:00Z",
    "side": "Under",
    "point": 6.5,
-   "dec": 2.06,
-   "am": 106,
-   "conv": 32,
+   "dec": 2.03,
+   "am": 103,
+   "conv": 33,
    "tier": "Pass",
-   "p": 0.472,
-   "p_sim": 0.572,
-   "p_mkt": 0.454,
-   "p_kalshi": null,
-   "ev": -0.028,
-   "verdict": "Pass \u00b7 Model story: simulation and recent form line up; main risk: availability.",
+   "p": 0.481,
+   "p_sim": 0.574,
+   "p_mkt": 0.462,
+   "p_kalshi": 0.452,
+   "ev": -0.024,
+   "verdict": "Pass \u00b7 Model story: simulation and vs his lines line up; main risk: availability.",
    "home": "BOS",
    "away": "SA",
    "pid": "4351852",
@@ -74,7 +74,7 @@
     },
     {
      "tag": "game script",
-     "t": "Game script: the sim has BOS losing by 5.1 on average. He goes under in 63% of sims where it stays within 9 (41% of games) but 48% when BOS wins by 10+ (19%).",
+     "t": "Game script: the sim has BOS losing by 4.7 on average. He goes under in 63% of sims where it stays within 9 (42% of games) but 46% when BOS wins by 10+ (19%).",
      "rec": null
     }
    ],
@@ -94,8 +94,8 @@
     "risk": "Not certain to play (90%); a late scratch voids it."
    },
    "play_to": {
-    "floor_dec": 2.119,
-    "floor_am": 112,
+    "floor_dec": 2.079,
+    "floor_am": 108,
     "line": null,
     "next": 5.5
    },
@@ -111,14 +111,14 @@
    ],
    "kill": [
     "The line reaching 5.5",
-    "The price at 6.5 going past +112",
+    "The price at 6.5 going past +108",
     "A change in Victor Wembanyama (questionable): the model re-prices on the next run",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 6.5,
     "now": 6.5,
-    "kalshi": null
+    "kalshi": 0.452
    },
    "started": false,
    "published": {
@@ -138,11 +138,8 @@
     }
    },
    "first_seen": "2026-12-11T11:45:26Z",
-   "removed": {
-    "at": "2026-12-11T16:45:44Z",
-    "why": "no longer +EV at tonight's line (6.5 at +104)"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "Past play-to"
   },
   "p|3078576|reb|Under": {
    "key": "p|3078576|reb|Under",
@@ -153,16 +150,16 @@
    "start": "2026-12-12T01:00Z",
    "side": "Under",
    "point": 3.5,
-   "dec": 1.71,
-   "am": -141,
+   "dec": 1.73,
+   "am": -137,
    "conv": 33,
    "tier": "Pass",
-   "p": 0.573,
+   "p": 0.567,
    "p_sim": 0.611,
-   "p_mkt": 0.546,
-   "p_kalshi": 0.54,
-   "ev": -0.019,
-   "verdict": "Pass \u00b7 Form story: recent form and vs his lines line up; main risk: history.",
+   "p_mkt": 0.54,
+   "p_kalshi": 0.545,
+   "ev": -0.02,
+   "verdict": "Pass \u00b7 Form story: vs his lines and blowout line up; main risk: history.",
    "home": "BOS",
    "away": "SA",
    "pid": "3078576",
@@ -226,12 +223,12 @@
    ],
    "story": {
     "angle": "Form",
-    "lead": "Stayed under 3.5 in 7 of his last 10 (3 of the last 5).",
+    "lead": "Has gone under his posted line in 9 of 13 tracked games.",
     "risk": "His history vs SA: 6.3 rebounds/g in 3 games (+13%)."
    },
    "play_to": {
-    "floor_dec": 1.745,
-    "floor_am": -134,
+    "floor_dec": 1.764,
+    "floor_am": -131,
     "line": 3.5,
     "next": 2.5
    },
@@ -247,14 +244,14 @@
    ],
    "kill": [
     "The line reaching 2.5",
-    "The price at 3.5 going past \u2212134",
+    "The price at 3.5 going past \u2212131",
     "A change in Victor Wembanyama (questionable): the model re-prices on the next run",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 3.5,
     "now": 3.5,
-    "kalshi": 0.54
+    "kalshi": 0.545
    },
    "started": false,
    "published": {
@@ -439,37 +436,40 @@
     }
    },
    "first_seen": "2026-12-11T16:45:44Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-12-11T18:01:00Z",
+    "why": "no longer +EV at tonight's line (6.5 at -102)"
+   },
+   "status": "Removed"
   }
  },
  "leans": {
   "g|401909456|spread|away": {
    "key": "g|401909456|spread|away",
    "kind": "spread",
-   "label": "SA -1.5 (SA @ BOS)",
+   "label": "SA -2.5 (SA @ BOS)",
    "espn_id": "401909456",
    "game": "SA @ BOS",
    "start": "2026-12-12T01:00Z",
    "side": "away",
-   "point": -1.5,
-   "dec": 1.86,
-   "am": -116,
+   "point": -2.5,
+   "dec": 1.92,
+   "am": -109,
    "conv": 29,
    "tier": "Pass",
-   "p": 0.519,
-   "p_sim": 0.588,
-   "p_mkt": 0.512,
+   "p": 0.503,
+   "p_sim": 0.565,
+   "p_mkt": 0.496,
    "p_kalshi": null,
    "ev": -0.034,
-   "verdict": "Pass \u00b7 Model story: simulation carries it; main risk: line move.",
+   "verdict": "Pass \u00b7 Model story: simulation carries it; main risk: model record.",
    "home": "BOS",
    "away": "SA",
-   "why": "Sim: SA by 4.7 on average (SA 110.8, BOS 106.1) \u00b7 SA -1.5 covers in 59% of sims vs 51% DraftKings",
+   "why": "Sim: SA by 4.7 on average (SA 110.8, BOS 106.1) \u00b7 SA -2.5 covers in 56% of sims vs 50% DraftKings",
    "for": [
     {
      "tag": "simulation",
-     "t": "Covers in 59% of 10,000 simulated games.",
+     "t": "Covers in 56% of 10,000 simulated games.",
      "rec": [
       3199,
       2789
@@ -477,14 +477,6 @@
     }
    ],
    "against": [
-    {
-     "tag": "line move",
-     "t": "The line has moved against this side since it opened (2.5 to 1.5).",
-     "rec": [
-      377,
-      335
-     ]
-    },
     {
      "tag": "model record",
      "t": "Game lines are the hardest market to beat: in the backtest our team ratings went 696-709 against DraftKings' spreads. Treat this as a lean.",
@@ -496,14 +488,14 @@
    ],
    "story": {
     "angle": "Model",
-    "lead": "Covers in 59% of 10,000 simulated games.",
-    "risk": "The line has moved against this side since it opened (2.5 to 1.5)."
+    "lead": "Covers in 56% of 10,000 simulated games.",
+    "risk": "Game lines are the hardest market to beat: in the backtest our team ratings went 696-709 against DraftKings' spreads. Treat this as a lean."
    },
    "play_to": {
-    "floor_dec": 1.927,
-    "floor_am": -108,
+    "floor_dec": 1.988,
+    "floor_am": -101,
     "line": null,
-    "next": -2.5
+    "next": -3.5
    },
    "watch": [
     {
@@ -524,13 +516,13 @@
     }
    ],
    "kill": [
-    "The line reaching -2.5",
-    "The price at -1.5 going past \u2212108",
+    "The line reaching -3.5",
+    "The price at -2.5 going past \u2212101",
     "A change in Victor Wembanyama (questionable), Dylan Harper (questionable): the model re-prices on the next run"
    ],
    "market": {
     "open": null,
-    "now": -1.5,
+    "now": -2.5,
     "kalshi": null
    },
    "started": false,
@@ -552,7 +544,7 @@
    },
    "first_seen": "2026-12-11T11:45:26Z",
    "removed": null,
-   "status": "Holding"
+   "status": "Past play-to"
   }
  },
  "changes": [
@@ -611,6 +603,41 @@
    "kind": "line",
    "text": "SA -1.5 (SA @ BOS): line -2.5 at \u2212105 \u2192 -1.5 at \u2212116",
    "alert": false
+  },
+  {
+   "at": "2026-12-11T18:01:00Z",
+   "key": "p|3078576|reb|Under",
+   "kind": "line",
+   "text": "Derrick White: line 3.5 at \u2212141 \u2192 3.5 at \u2212137",
+   "alert": false
+  },
+  {
+   "at": "2026-12-11T18:01:00Z",
+   "key": "p|4351852|reb|Under",
+   "kind": "back",
+   "text": "Back on the board: Mitchell Robinson Under 6.5 rebounds at +103",
+   "alert": false
+  },
+  {
+   "at": "2026-12-11T18:01:00Z",
+   "key": "p|4351852|reb|Under",
+   "kind": "line",
+   "text": "Mitchell Robinson: line 6.5 at +106 \u2192 6.5 at +103",
+   "alert": false
+  },
+  {
+   "at": "2026-12-11T18:01:00Z",
+   "key": "p|4845367|ast|Over",
+   "kind": "removed",
+   "text": "Removed: Stephon Castle Over 6.5 assists \u2014 no longer +EV at tonight's line (6.5 at -102)",
+   "alert": true
+  },
+  {
+   "at": "2026-12-11T18:01:00Z",
+   "key": "g|401909456|spread|away",
+   "kind": "line",
+   "text": "SA -2.5 (SA @ BOS): line -1.5 at \u2212116 \u2192 -2.5 at \u2212109 \u2014 past the play-to line; don't add at this number",
+   "alert": false
   }
  ],
  "narratives": [
@@ -636,7 +663,7 @@
   }
  ],
  "overrides": [],
- "alerts": 3,
+ "alerts": 4,
  "slate": {
   "games": 1,
   "to_tip": 1,
@@ -742,5 +769,5 @@
   ]
  },
  "patterns_n": 11526,
- "updated": "2026-12-11T17:45:38Z"
+ "updated": "2026-12-11T18:01:00Z"
 }
