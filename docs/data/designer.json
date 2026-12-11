@@ -1,33 +1,39 @@
 {
- "updated": "2026-12-10T00:11:28Z",
+ "updated": "2026-12-11T02:50:22Z",
  "rules": {
-  "cap": 7,
+  "cap": 6,
   "caps": {}
  },
  "audit": {
-  "at": "2026-12-10T00:11:28Z",
-  "files": 75,
+  "at": "2026-12-11T02:50:22Z",
+  "files": 88,
   "long_lists": {
-   "alerts.json": 270,
-   "board.json": 113,
+   "alerts.json": 277,
+   "board.json": 124,
    "budget.json": 1500,
-   "city_log.json": 161,
-   "city_trace.json": 215,
+   "budget_page.json": 60,
+   "city_log.json": 158,
+   "city_trace.json": 220,
    "edgelab_state.json": 784,
    "h2h.json": 441,
-   "history.json": 408,
-   "inj_seen.json": 298,
-   "lines.json": 4720,
+   "history.json": 423,
+   "inj_seen.json": 302,
+   "lines.json": 5167,
    "live_track.json": 400,
    "matchup_hist.json": 15537,
+   "orion.json": 1676,
    "overseer_ledger.json": 300,
-   "overseer_log.json": 117,
+   "overseer_log.json": 147,
    "overseer_series.json": 192,
-   "players.json": 298,
-   "props.json": 298,
+   "players.json": 302,
+   "props.json": 442,
+   "ranked.json": 894,
    "sentinel_archive.json": 10638,
-   "sentinel_veto.json": 173,
+   "sentinel_veto.json": 1089,
+   "stamp.json": 287,
    "state.json": 300,
+   "state_lite.json": 300,
+   "synapse_hist.json": 150,
    "track.json": 60
   },
   "no_screen": [
@@ -46,6 +52,7 @@
    "line_watch.json",
    "lineups.json",
    "matchtop_state.json",
+   "orion_live.json",
    "orion_watch.json",
    "overseer_log.json",
    "overseer_review.json",
@@ -58,10 +65,20 @@
    "simtop_log.json",
    "simtop_state.json",
    "sos_track.json",
+   "stamp.json",
+   "synapse_2h.json",
+   "synapse_bt.json",
+   "synapse_hist.json",
+   "synapse_log.json",
    "team_track.json"
   ]
  },
  "proposals": [],
+ "load": {
+  "latest": null,
+  "flag": null,
+  "budget_ms": null
+ },
  "notes": null,
  "history": [
   {
@@ -81,6 +98,12 @@
    "cap": 7,
    "long": 21,
    "no_screen": 28
+  },
+  {
+   "at": "2026-12-11T02:50:22Z",
+   "cap": 6,
+   "long": 27,
+   "no_screen": 34
   }
  ]
 }

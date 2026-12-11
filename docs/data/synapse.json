@@ -1,0 +1,417 @@
+{
+ "scoreboard": {},
+ "h2_live": {
+  "n": 190,
+  "ll_base": 0.5582,
+  "ll_shadow": 0.5662,
+  "verdict": "no help yet"
+ },
+ "contribution": [
+  {
+   "agent": "research",
+   "name": "Research (lineups, projections)",
+   "file": "players.json",
+   "readers": [
+    "agents",
+    "kalshi",
+    "matchtop",
+    "orion",
+    "proplog",
+    "roster",
+    "saved",
+    "sostrack",
+    "team_model"
+   ],
+   "shown": true,
+   "feeds": "bets"
+  },
+  {
+   "agent": "sim",
+   "name": "Simulations",
+   "file": "sims.json",
+   "readers": [
+    "carpet",
+    "matchtop",
+    "orion",
+    "ourbook",
+    "proplog",
+    "simtop"
+   ],
+   "shown": true,
+   "feeds": "bets"
+  },
+  {
+   "agent": "dk",
+   "name": "DraftKings lines",
+   "file": "dk/{today}.json",
+   "readers": [
+    "edgelab"
+   ],
+   "shown": false,
+   "feeds": "learning"
+  },
+  {
+   "agent": "kalshi",
+   "name": "Kalshi, second market",
+   "file": "kalshi/{today}.json",
+   "readers": [
+    "synapse"
+   ],
+   "shown": false,
+   "feeds": "learning",
+   "how": "second-market prices compared with DraftKings by Orion and the book-consistency check"
+  },
+  {
+   "agent": "scout",
+   "name": "Scout (odds board)",
+   "file": "board.json",
+   "readers": [
+    "agents",
+    "convmodel",
+    "overlearn",
+    "props",
+    "research",
+    "sentinel",
+    "sharp"
+   ],
+   "shown": true,
+   "feeds": "bets"
+  },
+  {
+   "agent": "sharp",
+   "name": "Sharp Watch",
+   "file": "sharp.json",
+   "readers": [
+    "synapse"
+   ],
+   "shown": true,
+   "feeds": "learning"
+  },
+  {
+   "agent": "script",
+   "name": "Game Script and live tracking",
+   "file": "live_track.json",
+   "readers": [
+    "dk",
+    "sentinel"
+   ],
+   "shown": true,
+   "feeds": "bets"
+  },
+  {
+   "agent": "scoreboard",
+   "name": "Model vs market scoreboard",
+   "file": "scoreboard.json",
+   "readers": [
+    "agents",
+    "convmodel",
+    "overlearn",
+    "props",
+    "sentinel"
+   ],
+   "shown": true,
+   "feeds": "bets"
+  },
+  {
+   "agent": "team",
+   "name": "Team model",
+   "file": "team_model.json",
+   "readers": [
+    "synapse",
+    "team_model"
+   ],
+   "shown": true,
+   "feeds": "learning"
+  },
+  {
+   "agent": "calibrator",
+   "name": "Calibration",
+   "file": "calibration.json",
+   "readers": [
+    "calib",
+    "overlearn"
+   ],
+   "shown": true,
+   "feeds": "learning"
+  },
+  {
+   "agent": "anchor",
+   "name": "Anchor",
+   "file": "anchor.json",
+   "readers": [
+    "props"
+   ],
+   "shown": false,
+   "feeds": "bets"
+  },
+  {
+   "agent": "conviction",
+   "name": "Conviction switch",
+   "file": "conv_switch.json",
+   "readers": [
+    "convmodel",
+    "convswitch",
+    "overlearn"
+   ],
+   "shown": true,
+   "feeds": "learning"
+  },
+  {
+   "agent": "ourbook",
+   "name": "Our book",
+   "file": "ourbook_track.json",
+   "readers": [
+    "ourbook"
+   ],
+   "shown": true,
+   "feeds": "bets"
+  },
+  {
+   "agent": "briefing",
+   "name": "Daily Briefing",
+   "file": "briefing_track.json",
+   "readers": [
+    "sentinel"
+   ],
+   "shown": true,
+   "feeds": "learning"
+  },
+  {
+   "agent": "edgelab",
+   "name": "Edge Lab",
+   "file": "edgelab.json",
+   "readers": [
+    "sentinel"
+   ],
+   "shown": true,
+   "feeds": "learning"
+  },
+  {
+   "agent": "matchtop",
+   "name": "Matchup top 5",
+   "file": "matchtop.json",
+   "readers": [
+    "sentinel"
+   ],
+   "shown": true,
+   "feeds": "learning"
+  },
+  {
+   "agent": "backtester",
+   "name": "Backtester (weekly)",
+   "file": "backtest.json",
+   "readers": [
+    "agents",
+    "backtest",
+    "odds",
+    "synapse"
+   ],
+   "shown": true,
+   "feeds": "bets"
+  },
+  {
+   "agent": "newsroom",
+   "name": "Newsroom",
+   "file": "agents/news.json",
+   "readers": [
+    "synapse"
+   ],
+   "shown": false,
+   "feeds": "learning",
+   "how": "tags open bets in shadow (agents.tag), graded by the Overseer's learning layer"
+  },
+  {
+   "agent": "skeptic",
+   "name": "Skeptic",
+   "file": "agents/holds.json",
+   "readers": [
+    "synapse"
+   ],
+   "shown": false,
+   "feeds": "learning",
+   "how": "tags open bets in shadow (agents.tag), graded by the Overseer's learning layer"
+  },
+  {
+   "agent": "strategist",
+   "name": "Strategist",
+   "file": "agents/strategy.json",
+   "readers": [
+    "professor"
+   ],
+   "shown": false,
+   "feeds": "learning"
+  },
+  {
+   "agent": "auditor",
+   "name": "Auditor",
+   "file": "agents/audit.json",
+   "readers": [
+    "synapse"
+   ],
+   "shown": false,
+   "feeds": "learning",
+   "how": "weekly promote / keep / bench scorecard for every agent"
+  },
+  {
+   "agent": "h2h",
+   "name": "Head to head history",
+   "file": "h2h.json",
+   "readers": [
+    "professor"
+   ],
+   "shown": true,
+   "feeds": "learning"
+  },
+  {
+   "agent": "professor",
+   "name": "Professor (research director)",
+   "file": "agents/professor.json",
+   "readers": [
+    "sentinel"
+   ],
+   "shown": true,
+   "feeds": "learning"
+  },
+  {
+   "agent": "lab",
+   "name": "Professor's lab (backtests and shadows)",
+   "file": "professor_lab.json",
+   "readers": [
+    "sentinel"
+   ],
+   "shown": true,
+   "feeds": "learning"
+  },
+  {
+   "agent": "designer",
+   "name": "Designer (dashboard readability)",
+   "file": "designer.json",
+   "readers": [
+    "agents"
+   ],
+   "shown": true,
+   "feeds": "bets"
+  },
+  {
+   "agent": "synapse",
+   "name": "Synapse (shadow links, who feeds the model)",
+   "file": "synapse.json",
+   "readers": [],
+   "shown": true,
+   "feeds": "display"
+  },
+  {
+   "agent": "chief",
+   "name": "Chief of Staff (scorecard)",
+   "file": "agents.json",
+   "readers": [
+    "agents",
+    "overlearn",
+    "sentinel"
+   ],
+   "shown": true,
+   "feeds": "bets"
+  },
+  {
+   "agent": "inspector",
+   "name": "Inspector (self-checks)",
+   "file": "checks.json",
+   "readers": [
+    "synapse"
+   ],
+   "shown": true,
+   "feeds": "monitor",
+   "how": "the Inspector's health checks (monitoring)"
+  },
+  {
+   "agent": "bookkeeper",
+   "name": "Bookkeeper (ledger)",
+   "file": "state.json",
+   "readers": [
+    "agents",
+    "carpet",
+    "edgelab",
+    "matchtop",
+    "odds",
+    "overlearn",
+    "professor",
+    "research",
+    "sentinel",
+    "sharp",
+    "simtop"
+   ],
+   "shown": true,
+   "feeds": "bets"
+  },
+  {
+   "agent": "planner",
+   "name": "City Planner",
+   "file": "city_live.json",
+   "readers": [
+    "synapse"
+   ],
+   "shown": false,
+   "feeds": "display",
+   "how": "the city view (display)"
+  },
+  {
+   "agent": "sentinel",
+   "name": "Sentinel (victory against the books)",
+   "file": "sentinel.json",
+   "readers": [
+    "agents",
+    "synapse"
+   ],
+   "shown": true,
+   "feeds": "bets"
+  },
+  {
+   "agent": "sentinel_mind",
+   "name": "Sentinel's mind (daily review)",
+   "file": "agents/sentinel.json",
+   "readers": [
+    "synapse"
+   ],
+   "shown": true,
+   "feeds": "learning",
+   "how": "the Sentinel mind's proposals, scored by its own engine"
+  },
+  {
+   "agent": "orion",
+   "name": "Orion (live props)",
+   "file": "orion.json",
+   "readers": [
+    "synapse"
+   ],
+   "shown": true,
+   "feeds": "learning",
+   "how": "Orion grades its own live calls and tunes its parameters from them"
+  }
+ ],
+ "idle": [],
+ "history_test": {
+  "stl": {
+   "lines": 203,
+   "over_rate": 0.498,
+   "ll_market": 0.6563,
+   "ll_model": 0.6645,
+   "ll_blend": 0.6568,
+   "paper_bets": 94,
+   "paper_won": 41,
+   "paper_roi": -0.0411,
+   "verdict": "market better so far"
+  },
+  "blk": {
+   "lines": 70,
+   "over_rate": 0.471,
+   "ll_market": 0.629,
+   "ll_model": 0.6346,
+   "ll_blend": 0.6274,
+   "paper_bets": 33,
+   "paper_won": 15,
+   "paper_roi": -0.133,
+   "verdict": "market better so far"
+  }
+ },
+ "updated": "2026-12-11T02:50:21Z"
+}
