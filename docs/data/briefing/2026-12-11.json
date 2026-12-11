@@ -289,16 +289,16 @@
    "start": "2026-12-12T01:00Z",
    "side": "Over",
    "point": 6.5,
-   "dec": 1.9,
-   "am": -111,
-   "conv": 32,
+   "dec": 2.13,
+   "am": 113,
+   "conv": 34,
    "tier": "Pass",
-   "p": 0.512,
-   "p_sim": 0.524,
-   "p_mkt": 0.492,
-   "p_kalshi": 0.5,
-   "ev": -0.027,
-   "verdict": "Pass \u00b7 Role story: teammate out and cushion line up; main risk: minutes.",
+   "p": 0.459,
+   "p_sim": 0.493,
+   "p_mkt": 0.44,
+   "p_kalshi": 0.478,
+   "ev": -0.023,
+   "verdict": "Pass \u00b7 Role story: teammate out and cushion line up; main risk: market.",
    "home": "BOS",
    "away": "SA",
    "pid": "4845367",
@@ -307,7 +307,7 @@
    "opp": "BOS",
    "stat": "ast",
    "proj": 7.5,
-   "sim": 6.8,
+   "sim": 6.6,
    "ob_ind": 6.5,
    "avg10": 7.9,
    "minutes": 35.7,
@@ -318,14 +318,6 @@
      "rec": [
       58,
       37
-     ]
-    },
-    {
-     "tag": "recent form",
-     "t": "Cleared 6.5 in 7 of his last 10 (3 of the last 5).",
-     "rec": [
-      2964,
-      2619
      ]
     },
     {
@@ -345,6 +337,11 @@
      ]
     },
     {
+     "tag": "game script",
+     "t": "Game script: the sim has SA winning by 5.0 on average. He goes over in 55% of sims where SA wins by 10+ (39% of games) but 36% when SA loses by 10+ (19%).",
+     "rec": null
+    },
+    {
      "tag": "the numbers",
      "t": "Projection 7.5, last-10 average 7.9 against a line of 6.5.",
      "rec": null
@@ -361,18 +358,10 @@
     },
     {
      "tag": "Vegas",
-     "t": "Vegas team total -3 vs model.",
+     "t": "Vegas team total -4 vs model.",
      "rec": [
       361,
       330
-     ]
-    },
-    {
-     "tag": "role",
-     "t": "Secure minutes.",
-     "rec": [
-      196,
-      180
      ]
     },
     {
@@ -382,16 +371,24 @@
       3140,
       2898
      ]
+    },
+    {
+     "tag": "market",
+     "t": "You're betting against the market: DraftKings' price says this happens 44% of the time.",
+     "rec": [
+      212,
+      264
+     ]
     }
    ],
    "story": {
     "angle": "Role",
     "lead": "Johnson out: assists +4% tonight. With him off the floor (2,396 possessions) his usage goes 25% \u2192 24%.",
-    "risk": "It misses when the minutes dip: 28.4 minutes in his misses vs 33.5 when he cleared it. He's projected for 35.7 tonight."
+    "risk": "You're betting against the market: DraftKings' price says this happens 44% of the time."
    },
    "play_to": {
-    "floor_dec": 1.953,
-    "floor_am": -105,
+    "floor_dec": 2.179,
+    "floor_am": 118,
     "line": null,
     "next": 7.5
    },
@@ -415,14 +412,14 @@
    ],
    "kill": [
     "The line reaching 7.5",
-    "The price at 6.5 going past \u2212105",
+    "The price at 6.5 going past +118",
     "A change in Victor Wembanyama (questionable), Dylan Harper (questionable): the model re-prices on the next run",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 6.5,
     "now": 6.5,
-    "kalshi": 0.5
+    "kalshi": 0.478
    },
    "started": false,
    "published": {
@@ -442,11 +439,8 @@
     }
    },
    "first_seen": "2026-12-11T16:45:44Z",
-   "removed": {
-    "at": "2026-12-11T18:01:00Z",
-    "why": "no longer +EV at tonight's line (6.5 at -102)"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "New"
   },
   "p|4066354|reb|Under": {
    "key": "p|4066354|reb|Under",
@@ -462,7 +456,7 @@
    "conv": 35,
    "tier": "Pass",
    "p": 0.617,
-   "p_sim": 0.682,
+   "p_sim": 0.714,
    "p_mkt": 0.584,
    "p_kalshi": 0.625,
    "ev": -0.012,
@@ -475,7 +469,7 @@
    "opp": "SA",
    "stat": "reb",
    "proj": 2.8,
-   "sim": 2.9,
+   "sim": 2.8,
    "ob_ind": 2.5,
    "avg10": 2.4,
    "minutes": 29.0,
@@ -506,7 +500,7 @@
     },
     {
      "tag": "blowout",
-     "t": "Blowout risk: 39% of sims end 15+ points apart, when starters sit late.",
+     "t": "Blowout risk: 40% of sims end 15+ points apart, when starters sit late.",
      "rec": [
       1937,
       1816
@@ -514,7 +508,7 @@
     },
     {
      "tag": "the numbers",
-     "t": "Sim average 2.9, projection 2.8, last-10 average 2.4 against a line of 3.5; under in 68% of 10,000 simulated games.",
+     "t": "Sim average 2.8, projection 2.8, last-10 average 2.4 against a line of 3.5; under in 71% of 10,000 simulated games.",
      "rec": null
     }
    ],
@@ -740,8 +734,11 @@
     }
    },
    "first_seen": "2026-12-11T22:30:50Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-12-11T23:01:01Z",
+    "why": "no longer +EV at tonight's line (5.5 at -156)"
+   },
+   "status": "Removed"
   }
  },
  "leans": {
@@ -754,23 +751,23 @@
    "start": "2026-12-12T01:00Z",
    "side": "away",
    "point": -2.5,
-   "dec": 1.92,
-   "am": -109,
-   "conv": 29,
+   "dec": 1.95,
+   "am": -105,
+   "conv": 30,
    "tier": "Pass",
-   "p": 0.503,
-   "p_sim": 0.565,
-   "p_mkt": 0.496,
+   "p": 0.497,
+   "p_sim": 0.573,
+   "p_mkt": 0.488,
    "p_kalshi": null,
-   "ev": -0.034,
+   "ev": -0.032,
    "verdict": "Pass \u00b7 Model story: simulation carries it; main risk: model record.",
    "home": "BOS",
    "away": "SA",
-   "why": "Sim: SA by 4.7 on average (SA 110.8, BOS 106.1) \u00b7 SA -2.5 covers in 56% of sims vs 50% DraftKings",
+   "why": "Sim: SA by 5.0 on average (SA 110.6, BOS 105.7) \u00b7 SA -2.5 covers in 57% of sims vs 49% DraftKings",
    "for": [
     {
      "tag": "simulation",
-     "t": "Covers in 56% of 10,000 simulated games.",
+     "t": "Covers in 57% of 10,000 simulated games.",
      "rec": [
       3199,
       2789
@@ -789,12 +786,12 @@
    ],
    "story": {
     "angle": "Model",
-    "lead": "Covers in 56% of 10,000 simulated games.",
+    "lead": "Covers in 57% of 10,000 simulated games.",
     "risk": "Game lines are the hardest market to beat: in the backtest our team ratings went 696-709 against DraftKings' spreads. Treat this as a lean."
    },
    "play_to": {
-    "floor_dec": 1.988,
-    "floor_am": -101,
+    "floor_dec": 2.012,
+    "floor_am": 101,
     "line": null,
     "next": -3.5
    },
@@ -818,7 +815,7 @@
    ],
    "kill": [
     "The line reaching -3.5",
-    "The price at -2.5 going past \u2212101",
+    "The price at -2.5 going past +101",
     "A change in Victor Wembanyama (questionable), Dylan Harper (questionable): the model re-prices on the next run"
    ],
    "market": {
@@ -844,11 +841,8 @@
     }
    },
    "first_seen": "2026-12-11T11:45:26Z",
-   "removed": {
-    "at": "2026-12-11T22:00:57Z",
-    "why": "other plays ranked higher"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "Past play-to"
   },
   "g|401909456|total|Over": {
    "key": "g|401909456|total|Over",
@@ -962,8 +956,11 @@
     }
    },
    "first_seen": "2026-12-11T22:00:57Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-12-11T23:01:01Z",
+    "why": "confidence fell 31 \u2192 28"
+   },
+   "status": "Removed"
   }
  },
  "changes": [
@@ -1127,6 +1124,48 @@
    "kind": "removed",
    "text": "Removed: Derrick White Under 3.5 rebounds \u2014 no longer +EV at tonight's line (3.5 at -141)",
    "alert": true
+  },
+  {
+   "at": "2026-12-11T23:01:01Z",
+   "key": "p|4845367|ast|Over",
+   "kind": "back",
+   "text": "Back on the board: Stephon Castle Over 6.5 assists at +113",
+   "alert": false
+  },
+  {
+   "at": "2026-12-11T23:01:01Z",
+   "key": "p|4845367|ast|Over",
+   "kind": "line",
+   "text": "Stephon Castle: line 6.5 at \u2212111 \u2192 6.5 at +113",
+   "alert": false
+  },
+  {
+   "at": "2026-12-11T23:01:01Z",
+   "key": "p|4251|reb|Under",
+   "kind": "removed",
+   "text": "Removed: Paul George Under 5.5 rebounds \u2014 no longer +EV at tonight's line (5.5 at -156)",
+   "alert": true
+  },
+  {
+   "at": "2026-12-11T23:01:01Z",
+   "key": "g|401909456|spread|away",
+   "kind": "back",
+   "text": "Back on the board: SA -2.5 (SA @ BOS) at \u2212105",
+   "alert": false
+  },
+  {
+   "at": "2026-12-11T23:01:01Z",
+   "key": "g|401909456|spread|away",
+   "kind": "line",
+   "text": "SA -2.5 (SA @ BOS): line -2.5 at \u2212109 \u2192 -2.5 at \u2212105",
+   "alert": false
+  },
+  {
+   "at": "2026-12-11T23:01:01Z",
+   "key": "g|401909456|total|Over",
+   "kind": "removed",
+   "text": "Removed: SA @ BOS Over 213.5 \u2014 confidence fell 31 \u2192 28",
+   "alert": false
   }
  ],
  "narratives": [
@@ -1223,7 +1262,7 @@
  },
  "patterns_agent": {
   "day": "2026-12-11",
-  "updated": "2026-12-11T22:30:43Z",
+  "updated": "2026-12-11T23:00:50Z",
   "counts": {
    "Confident": 0,
    "Consider": 1,
@@ -1307,5 +1346,5 @@
   ]
  },
  "patterns_n": 11526,
- "updated": "2026-12-11T22:45:26Z"
+ "updated": "2026-12-11T23:01:01Z"
 }
