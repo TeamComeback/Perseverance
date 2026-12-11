@@ -1166,6 +1166,20 @@
    "kind": "removed",
    "text": "Removed: SA @ BOS Over 213.5 \u2014 confidence fell 31 \u2192 28",
    "alert": false
+  },
+  {
+   "at": "2026-12-11T23:36:40Z",
+   "key": "p|4845367|ast|Over",
+   "kind": "override",
+   "text": "Writer flags Stephon Castle Over 6.5 assists: ESPN's Shams Charania reports Dylan Harper is expected to play through his ankle sprain, which would cut into the extra ball-handling this over depends on.",
+   "alert": false
+  },
+  {
+   "at": "2026-12-11T23:36:40Z",
+   "key": "p|4066354|reb|Under",
+   "kind": "override",
+   "text": "Writer flags Payton Pritchard Under 3.5 rebounds: Wembanyama took part in shootaround in Indianapolis and is expected to play; his presence supports this under, but he is still officially questionable, so confirm he is active before tip.",
+   "alert": false
   }
  ],
  "narratives": [
@@ -1220,6 +1234,38 @@
     }
    ],
    "changes_at_write": 13
+  },
+  {
+   "edition": "final",
+   "at": "2026-12-11T23:36:40Z",
+   "author": "claude",
+   "headline": "Cup Final night: Wembanyama and Harper expected to play; Pritchard and Castle remain, three plays dropped as prices moved",
+   "briefing": "Tonight is a one-game slate, the NBA Cup Final between San Antonio and Boston, played on a neutral floor at Hinkle Fieldhouse in Indianapolis. Late reports say Victor Wembanyama (left knee contusion) and Dylan Harper (right ankle sprain) are both expected to play, though both are still officially questionable and the official word is due closer to tip. Boston's injury report is empty, and Keldon Johnson stays out for San Antonio with a hamstring strain. Two props still stand at tonight's line: Payton Pritchard Under 3.5 rebounds and Stephon Castle Over 6.5 assists. Derrick White, Mitchell Robinson and Paul George were all dropped today because the price moved past their play-to numbers, not because of news. The final edition's record is 53-54-0 (-9.65u) and game lines are 55-69 (-19.49u), so treat everything here with restraint.",
+   "cards": {
+    "p|4066354|reb|Under": "This is a market-split pick: Kalshi has it at 63% while DraftKings sits at 58%, and when the two have split that widely the result has gone Kalshi's way 908 of 1635 times. He has also stayed under 3.5 in each of his last 5. At \u2212167 it is still inside the play-to line of \u2212161 on 3.5, but only just. It has to win 63% of the time to break even, and similar players have rebounded slightly better against SA. If Wembanyama were a late scratch, the glass would open up for Boston's guards, so confirm he is active.",
+    "p|4845367|ast|Over": "Castle's case is about his role: with Keldon Johnson out, the model gives him a small assist boost, and he cleared 7.5 in 6 of his last 10. At +113 it is good to +118 on 6.5. It argues against the market, though, since DraftKings implies only 44%, and the pick depends on him getting his projected 35.7 minutes. If Harper plays as reported, the ball-handling is shared more, which is the main way this misses."
+   },
+   "leans_note": "SA -2.5 at \u2212105 is past its play-to line, the sim treats it as an SA by 5.0 game, and the venue is neutral rather than Boston; game lines are 55-69 this stretch, so it is only a lean.",
+   "patterns_note": "Patterns has nothing at Confident tonight: 0 Confident, 1 Consider and 74 still building. Its Consider-level entries on this game are Derrick White under 1.5 TPM (a fade signal, 51% hit) and several R+A unders tied to a game total of 216 or less (56% hit). None of them is a recommended bet.",
+   "sources": [
+    {
+     "title": "Basketnews: Final Wembanyama, Harper injury statuses for NBA Cup final",
+     "url": "https://basketnews.com/news-261092-victor-wembanyama-dylan-harper-final-injury-status-nba-cup-spurs-celtics.html"
+    },
+    {
+     "title": "Rolling Out: Is Victor Wembanyama playing tonight?",
+     "url": "https://rollingout.com/2026/12/11/is-victor-wembanyama-playing-tonight/"
+    },
+    {
+     "title": "Eurohoops: Wemby questionable for NBA Cup Final",
+     "url": "https://www.eurohoops.net/en/nba-news/2047701/victor-wembanyama-talks-injury-status-cup-final-san-antonio-spurs-nba/"
+    },
+    {
+     "title": "ClutchPoints: Castle on Harper injury before Cup final",
+     "url": "https://clutchpoints.com/nba/san-antonio-spurs/spurs-news-stephon-castle-dylan-harper-injury-prediction-nba-cup-final-celtics"
+    }
+   ],
+   "changes_at_write": 29
   }
  ],
  "overrides": [
@@ -1238,6 +1284,22 @@
    "action": "flag",
    "reason": "The Cup Final is played at a neutral site (Hinkle Fieldhouse, Indianapolis), not in Boston, and Dylan Harper is questionable with a right ankle sprain, so check how the sim treated venue and Harper before leaning SA.",
    "source": "https://clutchpoints.com/nba/san-antonio-spurs/spurs-news-stephon-castle-dylan-harper-injury-prediction-nba-cup-final-celtics"
+  },
+  {
+   "at": "2026-12-11T23:36:40Z",
+   "edition": "final",
+   "key": "p|4845367|ast|Over",
+   "action": "flag",
+   "reason": "ESPN's Shams Charania reports Dylan Harper is expected to play through his ankle sprain, which would cut into the extra ball-handling this over depends on.",
+   "source": "https://basketnews.com/news-261092-victor-wembanyama-dylan-harper-final-injury-status-nba-cup-spurs-celtics.html"
+  },
+  {
+   "at": "2026-12-11T23:36:40Z",
+   "edition": "final",
+   "key": "p|4066354|reb|Under",
+   "action": "flag",
+   "reason": "Wembanyama took part in shootaround in Indianapolis and is expected to play; his presence supports this under, but he is still officially questionable, so confirm he is active before tip.",
+   "source": "https://rollingout.com/2026/12/11/is-victor-wembanyama-playing-tonight/"
   }
  ],
  "alerts": 6,
@@ -1346,5 +1408,5 @@
   ]
  },
  "patterns_n": 11526,
- "updated": "2026-12-11T23:30:31Z"
+ "updated": "2026-12-11T23:36:40Z"
 }
