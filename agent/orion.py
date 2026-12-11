@@ -338,6 +338,8 @@ def tick(client=None, budget=None, log=print, P=None, now=None):
         x["at"] = store.iso(now)
         st["calls"][x["id"]] = x
         new += 1
+    for x in gaps:                                  # every gap carries the time Orion first found it (for the log)
+        x["at"] = (st["calls"].get(x["id"]) or {}).get("at") or store.iso(now)
     # better-number alerts (once each)
     sent = 0
     if alerts:
