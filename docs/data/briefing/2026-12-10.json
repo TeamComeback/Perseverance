@@ -32,15 +32,15 @@
    "start": "2026-12-11T03:30Z",
    "side": "Under",
    "point": 2.5,
-   "dec": 1.53,
-   "am": -189,
-   "conv": 38,
+   "dec": 1.54,
+   "am": -185,
+   "conv": 37,
    "tier": "Pass",
-   "p": 0.651,
+   "p": 0.644,
    "p_sim": 0.741,
-   "p_mkt": 0.613,
-   "p_kalshi": 0.611,
-   "ev": -0.004,
+   "p_mkt": 0.606,
+   "p_kalshi": 0.609,
+   "ev": -0.008,
    "verdict": "Pass \u00b7 Matchup story: matchup and matchup strength line up; main risk: thin margin.",
    "home": "LAC",
    "away": "HOU",
@@ -120,21 +120,21 @@
     "risk": "Thin margin: 5 of his last 10 finished within 1 of this number, so it often comes down to one play."
    },
    "play_to": {
-    "floor_dec": 1.536,
-    "floor_am": -187,
+    "floor_dec": 1.553,
+    "floor_am": -181,
     "line": 2.5,
     "next": 1.5
    },
    "watch": [],
    "kill": [
     "The line reaching 1.5",
-    "The price at 2.5 going past \u2212187",
+    "The price at 2.5 going past \u2212181",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 2.5,
     "now": 2.5,
-    "kalshi": 0.611
+    "kalshi": 0.609
    },
    "started": false,
    "published": {
@@ -580,7 +580,7 @@
     "now": 5.5,
     "kalshi": 0.555
    },
-   "started": false,
+   "started": true,
    "published": {
     "at": "2026-12-10T11:45:23Z",
     "edition": "morning",
@@ -599,7 +599,7 @@
    },
    "first_seen": "2026-12-10T11:45:23Z",
    "removed": null,
-   "status": "Past play-to"
+   "status": "Started"
   },
   "p|3157465|reb|Under": {
    "key": "p|3157465|reb|Under",
@@ -1129,7 +1129,7 @@
     "now": 2.5,
     "kalshi": 0.611
    },
-   "started": false,
+   "started": true,
    "published": {
     "at": "2026-12-10T18:03:48Z",
     "edition": "update",
@@ -1148,7 +1148,7 @@
    },
    "first_seen": "2026-12-10T18:03:48Z",
    "removed": null,
-   "status": "Past play-to"
+   "status": "Started"
   },
   "p|4432639|reb|Under": {
    "key": "p|4432639|reb|Under",
@@ -1429,8 +1429,11 @@
     }
    },
    "first_seen": "2026-12-10T22:02:33Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-12-11T00:54:25Z",
+    "why": "the ranked board's side flipped"
+   },
+   "status": "Removed"
   },
   "p|4870562|reb|Under": {
    "key": "p|4870562|reb|Under",
@@ -1566,6 +1569,153 @@
     "why": "no longer +EV at tonight's line (5.5 at -147)"
    },
    "status": "Removed"
+  },
+  "p|4601023|ast|Over": {
+   "key": "p|4601023|ast|Over",
+   "kind": "prop",
+   "label": "Oso Ighodaro Over 2.5 assists",
+   "espn_id": "401937113",
+   "game": "OKC @ PHX",
+   "start": "2026-12-11T02:00Z",
+   "side": "Over",
+   "point": 2.5,
+   "dec": 2.32,
+   "am": 132,
+   "conv": 36,
+   "tier": "Pass",
+   "p": 0.424,
+   "p_sim": 0.751,
+   "p_mkt": 0.404,
+   "p_kalshi": 0.408,
+   "ev": -0.017,
+   "verdict": "Pass \u00b7 Matchup story: history and matchup line up; main risk: market.",
+   "home": "PHX",
+   "away": "OKC",
+   "pid": "4601023",
+   "name": "Oso Ighodaro",
+   "team": "PHX",
+   "opp": "OKC",
+   "stat": "ast",
+   "proj": 3.4,
+   "sim": 3.9,
+   "ob_ind": 3.5,
+   "avg10": 3,
+   "minutes": 25.4,
+   "for": [
+    {
+     "tag": "recent form",
+     "t": "Cleared 2.5 in 6 of his last 10 (4 of the last 5).",
+     "rec": [
+      2727,
+      2406
+     ]
+    },
+    {
+     "tag": "history",
+     "t": "His history vs OKC: 3.3 assists/g in 9 games (+9%).",
+     "rec": [
+      972,
+      917
+     ]
+    },
+    {
+     "tag": "matchup",
+     "t": "OKC gives power forwards +8% assists vs their norm (#2 softest of 30).",
+     "rec": [
+      2070,
+      1973
+     ]
+    },
+    {
+     "tag": "role tonight",
+     "t": "Minutes up tonight: +1.3 min with Kennard out.",
+     "rec": [
+      568,
+      605
+     ]
+    },
+    {
+     "tag": "the numbers",
+     "t": "Sim average 3.9, projection 3.4, last-10 average 3 against a line of 2.5; over in 75% of 10,000 simulated games.",
+     "rec": null
+    }
+   ],
+   "against": [
+    {
+     "tag": "similar players",
+     "t": "Players with his profile: -4% assists vs OKC (141 close comps).",
+     "rec": [
+      1210,
+      1046
+     ]
+    },
+    {
+     "tag": "thin margin",
+     "t": "Thin margin: 6 of his last 10 finished within 1 of this number, so it often comes down to one play.",
+     "rec": [
+      1306,
+      1236
+     ]
+    },
+    {
+     "tag": "model record",
+     "t": "The market has out-predicted the model on assists this season, so lean on the price here.",
+     "rec": [
+      1288,
+      1260
+     ]
+    },
+    {
+     "tag": "market",
+     "t": "You're betting against the market: DraftKings' price says this happens 40% of the time.",
+     "rec": [
+      202,
+      255
+     ]
+    }
+   ],
+   "story": {
+    "angle": "Matchup",
+    "lead": "His history vs OKC: 3.3 assists/g in 9 games (+9%).",
+    "risk": "You're betting against the market: DraftKings' price says this happens 40% of the time."
+   },
+   "play_to": {
+    "floor_dec": 2.358,
+    "floor_am": 136,
+    "line": null,
+    "next": 3.5
+   },
+   "watch": [],
+   "kill": [
+    "The line reaching 3.5",
+    "The price at 2.5 going past +136",
+    "His minutes projection falling 15% or more"
+   ],
+   "market": {
+    "open": 2.5,
+    "now": 2.5,
+    "kalshi": 0.408
+   },
+   "started": false,
+   "published": {
+    "at": "2026-12-11T00:54:25Z",
+    "edition": "update",
+    "point": 2.5,
+    "dec": 2.32,
+    "am": 132,
+    "conv": 36,
+    "tier": "Pass",
+    "p": 0.424,
+    "play_to": {
+     "floor_dec": 2.358,
+     "floor_am": 136,
+     "line": null,
+     "next": 3.5
+    }
+   },
+   "first_seen": "2026-12-11T00:54:25Z",
+   "removed": null,
+   "status": "Past play-to"
   }
  },
  "leans": {
@@ -1578,19 +1728,19 @@
    "start": "2026-12-11T03:00Z",
    "side": "away",
    "point": 6.5,
-   "dec": 1.9,
-   "am": -111,
+   "dec": 1.87,
+   "am": -115,
    "conv": 31,
    "tier": "Pass",
-   "p": 0.511,
+   "p": 0.519,
    "p_sim": 0.609,
-   "p_mkt": 0.5,
+   "p_mkt": 0.509,
    "p_kalshi": null,
    "ev": -0.029,
    "verdict": "Pass \u00b7 Model story: simulation and who's out line up.",
    "home": "LAL",
    "away": "UTAH",
-   "why": "Sim: LAL by 2.0 on average (UTAH 110.5, LAL 112.5) \u00b7 UTAH +6.5 covers in 61% of sims vs 50% DraftKings",
+   "why": "Sim: LAL by 2.0 on average (UTAH 110.5, LAL 112.5) \u00b7 UTAH +6.5 covers in 61% of sims vs 51% DraftKings",
    "for": [
     {
      "tag": "simulation",
@@ -1618,8 +1768,8 @@
     "risk": null
    },
    "play_to": {
-    "floor_dec": 1.957,
-    "floor_am": -104,
+    "floor_dec": 1.927,
+    "floor_am": -108,
     "line": null,
     "next": 5.5
    },
@@ -1643,7 +1793,7 @@
    ],
    "kill": [
     "The line reaching 5.5",
-    "The price at 6.5 going past \u2212104"
+    "The price at 6.5 going past \u2212108"
    ],
    "market": {
     "open": null,
@@ -1747,7 +1897,7 @@
     "now": 234.5,
     "kalshi": null
    },
-   "started": false,
+   "started": true,
    "published": {
     "at": "2026-12-10T11:45:23Z",
     "edition": "morning",
@@ -1766,7 +1916,7 @@
    },
    "first_seen": "2026-12-10T11:45:23Z",
    "removed": null,
-   "status": "Holding"
+   "status": "Started"
   },
   "g|401937108|spread|away": {
    "key": "g|401937108|spread|away",
@@ -1828,7 +1978,7 @@
     "now": 8.5,
     "kalshi": null
    },
-   "started": false,
+   "started": true,
    "published": {
     "at": "2026-12-10T11:45:23Z",
     "edition": "morning",
@@ -1847,7 +1997,7 @@
    },
    "first_seen": "2026-12-10T11:45:23Z",
    "removed": null,
-   "status": "Holding"
+   "status": "Started"
   },
   "g|401938765|spread|away": {
    "key": "g|401938765|spread|away",
@@ -1862,15 +2012,15 @@
    "am": -106,
    "conv": 29,
    "tier": "Pass",
-   "p": 0.498,
-   "p_sim": 0.561,
+   "p": 0.497,
+   "p_sim": 0.556,
    "p_mkt": 0.491,
    "p_kalshi": null,
-   "ev": -0.034,
+   "ev": -0.035,
    "verdict": "Pass \u00b7 Model story: simulation and team model line up; main risk: who's out.",
    "home": "DAL",
    "away": "POR",
-   "why": "Sim: POR by 1.5 on average (POR 114.9, DAL 113.4) \u00b7 POR +1.5 covers in 56% of sims vs 49% DraftKings",
+   "why": "Sim: POR by 1.4 on average (POR 115.1, DAL 113.7) \u00b7 POR +1.5 covers in 56% of sims vs 49% DraftKings",
    "for": [
     {
      "tag": "simulation",
@@ -1899,7 +2049,7 @@
     "risk": "POR without Damian Lillard, Jrue Holiday, Robert Williams III: worth about 3.1 points."
    },
    "play_to": {
-    "floor_dec": 2.008,
+    "floor_dec": 2.012,
     "floor_am": 101,
     "line": null,
     "next": 0.5
@@ -2462,7 +2612,7 @@
     "now": 234.5,
     "kalshi": null
    },
-   "started": false,
+   "started": true,
    "published": {
     "at": "2026-12-10T16:47:01Z",
     "edition": "update",
@@ -2481,7 +2631,7 @@
    },
    "first_seen": "2026-12-10T16:47:01Z",
    "removed": null,
-   "status": "Past play-to"
+   "status": "Started"
   },
   "g|401938680|total|Over": {
    "key": "g|401938680|total|Over",
@@ -3407,6 +3557,34 @@
    "kind": "removed",
    "text": "Removed: HOU @ LAC Under 220.5 \u2014 line moved 220.5 \u2192 222.5",
    "alert": false
+  },
+  {
+   "at": "2026-12-11T00:54:25Z",
+   "key": "p|4396907|reb|Under",
+   "kind": "line",
+   "text": "Darius Garland: line 2.5 at \u2212189 \u2192 2.5 at \u2212185",
+   "alert": false
+  },
+  {
+   "at": "2026-12-11T00:54:25Z",
+   "key": "p|4601023|ast|Over",
+   "kind": "added",
+   "text": "Added: Oso Ighodaro Over 2.5 assists at +132, conviction 36",
+   "alert": true
+  },
+  {
+   "at": "2026-12-11T00:54:25Z",
+   "key": "p|4397002|reb|Under",
+   "kind": "removed",
+   "text": "Removed: Ayo Dosunmu Under 4.5 rebounds \u2014 the ranked board's side flipped",
+   "alert": true
+  },
+  {
+   "at": "2026-12-11T00:54:25Z",
+   "key": "g|401937115|spread|away",
+   "kind": "line",
+   "text": "UTAH +6.5 (UTAH @ LAL): line 6.5 at \u2212111 \u2192 6.5 at \u2212115",
+   "alert": false
   }
  ],
  "narratives": [
@@ -3628,10 +3806,10 @@
  "alerts": 6,
  "slate": {
   "games": 13,
-  "to_tip": 13,
+  "to_tip": 7,
   "first": "2026-12-11T00:00Z",
   "questionable": [],
-  "picks": 11
+  "picks": 12
  },
  "leans_record": {
   "w": 52,
@@ -3641,7 +3819,7 @@
  },
  "patterns_agent": {
   "day": "2026-12-10",
-  "updated": "2026-12-10T22:45:56Z",
+  "updated": "2026-12-11T00:45:44Z",
   "counts": {
    "Confident": 0,
    "Consider": 1,
@@ -3651,7 +3829,7 @@
   },
   "cards": [
    {
-    "text": "Kentavious Caldwell-Pope under 0.5 TPM",
+    "text": "Dillon Brooks under 1.5 TPM",
     "tier": "Consider",
     "mkt": "tpm",
     "label": "Cleared this line in 8+ of his last 10 (fade it)",
@@ -3662,11 +3840,11 @@
     "mech": "regression"
    },
    {
-    "text": "Keon Ellis under 0.5 TPM",
+    "text": "Kentavious Caldwell-Pope under 0.5 TPM",
     "tier": "Consider",
     "mkt": "tpm",
     "label": "Cleared this line in 8+ of his last 10 (fade it)",
-    "score": 70.5,
+    "score": 71.5,
     "n": 156,
     "hit": 0.5128205128205128,
     "live_n": 17,
@@ -3674,17 +3852,6 @@
    },
    {
     "text": "Brayden Burries under 0.5 TPM",
-    "tier": "Consider",
-    "mkt": "tpm",
-    "label": "Cleared this line in 8+ of his last 10 (fade it)",
-    "score": 70.5,
-    "n": 156,
-    "hit": 0.5128205128205128,
-    "live_n": 17,
-    "mech": "regression"
-   },
-   {
-    "text": "Dillon Brooks under 1.5 TPM",
     "tier": "Consider",
     "mkt": "tpm",
     "label": "Cleared this line in 8+ of his last 10 (fade it)",
@@ -3706,11 +3873,22 @@
     "mech": "regression"
    },
    {
+    "text": "Keon Ellis under 0.5 TPM",
+    "tier": "Consider",
+    "mkt": "tpm",
+    "label": "Cleared this line in 8+ of his last 10 (fade it)",
+    "score": 66.5,
+    "n": 156,
+    "hit": 0.5128205128205128,
+    "live_n": 17,
+    "mech": "regression"
+   },
+   {
     "text": "Alex Sarr under 0.5 TPM",
     "tier": "Consider",
     "mkt": "tpm",
     "label": "Cleared this line in 8+ of his last 10 (fade it)",
-    "score": 70.5,
+    "score": 66.5,
     "n": 156,
     "hit": 0.5128205128205128,
     "live_n": 17,
@@ -3725,5 +3903,5 @@
   ]
  },
  "patterns_n": 10638,
- "updated": "2026-12-11T00:38:37Z"
+ "updated": "2026-12-11T00:54:25Z"
 }
