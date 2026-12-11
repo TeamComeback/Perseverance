@@ -138,8 +138,11 @@
     }
    },
    "first_seen": "2026-12-11T11:45:26Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-12-11T22:00:57Z",
+    "why": "no longer +EV at tonight's line (6.5 at +104)"
+   },
+   "status": "Removed"
   },
   "p|3078576|reb|Under": {
    "key": "p|3078576|reb|Under",
@@ -150,16 +153,16 @@
    "start": "2026-12-12T01:00Z",
    "side": "Under",
    "point": 3.5,
-   "dec": 1.73,
-   "am": -137,
-   "conv": 33,
+   "dec": 1.72,
+   "am": -139,
+   "conv": 34,
    "tier": "Pass",
-   "p": 0.567,
-   "p_sim": 0.611,
-   "p_mkt": 0.54,
+   "p": 0.571,
+   "p_sim": 0.59,
+   "p_mkt": 0.544,
    "p_kalshi": 0.545,
-   "ev": -0.02,
-   "verdict": "Pass \u00b7 Form story: vs his lines and blowout line up; main risk: history.",
+   "ev": -0.019,
+   "verdict": "Pass \u00b7 Form story: recent form and vs his lines line up; main risk: history.",
    "home": "BOS",
    "away": "SA",
    "pid": "3078576",
@@ -168,7 +171,7 @@
    "opp": "SA",
    "stat": "reb",
    "proj": 3.1,
-   "sim": 3.2,
+   "sim": 3.3,
    "ob_ind": 2.5,
    "avg10": 3.4,
    "minutes": 29.8,
@@ -183,7 +186,7 @@
     },
     {
      "tag": "blowout",
-     "t": "Blowout risk: 40% of sims end 15+ points apart, when starters sit late.",
+     "t": "Blowout risk: 39% of sims end 15+ points apart, when starters sit late.",
      "rec": [
       1937,
       1816
@@ -199,7 +202,7 @@
     },
     {
      "tag": "the numbers",
-     "t": "Sim average 3.2, projection 3.1 against a line of 3.5; under in 61% of 10,000 simulated games.",
+     "t": "Sim average 3.3, projection 3.1 against a line of 3.5; under in 59% of 10,000 simulated games.",
      "rec": null
     }
    ],
@@ -223,12 +226,12 @@
    ],
    "story": {
     "angle": "Form",
-    "lead": "Has gone under his posted line in 9 of 13 tracked games.",
+    "lead": "Stayed under 3.5 in 7 of his last 10 (3 of the last 5).",
     "risk": "His history vs SA: 6.3 rebounds/g in 3 games (+13%)."
    },
    "play_to": {
-    "floor_dec": 1.764,
-    "floor_am": -131,
+    "floor_dec": 1.751,
+    "floor_am": -133,
     "line": 3.5,
     "next": 2.5
    },
@@ -244,7 +247,7 @@
    ],
    "kill": [
     "The line reaching 2.5",
-    "The price at 3.5 going past \u2212131",
+    "The price at 3.5 going past \u2212133",
     "A change in Victor Wembanyama (questionable): the model re-prices on the next run",
     "His minutes projection falling 15% or more"
    ],
@@ -441,6 +444,155 @@
     "why": "no longer +EV at tonight's line (6.5 at -102)"
    },
    "status": "Removed"
+  },
+  "p|4066354|reb|Under": {
+   "key": "p|4066354|reb|Under",
+   "kind": "prop",
+   "label": "Payton Pritchard Under 3.5 rebounds",
+   "espn_id": "401909456",
+   "game": "SA @ BOS",
+   "start": "2026-12-12T01:00Z",
+   "side": "Under",
+   "point": 3.5,
+   "dec": 1.56,
+   "am": -179,
+   "conv": 35,
+   "tier": "Pass",
+   "p": 0.632,
+   "p_sim": 0.682,
+   "p_mkt": 0.599,
+   "p_kalshi": 0.625,
+   "ev": -0.013,
+   "verdict": "Pass \u00b7 Form story: recent form and cushion line up; main risk: similar players.",
+   "home": "BOS",
+   "away": "SA",
+   "pid": "4066354",
+   "name": "Payton Pritchard",
+   "team": "BOS",
+   "opp": "SA",
+   "stat": "reb",
+   "proj": 2.8,
+   "sim": 2.9,
+   "ob_ind": 2.5,
+   "avg10": 2.4,
+   "minutes": 29.0,
+   "for": [
+    {
+     "tag": "recent form",
+     "t": "Stayed under 3.5 in 8 of his last 10 (5 of the last 5).",
+     "rec": [
+      2964,
+      2619
+     ]
+    },
+    {
+     "tag": "cushion",
+     "t": "Room to spare: he stayed under even 2.5 in 6 of his last 10.",
+     "rec": [
+      795,
+      715
+     ]
+    },
+    {
+     "tag": "blowout",
+     "t": "Blowout risk: 39% of sims end 15+ points apart, when starters sit late.",
+     "rec": [
+      1937,
+      1816
+     ]
+    },
+    {
+     "tag": "the numbers",
+     "t": "Sim average 2.9, projection 2.8, last-10 average 2.4 against a line of 3.5; under in 68% of 10,000 simulated games.",
+     "rec": null
+    }
+   ],
+   "against": [
+    {
+     "tag": "price",
+     "t": "Heavy price: it has to win 64% of the time just to break even.",
+     "rec": [
+      365,
+      189
+     ]
+    },
+    {
+     "tag": "similar players",
+     "t": "Players with his profile: +4% rebounds vs SA (125 close comps).",
+     "rec": [
+      1297,
+      1118
+     ]
+    },
+    {
+     "tag": "line move",
+     "t": "The line moved against it (2.5 to 3.5), though you now get a higher number than the opener's would have been.",
+     "rec": [
+      377,
+      335
+     ]
+    },
+    {
+     "tag": "tonight's spot",
+     "t": "Against SA: 1 of 3 under 3.5 (33% vs 65% lately).",
+     "rec": [
+      1788,
+      1717
+     ]
+    }
+   ],
+   "story": {
+    "angle": "Form",
+    "lead": "Stayed under 3.5 in 8 of his last 10 (5 of the last 5).",
+    "risk": "Players with his profile: +4% rebounds vs SA (125 close comps)."
+   },
+   "play_to": {
+    "floor_dec": 1.582,
+    "floor_am": -172,
+    "line": 3.5,
+    "next": 2.5
+   },
+   "watch": [
+    {
+     "pid": "5104157",
+     "name": "Victor Wembanyama",
+     "team": "SA",
+     "status": "Questionable",
+     "self": false,
+     "min": 38.0
+    }
+   ],
+   "kill": [
+    "The line reaching 2.5",
+    "The price at 3.5 going past \u2212172",
+    "A change in Victor Wembanyama (questionable): the model re-prices on the next run",
+    "His minutes projection falling 15% or more"
+   ],
+   "market": {
+    "open": 2.5,
+    "now": 3.5,
+    "kalshi": 0.625
+   },
+   "started": false,
+   "published": {
+    "at": "2026-12-11T22:00:57Z",
+    "edition": "update",
+    "point": 3.5,
+    "dec": 1.56,
+    "am": -179,
+    "conv": 35,
+    "tier": "Pass",
+    "p": 0.632,
+    "play_to": {
+     "floor_dec": 1.582,
+     "floor_am": -172,
+     "line": 3.5,
+     "next": 2.5
+    }
+   },
+   "first_seen": "2026-12-11T22:00:57Z",
+   "removed": null,
+   "status": "Past play-to"
   }
  },
  "leans": {
@@ -543,6 +695,124 @@
     }
    },
    "first_seen": "2026-12-11T11:45:26Z",
+   "removed": {
+    "at": "2026-12-11T22:00:57Z",
+    "why": "other plays ranked higher"
+   },
+   "status": "Removed"
+  },
+  "g|401909456|total|Over": {
+   "key": "g|401909456|total|Over",
+   "kind": "total",
+   "label": "SA @ BOS Over 213.5",
+   "espn_id": "401909456",
+   "game": "SA @ BOS",
+   "start": "2026-12-12T01:00Z",
+   "side": "Over",
+   "point": 213.5,
+   "dec": 1.95,
+   "am": -105,
+   "conv": 29,
+   "tier": "Pass",
+   "p": 0.495,
+   "p_sim": 0.557,
+   "p_mkt": 0.488,
+   "p_kalshi": null,
+   "ev": -0.035,
+   "verdict": "Pass \u00b7 Model story: simulation and team model line up; main risk: model record.",
+   "home": "BOS",
+   "away": "SA",
+   "why": "Sim total 216.6 vs 213.5 \u00b7 over in 56% of sims vs 49% DraftKings",
+   "for": [
+    {
+     "tag": "simulation",
+     "t": "Goes over in 56% of 10,000 simulated games.",
+     "rec": [
+      3199,
+      2789
+     ]
+    },
+    {
+     "tag": "line move",
+     "t": "The line has moved this way since it opened (210.5 to 213.5): you're with the money, at a worse number.",
+     "rec": [
+      427,
+      484
+     ]
+    },
+    {
+     "tag": "team model",
+     "t": "Team ratings project 217.1 points, 3.6 on your side of 213.5.",
+     "rec": null
+    }
+   ],
+   "against": [
+    {
+     "tag": "model record",
+     "t": "Game lines are the hardest market to beat: in the backtest our team ratings went 691-714 against DraftKings' totals. Treat this as a lean.",
+     "rec": [
+      1462,
+      1415
+     ]
+    }
+   ],
+   "story": {
+    "angle": "Model",
+    "lead": "Goes over in 56% of 10,000 simulated games.",
+    "risk": "Game lines are the hardest market to beat: in the backtest our team ratings went 691-714 against DraftKings' totals. Treat this as a lean."
+   },
+   "play_to": {
+    "floor_dec": 2.02,
+    "floor_am": 102,
+    "line": null,
+    "next": 214.5
+   },
+   "watch": [
+    {
+     "pid": "5104157",
+     "name": "Victor Wembanyama",
+     "team": "SA",
+     "status": "Questionable",
+     "self": false,
+     "min": 38.0
+    },
+    {
+     "pid": "5037871",
+     "name": "Dylan Harper",
+     "team": "SA",
+     "status": "Questionable",
+     "self": false,
+     "min": 20.5
+    }
+   ],
+   "kill": [
+    "The line reaching 214.5",
+    "The price at 213.5 going past +102",
+    "A change in Victor Wembanyama (questionable), Dylan Harper (questionable): the model re-prices on the next run"
+   ],
+   "market": {
+    "open": null,
+    "now": 213.5,
+    "kalshi": null
+   },
+   "started": false,
+   "published": {
+    "at": "2026-12-11T22:00:57Z",
+    "edition": "update",
+    "point": 213.5,
+    "dec": 1.95,
+    "am": -105,
+    "conv": 29,
+    "tier": "Pass",
+    "p": 0.495,
+    "play_to": {
+     "floor_dec": 2.02,
+     "floor_am": 102,
+     "line": null,
+     "next": 214.5
+    }
+   },
+   "first_seen": "2026-12-11T22:00:57Z",
    "removed": null,
    "status": "Past play-to"
   }
@@ -652,6 +922,41 @@
    "kind": "override",
    "text": "Writer flags SA -2.5 (SA @ BOS): The Cup Final is played at a neutral site (Hinkle Fieldhouse, Indianapolis), not in Boston, and Dylan Harper is questionable with a right ankle sprain, so check how the sim treated venue and Harper before leaning SA.",
    "alert": false
+  },
+  {
+   "at": "2026-12-11T22:00:57Z",
+   "key": "p|4066354|reb|Under",
+   "kind": "added",
+   "text": "Added: Payton Pritchard Under 3.5 rebounds at \u2212179, conviction 35",
+   "alert": true
+  },
+  {
+   "at": "2026-12-11T22:00:57Z",
+   "key": "p|3078576|reb|Under",
+   "kind": "line",
+   "text": "Derrick White: line 3.5 at \u2212137 \u2192 3.5 at \u2212139",
+   "alert": false
+  },
+  {
+   "at": "2026-12-11T22:00:57Z",
+   "key": "p|4351852|reb|Under",
+   "kind": "removed",
+   "text": "Removed: Mitchell Robinson Under 6.5 rebounds \u2014 no longer +EV at tonight's line (6.5 at +104)",
+   "alert": true
+  },
+  {
+   "at": "2026-12-11T22:00:57Z",
+   "key": "g|401909456|total|Over",
+   "kind": "added",
+   "text": "Added: SA @ BOS Over 213.5 at \u2212105, conviction 29",
+   "alert": false
+  },
+  {
+   "at": "2026-12-11T22:00:57Z",
+   "key": "g|401909456|spread|away",
+   "kind": "removed",
+   "text": "Removed: SA -2.5 (SA @ BOS) \u2014 other plays ranked higher",
+   "alert": false
   }
  ],
  "narratives": [
@@ -726,7 +1031,7 @@
    "source": "https://clutchpoints.com/nba/san-antonio-spurs/spurs-news-stephon-castle-dylan-harper-injury-prediction-nba-cup-final-celtics"
   }
  ],
- "alerts": 4,
+ "alerts": 5,
  "slate": {
   "games": 1,
   "to_tip": 1,
@@ -738,7 +1043,7 @@
     "status": "Questionable"
    }
   ],
-  "picks": 3
+  "picks": 4
  },
  "leans_record": {
   "w": 55,
@@ -832,5 +1137,5 @@
   ]
  },
  "patterns_n": 11526,
- "updated": "2026-12-11T21:45:30Z"
+ "updated": "2026-12-11T22:00:57Z"
 }
