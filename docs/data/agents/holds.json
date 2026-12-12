@@ -1,12 +1,21 @@
 {
  "holds": [
   {
+   "player": "Payton Pritchard",
+   "stat": "reb",
    "game": "SA @ BOS",
-   "kind": "news",
-   "reason": "The SA -2.5 Best Bet rests on a sim of SA by 5.0 (57% cover vs 49% DraftKings), but the Newsroom has Wembanyama questionable (knee contusion, minutes may be managed, final call near tip) and Harper questionable (ankle sprain); the 8-point gap to market is most likely that news, not edge."
+   "kind": "thin_edge",
+   "reason": "The edge is all model projection (sim avg 2.8, under in 71% of sims vs 58% at DraftKings) with no better price behind it; at -161 the EV is -1.4%, and the backtest shows the prop model side at -4.0% CLV."
+  },
+  {
+   "player": "Paul George",
+   "stat": "reb",
+   "game": "SA @ BOS",
+   "kind": "thin_edge",
+   "reason": "Same pattern: sim avg 5.0 vs a 5.5 line (63% vs 57% at DraftKings) is the model's view, not a stale book; at -156 the EV is -1.9%."
   }
  ],
- "notes": "One NBA game left (SA @ BOS, 01:00Z). All three Best Bets are Pass tier with negative EV (-1.2%, -2.3%, -3.2%); only the spread leans on the model's projection against a questionable star, so I held the game for that. Pritchard reb Under and Castle ast Over don't conflict with the injury news (Castle's assists should rise if Wembanyama sits). Harper's model-gap props (pra/ra/ast Unders, p_model 0.07-0.17 vs market 0.39-0.47) are explained by his ankle and none are in Best Bets. Open agent bets are all non-NBA value_dog/longshot h2h bets in separate games, so no correlation; the five upcoming ones (Islanders, Lamar, Union Berlin, Ipswich, Chelsea) have price-based EV of 2.4-8.0% and no news reason to hold. Data issue: five bets with commence times Dec 8-10 (61550357, ce06ddc8, e88709b6, 0759dcfe, 51ec6932) are still listed open, so settlement for those non-NBA markets looks stuck.",
- "updated": "2026-12-11T23:18:48Z",
+ "notes": "SA @ BOS tipped at 01:00Z, before this 02:17Z run, so these holds are for grading only. All three Best Bets are Pass-tier with negative EV. I did not hold the SA -2.5 spread for news: SportsNewsReport says Wembanyama and Harper were both cleared to play, so the Newsroom's questionable flags were settled in favor of the market's number. The Harper model_gaps (pra/ra/ast Unders) are explained by the ankle injury and none of them is a Best Bet. Open agent bets are all non-NBA dogs or longshots on different games, so none are correlated, and the brief has no line-move data to call any of them stale. Five open bets (61550357, ce06ddc8, e88709b6, 0759dcfe, 51ec6932) started Dec 8-10 and still show as open. That looks like a settlement lag, not something to hold. Source: https://sportsnewsreport.com/stories/spurs-wembanyama-harper-cleared-for-nba-cup-final-against-celtics-mxjrinuj-8j1j",
+ "updated": "2026-12-12T02:18:40Z",
  "by": "skeptic"
 }
