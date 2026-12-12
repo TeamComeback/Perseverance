@@ -445,6 +445,57 @@
    "source": "VSiN, Steve Makinen NBA trends Thursday December 11, 2025 edition (https://vsin.com/nba/steve-makinens-nba-betting-trends-and-best-bets-for-thursday-december-11/); winning-streak half of a published win-or-loss streak fade, read from a page summary",
    "why": "A long winning streak draws public money and can push the line past the team's real strength.",
    "added": "2026-12-11"
+  },
+  {
+   "id": "side:lead:road_fav_on_l4",
+   "mkt": "side",
+   "bet": "team",
+   "when": [
+    [
+     "home",
+     "eq",
+     0
+    ],
+    [
+     "fav",
+     "eq",
+     1
+    ],
+    [
+     "streak",
+     "le",
+     -4
+    ]
+   ],
+   "label": "Road favorite on a 4+ game losing streak",
+   "mech": "market",
+   "fam": "lead",
+   "source": "VSiN, Steve Makinen NBA trends Friday December 12, 2025 edition (https://vsin.com/nba/steve-makinens-nba-betting-trends-and-best-bets-for-friday-december-12/); condition read from a page summary",
+   "why": "A long losing run sours the public and can shade the price; a team still favored on the road is one the market rates well above its host",
+   "added": "2026-12-12"
+  },
+  {
+   "id": "side:lead:fade_road_loss_streak7",
+   "mkt": "side",
+   "bet": "team",
+   "when": [
+    [
+     "home",
+     "eq",
+     1
+    ],
+    [
+     "opp_streak",
+     "le",
+     -7
+    ]
+   ],
+   "label": "Home team facing a road team on a 7+ game losing streak",
+   "mech": "motivation",
+   "fam": "lead",
+   "source": "VSiN, Steve Makinen NBA trends Friday December 12, 2025 edition (https://vsin.com/nba/steve-makinens-nba-betting-trends-and-best-bets-for-friday-december-12/); road losing-streak half of a published streak fade, read from a page summary",
+   "why": "A long-losing team on the road can lack the effort and healthy rotation to hang inside a number that already looks generous",
+   "added": "2026-12-12"
   }
  ]
 }
