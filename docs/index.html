@@ -1096,16 +1096,22 @@ function importBets(imp) {
   L.imported = L.imported || []; let n = 0;
   for (const it of items) {
     if (L.imported.includes(it.id)) continue;
-    const stake = it.stake || MIN_STAKE, leg = {...it.leg}, dec = Math.round(leg.price * 1000) / 1000;
-    const b = {id: lid(), placed: it.placed || leg.commence, placed_unknown: !it.placed, run: L.book.run, source: "you", playbook: "manual", legs: [leg], dec, stake,
+    // Dec 11 2026: an import can be a parlay/SGP (it.legs with each leg's own result, it.dec the ticket's price)
+    const legs = it.legs ? it.legs.map(l => ({...l})) : [{...it.leg}], leg = legs[0];
+    const stake = it.stake || MIN_STAKE, dec = Math.round((it.dec || legs.reduce((d, l) => d * l.price, 1)) * 1000) / 1000;
+    const b = {id: lid(), placed: it.placed || leg.commence, placed_unknown: !it.placed, run: L.book.run, source: "you",
+      playbook: it.legs ? (it.sgp ? "manual_sgp" : "manual_parlay") : "manual", legs, dec, stake,
       ev: null, p: null, note: it.note || "Logged afterwards", status: "open", payout: null, profit: null, settled: null, imported: it.id};
-    leg.result = it.result === "won" ? "win" : it.result === "lost" ? "loss" : it.result === "push" ? "push" : null;
-    if (it.actual != null) leg.actual = it.actual;
+    if (it.ticket_am) b.ticket_am = it.ticket_am;
+    if (!it.legs) {
+      leg.result = it.result === "won" ? "win" : it.result === "lost" ? "loss" : it.result === "push" ? "push" : null;
+      if (it.actual != null) leg.actual = it.actual;
+    }
     L.book.bets.push(b);
     if (it.result) {
       const payout = Math.round(stake * {won: dec, lost: 0, push: 1}[it.result] * 100) / 100;
       Object.assign(b, {status: it.result, payout, profit: Math.round((payout - stake) * 100) / 100, settled: it.settled || new Date().toISOString()});
-      b.review = reviewLocal(b);
+      try { b.review = reviewLocal(b); } catch (e) {}     // one odd review must never stop the rest importing
     }
     L.imported.push(it.id); n++;
   }
@@ -1280,13 +1286,14 @@ function reviewLocal(b) {
     const why = [], f = l.final;
     let head = (l.result || b.status || "").toUpperCase();
     const fin = f ? `${f.aa || l.away} ${f.away} – ${f.ha || l.home} ${f.home}` : null;
-    if (l.stat && l.actual != null) {
+    const pstat = l.stat && STATL[l.stat];          // player props only (team totals and spreads carry stat too: Dec 11 fix)
+    if (pstat && l.actual != null) {
       const d = l.side === "Over" ? l.actual - l.point : l.point - l.actual;
       head = `${f1(l.actual)} ${STATN[l.stat]} vs ${l.side} ${l.point}`;
       why.push(`${l.player} finished with ${f1(l.actual)} ${STATL[l.stat].toLowerCase()} against a line of ${l.point}: ${l.side.toLowerCase()} ${d > 0 ? "cleared by " + f1(d) : d < 0 ? "missed by " + f1(-d) : "landed on the number"}.`);
       if (l.box) why.push(`Box score: ${l.box.min} min, ${l.box.pts} pts, ${l.box.reb} reb, ${l.box.ast} ast, ${l.box.tp} 3PT, ${l.box.fg} FG, ${l.box.pf} fouls.`);
       if (f && Math.abs(f.home - f.away) >= 18) why.push(`Game was a ${Math.abs(f.home - f.away)}-point blowout, which usually cuts starters' minutes.`);
-    } else if (l.stat) {
+    } else if (pstat) {
       head = "Didn't play: voided"; why.push(`${l.player} wasn't in the box score, so the bet is voided and the stake returned.`);
     } else if (f && l.point != null && (l.market === "totals" || l.market === "team_totals")) {
       const t = l.market === "totals" ? f.home + f.away : (l.team === l.home ? f.home : f.away);
@@ -3230,6 +3237,35 @@ async function openPlayer(pid, stat, side, line) {
 
 // ---------- log a bet ----------
 const LOG_BOOKS = ["DraftKings", "FanDuel", "Caesars", "BetMGM", "BetRivers", "Fanatics", "theScore Bet", "Hard Rock", "Other"];
+// ===================================================== PARLAYS AND SGPs (Dec 11 2026)
+// "Log a bet" > Parlay / SGP: 2+ legs, the ticket's own odds. Each leg grades from the box score (gradeAll); the ticket
+// pays the odds entered when every leg hits. "Log this SGP" on a model ticket opens this form with every leg filled in.
+function parlayLegsHtml(st, games, roster, pref) {
+  const gOpt = sel => games.map(x => `<option value="${x.espn_id}" ${x.espn_id === sel ? "selected" : ""}>${esc(x.away)} @ ${esc(x.home)} · ${when(x.start)}</option>`).join("");
+  const rows = st.legs.map((l, i) => `<div class="card" style="padding:10px;margin:0 0 8px">
+      <div class="two" style="align-items:center"><b>Leg ${i + 1}</b>${st.legs.length > 1 ? `<button class="btn ghost sm" type="button" data-pdel="${i}" style="justify-self:end">Remove</button>` : ""}</div>
+      <div><label>Game</label><select id="lpg${i}" data-pg="${i}">${gOpt(l.game)}</select></div>
+      <div><label>Player</label><input id="lpp${i}" data-pp="${i}" list="lpn" placeholder="Start typing a name" autocomplete="off" value="${esc(l.player || "")}"></div>
+      <div class="two"><div><label>Stat</label><select id="lps${i}">${ALL_STATS.map(k => `<option value="${k}" ${k === l.stat ? "selected" : ""}>${STATL[k]}</option>`).join("")}</select></div>
+        <div><label>Line</label><input id="lpl${i}" type="number" step="0.5" inputmode="decimal" placeholder="1.5" value="${l.line ?? ""}"></div></div>
+      <div class="seg"><button type="button" data-pi="${i}" data-pside="Over" class="${l.side === "Over" ? "on" : ""}">Over</button><button type="button" data-pi="${i}" data-pside="Under" class="${l.side === "Under" ? "on" : ""}">Under</button></div>
+    </div>`).join("");
+  const fair = pref.fair_am ? `<div class="desc" style="margin:2px 0 8px">The model's fair price for these legs together: <b>${esc(pref.fair_am)}</b>. Take it only if the book pays that or better.</div>` : "";
+  return `<datalist id="lpn">${roster.map(p => `<option value="${esc(p.name)}" label="${esc(p.team + (p.home ? " vs " : " @ ") + p.opp)}">`).join("")}</datalist>
+    ${rows}<button class="btn ghost" type="button" id="padd" style="width:100%;margin-bottom:8px">+ Add leg</button>${fair}`;
+}
+const SGPX = [];
+function sgpLogBtn(s, g) {
+  const i = SGPX.push({s, g}) - 1;
+  return `<button class="btn sm" type="button" style="margin-top:8px" onclick="logSgp(${i})">Log this SGP${g.started ? " (started)" : ""}</button>`;
+}
+function logSgp(i) {
+  const x = SGPX[i]; if (!x) return;
+  const {s, g} = x, fd = s.fair || (s.fair_am ? (a => a > 0 ? 1 + a / 100 : 1 + 100 / Math.abs(a))(parseInt(s.fair_am, 10)) : null);
+  openLogBet({kind: "parlay", game: g.eid, odds: "", src: `${g.eid}|${s.legs.map(l => l.key || (l.pid + "|" + l.stat)).join(",")}`,
+    fair_am: s.fair_am || null, fair_dec: fd, book: "DraftKings",
+    legs: s.legs.map(l => ({game: g.eid, player: l.player, stat: l.stat, line: l.line, side: l.bet === "under" ? "Under" : "Over"}))});
+}
 function openLogBet(pref) {
   pref = pref || {};
   const games = ((D.players && D.players.games) || []).filter(g => Date.now() < new Date(g.start).getTime() + 4 * 3600e3);
@@ -3238,13 +3274,13 @@ function openLogBet(pref) {
   const draw = () => {
     const g = games.find(x => x.espn_id === st.game);
     const roster = Object.values((D.players && D.players.players) || {}).filter(p => games.some(x => x.espn_id === p.game)).sort((a, b) => a.name.localeCompare(b.name));
-    const prop = st.kind === "prop";
+    const prop = st.kind === "prop", parlay = st.kind === "parlay";
     $("pane").innerHTML = `<div class="hd"><button class="x" onclick="history.back()">×</button><div class="name">Log a bet</div>
       <div class="desc">Fake money. Saved in this app on this device; no GitHub needed.</div></div>
       <div class="fm">
         ${st.kind === "line" ? `<div class="card" style="padding:10px"><b>${esc(pref.title)}</b><div class="desc">${esc(pref.sub || "")}</div></div>` : `
-        <div class="seg"><button data-k="prop" class="${prop ? "on" : ""}">NBA player prop</button><button data-k="other" class="${prop ? "" : "on"}">Other bet</button></div>`}
-        ${st.kind === "line" ? "" : prop ? `
+        <div class="seg"><button data-k="prop" class="${prop ? "on" : ""}">NBA prop</button><button data-k="parlay" class="${parlay ? "on" : ""}">Parlay / SGP</button><button data-k="other" class="${st.kind === "other" ? "on" : ""}">Other bet</button></div>`}
+        ${parlay ? parlayLegsHtml(st, games, roster, pref) : st.kind === "line" ? "" : prop ? `
         <div><label>Game</label><select id="lg">${games.map(x => `<option value="${x.espn_id}" ${x.espn_id === st.game ? "selected" : ""}>${esc(x.away)} @ ${esc(x.home)} · ${when(x.start)}</option>`).join("")}</select></div>
         <div><label>Player (picks his game for you)</label><input id="lp" list="lpn" placeholder="Start typing a name" autocomplete="off" value="${esc(pref.player || "")}"><datalist id="lpn">${roster.map(p => `<option value="${esc(p.name)}" label="${esc(p.team + (p.home ? " vs " : " @ ") + p.opp)}">`).join("")}</datalist></div>
         <div class="two"><div><label>Stat</label><select id="ls">${ALL_STATS.map(k => `<option value="${k}" ${k === st.stat ? "selected" : ""}>${STATL[k]}</option>`).join("")}</select></div>
@@ -3253,13 +3289,13 @@ function openLogBet(pref) {
         : `
         <div><label>What did you bet?</label><input id="ld" placeholder="e.g. Chiefs ML + Kelce 60+ yds" autocomplete="off"></div>
         <div><label>Line (optional)</label><input id="ll" type="number" step="0.5" inputmode="decimal"></div>`}
-        <div class="two"><div><label>Odds (American)</label><input id="lo" inputmode="text" placeholder="-110" value="${pref.odds || "-110"}"></div>
+        <div class="two"><div><label>${parlay ? "Ticket odds (American)" : "Odds (American)"}</label><input id="lo" inputmode="text" placeholder="${parlay ? "+250" : "-110"}" value="${pref.odds ?? (parlay ? "" : "-110")}"></div>
           <div><label>Stake ($, min 5)</label><input id="lk" type="number" min="5" step="1" inputmode="decimal" value="5"></div></div>
         <div><label>Sportsbook</label><select id="lb">${LOG_BOOKS.map(b => `<option ${b === lastBook ? "selected" : ""}>${b}</option>`).join("")}</select></div>
         <div><label>Notes (optional)</label><textarea id="ln" rows="2" placeholder="Why you like it"></textarea></div>
         <div class="err" id="lerr"></div>
         <button class="go" id="lgo">Place bet · ${money(L.book.cash)} available to bet</button>
-        ${st.kind === "line" ? '<div class="desc">Grades itself from the final score.</div>' : prop ? '<div class="desc">Grades itself from the box score after the game. A player who does not play is voided.</div>' : '<div class="desc">Custom bets: tap Won, Lost or Push on the bet in Your book when it is decided.</div>'}
+        ${parlay ? '<div class="desc">Each leg grades itself from the box score; the ticket wins only if every leg hits and pays the odds you enter. A player who does not play voids his leg and the ticket carries on with the rest (the payout drops that leg\'s share of the odds; fix it with Edit if the book paid differently).</div>' : st.kind === "line" ? '<div class="desc">Grades itself from the final score.</div>' : prop ? '<div class="desc">Grades itself from the box score after the game. A player who does not play is voided.</div>' : '<div class="desc">Custom bets: tap Won, Lost or Push on the bet in Your book when it is decided.</div>'}
       </div>`;
     $("pane").querySelectorAll(".seg:not(#lside) button").forEach(b => b.onclick = () => { keep(); st.kind = b.dataset.k; draw(); });
     const sd = $("lside"); if (sd) sd.querySelectorAll("button").forEach(b => b.onclick = () => { st.side = b.dataset.s; sd.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); });
@@ -3268,9 +3304,23 @@ function openLogBet(pref) {
       if (hit && hit.game !== st.game) { st.game = hit.game; $("lg").value = hit.game; }
     });
     const lg = $("lg"); if (lg) lg.onchange = () => { keep(); st.game = lg.value; draw(); };
+    if (parlay) {
+      $("pane").querySelectorAll("[data-pside]").forEach(b => b.onclick = () => { keep(); st.legs[+b.dataset.pi].side = b.dataset.pside; draw(); });
+      $("pane").querySelectorAll("[data-pdel]").forEach(b => b.onclick = () => { keep(); st.legs.splice(+b.dataset.pdel, 1); draw(); });
+      $("pane").querySelectorAll("[data-pg]").forEach(el => el.onchange = () => { keep(); draw(); });
+      $("pane").querySelectorAll("[data-pp]").forEach(el => el.addEventListener("input", () => {
+        const i = +el.dataset.pp, hit = roster.find(p => p.name.toLowerCase() === el.value.trim().toLowerCase());
+        if (hit && hit.game !== st.legs[i].game) { st.legs[i].game = hit.game; const sel = $("lpg" + i); if (sel) sel.value = hit.game; }
+      }));
+      const add = $("padd"); if (add) add.onclick = () => { keep(); const last = st.legs[st.legs.length - 1] || {}; st.legs.push({game: last.game || st.game, side: "Over", stat: "pts"}); draw(); };
+      const lo = $("lo"); if (lo) lo.addEventListener("input", () => { st.warned = false; });
+    }
     $("lgo").onclick = submit;
   };
-  const keep = () => { if (st.kind === "line") return; pref = {...pref, player: ($("lp") || {}).value || pref.player, line: ($("ll") || {}).value ?? pref.line, odds: ($("lo") || {}).value || pref.odds, stat: ($("ls") || {}).value || st.stat}; st.stat = pref.stat; };
+  const keep = () => { if (st.kind === "line") return;
+    if (st.kind === "parlay") (st.legs || []).forEach((l, i) => { const v = id => ($(id + i) || {}).value;
+      l.game = v("lpg") || l.game; l.player = v("lpp") ?? l.player; l.stat = v("lps") || l.stat; l.line = v("lpl") ?? l.line; });
+    pref = {...pref, player: ($("lp") || {}).value || pref.player, line: ($("ll") || {}).value ?? pref.line, odds: ($("lo") || {}).value || pref.odds, stat: ($("ls") || {}).value || st.stat}; st.stat = pref.stat; };
   const submit = () => {
     const err = m => { $("lerr").textContent = m; };
     const odds = ($("lo").value || "").trim().replace("−", "-"), stake = parseFloat($("lk").value), line = ($("ll") ? $("ll").value : "").trim();
@@ -3282,6 +3332,35 @@ function openLogBet(pref) {
     const dec = am_ > 0 ? 1 + am_ / 100 : 1 + 100 / Math.abs(am_);
     const bookKey = Object.keys(BOOKN).find(k => BOOKN[k] === book || (book === "Hard Rock" && k === "hardrockbet")) || book;
     let leg, note = notes;
+    if (st.kind === "parlay") {
+      keep();
+      const legs = [], n = st.legs.length;
+      if (n < 2) return err("A parlay needs at least 2 legs.");
+      if (pref.fair_dec && dec < pref.fair_dec - 1e-9 && !st.warned) { st.warned = true; return err(`The model's fair price is ${pref.fair_am}; ${odds} pays less. Tap Place bet again to log it anyway.`); }
+      const share = Math.round(Math.pow(dec, 1 / n) * 1e6) / 1e6;     // the book prices the ticket, not each leg: even share
+      let late = false;
+      for (const [i, x] of st.legs.entries()) {
+        const g = games.find(q => q.espn_id === x.game), who = String(x.player || "").trim(), ln = String(x.line ?? "").trim();
+        if (!g) return err(`Leg ${i + 1}: pick a game.`);
+        if (!who) return err(`Leg ${i + 1}: pick a player.`);
+        if (ln === "" || isNaN(+ln)) return err(`Leg ${i + 1}: enter the line, like 1.5.`);
+        const pl_ = Object.values(D.players.players || {}).find(p => normName(p.name) === normName(who));
+        legs.push({sport: "basketball_nba", espn_id: g.espn_id, commence: g.start, home: g.home_name || g.home, away: g.away_name || g.away,
+          market: ODDS_KEY[x.stat], outcome: who + " " + x.side, side: x.side, player: pl_ ? pl_.name : who, player_id: pl_ ? pl_.pid : null,
+          stat: x.stat, point: +ln, price: share, book: bookKey, result: null});
+        if (new Date(g.start) <= Date.now()) late = true;
+      }
+      const sgp = new Set(legs.map(l => l.espn_id)).size === 1;
+      note = (note + (pref.src ? ` [From the model's SGP idea${pref.fair_am ? ", fair " + pref.fair_am : ""}]` : "") + (late ? " [Logged after tip-off]" : "")).trim();
+      const r = placeBet(legs, stake, note);
+      if (r.err) return err(r.err);
+      Object.assign(r.bet, {dec: Math.round(dec * 1000) / 1000, playbook: sgp ? "manual_sgp" : "manual_parlay", sgp_src: pref.src || null, ticket_am: odds});
+      saveL(); syncManual();
+      toast(`Logged ${money(r.bet.stake)} on a ${n}-leg ${sgp ? "SGP" : "parlay"} at ${odds}`);
+      history.back();
+      setTimeout(() => RENDER[store.get("tab", "today")](), 50);
+      return;
+    }
     if (st.kind === "line") {
       leg = {...pref.leg, price: Math.round(dec * 1000) / 1000, book: bookKey, result: null};
     } else if (st.kind === "prop") {
@@ -3304,6 +3383,8 @@ function openLogBet(pref) {
     setTimeout(() => RENDER[store.get("tab", "today")](), 50);
   };
   st.kind = pref.kind || st.kind;
+  if (st.kind === "parlay" || pref.legs) st.legs = (pref.legs || []).map(x => ({...x})).concat([]);
+  if (!st.legs || !st.legs.length) st.legs = [{game: st.game, side: "Over", stat: "pts"}, {game: st.game, side: "Over", stat: "pts"}];
   draw();
   $("sheet").classList.add("on"); document.body.style.overflow = "hidden";
   history.pushState({sheet: 1}, "");
@@ -5163,7 +5244,7 @@ function ptTicket(s, g, o) {
   if (o.res) return `<div class="sgt">${head}${legs}<div class="eld" style="margin-top:6px">Model gave all legs ${pl(s.joint, 0)} · fair ${s.fair_am}</div></div>`;
   return `<div class="sgt${g.started ? " off" : ""}">${head}${legs}
     <div class="sgs"><div><span>All legs hit</span><b>${pl(s.joint, 0)}</b></div><div><span>Fair odds</span><b>${s.fair_am}</b></div><div><span>If independent</span><b>${pl(s.product, 0)}</b></div></div>
-    <div class="sgc">Take it only if DraftKings' SGP pays <b>${s.fair_am} or better</b>.</div>
+    <div class="sgc">Take it only if DraftKings' SGP pays <b>${s.fair_am} or better</b>.</div>${sgpLogBtn(s, g)}
     <div class="eld">The legs at their own prices would pay ${s.straight_am}; the book pays less because correlated legs move together (correlation ${cor >= 0 ? "adds" : "costs"} ${Math.abs(cor)}% here, from ${ptCorrSrc(s.corr_src)}).</div></div>`;
 }
 // Every SGP idea for the day in one list, best first, so nobody has to open each game to find them.
