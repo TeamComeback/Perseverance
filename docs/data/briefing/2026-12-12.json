@@ -446,8 +446,11 @@
     }
    },
    "first_seen": "2026-12-12T11:45:32Z",
-   "removed": null,
-   "status": "Holding"
+   "removed": {
+    "at": "2026-12-12T19:31:40Z",
+    "why": "no longer +EV at tonight's line (18.5 at -120)"
+   },
+   "status": "Removed"
   },
   "p|5112087|pts|Under": {
    "key": "p|5112087|pts|Under",
@@ -465,7 +468,7 @@
    "p": 0.548,
    "p_sim": 0.493,
    "p_mkt": 0.524,
-   "p_kalshi": 0.539,
+   "p_kalshi": 0.542,
    "ev": -0.013,
    "verdict": "Pass \u00b7 Form story: recent form and vs his lines line up; main risk: tonight's spot.",
    "home": "MEM",
@@ -582,7 +585,7 @@
    "market": {
     "open": 12.5,
     "now": 11.5,
-    "kalshi": 0.539
+    "kalshi": 0.542
    },
    "started": false,
    "published": {
@@ -1564,7 +1567,7 @@
    "p": 0.541,
    "p_sim": 0.756,
    "p_mkt": 0.513,
-   "p_kalshi": 0.531,
+   "p_kalshi": 0.537,
    "ev": -0.014,
    "verdict": "Pass \u00b7 Matchup story: matchup and chances line up; main risk: recent form.",
    "home": "MIA",
@@ -1679,7 +1682,7 @@
    "market": {
     "open": 12.5,
     "now": 12.5,
-    "kalshi": 0.531
+    "kalshi": 0.537
    },
    "started": false,
    "published": {
@@ -2605,6 +2608,163 @@
     "why": "no longer +EV at tonight's line (3.5 at -145)"
    },
    "status": "Removed"
+  },
+  "p|3032976|pts|Under": {
+   "key": "p|3032976|pts|Under",
+   "kind": "prop",
+   "label": "Rudy Gobert Under 10.5 points",
+   "espn_id": "401910095",
+   "game": "MIN @ PHX",
+   "start": "2026-12-13T02:00Z",
+   "side": "Under",
+   "point": 10.5,
+   "dec": 1.8,
+   "am": -125,
+   "conv": 35,
+   "tier": "Pass",
+   "p": 0.548,
+   "p_sim": 0.608,
+   "p_mkt": 0.524,
+   "p_kalshi": 0.521,
+   "ev": -0.014,
+   "verdict": "Pass \u00b7 Form story: recent form and Vegas line up; main risk: tonight's spot.",
+   "home": "PHX",
+   "away": "MIN",
+   "pid": "3032976",
+   "name": "Rudy Gobert",
+   "team": "MIN",
+   "opp": "PHX",
+   "stat": "pts",
+   "proj": 9.3,
+   "sim": 9.5,
+   "ob_ind": 9.5,
+   "avg10": 9.3,
+   "minutes": 30.9,
+   "for": [
+    {
+     "tag": "recent form",
+     "t": "Stayed under 10.5 in 6 of his last 10 (1 of the last 5).",
+     "rec": [
+      2981,
+      2632
+     ]
+    },
+    {
+     "tag": "Vegas",
+     "t": "Vegas team total -5 vs model.",
+     "rec": [
+      573,
+      549
+     ]
+    },
+    {
+     "tag": "the numbers",
+     "t": "Sim average 9.5, projection 9.3 against a line of 10.5; under in 61% of 10,000 simulated games.",
+     "rec": null
+    }
+   ],
+   "against": [
+    {
+     "tag": "teammate out",
+     "t": "Ball out: points +7% tonight. With him off the floor (551 possessions) his usage goes 13% \u2192 16%; 61% of his recent games were next to Ball.",
+     "rec": [
+      32,
+      21
+     ]
+    },
+    {
+     "tag": "line move",
+     "t": "The line moved against it (9.5 to 10.5), though you now get a higher number than the opener's would have been.",
+     "rec": [
+      381,
+      339
+     ]
+    },
+    {
+     "tag": "trend",
+     "t": "Cooling off: only 1 of his last 5 after a better run before that.",
+     "rec": [
+      137,
+      123
+     ]
+    },
+    {
+     "tag": "tonight's spot",
+     "t": "Without LaMelo Ball: 35 of 65 under 10.5 (54% vs 75% lately).",
+     "rec": [
+      1796,
+      1724
+     ]
+    }
+   ],
+   "story": {
+    "angle": "Form",
+    "lead": "Stayed under 10.5 in 6 of his last 10 (1 of the last 5).",
+    "risk": "Without LaMelo Ball: 35 of 65 under 10.5 (54% vs 75% lately)."
+   },
+   "play_to": {
+    "floor_dec": 1.825,
+    "floor_am": -121,
+    "line": 10.5,
+    "next": 9.5
+   },
+   "watch": [
+    {
+     "pid": "4432816",
+     "name": "LaMelo Ball",
+     "team": "MIN",
+     "status": "Out",
+     "self": false,
+     "min": 30.1
+    },
+    {
+     "pid": "4432847",
+     "name": "Terrence Shannon Jr.",
+     "team": "MIN",
+     "status": "Questionable",
+     "self": false,
+     "min": 27.8
+    },
+    {
+     "pid": "5279133",
+     "name": "Joan Beringer",
+     "team": "MIN",
+     "status": "Questionable",
+     "self": false,
+     "min": 20.9
+    }
+   ],
+   "kill": [
+    "The line reaching 9.5",
+    "The price at 10.5 going past \u2212121",
+    "A change in Terrence Shannon Jr. (questionable), Joan Beringer (questionable): the model re-prices on the next run",
+    "His minutes projection falling 15% or more"
+   ],
+   "market": {
+    "open": 9.5,
+    "now": 10.5,
+    "kalshi": 0.521
+   },
+   "started": false,
+   "published": {
+    "at": "2026-12-12T19:31:40Z",
+    "edition": "update",
+    "point": 10.5,
+    "dec": 1.8,
+    "am": -125,
+    "conv": 35,
+    "tier": "Pass",
+    "p": 0.548,
+    "play_to": {
+     "floor_dec": 1.825,
+     "floor_am": -121,
+     "line": 10.5,
+     "next": 9.5
+    }
+   },
+   "first_seen": "2026-12-12T19:31:40Z",
+   "removed": null,
+   "status": "Past play-to"
   }
  },
  "leans": {
@@ -4575,6 +4735,20 @@
    "kind": "removed",
    "text": "Removed: DEN @ UTAH Over 236.5 \u2014 other plays ranked higher",
    "alert": false
+  },
+  {
+   "at": "2026-12-12T19:31:40Z",
+   "key": "p|3032976|pts|Under",
+   "kind": "added",
+   "text": "Added: Rudy Gobert Under 10.5 points at \u2212125, conviction 35",
+   "alert": true
+  },
+  {
+   "at": "2026-12-12T19:31:40Z",
+   "key": "p|4903027|pts|Under",
+   "kind": "removed",
+   "text": "Removed: Cedric Coward Under 18.5 points \u2014 no longer +EV at tonight's line (18.5 at -120)",
+   "alert": true
   }
  ],
  "narratives": [
@@ -4645,7 +4819,7 @@
     "status": "Questionable"
    }
   ],
-  "picks": 17
+  "picks": 18
  },
  "leans_record": {
   "w": 56,
@@ -4655,7 +4829,7 @@
  },
  "patterns_agent": {
   "day": "2026-12-12",
-  "updated": "2026-12-12T19:00:49Z",
+  "updated": "2026-12-12T19:30:46Z",
   "counts": {
    "Confident": 0,
    "Consider": 1,
@@ -4743,5 +4917,5 @@
   ]
  },
  "patterns_n": 11579,
- "updated": "2026-12-12T19:15:24Z"
+ "updated": "2026-12-12T19:31:40Z"
 }
