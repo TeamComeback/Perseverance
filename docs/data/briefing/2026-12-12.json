@@ -181,11 +181,11 @@
    "conv": 35,
    "tier": "Pass",
    "p": 0.545,
-   "p_sim": 0.574,
+   "p_sim": 0.594,
    "p_mkt": 0.52,
-   "p_kalshi": 0.545,
+   "p_kalshi": 0.565,
    "ev": -0.014,
-   "verdict": "Pass \u00b7 Model story: simulation and recent form line up; main risk: game script.",
+   "verdict": "Pass \u00b7 Market story: second market and simulation line up; main risk: game script.",
    "home": "WSH",
    "away": "CHA",
    "pid": "6583",
@@ -193,15 +193,23 @@
    "team": "WSH",
    "opp": "CHA",
    "stat": "pts",
-   "proj": 23.6,
-   "sim": 23.3,
+   "proj": 23.5,
+   "sim": 23,
    "ob_ind": 23.5,
    "avg10": 24.4,
-   "minutes": 35.2,
+   "minutes": 35.0,
    "for": [
     {
+     "tag": "second market",
+     "t": "Kalshi likes it more: 56% there vs 52% at DraftKings. When the two have split by 4+ points, the result went Kalshi's way 912 of 1639 times.",
+     "rec": [
+      351,
+      277
+     ]
+    },
+    {
      "tag": "simulation",
-     "t": "Goes under in 57% of 10,000 simulated games (sim average 23.3).",
+     "t": "Goes under in 59% of 10,000 simulated games (sim average 23).",
      "rec": [
       3215,
       2804
@@ -217,7 +225,7 @@
     },
     {
      "tag": "Vegas",
-     "t": "Vegas team total -4 vs model.",
+     "t": "Vegas team total -5 vs model.",
      "rec": [
       573,
       549
@@ -251,14 +259,14 @@
     },
     {
      "tag": "game script",
-     "t": "Game script: the sim has WSH losing by 2.0 on average. He goes under in 71% of sims where WSH loses by 10+ (32% of games) but 50% when WSH wins by 10+ (24%).",
+     "t": "Game script: the sim has WSH losing by 2.1 on average. He goes under in 73% of sims where WSH loses by 10+ (32% of games) but 52% when it stays within 9 (44%).",
      "rec": null
     }
    ],
    "story": {
-    "angle": "Model",
-    "lead": "Goes under in 57% of 10,000 simulated games (sim average 23.3).",
-    "risk": "Game script: the sim has WSH losing by 2.0 on average. He goes under in 71% of sims where WSH loses by 10+ (32% of games) but 50% when WSH wins by 10+ (24%)."
+    "angle": "Market",
+    "lead": "Kalshi likes it more: 56% there vs 52% at DraftKings. When the two have split by 4+ points, the result went Kalshi's way 912 of 1639 times.",
+    "risk": "Game script: the sim has WSH losing by 2.1 on average. He goes under in 73% of sims where WSH loses by 10+ (32% of games) but 52% when it stays within 9 (44%)."
    },
    "play_to": {
     "floor_dec": 1.835,
@@ -275,7 +283,7 @@
    "market": {
     "open": 23.5,
     "now": 24.5,
-    "kalshi": 0.545
+    "kalshi": 0.565
    },
    "started": false,
    "published": {
@@ -295,11 +303,8 @@
     }
    },
    "first_seen": "2026-12-12T11:45:32Z",
-   "removed": {
-    "at": "2026-12-12T18:01:42Z",
-    "why": "no longer +EV at tonight's line (23.5 at -102)"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "Past play-to"
   },
   "p|4903027|pts|Under": {
    "key": "p|4903027|pts|Under",
@@ -784,9 +789,9 @@
    "p": 0.525,
    "p_sim": 0.524,
    "p_mkt": 0.501,
-   "p_kalshi": 0.459,
+   "p_kalshi": 0.464,
    "ev": -0.013,
-   "verdict": "Pass \u00b7 Spot story: venue and cushion line up; main risk: second market.",
+   "verdict": "Pass \u00b7 Spot story: venue and cushion line up; main risk: game script.",
    "home": "POR",
    "away": "ATL",
    "pid": "5149077",
@@ -843,6 +848,14 @@
    ],
    "against": [
     {
+     "tag": "role tonight",
+     "t": "Minutes up tonight: +1.4 min with Dort out.",
+     "rec": [
+      378,
+      328
+     ]
+    },
+    {
      "tag": "minutes",
      "t": "It misses when he plays long: 25.5 minutes in the games he went over vs 21.6 otherwise. He's projected for 28 tonight.",
      "rec": [
@@ -859,14 +872,6 @@
      ]
     },
     {
-     "tag": "second market",
-     "t": "Kalshi likes it less: 46% there vs 50% at DraftKings. When the two have split by 4+ points, the result went Kalshi's way 912 of 1639 times.",
-     "rec": [
-      114,
-      148
-     ]
-    },
-    {
      "tag": "game script",
      "t": "Game script: the sim has ATL losing by 2.2 on average. He goes under in 59% of sims where ATL loses by 10+ (33% of games) but 46% when ATL wins by 10+ (23%).",
      "rec": null
@@ -875,7 +880,7 @@
    "story": {
     "angle": "Spot",
     "lead": "Away split -7%.",
-    "risk": "Kalshi likes it less: 46% there vs 50% at DraftKings. When the two have split by 4+ points, the result went Kalshi's way 912 of 1639 times."
+    "risk": "Game script: the sim has ATL losing by 2.2 on average. He goes under in 59% of sims where ATL loses by 10+ (33% of games) but 46% when ATL wins by 10+ (23%)."
    },
    "play_to": {
     "floor_dec": 1.905,
@@ -926,7 +931,7 @@
    "market": {
     "open": 8.5,
     "now": 7.5,
-    "kalshi": 0.459
+    "kalshi": 0.464
    },
    "started": false,
    "published": {
@@ -2326,16 +2331,16 @@
    "start": "2026-12-13T02:00Z",
    "side": "Under",
    "point": 17.5,
-   "dec": 1.79,
-   "am": -127,
-   "conv": 35,
+   "dec": 1.98,
+   "am": -102,
+   "conv": 36,
    "tier": "Pass",
-   "p": 0.551,
-   "p_sim": 0.634,
-   "p_mkt": 0.526,
-   "p_kalshi": 0.522,
-   "ev": -0.013,
-   "verdict": "Pass \u00b7 Matchup story: history and tonight's spot line up; main risk: game script.",
+   "p": 0.498,
+   "p_sim": 0.552,
+   "p_mkt": 0.476,
+   "p_kalshi": 0.506,
+   "ev": -0.015,
+   "verdict": "Pass \u00b7 Matchup story: history and simulation line up; main risk: game script.",
    "home": "PHX",
    "away": "MIN",
    "pid": "4431671",
@@ -2343,12 +2348,20 @@
    "team": "MIN",
    "opp": "PHX",
    "stat": "pts",
-   "proj": 15.7,
-   "sim": 15.5,
+   "proj": 17,
+   "sim": 16.8,
    "ob_ind": 15.5,
    "avg10": 18.4,
-   "minutes": 33.5,
+   "minutes": 34.7,
    "for": [
+    {
+     "tag": "simulation",
+     "t": "Goes under in 55% of 10,000 simulated games (sim average 16.8).",
+     "rec": [
+      3215,
+      2804
+     ]
+    },
     {
      "tag": "recent form",
      "t": "Stayed under 17.5 in 6 of his last 10 (5 of the last 5).",
@@ -2380,28 +2393,23 @@
       280,
       280
      ]
-    },
-    {
-     "tag": "the numbers",
-     "t": "Sim average 15.5, projection 15.7 against a line of 17.5; under in 63% of 10,000 simulated games.",
-     "rec": null
     }
    ],
    "against": [
     {
-     "tag": "minutes",
-     "t": "It misses when he plays long: 36.4 minutes in the games he went over vs 32.5 otherwise. He's projected for 33.5 tonight.",
+     "tag": "teammate out",
+     "t": "Shannon out: points +5% tonight. With him off the floor (3,366 possessions) his usage goes 21% \u2192 19%; 89% of his recent games were next to Shannon.",
      "rec": [
-      3146,
-      2913
+      32,
+      21
      ]
     },
     {
-     "tag": "model record",
-     "t": "The market has out-predicted the model on points this season, so lean on the price here.",
+     "tag": "minutes",
+     "t": "It misses when he plays long: 36.4 minutes in the games he went over vs 32.5 otherwise. He's projected for 34.7 tonight.",
      "rec": [
-      1475,
-      1426
+      3146,
+      2913
      ]
     },
     {
@@ -2414,19 +2422,19 @@
     },
     {
      "tag": "game script",
-     "t": "Game script: the sim has MIN winning by 1.2 on average. He goes under in 76% of sims where MIN loses by 10+ (25% of games) but 59% when MIN wins by 10+ (30%).",
+     "t": "Game script: the sim has MIN winning by 2.2 on average. He goes under in 70% of sims where MIN loses by 10+ (23% of games) but 49% when MIN wins by 10+ (32%).",
      "rec": null
     }
    ],
    "story": {
     "angle": "Matchup",
     "lead": "His history vs PHX: 11.0 points/g in 3 games (-11%).",
-    "risk": "Game script: the sim has MIN winning by 1.2 on average. He goes under in 76% of sims where MIN loses by 10+ (25% of games) but 59% when MIN wins by 10+ (30%)."
+    "risk": "Game script: the sim has MIN winning by 2.2 on average. He goes under in 70% of sims where MIN loses by 10+ (23% of games) but 49% when MIN wins by 10+ (32%)."
    },
    "play_to": {
-    "floor_dec": 1.815,
-    "floor_am": -123,
-    "line": 17.5,
+    "floor_dec": 2.008,
+    "floor_am": 101,
+    "line": null,
     "next": 16.5
    },
    "watch": [
@@ -2439,24 +2447,32 @@
      "min": 30.1
     },
     {
+     "pid": "4432847",
+     "name": "Terrence Shannon Jr.",
+     "team": "MIN",
+     "status": "Out",
+     "self": false,
+     "min": 28.7
+    },
+    {
      "pid": "5279133",
      "name": "Joan Beringer",
      "team": "MIN",
      "status": "Questionable",
      "self": false,
-     "min": 20.9
+     "min": 20.3
     }
    ],
    "kill": [
     "The line reaching 16.5",
-    "The price at 17.5 going past \u2212123",
+    "The price at 17.5 going past +101",
     "A change in Joan Beringer (questionable): the model re-prices on the next run",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 18.5,
     "now": 17.5,
-    "kalshi": 0.522
+    "kalshi": 0.506
    },
    "started": false,
    "published": {
@@ -2476,11 +2492,8 @@
     }
    },
    "first_seen": "2026-12-12T17:01:49Z",
-   "removed": {
-    "at": "2026-12-12T17:32:00Z",
-    "why": "no longer +EV at tonight's line (17.5 at -106)"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "New"
   },
   "p|3975|reb|Under": {
    "key": "p|3975|reb|Under",
@@ -2491,16 +2504,16 @@
    "start": "2026-12-13T01:00Z",
    "side": "Under",
    "point": 3.5,
-   "dec": 1.72,
-   "am": -139,
-   "conv": 35,
+   "dec": 1.75,
+   "am": -133,
+   "conv": 36,
    "tier": "Pass",
-   "p": 0.574,
-   "p_sim": 0.782,
-   "p_mkt": 0.544,
+   "p": 0.564,
+   "p_sim": 0.765,
+   "p_mkt": 0.535,
    "p_kalshi": 0.575,
    "ev": -0.013,
-   "verdict": "Pass \u00b7 Form story: vs his lines and role tonight line up; main risk: minutes.",
+   "verdict": "Pass \u00b7 Market story: second market and vs his lines line up; main risk: minutes.",
    "home": "CLE",
    "away": "GS",
    "pid": "3975",
@@ -2514,6 +2527,14 @@
    "avg10": 3.6,
    "minutes": 22.5,
    "for": [
+    {
+     "tag": "second market",
+     "t": "Kalshi likes it more: 57% there vs 53% at DraftKings. When the two have split by 4+ points, the result went Kalshi's way 912 of 1639 times.",
+     "rec": [
+      351,
+      277
+     ]
+    },
     {
      "tag": "vs his lines",
      "t": "Has gone under his posted line in 3 of 3 tracked games.",
@@ -2532,7 +2553,7 @@
     },
     {
      "tag": "the numbers",
-     "t": "Sim average 2.5, projection 2.6 against a line of 3.5; under in 78% of 10,000 simulated games.",
+     "t": "Sim average 2.5, projection 2.6 against a line of 3.5; under in 77% of 10,000 simulated games.",
      "rec": null
     }
    ],
@@ -2547,13 +2568,13 @@
     }
    ],
    "story": {
-    "angle": "Form",
-    "lead": "Has gone under his posted line in 3 of 3 tracked games.",
+    "angle": "Market",
+    "lead": "Kalshi likes it more: 57% there vs 53% at DraftKings. When the two have split by 4+ points, the result went Kalshi's way 912 of 1639 times.",
     "risk": "It misses when he plays long: 30.1 minutes in the games he went over vs 25.3 otherwise. He's projected for 22.5 tonight."
    },
    "play_to": {
-    "floor_dec": 1.742,
-    "floor_am": -135,
+    "floor_dec": 1.773,
+    "floor_am": -129,
     "line": 3.5,
     "next": 2.5
    },
@@ -2585,7 +2606,7 @@
    ],
    "kill": [
     "The line reaching 2.5",
-    "The price at 3.5 going past \u2212135",
+    "The price at 3.5 going past \u2212129",
     "A change in De'Anthony Melton (probable), Charles Bassey (questionable): the model re-prices on the next run",
     "His minutes projection falling 15% or more"
    ],
@@ -2629,10 +2650,10 @@
    "conv": 35,
    "tier": "Pass",
    "p": 0.551,
-   "p_sim": 0.639,
+   "p_sim": 0.5,
    "p_mkt": 0.526,
-   "p_kalshi": 0.54,
-   "ev": -0.015,
+   "p_kalshi": 0.532,
+   "ev": -0.013,
    "verdict": "Pass \u00b7 Form story: recent form and Vegas line up; main risk: tonight's spot.",
    "home": "PHX",
    "away": "MIN",
@@ -2641,11 +2662,11 @@
    "team": "MIN",
    "opp": "PHX",
    "stat": "pts",
-   "proj": 9.3,
-   "sim": 9.2,
+   "proj": 10.4,
+   "sim": 10.6,
    "ob_ind": 9.5,
    "avg10": 9.3,
-   "minutes": 30.9,
+   "minutes": 33.1,
    "for": [
     {
      "tag": "recent form",
@@ -2662,11 +2683,6 @@
       573,
       549
      ]
-    },
-    {
-     "tag": "the numbers",
-     "t": "Sim average 9.2, projection 9.3 against a line of 10.5; under in 64% of 10,000 simulated games.",
-     "rec": null
     }
    ],
    "against": [
@@ -2676,14 +2692,6 @@
      "rec": [
       32,
       21
-     ]
-    },
-    {
-     "tag": "line move",
-     "t": "The line moved against it (9.5 to 10.5), though you now get a higher number than the opener's would have been.",
-     "rec": [
-      381,
-      339
      ]
     },
     {
@@ -2701,6 +2709,11 @@
       1796,
       1724
      ]
+    },
+    {
+     "tag": "game script",
+     "t": "Game script: the sim has MIN winning by 2.2 on average. He goes under in 60% of sims where MIN loses by 10+ (23% of games) but 47% when it stays within 9 (44%).",
+     "rec": null
     }
    ],
    "story": {
@@ -2727,9 +2740,9 @@
      "pid": "4432847",
      "name": "Terrence Shannon Jr.",
      "team": "MIN",
-     "status": "Questionable",
+     "status": "Out",
      "self": false,
-     "min": 27.8
+     "min": 28.7
     },
     {
      "pid": "5279133",
@@ -2737,19 +2750,19 @@
      "team": "MIN",
      "status": "Questionable",
      "self": false,
-     "min": 20.9
+     "min": 20.3
     }
    ],
    "kill": [
     "The line reaching 9.5",
     "The price at 10.5 going past \u2212123",
-    "A change in Terrence Shannon Jr. (questionable), Joan Beringer (questionable): the model re-prices on the next run",
+    "A change in Joan Beringer (questionable): the model re-prices on the next run",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 9.5,
     "now": 10.5,
-    "kalshi": 0.54
+    "kalshi": 0.532
    },
    "started": false,
    "published": {
@@ -2926,8 +2939,11 @@
     }
    },
    "first_seen": "2026-12-12T20:46:39Z",
-   "removed": null,
-   "status": "New"
+   "removed": {
+    "at": "2026-12-12T23:39:49Z",
+    "why": "no longer +EV at tonight's line (16.5 at -118)"
+   },
+   "status": "Removed"
   },
   "p|4397002|pts|Under": {
    "key": "p|4397002|pts|Under",
@@ -3392,33 +3408,36 @@
     }
    },
    "first_seen": "2026-12-12T23:09:47Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-12-12T23:39:49Z",
+    "why": "no longer +EV at tonight's line (4.5 at -145)"
+   },
+   "status": "Removed"
   }
  },
  "leans": {
   "g|401910092|total|Over": {
    "key": "g|401910092|total|Over",
    "kind": "total",
-   "label": "ORL @ PHI Over 213.5",
+   "label": "ORL @ PHI Over 212.5",
    "espn_id": "401910092",
    "game": "ORL @ PHI",
    "start": "2026-12-13T00:30Z",
    "side": "Over",
-   "point": 213.5,
-   "dec": 1.94,
-   "am": -106,
+   "point": 212.5,
+   "dec": 1.87,
+   "am": -115,
    "conv": 28,
    "tier": "Pass",
-   "p": 0.496,
-   "p_sim": 0.555,
-   "p_mkt": 0.489,
+   "p": 0.514,
+   "p_sim": 0.563,
+   "p_mkt": 0.509,
    "p_kalshi": null,
    "ev": -0.038,
    "verdict": "Pass \u00b7 Model story: simulation and team model line up; main risk: line move.",
    "home": "PHI",
    "away": "ORL",
-   "why": "Sim total 216.2 vs 213.5 \u00b7 over in 56% of sims vs 49% DraftKings",
+   "why": "Sim total 215.8 vs 212.5 \u00b7 over in 56% of sims vs 51% DraftKings",
    "for": [
     {
      "tag": "simulation",
@@ -3430,14 +3449,14 @@
     },
     {
      "tag": "team model",
-     "t": "Team ratings project 218.2 points, 4.7 on your side of 213.5.",
+     "t": "Team ratings project 218.2 points, 5.7 on your side of 212.5.",
      "rec": null
     }
    ],
    "against": [
     {
      "tag": "line move",
-     "t": "The line has moved against this side since it opened (216.5 to 213.5).",
+     "t": "The line has moved against this side since it opened (216.5 to 212.5).",
      "rec": [
       381,
       339
@@ -3447,13 +3466,13 @@
    "story": {
     "angle": "Model",
     "lead": "Goes over in 56% of 10,000 simulated games.",
-    "risk": "The line has moved against this side since it opened (216.5 to 213.5)."
+    "risk": "The line has moved against this side since it opened (216.5 to 212.5)."
    },
    "play_to": {
-    "floor_dec": 2.016,
-    "floor_am": 102,
+    "floor_dec": 1.946,
+    "floor_am": -106,
     "line": null,
-    "next": 214.5
+    "next": 213.5
    },
    "watch": [
     {
@@ -3474,12 +3493,12 @@
     }
    ],
    "kill": [
-    "The line reaching 214.5",
-    "The price at 213.5 going past +102"
+    "The line reaching 213.5",
+    "The price at 212.5 going past \u2212106"
    ],
    "market": {
     "open": null,
-    "now": 213.5,
+    "now": 212.5,
     "kalshi": null
    },
    "started": false,
@@ -3500,11 +3519,8 @@
     }
    },
    "first_seen": "2026-12-12T11:45:32Z",
-   "removed": {
-    "at": "2026-12-12T22:01:48Z",
-    "why": "confidence fell 32 \u2192 28"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "Holding"
   },
   "g|401910090|spread|away": {
    "key": "g|401910090|spread|away",
@@ -4461,26 +4477,18 @@
    "point": 2.5,
    "dec": 1.96,
    "am": -104,
-   "conv": 32,
+   "conv": 30,
    "tier": "Pass",
-   "p": 0.497,
-   "p_sim": 0.591,
+   "p": 0.493,
+   "p_sim": 0.546,
    "p_mkt": 0.487,
    "p_kalshi": null,
-   "ev": -0.025,
-   "verdict": "Pass \u00b7 Model story: simulation and line move line up.",
+   "ev": -0.034,
+   "verdict": "Pass \u00b7 Role story: who's out and line move line up.",
    "home": "CLE",
    "away": "GS",
-   "why": "Sim: GS by 1.4 on average (GS 118.7, CLE 117.3) \u00b7 GS +2.5 covers in 59% of sims vs 49% DraftKings",
+   "why": "Sim: dead even on average (GS 117.6, CLE 118.0) \u00b7 GS +2.5 covers in 55% of sims vs 49% DraftKings",
    "for": [
-    {
-     "tag": "simulation",
-     "t": "Covers in 59% of 10,000 simulated games.",
-     "rec": [
-      3215,
-      2804
-     ]
-    },
     {
      "tag": "line move",
      "t": "The line has moved this way since it opened (-3.5 to -2.5): you're with the money, at a worse number.",
@@ -4490,20 +4498,25 @@
      ]
     },
     {
+     "tag": "who's out",
+     "t": "CLE without Thomas Bryant, Mario Hezonja: worth about 1.0 points.",
+     "rec": null
+    },
+    {
      "tag": "team model",
-     "t": "Team ratings with tonight's lineups make it GS by 2.7, 5.2 better than this number.",
+     "t": "Team ratings with tonight's lineups make it GS by 2.8, 5.3 better than this number.",
      "rec": null
     }
    ],
    "against": [],
    "story": {
-    "angle": "Model",
-    "lead": "Covers in 59% of 10,000 simulated games.",
+    "angle": "Role",
+    "lead": "CLE without Thomas Bryant, Mario Hezonja: worth about 1.0 points.",
     "risk": null
    },
    "play_to": {
-    "floor_dec": 2.012,
-    "floor_am": 101,
+    "floor_dec": 2.028,
+    "floor_am": 103,
     "line": null,
     "next": 1.5
    },
@@ -4535,7 +4548,7 @@
    ],
    "kill": [
     "The line reaching 1.5",
-    "The price at 2.5 going past +101",
+    "The price at 2.5 going past +103",
     "A change in De'Anthony Melton (probable), Charles Bassey (questionable): the model re-prices on the next run"
    ],
    "market": {
@@ -4642,8 +4655,11 @@
     }
    },
    "first_seen": "2026-12-12T20:46:39Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-12-12T23:39:49Z",
+    "why": "line moved 215.5 \u2192 216.5"
+   },
+   "status": "Removed"
   }
  },
  "changes": [
@@ -5747,24 +5763,80 @@
    "alert": true
   },
   {
-   "at": "2026-12-12T23:35:52Z",
-   "key": "p|4592492|pts|Under",
-   "kind": "override",
-   "text": "Writer demotes Bones Hyland Under 16.5 points: Terrence Shannon Jr. is questionable with a left wrist contusion and Bones Hyland would likely start in his place if he sits, which raises Hyland's role against a points Under.",
+   "at": "2026-12-12T23:39:49Z",
+   "key": "p|3975|reb|Under",
+   "kind": "line",
+   "text": "Stephen Curry: line 3.5 at \u2212139 \u2192 3.5 at \u2212133",
    "alert": false
   },
   {
-   "at": "2026-12-12T23:35:52Z",
+   "at": "2026-12-12T23:39:49Z",
+   "key": "p|4431671|pts|Under",
+   "kind": "back",
+   "text": "Back on the board: Jaden McDaniels Under 17.5 points at \u2212102",
+   "alert": false
+  },
+  {
+   "at": "2026-12-12T23:39:49Z",
+   "key": "p|4431671|pts|Under",
+   "kind": "line",
+   "text": "Jaden McDaniels: line 17.5 at \u2212127 \u2192 17.5 at \u2212102",
+   "alert": false
+  },
+  {
+   "at": "2026-12-12T23:39:49Z",
+   "key": "p|4431671|pts|Under",
+   "kind": "injury",
+   "text": "Terrence Shannon Jr. ruled out (Jaden McDaniels Under 17.5 points re-priced: 17.5 at \u2212102, conviction 36)",
+   "alert": false
+  },
+  {
+   "at": "2026-12-12T23:39:49Z",
    "key": "p|3032976|pts|Under",
-   "kind": "override",
-   "text": "Writer flags Rudy Gobert Under 10.5 points: Terrence Shannon Jr. (wrist) is questionable vs Phoenix; his status is on this card's kill list and a scratch would reshape Minnesota's rotation.",
+   "kind": "injury",
+   "text": "Terrence Shannon Jr. questionable \u2192 out (Rudy Gobert Under 10.5 points re-priced: 10.5 at \u2212127, conviction 35)",
    "alert": false
   },
   {
-   "at": "2026-12-12T23:35:52Z",
-   "key": "p|5149077|pts|Under",
-   "kind": "override",
-   "text": "Writer flags Kingston Flemings Under 7.5 points: Damian Lillard (calf) is doubtful vs Atlanta after missing six straight games; the doubtful tag is the upgrade the model says it will re-price on.",
+   "at": "2026-12-12T23:39:49Z",
+   "key": "p|6583|pts|Under",
+   "kind": "back",
+   "text": "Back on the board: Anthony Davis Under 24.5 points at \u2212123",
+   "alert": false
+  },
+  {
+   "at": "2026-12-12T23:39:49Z",
+   "key": "p|4592492|pts|Under",
+   "kind": "removed",
+   "text": "Removed: Bones Hyland Under 16.5 points \u2014 no longer +EV at tonight's line (16.5 at -118)",
+   "alert": true
+  },
+  {
+   "at": "2026-12-12T23:39:49Z",
+   "key": "p|4431772|reb|Under",
+   "kind": "removed",
+   "text": "Removed: Myron Gardner Under 4.5 rebounds \u2014 no longer +EV at tonight's line (4.5 at -145)",
+   "alert": true
+  },
+  {
+   "at": "2026-12-12T23:39:49Z",
+   "key": "g|401910092|total|Over",
+   "kind": "back",
+   "text": "Back on the board: ORL @ PHI Over 212.5 at \u2212115",
+   "alert": false
+  },
+  {
+   "at": "2026-12-12T23:39:49Z",
+   "key": "g|401910092|total|Over",
+   "kind": "line",
+   "text": "ORL @ PHI Over 212.5: line 213.5 at \u2212106 \u2192 212.5 at \u2212115",
+   "alert": false
+  },
+  {
+   "at": "2026-12-12T23:39:49Z",
+   "key": "g|401910091|total|Over",
+   "kind": "removed",
+   "text": "Removed: CHA @ WSH Over 215.5 \u2014 line moved 215.5 \u2192 216.5",
    "alert": false
   }
  ],
@@ -5912,11 +5984,6 @@
     "name": "Damian Lillard",
     "team": "POR",
     "status": "Doubtful"
-   },
-   {
-    "name": "Terrence Shannon Jr.",
-    "team": "MIN",
-    "status": "Questionable"
    }
   ],
   "picks": 22
@@ -5929,7 +5996,7 @@
  },
  "patterns_agent": {
   "day": "2026-12-12",
-  "updated": "2026-12-12T22:38:20Z",
+  "updated": "2026-12-12T23:30:46Z",
   "counts": {
    "Confident": 0,
    "Consider": 1,
@@ -5938,17 +6005,6 @@
    "Retired": 0
   },
   "cards": [
-   {
-    "text": "Dillon Brooks under 1.5 TPM",
-    "tier": "Consider",
-    "mkt": "tpm",
-    "label": "Cleared this line in 8+ of his last 10 (fade it)",
-    "score": 78.3,
-    "n": 165,
-    "hit": 0.509090909090909,
-    "live_n": 26,
-    "mech": "regression"
-   },
    {
     "text": "Ousmane Dieng under 0.5 TPM",
     "tier": "Consider",
@@ -5973,6 +6029,17 @@
    },
    {
     "text": "Alex Sarr under 0.5 TPM",
+    "tier": "Consider",
+    "mkt": "tpm",
+    "label": "Cleared this line in 8+ of his last 10 (fade it)",
+    "score": 73.3,
+    "n": 165,
+    "hit": 0.509090909090909,
+    "live_n": 26,
+    "mech": "regression"
+   },
+   {
+    "text": "Dillon Brooks under 1.5 TPM",
     "tier": "Consider",
     "mkt": "tpm",
     "label": "Cleared this line in 8+ of his last 10 (fade it)",
@@ -6017,5 +6084,5 @@
   ]
  },
  "patterns_n": 11579,
- "updated": "2026-12-12T23:35:52Z"
+ "updated": "2026-12-12T23:39:49Z"
 }
