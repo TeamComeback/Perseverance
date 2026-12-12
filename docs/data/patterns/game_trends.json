@@ -135,9 +135,31 @@
       "agree": true
      },
      "score": 0.11
+    },
+    {
+     "id": "total:under_high_gap",
+     "mkt": "total",
+     "bet": "under",
+     "team": null,
+     "fam": "pace",
+     "x": "the total is 6.7 above their recent scoring",
+     "label": "Total 6+ above the two teams' recent scoring",
+     "pick": "Under 226.5",
+     "proof": {
+      "label": "No edge yet",
+      "cls": "dim",
+      "txt": "75-89 (46%) in 164 past games, 6 since it was registered",
+      "n": 164,
+      "hit": 0.4573170731707317
+     },
+     "model": {
+      "txt": "model total 228.9 leans over",
+      "agree": false
+     },
+     "score": -0.88
     }
    ],
-   "n": 6,
+   "n": 7,
    "conflict": "Trends split on the side: MEM vs MIL",
    "head": {
     "id": "side:bounce_back",
@@ -166,92 +188,26 @@
    "game": "CHA@WSH",
    "items": [
     {
-     "id": "side:steam_with",
+     "id": "side:lead:dog_vs_close_win_fav",
      "mkt": "side",
      "bet": "team",
      "team": "CHA",
-     "fam": "market",
-     "x": "Line moved 3 toward CHA since the open",
-     "label": "Team the line moved toward by 1+ point since the open (steam)",
-     "pick": "CHA -1.5",
-     "proof": {
-      "label": "Watching \u00b7 small sample",
-      "cls": "gold",
-      "txt": "20-12 (62%) in 32 past games, 12 since it was registered",
-      "n": 32,
-      "hit": 0.625
-     },
-     "model": {
-      "txt": "model has CHA losing by 0.3 vs a -1.5 line",
-      "agree": false
-     },
-     "score": 1.61
-    },
-    {
-     "id": "side:steam_against",
-     "mkt": "side",
-     "bet": "team",
-     "team": "WSH",
-     "fam": "market",
-     "x": "Line moved 3 away from WSH since the open",
-     "label": "Team the line moved against by 1+ point since the open (contrarian)",
-     "pick": "WSH +1.5",
-     "proof": {
-      "label": "Watching \u00b7 small sample",
-      "cls": "gold",
-      "txt": "12-20 (38%) in 32 past games, 12 since it was registered",
-      "n": 32,
-      "hit": 0.375
-     },
-     "model": {
-      "txt": "model has WSH by 0.3 vs a +1.5 line",
-      "agree": true
-     },
-     "score": 1.39
-    },
-    {
-     "id": "side:fav_off_l2",
-     "mkt": "side",
-     "bet": "team",
-     "team": "CHA",
-     "fam": "situation",
-     "x": "CHA has lost 3 straight \u00b7 CHA is a 1.5-point favorite tonight",
-     "label": "Favorite coming off 2+ straight losses",
-     "pick": "CHA -1.5",
+     "fam": "lead",
+     "x": "CHA is a 1.5-point underdog tonight \u00b7 WSH won by 1.0 last game",
+     "label": "Underdog facing a favorite that won its last game by 1-3 points",
+     "pick": "CHA +1.5",
      "proof": {
       "label": "No edge yet",
       "cls": "dim",
-      "txt": "121-118 (51%) in 239 past games, 4 since it was registered",
-      "n": 239,
-      "hit": 0.5062761506276151
+      "txt": "57-38 (60%) in 95 past games, 2 since it was registered",
+      "n": 95,
+      "hit": 0.6
      },
      "model": {
-      "txt": "model has CHA losing by 0.3 vs a -1.5 line",
-      "agree": false
-     },
-     "score": 1.13
-    },
-    {
-     "id": "side:vs_fav_off_l2",
-     "mkt": "side",
-     "bet": "team",
-     "team": "WSH",
-     "fam": "situation",
-     "x": "CHA has lost 3 straight \u00b7 WSH is a 1.5-point underdog tonight",
-     "label": "Underdog facing a favorite that lost its last 2+",
-     "pick": "WSH +1.5",
-     "proof": {
-      "label": "No edge yet",
-      "cls": "dim",
-      "txt": "118-121 (49%) in 239 past games, 4 since it was registered",
-      "n": 239,
-      "hit": 0.49372384937238495
-     },
-     "model": {
-      "txt": "model has WSH by 0.3 vs a +1.5 line",
+      "txt": "model has CHA losing by 0.3 vs a +1.5 line",
       "agree": true
      },
-     "score": 1.04
+     "score": 1.69
     },
     {
      "id": "side:ats_cold",
@@ -261,7 +217,7 @@
      "fam": "streak",
      "x": "CHA covered 3 of its last 10",
      "label": "Team that covered 30% or less of its last 10",
-     "pick": "CHA -1.5",
+     "pick": "CHA +1.5",
      "proof": {
       "label": "No edge yet",
       "cls": "dim",
@@ -270,10 +226,10 @@
       "hit": 0.508274231678487
      },
      "model": {
-      "txt": "model has CHA losing by 0.3 vs a -1.5 line",
-      "agree": false
+      "txt": "model has CHA losing by 0.3 vs a +1.5 line",
+      "agree": true
      },
-     "score": 0.74
+     "score": 1.04
     },
     {
      "id": "side:revenge",
@@ -283,7 +239,7 @@
      "fam": "h2h",
      "x": "WSH lost the last meeting 103-115 (2026-12-01)",
      "label": "Team that lost the last meeting (revenge spot)",
-     "pick": "WSH +1.5",
+     "pick": "WSH -1.5",
      "proof": {
       "label": "No edge yet",
       "cls": "dim",
@@ -292,35 +248,57 @@
       "hit": 0.5082458770614693
      },
      "model": {
-      "txt": "model has WSH by 0.3 vs a +1.5 line",
+      "txt": "model has WSH by 0.3 vs a -1.5 line",
+      "agree": false
+     },
+     "score": 0.4
+    },
+    {
+     "id": "side:lead:road_dog",
+     "mkt": "side",
+     "bet": "team",
+     "team": "CHA",
+     "fam": "lead",
+     "x": "CHA is a 1.5-point underdog tonight",
+     "label": "Road underdog (fading the home favorite)",
+     "pick": "CHA +1.5",
+     "proof": {
+      "label": "No edge yet",
+      "cls": "dim",
+      "txt": "398-381 (51%) in 779 past games, 18 since it was registered",
+      "n": 779,
+      "hit": 0.5109114249037228
+     },
+     "model": {
+      "txt": "model has CHA losing by 0.3 vs a +1.5 line",
       "agree": true
      },
-     "score": 0.7
+     "score": 0.11
     }
    ],
-   "n": 6,
+   "n": 4,
    "conflict": "Trends split on the side: CHA vs WSH",
    "head": {
-    "id": "side:steam_with",
+    "id": "side:lead:dog_vs_close_win_fav",
     "mkt": "side",
     "bet": "team",
     "team": "CHA",
-    "fam": "market",
-    "x": "Line moved 3 toward CHA since the open",
-    "label": "Team the line moved toward by 1+ point since the open (steam)",
-    "pick": "CHA -1.5",
+    "fam": "lead",
+    "x": "CHA is a 1.5-point underdog tonight \u00b7 WSH won by 1.0 last game",
+    "label": "Underdog facing a favorite that won its last game by 1-3 points",
+    "pick": "CHA +1.5",
     "proof": {
-     "label": "Watching \u00b7 small sample",
-     "cls": "gold",
-     "txt": "20-12 (62%) in 32 past games, 12 since it was registered",
-     "n": 32,
-     "hit": 0.625
+     "label": "No edge yet",
+     "cls": "dim",
+     "txt": "57-38 (60%) in 95 past games, 2 since it was registered",
+     "n": 95,
+     "hit": 0.6
     },
     "model": {
-     "txt": "model has CHA losing by 0.3 vs a -1.5 line",
-     "agree": false
+     "txt": "model has CHA losing by 0.3 vs a +1.5 line",
+     "agree": true
     },
-    "score": 1.61
+    "score": 1.69
    }
   },
   "401910092": {
@@ -803,6 +781,28 @@
      "score": 0.4
     },
     {
+     "id": "total:tot_steam_under",
+     "mkt": "total",
+     "bet": "under",
+     "team": null,
+     "fam": "market",
+     "x": "Total moved down 2 since the open (225.5 \u2192 223.5)",
+     "label": "Total moved down 1.5+ since the open",
+     "pick": "Under 223.5",
+     "proof": {
+      "label": "Watching \u00b7 small sample",
+      "cls": "gold",
+      "txt": "6-8 (43%) in 14 past games, 5 since it was registered",
+      "n": 14,
+      "hit": 0.42857142857142855
+     },
+     "model": {
+      "txt": "model total 225.8 leans over",
+      "agree": false
+     },
+     "score": 0.38
+    },
+    {
      "id": "side:lead:road_dog",
      "mkt": "side",
      "bet": "team",
@@ -825,7 +825,7 @@
      "score": -0.19
     }
    ],
-   "n": 4,
+   "n": 5,
    "conflict": "Trends split on the side: MIA vs NY",
    "head": {
     "id": "side:lead:off_30pt_win_close",
@@ -861,7 +861,7 @@
      "fam": "situation",
      "x": "PHX lost by 19.0 last game",
      "label": "Team coming off a 15+ point loss",
-     "pick": "PHX +2.5",
+     "pick": "PHX +1.5",
      "proof": {
       "label": "No edge yet",
       "cls": "dim",
@@ -920,6 +920,28 @@
      "score": 0.88
     },
     {
+     "id": "side:steam_with",
+     "mkt": "side",
+     "bet": "team",
+     "team": "PHX",
+     "fam": "market",
+     "x": "Line moved 1 toward PHX since the open",
+     "label": "Team the line moved toward by 1+ point since the open (steam)",
+     "pick": "PHX +1.5",
+     "proof": {
+      "label": "Watching \u00b7 small sample",
+      "cls": "gold",
+      "txt": "20-12 (62%) in 32 past games, 12 since it was registered",
+      "n": 32,
+      "hit": 0.625
+     },
+     "model": {
+      "txt": "model has PHX by -2.4: right on the number",
+      "agree": null
+     },
+     "score": 0.61
+    },
+    {
      "id": "side:revenge",
      "mkt": "side",
      "bet": "team",
@@ -927,7 +949,7 @@
      "fam": "h2h",
      "x": "PHX lost the last meeting 104-116 (2026-03-18)",
      "label": "Team that lost the last meeting (revenge spot)",
-     "pick": "PHX +2.5",
+     "pick": "PHX +1.5",
      "proof": {
       "label": "No edge yet",
       "cls": "dim",
@@ -940,6 +962,28 @@
       "agree": null
      },
      "score": 0.4
+    },
+    {
+     "id": "side:steam_against",
+     "mkt": "side",
+     "bet": "team",
+     "team": "MIN",
+     "fam": "market",
+     "x": "Line moved 1 away from MIN since the open",
+     "label": "Team the line moved against by 1+ point since the open (contrarian)",
+     "pick": "MIN -1.5",
+     "proof": {
+      "label": "Watching \u00b7 small sample",
+      "cls": "gold",
+      "txt": "12-20 (38%) in 32 past games, 12 since it was registered",
+      "n": 32,
+      "hit": 0.375
+     },
+     "model": {
+      "txt": "model has MIN by 2.4: right on the number",
+      "agree": null
+     },
+     "score": 0.09
     },
     {
      "id": "total:over_cold",
@@ -964,7 +1008,7 @@
      "score": 0.08
     }
    ],
-   "n": 5,
+   "n": 7,
    "conflict": null,
    "head": {
     "id": "side:bounce_back",
@@ -974,7 +1018,7 @@
     "fam": "situation",
     "x": "PHX lost by 19.0 last game",
     "label": "Team coming off a 15+ point loss",
-    "pick": "PHX +2.5",
+    "pick": "PHX +1.5",
     "proof": {
      "label": "No edge yet",
      "cls": "dim",
