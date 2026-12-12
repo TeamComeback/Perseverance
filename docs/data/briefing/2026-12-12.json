@@ -161,8 +161,11 @@
     }
    },
    "first_seen": "2026-12-12T11:45:32Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-12-12T19:01:26Z",
+    "why": "no longer passes the checks (minutes, injury tag, or the sim and the line too far apart)"
+   },
+   "status": "Removed"
   },
   "p|6583|pts|Under": {
    "key": "p|6583|pts|Under",
@@ -307,16 +310,16 @@
    "start": "2026-12-12T22:00Z",
    "side": "Under",
    "point": 18.5,
-   "dec": 1.83,
-   "am": -120,
+   "dec": 1.84,
+   "am": -119,
    "conv": 35,
    "tier": "Pass",
-   "p": 0.538,
-   "p_sim": 0.489,
-   "p_mkt": 0.515,
-   "p_kalshi": 0.519,
+   "p": 0.535,
+   "p_sim": 0.481,
+   "p_mkt": 0.512,
+   "p_kalshi": 0.528,
    "ev": -0.015,
-   "verdict": "Pass \u00b7 Spot story: tonight's spot and recent form line up; main risk: similar players.",
+   "verdict": "Pass \u00b7 Form story: recent form and blowout line up; main risk: game script.",
    "home": "MEM",
    "away": "MIL",
    "pid": "4903027",
@@ -325,8 +328,8 @@
    "opp": "MIL",
    "stat": "pts",
    "proj": 18.4,
-   "sim": 18.8,
-   "ob_ind": null,
+   "sim": 19.1,
+   "ob_ind": 18.5,
    "avg10": 17.2,
    "minutes": 29.9,
    "for": [
@@ -339,16 +342,8 @@
      ]
     },
     {
-     "tag": "tonight's spot",
-     "t": "In blowouts (15+ margin): 25 of 29 under 18.5 (86% vs 65% lately).",
-     "rec": [
-      1370,
-      1255
-     ]
-    },
-    {
      "tag": "blowout",
-     "t": "Blowout risk: 42% of sims end 15+ points apart, when starters sit late.",
+     "t": "Blowout risk: 40% of sims end 15+ points apart, when starters sit late.",
      "rec": [
       1944,
       1825
@@ -390,18 +385,18 @@
     },
     {
      "tag": "game script",
-     "t": "Game script: the sim has MEM winning by 6.2 on average. He goes under in 66% of sims where MEM loses by 10+ (17% of games) but 45% when MEM wins by 10+ (42%).",
+     "t": "Game script: the sim has MEM winning by 4.6 on average. He goes under in 65% of sims where MEM loses by 10+ (19% of games) but 43% when MEM wins by 10+ (39%).",
      "rec": null
     }
    ],
    "story": {
-    "angle": "Spot",
-    "lead": "In blowouts (15+ margin): 25 of 29 under 18.5 (86% vs 65% lately).",
-    "risk": "Players with his profile: +7% points vs MIL (37 close comps)."
+    "angle": "Form",
+    "lead": "Stayed under 18.5 in 6 of his last 10 (4 of the last 5).",
+    "risk": "Game script: the sim has MEM winning by 4.6 on average. He goes under in 65% of sims where MEM loses by 10+ (19% of games) but 43% when MEM wins by 10+ (39%)."
    },
    "play_to": {
-    "floor_dec": 1.859,
-    "floor_am": -116,
+    "floor_dec": 1.869,
+    "floor_am": -115,
     "line": 18.5,
     "next": 17.5
    },
@@ -425,13 +420,13 @@
    ],
    "kill": [
     "The line reaching 17.5",
-    "The price at 18.5 going past \u2212116",
+    "The price at 18.5 going past \u2212115",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 18.5,
     "now": 18.5,
-    "kalshi": 0.519
+    "kalshi": 0.528
    },
    "started": false,
    "published": {
@@ -451,11 +446,8 @@
     }
    },
    "first_seen": "2026-12-12T11:45:32Z",
-   "removed": {
-    "at": "2026-12-12T14:16:27Z",
-    "why": "no longer +EV at tonight's line (18.5 at -120)"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "Holding"
   },
   "p|5112087|pts|Under": {
    "key": "p|5112087|pts|Under",
@@ -471,7 +463,7 @@
    "conv": 36,
    "tier": "Pass",
    "p": 0.548,
-   "p_sim": 0.509,
+   "p_sim": 0.493,
    "p_mkt": 0.524,
    "p_kalshi": 0.539,
    "ev": -0.013,
@@ -484,7 +476,7 @@
    "opp": "MIL",
    "stat": "pts",
    "proj": 11.4,
-   "sim": 11.6,
+   "sim": 11.8,
    "ob_ind": 11.5,
    "avg10": 11.1,
    "minutes": 26.0,
@@ -495,6 +487,14 @@
      "rec": [
       2981,
       2632
+     ]
+    },
+    {
+     "tag": "blowout",
+     "t": "Blowout risk: 40% of sims end 15+ points apart, when starters sit late.",
+     "rec": [
+      1944,
+      1825
      ]
     },
     {
@@ -541,7 +541,7 @@
     },
     {
      "tag": "game script",
-     "t": "Game script: the sim has MEM winning by 3.8 on average. He goes under in 64% of sims where MEM loses by 10+ (20% of games) but 47% when MEM wins by 10+ (37%).",
+     "t": "Game script: the sim has MEM winning by 4.6 on average. He goes under in 63% of sims where MEM loses by 10+ (19% of games) but 45% when MEM wins by 10+ (39%).",
      "rec": null
     }
    ],
@@ -779,7 +779,7 @@
    "conv": 35,
    "tier": "Pass",
    "p": 0.56,
-   "p_sim": 0.595,
+   "p_sim": 0.621,
    "p_mkt": 0.534,
    "p_kalshi": 0.543,
    "ev": -0.014,
@@ -792,7 +792,7 @@
    "opp": "POR",
    "stat": "pts",
    "proj": 7.5,
-   "sim": 7.6,
+   "sim": 7.4,
    "ob_ind": 7.5,
    "avg10": 5.6,
    "minutes": 28.0,
@@ -822,17 +822,17 @@
      ]
     },
     {
+     "tag": "the numbers",
+     "t": "Sim average 7.4, projection 7.5, last-10 average 5.6 against a line of 8.5; under in 62% of 10,000 simulated games.",
+     "rec": null
+    },
+    {
      "tag": "shot diet",
      "t": "Shot diet vs POR: -4% points (35% of his shots are at the rim; POR allows -5% attempts there, 59% made (league 66%); 12% of his shots are in the long midrange; POR allows +20% attempts there, 40% made (league 40%)).",
      "rec": [
       9,
       14
      ]
-    },
-    {
-     "tag": "the numbers",
-     "t": "Sim average 7.6, projection 7.5, last-10 average 5.6 against a line of 8.5; under in 59% of 10,000 simulated games.",
-     "rec": null
     }
    ],
    "against": [
@@ -862,14 +862,14 @@
     },
     {
      "tag": "game script",
-     "t": "Game script: the sim has ATL losing by 2.9 on average. He goes under in 65% of sims where ATL loses by 10+ (35% of games) but 52% when ATL wins by 10+ (23%).",
+     "t": "Game script: the sim has ATL losing by 2.2 on average. He goes under in 69% of sims where ATL loses by 10+ (33% of games) but 55% when ATL wins by 10+ (23%).",
      "rec": null
     }
    ],
    "story": {
     "angle": "Spot",
     "lead": "Away split -7%.",
-    "risk": "Game script: the sim has ATL losing by 2.9 on average. He goes under in 65% of sims where ATL loses by 10+ (35% of games) but 52% when ATL wins by 10+ (23%)."
+    "risk": "Game script: the sim has ATL losing by 2.2 on average. He goes under in 69% of sims where ATL loses by 10+ (33% of games) but 55% when ATL wins by 10+ (23%)."
    },
    "play_to": {
     "floor_dec": 1.786,
@@ -1557,15 +1557,15 @@
    "start": "2026-12-13T01:30Z",
    "side": "Under",
    "point": 12.5,
-   "dec": 1.81,
-   "am": -123,
+   "dec": 1.82,
+   "am": -122,
    "conv": 35,
    "tier": "Pass",
-   "p": 0.544,
-   "p_sim": 0.742,
-   "p_mkt": 0.516,
-   "p_kalshi": 0.542,
-   "ev": -0.015,
+   "p": 0.541,
+   "p_sim": 0.756,
+   "p_mkt": 0.513,
+   "p_kalshi": 0.531,
+   "ev": -0.014,
    "verdict": "Pass \u00b7 Matchup story: matchup and chances line up; main risk: recent form.",
    "home": "MIA",
    "away": "NY",
@@ -1575,7 +1575,7 @@
    "opp": "NY",
    "stat": "reb",
    "proj": 10.3,
-   "sim": 10.6,
+   "sim": 10.5,
    "ob_ind": 10.5,
    "avg10": 12.2,
    "minutes": 28.0,
@@ -1606,7 +1606,7 @@
     },
     {
      "tag": "the numbers",
-     "t": "Sim average 10.6, projection 10.3 against a line of 12.5; under in 74% of 10,000 simulated games.",
+     "t": "Sim average 10.5, projection 10.3 against a line of 12.5; under in 76% of 10,000 simulated games.",
      "rec": null
     }
    ],
@@ -1637,7 +1637,7 @@
     },
     {
      "tag": "game script",
-     "t": "Game script: the sim has MIA winning by 1.7 on average. He goes under in 84% of sims where MIA loses by 10+ (25% of games) but 70% when it stays within 9 (42%).",
+     "t": "Game script: the sim has MIA winning by 1.7 on average. He goes under in 87% of sims where MIA loses by 10+ (25% of games) but 72% when it stays within 9 (43%).",
      "rec": null
     }
    ],
@@ -1647,8 +1647,8 @@
     "risk": "Only 4 of his last 10 went under 12.5 (3 of the last 5)."
    },
    "play_to": {
-    "floor_dec": 1.838,
-    "floor_am": -119,
+    "floor_dec": 1.848,
+    "floor_am": -118,
     "line": 12.5,
     "next": 11.5
    },
@@ -1665,21 +1665,21 @@
      "pid": "4601025",
      "name": "Pelle Larsson",
      "team": "MIA",
-     "status": "Doubtful",
+     "status": "Out",
      "self": false,
      "min": 25.6
     }
    ],
    "kill": [
     "The line reaching 11.5",
-    "The price at 12.5 going past \u2212119",
-    "A change in OG Anunoby (questionable), Pelle Larsson (doubtful): the model re-prices on the next run",
+    "The price at 12.5 going past \u2212118",
+    "A change in OG Anunoby (questionable): the model re-prices on the next run",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 12.5,
     "now": 12.5,
-    "kalshi": 0.542
+    "kalshi": 0.531
    },
    "started": false,
    "published": {
@@ -1699,11 +1699,8 @@
     }
    },
    "first_seen": "2026-12-12T15:31:34Z",
-   "removed": {
-    "at": "2026-12-12T16:01:49Z",
-    "why": "no longer +EV at tonight's line (12.5 at -133)"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "Past play-to"
   },
   "p|4591725|pts|Under": {
    "key": "p|4591725|pts|Under",
@@ -2603,8 +2600,11 @@
     }
    },
    "first_seen": "2026-12-12T18:01:42Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-12-12T19:01:26Z",
+    "why": "no longer +EV at tonight's line (3.5 at -145)"
+   },
+   "status": "Removed"
   }
  },
  "leans": {
@@ -2619,26 +2619,18 @@
    "point": 213.5,
    "dec": 1.94,
    "am": -106,
-   "conv": 32,
+   "conv": 28,
    "tier": "Pass",
-   "p": 0.501,
-   "p_sim": 0.608,
+   "p": 0.496,
+   "p_sim": 0.555,
    "p_mkt": 0.489,
    "p_kalshi": null,
-   "ev": -0.027,
-   "verdict": "Pass \u00b7 Model story: simulation and team model line up; main risk: line move.",
+   "ev": -0.038,
+   "verdict": "Pass \u00b7 Model story: team model carries it; main risk: line move.",
    "home": "PHI",
    "away": "ORL",
-   "why": "Sim total 218.3 vs 213.5 \u00b7 over in 61% of sims vs 49% DraftKings",
+   "why": "Sim total 216.2 vs 213.5 \u00b7 over in 56% of sims vs 49% DraftKings",
    "for": [
-    {
-     "tag": "simulation",
-     "t": "Goes over in 61% of 10,000 simulated games.",
-     "rec": [
-      3215,
-      2804
-     ]
-    },
     {
      "tag": "team model",
      "t": "Team ratings project 218.2 points, 4.7 on your side of 213.5.",
@@ -2657,12 +2649,12 @@
    ],
    "story": {
     "angle": "Model",
-    "lead": "Goes over in 61% of 10,000 simulated games.",
+    "lead": "Team ratings project 218.2 points, 4.7 on your side of 213.5.",
     "risk": "The line has moved against this side since it opened (216.5 to 213.5)."
    },
    "play_to": {
-    "floor_dec": 1.996,
-    "floor_am": -100,
+    "floor_dec": 2.016,
+    "floor_am": 102,
     "line": null,
     "next": 214.5
    },
@@ -2686,7 +2678,7 @@
    ],
    "kill": [
     "The line reaching 214.5",
-    "The price at 213.5 going past \u2212100"
+    "The price at 213.5 going past +102"
    ],
    "market": {
     "open": null,
@@ -2711,11 +2703,8 @@
     }
    },
    "first_seen": "2026-12-12T11:45:32Z",
-   "removed": {
-    "at": "2026-12-12T18:01:42Z",
-    "why": "confidence fell 32 \u2192 28"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "Holding"
   },
   "g|401910090|spread|away": {
    "key": "g|401910090|spread|away",
@@ -2726,23 +2715,23 @@
    "start": "2026-12-12T22:00Z",
    "side": "away",
    "point": 8.5,
-   "dec": 1.88,
-   "am": -114,
-   "conv": 31,
+   "dec": 1.84,
+   "am": -119,
+   "conv": 29,
    "tier": "Pass",
-   "p": 0.517,
-   "p_sim": 0.607,
-   "p_mkt": 0.507,
+   "p": 0.525,
+   "p_sim": 0.59,
+   "p_mkt": 0.518,
    "p_kalshi": null,
-   "ev": -0.029,
+   "ev": -0.033,
    "verdict": "Pass \u00b7 Role story: who's out and simulation line up.",
    "home": "MEM",
    "away": "MIL",
-   "why": "Sim: MEM by 3.8 on average (MIL 111.9, MEM 115.7) \u00b7 MIL +8.5 covers in 61% of sims vs 51% DraftKings",
+   "why": "Sim: MEM by 4.6 on average (MIL 112.3, MEM 116.9) \u00b7 MIL +8.5 covers in 59% of sims vs 52% DraftKings",
    "for": [
     {
      "tag": "simulation",
-     "t": "Covers in 61% of 10,000 simulated games.",
+     "t": "Covers in 59% of 10,000 simulated games.",
      "rec": [
       3215,
       2804
@@ -2761,8 +2750,8 @@
     "risk": null
    },
    "play_to": {
-    "floor_dec": 1.934,
-    "floor_am": -107,
+    "floor_dec": 1.905,
+    "floor_am": -111,
     "line": null,
     "next": 7.5
    },
@@ -2802,7 +2791,7 @@
    ],
    "kill": [
     "The line reaching 7.5",
-    "The price at 8.5 going past \u2212107"
+    "The price at 8.5 going past \u2212111"
    ],
    "market": {
     "open": null,
@@ -2911,60 +2900,60 @@
   "g|401910096|spread|home": {
    "key": "g|401910096|spread|home",
    "kind": "spread",
-   "label": "UTAH +6.5 (DEN @ UTAH)",
+   "label": "UTAH +5.5 (DEN @ UTAH)",
    "espn_id": "401910096",
    "game": "DEN @ UTAH",
    "start": "2026-12-13T02:30Z",
    "side": "home",
-   "point": 6.5,
-   "dec": 1.86,
-   "am": -116,
+   "point": 5.5,
+   "dec": 1.98,
+   "am": -102,
    "conv": 30,
    "tier": "Pass",
-   "p": 0.52,
-   "p_sim": 0.585,
-   "p_mkt": 0.513,
+   "p": 0.488,
+   "p_sim": 0.543,
+   "p_mkt": 0.482,
    "p_kalshi": null,
-   "ev": -0.032,
-   "verdict": "Pass \u00b7 Model story: simulation and team model line up.",
+   "ev": -0.034,
+   "verdict": "Pass \u00b7 Market story: line move and team model line up.",
    "home": "UTAH",
    "away": "DEN",
-   "why": "Sim: DEN by 2.9 on average (DEN 120.3, UTAH 117.4) \u00b7 UTAH +6.5 covers in 58% of sims vs 51% DraftKings",
+   "why": "Sim: DEN by 3.3 on average (DEN 121.2, UTAH 117.9) \u00b7 UTAH +5.5 covers in 54% of sims vs 48% DraftKings",
    "for": [
     {
-     "tag": "simulation",
-     "t": "Covers in 58% of 10,000 simulated games.",
+     "tag": "line move",
+     "t": "The line has moved this way since it opened (6.5 to 5.5): you're with the money, at a worse number.",
      "rec": [
-      3215,
-      2804
+      428,
+      486
      ]
     },
     {
      "tag": "team model",
-     "t": "Team ratings with tonight's lineups make it UTAH by 0.8, 7.3 better than this number.",
+     "t": "Team ratings with tonight's lineups make it UTAH by 0.8, 6.3 better than this number.",
      "rec": null
     }
    ],
    "against": [],
    "story": {
-    "angle": "Model",
-    "lead": "Covers in 58% of 10,000 simulated games.",
+    "angle": "Market",
+    "lead": "The line has moved this way since it opened (6.5 to 5.5): you're with the money, at a worse number.",
     "risk": null
    },
    "play_to": {
-    "floor_dec": 1.923,
-    "floor_am": -108,
+    "floor_dec": 2.049,
+    "floor_am": 105,
     "line": null,
-    "next": 5.5
+    "next": 4.5
    },
    "watch": [],
    "kill": [
-    "The line reaching 5.5",
-    "The price at 6.5 going past \u2212108"
+    "The line reaching 4.5",
+    "The price at 5.5 going past +105"
    ],
    "market": {
     "open": null,
-    "now": 6.5,
+    "now": 5.5,
     "kalshi": null
    },
    "started": false,
@@ -2985,11 +2974,8 @@
     }
    },
    "first_seen": "2026-12-12T11:45:32Z",
-   "removed": {
-    "at": "2026-12-12T18:01:42Z",
-    "why": "confidence fell 28 \u2192 26"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "Holding"
   },
   "g|401910093|total|Under": {
    "key": "g|401910093|total|Under",
@@ -3195,8 +3181,11 @@
     }
    },
    "first_seen": "2026-12-12T12:20:32Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-12-12T19:01:26Z",
+    "why": "other plays ranked higher"
+   },
+   "status": "Removed"
   },
   "g|401910097|total|Over": {
    "key": "g|401910097|total|Over",
@@ -3396,8 +3385,11 @@
     }
    },
    "first_seen": "2026-12-12T14:46:35Z",
-   "removed": null,
-   "status": "New"
+   "removed": {
+    "at": "2026-12-12T19:01:26Z",
+    "why": "other plays ranked higher"
+   },
+   "status": "Removed"
   },
   "g|401910090|total|Over": {
    "key": "g|401910090|total|Over",
@@ -3538,13 +3530,13 @@
    "point": 221.5,
    "dec": 1.9,
    "am": -111,
-   "conv": 30,
+   "conv": 29,
    "tier": "Pass",
-   "p": 0.509,
+   "p": 0.508,
    "p_sim": 0.579,
-   "p_mkt": 0.501,
+   "p_mkt": 0.5,
    "p_kalshi": null,
-   "ev": -0.033,
+   "ev": -0.035,
    "verdict": "Pass \u00b7 Model story: simulation and team model line up; main risk: line move.",
    "home": "MIA",
    "away": "NY",
@@ -3580,8 +3572,8 @@
     "risk": "The line has moved against this side since it opened (225.5 to 221.5)."
    },
    "play_to": {
-    "floor_dec": 1.965,
-    "floor_am": -104,
+    "floor_dec": 1.969,
+    "floor_am": -103,
     "line": null,
     "next": 222.5
    },
@@ -3613,7 +3605,7 @@
    ],
    "kill": [
     "The line reaching 222.5",
-    "The price at 221.5 going past \u2212104",
+    "The price at 221.5 going past \u2212103",
     "A change in OG Anunoby (questionable): the model re-prices on the next run"
    ],
    "market": {
@@ -3653,21 +3645,21 @@
    "point": 2.5,
    "dec": 1.96,
    "am": -104,
-   "conv": 31,
+   "conv": 32,
    "tier": "Pass",
-   "p": 0.495,
-   "p_sim": 0.566,
+   "p": 0.497,
+   "p_sim": 0.591,
    "p_mkt": 0.487,
    "p_kalshi": null,
-   "ev": -0.03,
+   "ev": -0.025,
    "verdict": "Pass \u00b7 Model story: simulation and line move line up.",
    "home": "CLE",
    "away": "GS",
-   "why": "Sim: dead even on average (GS 117.5, CLE 117.2) \u00b7 GS +2.5 covers in 57% of sims vs 49% DraftKings",
+   "why": "Sim: GS by 1.4 on average (GS 118.7, CLE 117.3) \u00b7 GS +2.5 covers in 59% of sims vs 49% DraftKings",
    "for": [
     {
      "tag": "simulation",
-     "t": "Covers in 57% of 10,000 simulated games.",
+     "t": "Covers in 59% of 10,000 simulated games.",
      "rec": [
       3215,
       2804
@@ -3690,12 +3682,12 @@
    "against": [],
    "story": {
     "angle": "Model",
-    "lead": "Covers in 57% of 10,000 simulated games.",
+    "lead": "Covers in 59% of 10,000 simulated games.",
     "risk": null
    },
    "play_to": {
-    "floor_dec": 2.02,
-    "floor_am": 102,
+    "floor_dec": 2.012,
+    "floor_am": 101,
     "line": null,
     "next": 1.5
    },
@@ -3727,7 +3719,7 @@
    ],
    "kill": [
     "The line reaching 1.5",
-    "The price at 2.5 going past +102",
+    "The price at 2.5 going past +101",
     "A change in De'Anthony Melton (probable), Charles Bassey (questionable): the model re-prices on the next run"
    ],
    "market": {
@@ -4492,6 +4484,97 @@
    "kind": "removed",
    "text": "Removed: ATL @ POR Over 225.5 \u2014 line moved 225.5 \u2192 226.5",
    "alert": false
+  },
+  {
+   "at": "2026-12-12T19:01:26Z",
+   "key": "p|3032977|reb|Under",
+   "kind": "back",
+   "text": "Back on the board: Giannis Antetokounmpo Under 12.5 rebounds at \u2212122",
+   "alert": false
+  },
+  {
+   "at": "2026-12-12T19:01:26Z",
+   "key": "p|3032977|reb|Under",
+   "kind": "line",
+   "text": "Giannis Antetokounmpo: line 12.5 at \u2212123 \u2192 12.5 at \u2212122",
+   "alert": false
+  },
+  {
+   "at": "2026-12-12T19:01:26Z",
+   "key": "p|3032977|reb|Under",
+   "kind": "injury",
+   "text": "Pelle Larsson doubtful \u2192 out (Giannis Antetokounmpo Under 12.5 rebounds re-priced: 12.5 at \u2212122, conviction 35)",
+   "alert": false
+  },
+  {
+   "at": "2026-12-12T19:01:26Z",
+   "key": "p|4903027|pts|Under",
+   "kind": "back",
+   "text": "Back on the board: Cedric Coward Under 18.5 points at \u2212119",
+   "alert": false
+  },
+  {
+   "at": "2026-12-12T19:01:26Z",
+   "key": "p|4903027|pts|Under",
+   "kind": "line",
+   "text": "Cedric Coward: line 18.5 at \u2212120 \u2192 18.5 at \u2212119",
+   "alert": false
+  },
+  {
+   "at": "2026-12-12T19:01:26Z",
+   "key": "p|3059319|reb|Under",
+   "kind": "removed",
+   "text": "Removed: Andrew Wiggins Under 3.5 rebounds \u2014 no longer passes the checks (minutes, injury tag, or the sim and the line too far apart)",
+   "alert": true
+  },
+  {
+   "at": "2026-12-12T19:01:26Z",
+   "key": "p|3975|reb|Under",
+   "kind": "removed",
+   "text": "Removed: Stephen Curry Under 3.5 rebounds \u2014 no longer +EV at tonight's line (3.5 at -145)",
+   "alert": true
+  },
+  {
+   "at": "2026-12-12T19:01:26Z",
+   "key": "g|401910096|spread|home",
+   "kind": "back",
+   "text": "Back on the board: UTAH +5.5 (DEN @ UTAH) at \u2212102",
+   "alert": false
+  },
+  {
+   "at": "2026-12-12T19:01:26Z",
+   "key": "g|401910096|spread|home",
+   "kind": "line",
+   "text": "UTAH +5.5 (DEN @ UTAH): line 6.5 at \u2212116 \u2192 5.5 at \u2212102",
+   "alert": false
+  },
+  {
+   "at": "2026-12-12T19:01:26Z",
+   "key": "g|401910090|spread|away",
+   "kind": "line",
+   "text": "MIL +8.5 (MIL @ MEM): line 8.5 at \u2212114 \u2192 8.5 at \u2212119",
+   "alert": false
+  },
+  {
+   "at": "2026-12-12T19:01:26Z",
+   "key": "g|401910092|total|Over",
+   "kind": "back",
+   "text": "Back on the board: ORL @ PHI Over 213.5 at \u2212106",
+   "alert": false
+  },
+  {
+   "at": "2026-12-12T19:01:26Z",
+   "key": "g|401910097|spread|home",
+   "kind": "removed",
+   "text": "Removed: POR -1.5 (ATL @ POR) \u2014 other plays ranked higher",
+   "alert": false
+  },
+  {
+   "at": "2026-12-12T19:01:26Z",
+   "key": "g|401910096|total|Over",
+   "kind": "removed",
+   "text": "Removed: DEN @ UTAH Over 236.5 \u2014 other plays ranked higher",
+   "alert": false
   }
  ],
  "narratives": [
@@ -4572,7 +4655,7 @@
  },
  "patterns_agent": {
   "day": "2026-12-12",
-  "updated": "2026-12-12T17:31:11Z",
+  "updated": "2026-12-12T19:00:49Z",
   "counts": {
    "Confident": 0,
    "Consider": 1,
@@ -4660,5 +4743,5 @@
   ]
  },
  "patterns_n": 11579,
- "updated": "2026-12-12T18:45:27Z"
+ "updated": "2026-12-12T19:01:26Z"
 }
