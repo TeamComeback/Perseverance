@@ -1,68 +1,48 @@
 {
- "summary": "We are not beating the books on props: over the last 14 days priced props hit 52.2% against the 54.2% the price needs (5,750 props, -217.13 units, z -3.07, worse than yesterday's z -2.79), and all-time it is 51.4% vs 53.9% (11,526 props, z -5.5). The out-of-sample check is the headline: on 2,284 rows the fit never saw, the inputs gain -0.00033 vs base and +0.00023 vs the price, so they add nothing the price did not already know. No input earns a verdict (0 earning, 0 costing, 29 dead weight); the big raw losers such as simulation (z -3.87), projection (z -3.6) and recent form (z -3.45) have marginal z near 0, so they are riding the base loss, and the prop model still loses to the market on log loss (0.7171 vs 0.6868, z -8.55). The agent book shows CLV +0.9% on 194 bets but ROI -12.4% and z -1.72, even with the books. The one real winner is Live edge (huge edges): 320-227, 58.5% vs 49.8% needed, +108.04 units, z 4.07 on 547, up from z 3.87 yesterday.",
+ "summary": "We are not beating the books on props: over the last 14 days priced props hit 52.4% against the 54.4% the price needs (5,008 props, -189.03 units, z -2.89), and all-time it is 51.4% vs 53.9% (11,579 props, z -5.52). The out-of-sample check comes first and has not moved: on 2,284 rows the fit never saw, the inputs gain -0.00033 vs base and +0.00023 vs the price, so they add nothing the price did not already know; no input earns a verdict (0 earning, 0 costing, 29 dead weight), and the big raw losers (simulation z -3.87, projection z -3.6, recent form z -3.45) have marginal z near 0, so they are riding the base loss. The prop model still loses to the market on log loss (0.7168 vs 0.6870, z -8.7, best blend weight 0.05), and the agent book has CLV +0.87% on 199 bets but ROI -13.2% (z -1.84), even with the books. The one real winner is still Live edge (huge edges): 323-228, 58.6% vs 49.8% needed, +109.23 units, z 4.12 on 551, while Live edge (large edges) is even (571, z -0.54).",
  "proposals": [
   {
-   "id": "mind-study-a:usage-2026-12-11",
+   "id": "mind-study-f:blowout-2026-12-12",
    "kind": "study",
-   "target": "a:usage",
-   "title": "The 'usage' warning points the wrong way: props it flags beat the price",
-   "evidence": "586 graded with the warning against: hit 56.3% vs 54.7% needed, lift +1.6 pts vs the price and +4.2 pts vs the average priced prop, marginal coefficient z 2.18.",
-   "n": 586,
-   "z": 2.18,
-   "note": "Test on days the fit never saw whether the usage 'against' signal should stop counting as a warning; ~50 inputs are tested, so z 2.18 is below a verdict and could be luck."
-  },
-  {
-   "id": "mind-study-a:price-2026-12-11",
-   "kind": "study",
-   "target": "a:price",
-   "title": "The 'price' warning points the wrong way: props it flags beat the price",
-   "evidence": "554 graded with the warning against: hit 65.9% vs 64.5% needed, lift +1.4 pts vs the price and +4.0 pts vs the average priced prop, marginal coefficient z 2.11.",
-   "n": 554,
-   "z": 2.11,
-   "note": "Test whether the price warning is mis-specified (it fires on short favourites, which the market intel shows are even with the price at -143 or shorter); below a verdict, so a test only."
-  },
-  {
-   "id": "mind-study-f:second market-2026-12-11",
-   "kind": "study",
-   "target": "f:second market",
-   "title": "'Second market' agreement may add a little edge on its own",
-   "evidence": "628 graded with it for: hit 55.9% vs 54.7% needed, lift +1.2 pts vs the price (raw z 0.63) and +3.8 pts vs the average priced prop, marginal coefficient z 2.05.",
-   "n": 628,
-   "z": 2.05,
-   "note": "Sent as a study, not a press: raw z 0.63 is even with the books, and the 'against' side (261 graded, -8.9 pts, z -2.92) is too small to confirm the direction yet. Test out of sample before anyone leans on it."
+   "target": "f:blowout",
+   "title": "The 'blowout' signal scores positive on both sides, so it may be a flag for a kind of game rather than a direction",
+   "evidence": "3,753 graded with blowout for: hit 51.6% vs 53.5% needed (raw z -2.26, -139.03 units) but +0.7 pts vs the average priced prop with marginal coefficient z 2.2; the against side (2,500 graded) also has a positive coefficient (0.0866, z 1.44).",
+   "n": 3753,
+   "z": 2.2,
+   "note": "Test on days the fit never saw whether the blowout input's direction matters at all, or whether 'blowout risk was considered' simply marks props the price handles worse; it still loses to the price raw, so this is a test, not somewhere to lean, and with ~50 inputs tested z 2.2 is below a verdict."
   }
  ],
  "agent_notes": [
   {
    "agent": "live_huge",
-   "note": "Still the only agent beating the books with a real sample: 547 bets, +8.7 pts over the price, z 4.07, +108.04 units. Live edge (large edges) right below it is even (566 bets, z -0.55), so the edge lives only at the top of the scale; keep grading at the current boundary."
+   "note": "Still the only agent beating the books with a real sample: 551 bets, +8.8 pts over the price, z 4.12 (up from 4.07), +109.23 units. Large edges just below it are even (571, z -0.54), so the edge lives only at the top of the scale; keep grading at the current boundary."
   },
   {
    "agent": "prop_model",
-   "note": "Log loss 0.7171 vs market 0.6868 on 19,970 (z -8.55), best blend weight on the model 0.05; the runbook applied on 12-09 has not moved the number yet (ll gap 0.0302 all three days of the series)."
+   "note": "Log loss 0.7168 vs market 0.6870 on 21,366 (z -8.7); the gap has moved only from 0.0302 to 0.0298 since the 12-09 runbook, so the model should keep deferring to the market (blend weight 0.05) until that gap closes."
   },
   {
    "agent": "tier_consider",
-   "note": "Still 18-40 on 58 (z -3.12), the same count as when the runbook was applied on 12-09, so no new graded bets yet to judge the change."
+   "note": "Still 18-40 on 58 (z -3.12), the same count as when the runbook was applied on 12-09: no new graded Consider bets, so the change cannot be judged yet."
   },
   {
    "agent": "agent_book",
-   "note": "CLV has slipped from +1.03% (12-09) to +0.89% on 194 while ROI is -12.4% (z -1.72); beating the close slightly but not the result, and the CLV trend is the number to watch."
+   "note": "CLV keeps drifting down (+1.03% on 12-09, +0.89% on 12-10, +0.87% today on 199) while ROI fell to -13.2% (z -1.84); if CLV goes flat the earliest sign of an edge is gone."
   },
   {
    "agent": "briefing",
-   "note": "53-54 on 107 (z -0.93), but writer overrides were right 40 and wrong 29, so the overrides add value and the base card lags."
+   "note": "54-55 on 109 (z -0.96), but writer overrides were right 41 and wrong 32, so the overrides keep adding value and the base card is what lags."
   },
   {
    "agent": "edgelab",
-   "note": "Best z 2.99 out of 610 rules tested with 0 candidates is what luck alone produces at that many tests; nothing should be promoted before day 28 (now day 12) and an out-of-sample hold."
+   "note": "Best z 2.92 out of 614 rules tested with 0 candidates is what luck alone produces at that many tests; nothing should be promoted before day 28 (now day 13) and an out-of-sample hold."
   },
   {
    "agent": "skeptic",
-   "note": "Held bets lost 13 of 14 (z 2.08), would have saved $61.25; promising, but 14 is far too small to act on."
+   "note": "Held bets lost 13 of 14 (z 2.04), would have saved $61.25; no new graded holds since yesterday, and 14 is far too small to act on."
   }
  ],
- "self_review": "Yesterday I flagged that my back calls (56-54) trailed neutral calls (37-17, z 2.0); on the larger record now graded (back 512 at -1.35 pts, z -0.62; neutral 266 at +1.41 pts, z 0.47) that gap was mostly noise, and I should not have read a z of 2 on 54 bets as a signal. I still have no verdict checks and no hold rate, and no veto has ever fired at veto_margin 0.05, so I am not touching my thresholds; next I will watch whether the three z-around-2 studies hold out of sample and whether pts Over k",
- "updated": "2026-12-11T10:54:10Z",
+ "self_review": "My last summary quoted the 14-day props as 5,750 props, -217.13 units, z -3.07, but the daily series records 4,955 props and z -2.85 for 12-11, so I misread or mis-copied that window and called it a worsening trend that was not there; today I took every figure from the victory block and the series. I still have no verdict checks and no hold rate, and no veto has fired at veto_margin 0.05, so I am leaving my thresholds alone; next I will watch whether the five z-around-2 studies hold out of sampl",
+ "updated": "2026-12-12T10:54:24Z",
  "by": "sentinel"
 }
