@@ -618,8 +618,11 @@
     }
    },
    "first_seen": "2026-12-12T11:45:32Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-12-12T17:01:49Z",
+    "why": "no longer +EV at tonight's line (11.5 at -123)"
+   },
+   "status": "Removed"
   },
   "p|4279888|pts|Under": {
    "key": "p|4279888|pts|Under",
@@ -797,7 +800,7 @@
    "p": 0.56,
    "p_sim": 0.599,
    "p_mkt": 0.534,
-   "p_kalshi": 0.532,
+   "p_kalshi": 0.533,
    "ev": -0.014,
    "verdict": "Pass \u00b7 Spot story: venue and recent form line up; main risk: game script.",
    "home": "POR",
@@ -936,7 +939,7 @@
    "market": {
     "open": 8.5,
     "now": 8.5,
-    "kalshi": 0.532
+    "kalshi": 0.533
    },
    "started": false,
    "published": {
@@ -956,11 +959,8 @@
     }
    },
    "first_seen": "2026-12-12T12:20:32Z",
-   "removed": {
-    "at": "2026-12-12T16:31:40Z",
-    "why": "no longer +EV at tonight's line (8.5 at -125)"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "Past play-to"
   },
   "p|3059318|pts|Under": {
    "key": "p|3059318|pts|Under",
@@ -1912,7 +1912,7 @@
    "p": 0.551,
    "p_sim": 0.528,
    "p_mkt": 0.526,
-   "p_kalshi": 0.509,
+   "p_kalshi": 0.52,
    "ev": -0.014,
    "verdict": "Pass \u00b7 Form story: recent form and Vegas line up; main risk: history.",
    "home": "PHI",
@@ -2013,7 +2013,7 @@
    "market": {
     "open": 10.5,
     "now": 11.5,
-    "kalshi": 0.509
+    "kalshi": 0.52
    },
    "started": false,
    "published": {
@@ -2326,6 +2326,171 @@
     }
    },
    "first_seen": "2026-12-12T16:04:39Z",
+   "removed": {
+    "at": "2026-12-12T17:01:49Z",
+    "why": "no longer +EV at tonight's line (2.5 at -156)"
+   },
+   "status": "Removed"
+  },
+  "p|4431671|pts|Under": {
+   "key": "p|4431671|pts|Under",
+   "kind": "prop",
+   "label": "Jaden McDaniels Under 17.5 points",
+   "espn_id": "401910095",
+   "game": "MIN @ PHX",
+   "start": "2026-12-13T02:00Z",
+   "side": "Under",
+   "point": 17.5,
+   "dec": 1.79,
+   "am": -127,
+   "conv": 35,
+   "tier": "Pass",
+   "p": 0.551,
+   "p_sim": 0.634,
+   "p_mkt": 0.526,
+   "p_kalshi": 0.522,
+   "ev": -0.013,
+   "verdict": "Pass \u00b7 Matchup story: history and tonight's spot line up; main risk: game script.",
+   "home": "PHX",
+   "away": "MIN",
+   "pid": "4431671",
+   "name": "Jaden McDaniels",
+   "team": "MIN",
+   "opp": "PHX",
+   "stat": "pts",
+   "proj": 15.7,
+   "sim": 15.5,
+   "ob_ind": 15.5,
+   "avg10": 18.4,
+   "minutes": 33.5,
+   "for": [
+    {
+     "tag": "recent form",
+     "t": "Stayed under 17.5 in 6 of his last 10 (5 of the last 5).",
+     "rec": [
+      2981,
+      2632
+     ]
+    },
+    {
+     "tag": "history",
+     "t": "His history vs PHX: 11.0 points/g in 3 games (-11%).",
+     "rec": [
+      1103,
+      995
+     ]
+    },
+    {
+     "tag": "tonight's spot",
+     "t": "Against PHX: 7 of 7 under 17.5 (100% vs 55% lately).",
+     "rec": [
+      1370,
+      1255
+     ]
+    },
+    {
+     "tag": "trend",
+     "t": "Trending the right way: 5 of his last 5, better than his last 10.",
+     "rec": [
+      280,
+      280
+     ]
+    },
+    {
+     "tag": "the numbers",
+     "t": "Sim average 15.5, projection 15.7 against a line of 17.5; under in 63% of 10,000 simulated games.",
+     "rec": null
+    }
+   ],
+   "against": [
+    {
+     "tag": "minutes",
+     "t": "It misses when he plays long: 36.4 minutes in the games he went over vs 32.5 otherwise. He's projected for 33.5 tonight.",
+     "rec": [
+      3146,
+      2913
+     ]
+    },
+    {
+     "tag": "model record",
+     "t": "The market has out-predicted the model on points this season, so lean on the price here.",
+     "rec": [
+      1475,
+      1426
+     ]
+    },
+    {
+     "tag": "shot volume",
+     "t": "Depends on shot volume: 16 shots in the misses vs 12.1 in the hits.",
+     "rec": [
+      386,
+      383
+     ]
+    },
+    {
+     "tag": "game script",
+     "t": "Game script: the sim has MIN winning by 1.2 on average. He goes under in 76% of sims where MIN loses by 10+ (25% of games) but 59% when MIN wins by 10+ (30%).",
+     "rec": null
+    }
+   ],
+   "story": {
+    "angle": "Matchup",
+    "lead": "His history vs PHX: 11.0 points/g in 3 games (-11%).",
+    "risk": "Game script: the sim has MIN winning by 1.2 on average. He goes under in 76% of sims where MIN loses by 10+ (25% of games) but 59% when MIN wins by 10+ (30%)."
+   },
+   "play_to": {
+    "floor_dec": 1.815,
+    "floor_am": -123,
+    "line": 17.5,
+    "next": 16.5
+   },
+   "watch": [
+    {
+     "pid": "4432816",
+     "name": "LaMelo Ball",
+     "team": "MIN",
+     "status": "Out",
+     "self": false,
+     "min": 30.1
+    },
+    {
+     "pid": "5279133",
+     "name": "Joan Beringer",
+     "team": "MIN",
+     "status": "Questionable",
+     "self": false,
+     "min": 20.9
+    }
+   ],
+   "kill": [
+    "The line reaching 16.5",
+    "The price at 17.5 going past \u2212123",
+    "A change in Joan Beringer (questionable): the model re-prices on the next run",
+    "His minutes projection falling 15% or more"
+   ],
+   "market": {
+    "open": 18.5,
+    "now": 17.5,
+    "kalshi": 0.522
+   },
+   "started": false,
+   "published": {
+    "at": "2026-12-12T17:01:49Z",
+    "edition": "update",
+    "point": 17.5,
+    "dec": 1.79,
+    "am": -127,
+    "conv": 35,
+    "tier": "Pass",
+    "p": 0.551,
+    "play_to": {
+     "floor_dec": 1.815,
+     "floor_am": -123,
+     "line": 17.5,
+     "next": 16.5
+    }
+   },
+   "first_seen": "2026-12-12T17:01:49Z",
    "removed": null,
    "status": "Past play-to"
   }
@@ -3893,6 +4058,34 @@
    "kind": "line",
    "text": "MIL @ MEM Over 225.5: line 225.5 at \u2212114 \u2192 225.5 at \u2212109",
    "alert": false
+  },
+  {
+   "at": "2026-12-12T17:01:49Z",
+   "key": "p|4431671|pts|Under",
+   "kind": "added",
+   "text": "Added: Jaden McDaniels Under 17.5 points at \u2212127, conviction 35",
+   "alert": true
+  },
+  {
+   "at": "2026-12-12T17:01:49Z",
+   "key": "p|5149077|pts|Under",
+   "kind": "back",
+   "text": "Back on the board: Kingston Flemings Under 8.5 points at \u2212132",
+   "alert": false
+  },
+  {
+   "at": "2026-12-12T17:01:49Z",
+   "key": "p|5112087|pts|Under",
+   "kind": "removed",
+   "text": "Removed: Jaylen Wells Under 11.5 points \u2014 no longer +EV at tonight's line (11.5 at -123)",
+   "alert": true
+  },
+  {
+   "at": "2026-12-12T17:01:49Z",
+   "key": "p|6475|reb|Under",
+   "kind": "removed",
+   "text": "Removed: Klay Thompson Under 2.5 rebounds \u2014 no longer +EV at tonight's line (2.5 at -156)",
+   "alert": true
   }
  ],
  "narratives": [
@@ -3968,7 +4161,7 @@
     "status": "Questionable"
    }
   ],
-  "picks": 15
+  "picks": 16
  },
  "leans_record": {
   "w": 56,
@@ -3978,7 +4171,7 @@
  },
  "patterns_agent": {
   "day": "2026-12-12",
-  "updated": "2026-12-12T16:30:44Z",
+  "updated": "2026-12-12T17:00:54Z",
   "counts": {
    "Confident": 0,
    "Consider": 1,
@@ -4066,5 +4259,5 @@
   ]
  },
  "patterns_n": 11579,
- "updated": "2026-12-12T16:45:30Z"
+ "updated": "2026-12-12T17:01:49Z"
 }
