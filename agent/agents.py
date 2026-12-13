@@ -35,8 +35,18 @@ ROLES = {
     "designer": ("designer.json", "Designer", "Sundays ~3:17pm ET"),
     "sentinel": ("sentinel.json", "Sentinel", "daily ~5:52am ET, deep Sundays ~2:27pm ET (its engine runs every run)"),
 }
-LIVE = set()               # Claude agents whose calls the agent acts on (owner approval only); empty = all in shadow
-PROMOTE_MIN = 150          # graded calls before an agent can be considered for promotion
+LIVE = set()               # kept for old imports; the real list is promotions.json (owner's one-tap approvals), see live()
+PROMOTE_MIN = 150          # bets watched (context only); the gate is GATE below (Dec 12)
+# Promotion gate (owner, Dec 12 2026): counts the agent's real interventions, not every bet it watched.
+GATE = {"skeptic": 40, "newsroom": 30}     # graded holds needed
+GATE_Z = 2.0                               # held bets' ROI below the rest by at least 2 standard errors
+GATE_RECENT_D, GATE_RECENT_N = 30, 8       # and still true over the last 30 days (8+ holds there)
+BENCH_N = 30                               # a live agent is offered for benching when its last 30 holds would have beaten the rest
+
+
+def live():
+    from . import promotions
+    return promotions.live_roles() | LIVE
 FLAG_STATUSES = {"out", "doubtful", "questionable", "rest", "minutes_limit", "benched"}
 DIR = "agents"
 
@@ -93,6 +103,7 @@ def tag(state):
     the file was written before the game tipped."""
     news, holds = _load("newsroom"), _load("skeptic")
     now = store.now()
+    roles_live = live()
     for b in bk.open_bets(state["book"]):
         sh = b.setdefault("shadow", {})
         for role, doc, items in (("newsroom", news, [i for i in (news or {}).get("items", []) if i.get("flag")]),
@@ -111,13 +122,31 @@ def tag(state):
             started = all(store.parse(l["commence"]) <= now for l in b["legs"] if l.get("commence"))
             if hit:
                 sh[role] = {"hold": True, "why": str(hit)[:160], "at": doc.get("updated"), "final": started}
+                # LIVE (owner-approved, promotions.json): a hold made before tip pulls the agent's own paper bet.
+                # It stays in the book with its stake until the game settles (then the stake comes back and the bet
+                # is graded at the result it would have had), so the agent's record keeps growing.
+                if role in roles_live and b.get("source", "agent") == "agent" and not b.get("pulled") \
+                        and not any(store.parse(l["commence"]) <= now for l in b["legs"] if l.get("commence")):
+                    b["pulled"] = {"by": role, "why": str(hit)[:160], "at": store.iso(now)}
             elif started:
                 sh.setdefault(role, {"hold": False})["final"] = True
 
 
+def _res(b):
+    """(status, profit) a bet ended with; a pulled bet counts at the result it would have had."""
+    if b["status"] == "pulled":
+        w = b.get("would") or {}
+        return w.get("status"), w.get("profit", 0.0)
+    return b["status"], b.get("profit") or 0.0
+
+
+def _graded(state):
+    return [b for b in state["book"]["bets"] if b.get("shadow") and _res(b)[0] in ("won", "lost", "push")]
+
+
 def scores(state):
-    """Shadow record per Claude agent: the agent's settled bets it would have held vs the rest."""
-    settled = [b for b in state["book"]["bets"] if b["status"] in ("won", "lost", "push") and b.get("shadow")]
+    """Shadow record per Claude agent: the agent's settled bets it held (or would have held) vs the rest."""
+    settled = _graded(state)
     out = {}
     for role in ("newsroom", "skeptic"):
         held = [b for b in settled if (b["shadow"].get(role) or {}).get("hold")]
@@ -125,12 +154,58 @@ def scores(state):
 
         def summ(bs):
             clv = [l["price"] * l["close_p"] - 1 for b in bs for l in b["legs"] if l.get("close_p")]
-            return {"n": len(bs), "profit": round(sum(b["profit"] for b in bs), 2),
-                    "won": sum(b["status"] == "won" for b in bs), "lost": sum(b["status"] == "lost" for b in bs),
+            return {"n": len(bs), "profit": round(sum(_res(b)[1] for b in bs), 2),
+                    "won": sum(_res(b)[0] == "won" for b in bs), "lost": sum(_res(b)[0] == "lost" for b in bs),
                     "clv": round(sum(clv) / len(clv), 4) if clv else None}
         out[role] = {"held": summ(held), "rest": summ(rest), "calls": len(held) + len(rest),
-                     "saved": round(-sum(b["profit"] for b in held), 2)}
+                     "saved": round(-sum(_res(b)[1] for b in held), 2),
+                     "pulled": sum(1 for b in held if b["status"] == "pulled"), "gate": gate(role, state)}
     return out
+
+
+def _roi_stats(bs):
+    r = [_res(b)[1] / b["stake"] for b in bs if b.get("stake")]
+    n = len(r)
+    if not n:
+        return 0, None, None
+    m = sum(r) / n
+    v = sum((x - m) ** 2 for x in r) / (n - 1) if n > 1 else 0.0
+    return n, m, v
+
+
+def gate(role, state):
+    """Is this agent's hold record strong enough to ask the owner about going live (or, when live, about benching)?
+    Ready = GATE[role]+ graded holds, the held bets' ROI below the rest's by GATE_Z+ standard errors, and still below
+    over the last GATE_RECENT_D days. Returns numbers plus a one-line text."""
+    need = GATE.get(role, 40)
+    settled = _graded(state)
+    held = [b for b in settled if (b["shadow"].get(role) or {}).get("hold")]
+    rest = [b for b in settled if role in b["shadow"] and not b["shadow"][role].get("hold")]
+    nh, mh, vh = _roi_stats(held)
+    nr, mr, vr = _roi_stats(rest)
+    z = None
+    if nh >= 2 and nr >= 2:
+        se = ((vh or 0) / nh + (vr or 0) / nr) ** 0.5
+        z = round((mr - mh) / se, 2) if se > 0 else None
+    cut = store.now().timestamp() - GATE_RECENT_D * 86400
+    rec = lambda bs: [b for b in bs if b.get("settled") and store.parse(b["settled"]).timestamp() >= cut]
+    rnh, rmh, _ = _roi_stats(rec(held))
+    rnr, rmr, _ = _roi_stats(rec(rest))
+    recent_ok = rnh >= GATE_RECENT_N and rmr is not None and rmh < rmr
+    ready = nh >= need and z is not None and z >= GATE_Z and recent_ok
+    # benching, for a live agent: its last BENCH_N holds would have done better than the rest over the same days
+    last = sorted(held, key=lambda b: b.get("settled") or "")[-BENCH_N:]
+    bench = False
+    if len(last) >= BENCH_N:
+        lo = min(store.parse(b["settled"]).timestamp() for b in last if b.get("settled"))
+        _, lmh, _ = _roi_stats(last)
+        _, lmr, _ = _roi_stats([b for b in rest if b.get("settled") and store.parse(b["settled"]).timestamp() >= lo])
+        bench = lmr is not None and lmh is not None and lmh > lmr
+    pct = lambda x: "–" if x is None else f"{x * 100:+.0f}%"
+    text = (f"{nh} holds graded (needs {need}) · held bets ROI {pct(mh)} vs {pct(mr)} on the rest · z {z if z is not None else '–'} "
+            f"(needs {GATE_Z:g}) · last {GATE_RECENT_D} days: {rnh} holds, {pct(rmh)} vs {pct(rmr)}")
+    return {"ready": bool(ready), "n": nh, "need": need, "z": z, "roi_held": mh, "roi_rest": mr,
+            "recent_n": rnh, "recent_ok": bool(recent_ok), "bench": bool(bench), "text": text}
 
 
 # ------------------------------------------------------------------ the scorecard (docs/data/agents.json)
@@ -165,14 +240,16 @@ def scorecard(state, budget=None):
         doc = _load(role)
         a = _age_h((doc or {}).get("updated"))
         limit = 26 if role in ("newsroom", "skeptic", "strategist", "professor") else 8 * 24
-        status = ("live" if role in LIVE else "shadow") if doc else "off"
+        status = ("live" if role in live() else "shadow") if doc else "off"
         if doc and a is not None and a > limit:
             status = "stale"
         if role in ("newsroom", "skeptic"):
             s = sc[role]
-            detail = (f"{s['calls']} graded calls · would have held {s['held']['n']} bets "
+            detail = (f"held {s['held']['n']} of {s['calls']} graded bets "
                       f"({s['held']['won']}-{s['held']['lost']}, {s['held']['profit']:+.2f}) · "
-                      f"{'saved' if s['saved'] >= 0 else 'cost'} ${abs(s['saved']):.2f}")
+                      f"{'saved' if s['saved'] >= 0 else 'cost'} ${abs(s['saved']):.2f}"
+                      + (f" · pulled {s['pulled']} live" if s.get("pulled") else "")
+                      + f" · promotion bar: {s['gate']['n']}/{s['gate']['need']} holds, z {s['gate']['z'] if s['gate']['z'] is not None else '–'}/{GATE_Z:g}")
         elif role == "strategist":
             props = (doc or {}).get("proposals") or []
             detail = (f"{len(props)} proposal(s) last night (shadow: recorded, not applied)" if doc else "first run tonight")
@@ -180,8 +257,9 @@ def scorecard(state, budget=None):
             detail = ((doc or {}).get("summary") or "first audit Sunday")[:220]
         A.append({"name": name, "kind": "claude", "status": status, "when": when,
                   "detail": (f"updated {a:.0f}h ago · " if a is not None else "") + detail})
-    note = ("Claude agents start in shadow: their calls are recorded and graded, not acted on. An agent goes live after "
-            f"about {PROMOTE_MIN} graded calls show it helps, and only with the owner's approval.")
+    note = ("Claude agents start in shadow: their calls are recorded and graded, not acted on. An agent is offered for "
+            f"promotion once it has {GATE['skeptic']} (Skeptic) or {GATE['newsroom']} (Newsroom) graded holds whose bets did worse than "
+            f"the rest by {GATE_Z:g}+ standard errors, still true over the last {GATE_RECENT_D} days. It goes live only when the owner taps Approve.")
     store.save("agents.json", {"updated": store.iso(store.now()), "agents": A, "shadow": sc, "note": note})
 
 

@@ -263,8 +263,8 @@ catch (e) { bad("city map: " + ((e.stderr || "") + (e.stdout || "")).trim().repl
             exp: {items: [{id: "live-stack", title: "Live stack learner", status: "idea", prio: 5, gate: "beats each part"}]}};
           o.next_up = "live-stack"; o.alarm_stats = {sharp: {real: 3, blip: 7}}; o.tune = {sharp: {mult: 1.25}}; o.review_summary = "All good";
           const h = overseerHtml(o, X);
-          return {card: /Overseer/.test(h) && /Needs your approval/.test(h) && /Holding sharp/.test(h) && /Morning report/.test(h) && /1 of 2 agents reporting/.test(h) && /Improvement over time/.test(h) && /improving vs a week ago/.test(h) && /Next up/.test(h) && /leash x1.25/.test(h) && /<span class="tag">code/.test(h) && />improved</.test(h), empty: /first report arrives/.test(overseerHtml(null))}; });
-        r.card && r.empty ? ok("Overseer card shows approvals, holds, issues, every agent's report, fixes and the morning report") : bad("overseer card: " + JSON.stringify(r));
+          return {card: /Overseer/.test(h) && /Needs your approval/.test(h) && /Holding sharp/.test(h) && /Morning report/.test(h) && /1 of 2 agents reporting/.test(h) && /Improvement over time/.test(h) && /improving vs a week ago/.test(h) && /Next up/.test(h) && /leash x1.25/.test(h) && /<span class="tag">code/.test(h) && />improved</.test(h) && /Approve%3A%20a/.test(h) && /Decline%3A%20a/.test(h), empty: /first report arrives/.test(overseerHtml(null))}; });
+        r.card && r.empty ? ok("Overseer card shows approvals (with Approve / Decline), holds, issues, every agent's report, fixes and the morning report") : bad("overseer card: " + JSON.stringify(r));
       } catch (e) { bad("overseer card: " + e.message); }
       console.log("5n. Professor tab");
       try {

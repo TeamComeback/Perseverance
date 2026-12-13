@@ -1015,6 +1015,11 @@ def manual_issue():
             from . import convswitch
             convswitch.apply_issue(num, issue.get("title", ""))
         return
+    if issue.get("title", "").lower().startswith(("approve", "decline")):
+        if "comment" not in ev:
+            from . import promotions
+            promotions.apply_issue(num, issue.get("title", ""))
+        return
     if issue.get("title", "").lower().startswith("reset"):
         if "comment" not in ev:
             reset_issue(num)

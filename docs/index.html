@@ -2019,7 +2019,14 @@ function overseerHtml(o, X) {
   const dotc = {ok: "ok", warn: "warn", red: "fail", info: "ok"}, cls = {ok: "dim", warn: "gold", red: "neg", info: "good"};
   const dot = st => `<span class="hdot ${dotc[st] || "ok"}"></span>`;
   const I = (o.issues || []).slice().sort((a, b) => ({red: 0, warn: 1, info: 2}[a.sev] - {red: 0, warn: 1, info: 2}[b.sev]));
-  const apps = (o.approvals || []).map(a => `<div class="ti"><span><b class="gold">Needs your approval</b> · ${esc(a.title)}<br><span class="dim" style="font-size:12px">${esc(a.detail || "")}</span></span></div>`).join("");
+  // One-tap approvals (Dec 12): each button opens an "Approve: <id>" / "Decline: <id>" issue; agent/promotions.py applies it.
+  const apUrl = (act, a) => `https://github.com/${OWNER}/${REPO}/issues/new?title=${encodeURIComponent((act === "a" ? "Approve: " : "Decline: ") + a.id)}&body=${encodeURIComponent((act === "a" ? "Approve" : "Decline") + ": " + a.title + "\n\nSubmit this issue and the model applies it within a few minutes, then replies here.")}`;
+  const apps = (o.approvals || []).map(a => `<div class="ti" style="display:block"><span><b class="gold">Needs your approval</b> · ${esc(a.title)}<br><span class="dim" style="font-size:12px">${esc(a.detail || "")}</span></span>
+    <div style="display:flex;gap:8px;margin-top:8px"><a class="btn sm" target="_blank" rel="noopener" href="${apUrl("a", a)}">Approve</a><a class="btn ghost sm" target="_blank" rel="noopener" href="${apUrl("d", a)}">Decline</a></div></div>`).join("")
+    + (o.approvals && o.approvals.length ? `<div class="desc" style="margin:6px 0 2px">A tap opens GitHub with the request filled in: press Submit and the model does the rest, then replies there.</div>` : "");
+  const PM = o.promotions || {}, liveA = Object.entries(PM.live || {}), wait = PM.waiting || [];
+  const promo = (liveA.length ? `<div class="ti"><span><b style="color:var(--text)">Live by your approval:</b> ${liveA.map(([r, v]) => `${esc(r[0].toUpperCase() + r.slice(1))} <span class="dim">(since ${esc(String(v.since).slice(5, 10))})</span>`).join(" · ")}</span></div>` : "")
+    + (wait.length ? `<div class="ti"><span><b style="color:var(--text)">Approved, waiting for a build</b><br><span class="dim" style="font-size:12px">${wait.map(w => esc(w.title)).join("<br>")}<br>Say "please build" in the chat to have these built.</span></span></div>` : "");
   const holds = Object.entries(o.holds || {}).map(([k, h]) => `<div class="ti"><span>${dot("red")}<b style="color:var(--text)">Holding ${esc(k)} (${esc(h.kind)})</b><br><span class="dim" style="font-size:12px">${esc(h.why || "")} · since ${ago(h.since)}. Tracking and learning continue.</span></span></div>`).join("");
   const iss = I.length ? I.map(i => `<div class="ti"><span>${dot(i.sev)}<b style="color:var(--text)">${esc(i.title)}</b> <span class="tag">${esc(i.family)}</span><br><span class="dim" style="font-size:12px">${esc(i.detail || "")}</span></span><b class="${cls[i.sev]}">${i.sev === "info" ? "new" : i.sev}</b></div>`).join("") : '<div class="desc">No open issues.</div>';
   const C = Object.entries(o.components || {}), nOk = C.filter(([, x]) => x.status === "ok").length;
@@ -2028,7 +2035,7 @@ function overseerHtml(o, X) {
   const m = o.morning;
   const fold = (title, tag, body, open) => `<details class="hfold"${open ? " open" : ""}><summary><h2 style="display:inline">${title}</h2> ${tag}</summary>${body}</details>`;
   return `<div class="card"><div class="ti"><span>${dot(o.status)}<b style="color:var(--text)">Overseer</b> <span class="tag">${ago(o.updated)}</span><br><span class="dim" style="font-size:12px">${esc(o.headline || "")} · ${nOk} of ${C.length} agents reporting on time${o.credit_per_day ? ` · credits ${o.credit_per_day}/day` : ""}</span></span></div>
-    ${apps}${holds}
+    ${apps}${promo}${holds}
     ${fold("Issues", `<span class="tag">${I.filter(i => i.sev !== "info").length} open</span>`, `<div class="card">${iss}</div>`, I.some(i => i.sev === "red"))}
     ${fold("Every agent's report", `<span class="tag">${nOk}/${C.length}</span>`, `<div class="card">${board}</div>`, false)}
     ${improveHtml(o, X, fold)}

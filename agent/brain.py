@@ -52,6 +52,8 @@ def learn_from(state, settled):
         if b["id"] in state["learned_ids"]:
             continue
         state["learned_ids"] = (state["learned_ids"] + [b["id"]])[-3000:]
+        if b["status"] == "pulled":          # no money moved; the agent that pulled it is graded in agents.scores
+            continue
         a = state["arms"].setdefault(b["playbook"], _blank())
         a["bets"] += 1; a["staked"] += b["stake"]; a["profit"] += b["profit"]
         tg = a.setdefault("tags", {})

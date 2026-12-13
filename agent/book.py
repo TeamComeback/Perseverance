@@ -88,6 +88,12 @@ def settle(book, bet, result=None):
     bet.update(status=result, payout=payout, profit=round(payout - bet["stake"], 2),
                settled=store.iso(store.now()))
     bet["review"] = review.build(bet)
+    if bet.get("pulled"):
+        # pulled before tip by a live Claude agent (owner-approved): the stake comes back and the would-be result is
+        # kept so the agent's record (and the gate that benches it) still grows. No profit or loss for the bankroll.
+        bet["would"] = {"status": result, "profit": bet["profit"]}
+        bet.update(status="pulled", payout=bet["stake"], profit=0.0)
+        payout = bet["stake"]
     if bet.get("run", book["run"]) != book["run"]:
         # a bet from a run that is already over: it counts for that run's record, never for the new run's cash
         old = next((r for r in book["runs"] if r["run"] == bet["run"]), None)
@@ -209,7 +215,7 @@ def playbook_scorecard(book, paused=()):
                        "staked": round(staked, 2), "profit": round(profit, 2),
                        "roi": round(profit / staked, 4) if staked else None,
                        "clv": round(sum(clvs) / len(clvs), 4) if clvs else None,
-                       "open": len(mine) - len(settled), "paused": pb in paused}
+                       "open": sum(b["status"] == "open" for b in mine), "paused": pb in paused}
         return out
     cur = [b for b in book["bets"] if b["run"] == book["run"]]
     return {"run": book["run"], "current": rows(cur), "all": rows(book["bets"])}

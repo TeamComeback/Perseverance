@@ -694,6 +694,10 @@
   "best_today.json": {
    "name": "Today's best bets, light copy for the page",
    "fresh_h": 30
+  },
+  "promotions.json": {
+   "name": "Your approvals",
+   "path": "docs/data/promotions.json"
   }
  },
  "desks": [
@@ -2163,6 +2167,26 @@
     "synapse.json",
     "synapse_log.json",
     "synapse_2h.json"
+   ]
+  },
+  {
+   "id": "approvals",
+   "company": "ops",
+   "title": "Approvals Clerk",
+   "code": [
+    "agent/promotions.py"
+   ],
+   "status": "active",
+   "job": "Carries out the chairman's one-tap Approve / Decline on every approval: puts an agent live or back in shadow, flips the conviction switch, files what needs a build, and keeps declined items quiet for 14 days. Never decides on its own.",
+   "reads": [
+    "overseer.json",
+    "state.json",
+    "sentinel.json",
+    "conv_switch.json"
+   ],
+   "writes": [
+    "promotions.json",
+    "overseer.json"
    ]
   }
  ],

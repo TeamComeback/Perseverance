@@ -428,23 +428,35 @@ def check_sharp_guard(c, holds):
         c.issue("hold-sharp", "B", "sharp", "red", "Sharp Watch flags held", on.get("why", ""))
 
 
-def check_approvals(c, apps):
-    """Tier 3: things only the owner can decide, found from the data."""
+def check_approvals(c, apps, st=None):
+    """Tier 3: things only the owner can decide, found from the data. Each gets Approve / Decline buttons on the
+    dashboard (agent/promotions.py); nothing here promotes or benches on its own (owner, Dec 12: one tap for everything)."""
+    st = st or {}
+    from . import promotions as PM
     def add(aid, title, detail):
-        if aid not in {a["id"] for a in apps}:
-            apps.append({"id": aid, "title": title, "detail": detail, "since": store.iso(c.now), "kind": "approval"})
+        if aid in {a["id"] for a in apps} or PM.declined_recently(st, aid, c.now):
+            return
+        apps.append({"id": aid, "title": title, "detail": detail, "since": store.iso(c.now), "kind": "approval"})
     sw = _load("conv_switch.json", {}) or {}
     if sw.get("ready") and sw.get("mode") != "line":
         add("conv-switch", "Conviction model is ready to switch", "conv_switch.json says the streak target is met: Model > Health shows the details")
+    want = set()                       # agent promotions / benchings the data supports right now
     try:
         from . import agents
-        sh = (_load("agents.json", {}) or {}).get("shadow") or {}
+        state = _load("state.json", {}) or {}
+        live = agents.live()
         for role in ("newsroom", "skeptic"):
-            s = sh.get(role) or {}
-            if role not in agents.LIVE and (s.get("calls") or 0) >= agents.PROMOTE_MIN and (s.get("saved") or 0) > 0:
-                add(f"promote-{role}", f"{role.title()} has {s['calls']} graded calls and would have saved ${s['saved']:.2f}", "ready to consider going live (agents.LIVE is changed by hand)")
-    except Exception:
-        pass
+            g = agents.gate(role, state)
+            if role not in live and g["ready"]:
+                want.add(f"promote-{role}")
+                add(f"promote-{role}", f"{role.title()} clears the promotion bar: its holds did clearly worse than the bets it let through",
+                    g["text"] + ". Approve and its holds before tip pull that paper bet from the next run on.")
+            if role in live and g["bench"]:
+                want.add(f"bench-{role}")
+                add(f"bench-{role}", f"{role.title()} is live but its last {agents.BENCH_N} holds would have beaten the rest",
+                    g["text"] + ". Approve to put it back in shadow.")
+    except Exception as e:
+        print(f"[overseer] agent gate failed: {type(e).__name__}: {e}")
     cal = _load("calibration.json", {}) or {}
     if (cal.get("shadow") or {}).get("ready"):
         add("calib-shadow", "Calibration shadow looks ready to promote", "calibration.json reports the shadow ready")
@@ -452,8 +464,15 @@ def check_approvals(c, apps):
     for a in apps:
         if a["id"] == "conv-switch" and not (sw.get("ready") and sw.get("mode") != "line"):
             continue
+        if a["id"].startswith(("promote-newsroom", "promote-skeptic", "bench-")) and a["id"] not in want:
+            continue                   # the evidence no longer clears the bar (Dec 12: the old 150-bets rule was dropped)
         keep.append(a)
     apps[:] = keep
+
+
+def _declined(st, aid, now):
+    from . import promotions
+    return promotions.declined_recently(st, aid, now)
 
 
 def propose(aid, title, detail, by="agent"):
@@ -598,7 +617,7 @@ def run_pass(now=None, mode="manual"):
     check_credits(c, st, holds)
     m = check_performance(c, st)
     apps = st.get("approvals") or []
-    check_approvals(c, apps)
+    check_approvals(c, apps, st)
     for tag, line in _ERR:
         events.append({"at": store.iso(now), "kind": "error", "component": TAGS.get(tag, tag), "text": line})
     for cid, r in _REPORTS.items():
@@ -654,7 +673,7 @@ def run_pass(now=None, mode="manual"):
         apps[:] = [a for a in apps if not a["id"].startswith("professor-") or a["id"] in keep]       # decided cards leave the list
         for cid, status, text in sticks:                                                 # cards that stick need the owner's approval
             aid = f"professor-{cid}"
-            if aid not in {a["id"] for a in apps} and aid not in (st.get("approved") or []):
+            if aid not in {a["id"] for a in apps} and aid not in (st.get("approved") or []) and not _declined(st, aid, now):
                 apps.append({"id": aid, "title": "The Professor has an idea that sticks: " + text[:140], "detail": "Backtested out of sample and scored in shadow on days it never saw. Approving means building it in (say please build).", "since": store.iso(now), "kind": "approval", "by": "professor"})
                 alerts.append((f"ov-sticks-{cid}", f"IT STICKS (Professor): {text[:200]}"))
         store.save(L.EXPS, ex, compact=True)
@@ -665,7 +684,7 @@ def run_pass(now=None, mode="manual"):
     try:                                            # the Sentinel proposes, the Overseer makes the final call (owner, Dec 9)
         s_esc, s_alerts = decide_sentinel(now)
         for aid, title, detail in s_esc:
-            if aid not in {a["id"] for a in apps} and aid not in (st.get("approved") or []):
+            if aid not in {a["id"] for a in apps} and aid not in (st.get("approved") or []) and not _declined(st, aid, now):
                 apps.append({"id": aid, "title": title, "detail": detail, "since": store.iso(now), "kind": "approval", "by": "sentinel"})
         for key, text in s_alerts:
             alerts.append((key, text))
@@ -677,7 +696,7 @@ def run_pass(now=None, mode="manual"):
         st["orion"] = orion_params(now, st.get("orion"))
         o_esc, o_alerts = decide_orion(now, st)
         for aid, title, detail in o_esc:
-            if aid not in {a["id"] for a in apps} and aid not in (st.get("approved") or []):
+            if aid not in {a["id"] for a in apps} and aid not in (st.get("approved") or []) and not _declined(st, aid, now):
                 apps.append({"id": aid, "title": title, "detail": detail, "since": store.iso(now), "kind": "approval", "by": "orion"})
         for key, text in o_alerts:
             alerts.append((key, text))
@@ -685,6 +704,11 @@ def run_pass(now=None, mode="manual"):
     except Exception as e:
         print(f"[overseer] Orion decisions failed: {type(e).__name__}: {e}")
 
+    try:
+        from . import promotions
+        st["promotions"] = promotions.summary()
+    except Exception as e:
+        print(f"[overseer] promotions summary failed: {e}")
     st.update(updated=store.iso(now), mode=mode, issues=[i for i in c.issues], components=c.comp, holds=holds, approvals=apps,
               metrics={**(st.get("metrics") or {}), **m})
     sev = "red" if any(i["sev"] == "red" for i in c.issues) else "warn" if any(i["sev"] == "warn" for i in c.issues) else "ok"
