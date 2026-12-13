@@ -633,13 +633,13 @@
    "start": "2026-12-13T03:00Z",
    "side": "Under",
    "point": 19.5,
-   "dec": 1.8,
-   "am": -125,
+   "dec": 1.79,
+   "am": -127,
    "conv": 35,
    "tier": "Pass",
-   "p": 0.548,
+   "p": 0.551,
    "p_sim": 0.608,
-   "p_mkt": 0.524,
+   "p_mkt": 0.526,
    "p_kalshi": 0.515,
    "ev": -0.014,
    "verdict": "Pass \u00b7 Form story: cushion and recent form line up; main risk: game script.",
@@ -704,14 +704,6 @@
      ]
     },
     {
-     "tag": "model record",
-     "t": "The market has out-predicted the model on points this season, so lean on the price here.",
-     "rec": [
-      1475,
-      1426
-     ]
-    },
-    {
      "tag": "shot volume",
      "t": "Depends on shot volume: 17.1 shots in the misses vs 13 in the hits.",
      "rec": [
@@ -731,8 +723,8 @@
     "risk": "Game script: the sim has POR winning by 2.7 on average. He goes under in 73% of sims where POR loses by 10+ (23% of games) but 56% when POR wins by 10+ (34%)."
    },
    "play_to": {
-    "floor_dec": 1.825,
-    "floor_am": -121,
+    "floor_dec": 1.815,
+    "floor_am": -123,
     "line": 19.5,
     "next": 18.5
    },
@@ -741,7 +733,7 @@
      "pid": "6606",
      "name": "Damian Lillard",
      "team": "POR",
-     "status": "Doubtful",
+     "status": "Out",
      "self": false,
      "min": 31.9
     },
@@ -756,8 +748,7 @@
    ],
    "kill": [
     "The line reaching 18.5",
-    "The price at 19.5 going past \u2212121",
-    "A change in Damian Lillard (doubtful): the model re-prices on the next run",
+    "The price at 19.5 going past \u2212123",
     "His minutes projection falling 15% or more"
    ],
    "market": {
@@ -795,15 +786,15 @@
    "start": "2026-12-13T03:00Z",
    "side": "Under",
    "point": 7.5,
-   "dec": 1.88,
-   "am": -114,
+   "dec": 2.01,
+   "am": 101,
    "conv": 36,
    "tier": "Pass",
-   "p": 0.525,
+   "p": 0.491,
    "p_sim": 0.504,
-   "p_mkt": 0.501,
+   "p_mkt": 0.47,
    "p_kalshi": 0.464,
-   "ev": -0.013,
+   "ev": -0.012,
    "verdict": "Pass \u00b7 Spot story: venue and cushion line up; main risk: shot volume.",
    "home": "POR",
    "away": "ATL",
@@ -877,14 +868,6 @@
      ]
     },
     {
-     "tag": "model record",
-     "t": "The market has out-predicted the model on points this season, so lean on the price here.",
-     "rec": [
-      1475,
-      1426
-     ]
-    },
-    {
      "tag": "shot volume",
      "t": "Depends on shot volume: 8.6 shots in the misses vs 4.7 in the hits.",
      "rec": [
@@ -899,8 +882,8 @@
     "risk": "Depends on shot volume: 8.6 shots in the misses vs 4.7 in the hits."
    },
    "play_to": {
-    "floor_dec": 1.905,
-    "floor_am": -111,
+    "floor_dec": 2.037,
+    "floor_am": 104,
     "line": null,
     "next": 6.5
    },
@@ -909,7 +892,7 @@
      "pid": "6606",
      "name": "Damian Lillard",
      "team": "POR",
-     "status": "Doubtful",
+     "status": "Out",
      "self": false,
      "min": 31.9
     },
@@ -940,8 +923,7 @@
    ],
    "kill": [
     "The line reaching 6.5",
-    "The price at 7.5 going past \u2212111",
-    "A change in Damian Lillard (doubtful): the model re-prices on the next run",
+    "The price at 7.5 going past +104",
     "His minutes projection falling 15% or more"
    ],
    "market": {
@@ -1292,8 +1274,11 @@
     }
    },
    "first_seen": "2026-12-12T14:16:27Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-12-13T01:41:20Z",
+    "why": "no longer +EV at tonight's line (13.5 at -120)"
+   },
+   "status": "Removed"
   },
   "p|4348700|pts|Under": {
    "key": "p|4348700|pts|Under",
@@ -3568,6 +3553,123 @@
     "why": "no longer +EV at tonight's line (12.5 at -123)"
    },
    "status": "Removed"
+  },
+  "p|4397077|reb|Under": {
+   "key": "p|4397077|reb|Under",
+   "kind": "prop",
+   "label": "Jaxson Hayes Under 6.5 rebounds",
+   "espn_id": "401910096",
+   "game": "DEN @ UTAH",
+   "start": "2026-12-13T02:30Z",
+   "side": "Under",
+   "point": 6.5,
+   "dec": 1.66,
+   "am": -152,
+   "conv": 36,
+   "tier": "Pass",
+   "p": 0.595,
+   "p_sim": 0.843,
+   "p_mkt": 0.562,
+   "p_kalshi": null,
+   "ev": -0.012,
+   "verdict": "Pass \u00b7 Spot story: tonight's spot carries it; main risk: line move.",
+   "home": "UTAH",
+   "away": "DEN",
+   "pid": "4397077",
+   "name": "Jaxson Hayes",
+   "team": "UTAH",
+   "opp": "DEN",
+   "stat": "reb",
+   "proj": 4.9,
+   "sim": 4.5,
+   "ob_ind": 5.5,
+   "avg10": 7.1,
+   "minutes": 18.2,
+   "for": [
+    {
+     "tag": "tonight's spot",
+     "t": "Against DEN: 5 of 6 under 6.5 (83% vs 55% lately).",
+     "rec": [
+      1370,
+      1255
+     ]
+    },
+    {
+     "tag": "the numbers",
+     "t": "Sim average 4.5, projection 4.9 against a line of 6.5; under in 84% of 10,000 simulated games.",
+     "rec": null
+    }
+   ],
+   "against": [
+    {
+     "tag": "line move",
+     "t": "The line moved against it (5.5 to 6.5), though you now get a higher number than the opener's would have been.",
+     "rec": [
+      381,
+      339
+     ]
+    },
+    {
+     "tag": "minutes",
+     "t": "It misses when he plays long: 26.7 minutes in the games he went over vs 21.3 otherwise. He's projected for 18.2 tonight.",
+     "rec": [
+      3146,
+      2913
+     ]
+    }
+   ],
+   "story": {
+    "angle": "Spot",
+    "lead": "Against DEN: 5 of 6 under 6.5 (83% vs 55% lately).",
+    "risk": "The line moved against it (5.5 to 6.5), though you now get a higher number than the opener's would have been."
+   },
+   "play_to": {
+    "floor_dec": 1.681,
+    "floor_am": -147,
+    "line": 6.5,
+    "next": 5.5
+   },
+   "watch": [
+    {
+     "pid": "3133602",
+     "name": "Svi Mykhailiuk",
+     "team": "UTAH",
+     "status": "Ques",
+     "self": false,
+     "min": 20.6
+    }
+   ],
+   "kill": [
+    "The line reaching 5.5",
+    "The price at 6.5 going past \u2212147",
+    "A change in Svi Mykhailiuk (ques): the model re-prices on the next run",
+    "His minutes projection falling 15% or more"
+   ],
+   "market": {
+    "open": 5.5,
+    "now": 6.5,
+    "kalshi": null
+   },
+   "started": false,
+   "published": {
+    "at": "2026-12-13T01:41:20Z",
+    "edition": "update",
+    "point": 6.5,
+    "dec": 1.66,
+    "am": -152,
+    "conv": 36,
+    "tier": "Pass",
+    "p": 0.595,
+    "play_to": {
+     "floor_dec": 1.681,
+     "floor_am": -147,
+     "line": 6.5,
+     "next": 5.5
+    }
+   },
+   "first_seen": "2026-12-13T01:41:20Z",
+   "removed": null,
+   "status": "Past play-to"
   }
  },
  "leans": {
@@ -3900,24 +4002,16 @@
    "am": -105,
    "conv": 29,
    "tier": "Pass",
-   "p": 0.495,
-   "p_sim": 0.559,
+   "p": 0.494,
+   "p_sim": 0.55,
    "p_mkt": 0.488,
    "p_kalshi": null,
-   "ev": -0.034,
-   "verdict": "Pass \u00b7 Model story: simulation and line move line up.",
+   "ev": -0.036,
+   "verdict": "Pass \u00b7 Market story: line move and team model line up.",
    "home": "UTAH",
    "away": "DEN",
-   "why": "Sim: DEN by 2.9 on average (DEN 120.3, UTAH 117.4) \u00b7 UTAH +5.5 covers in 56% of sims vs 49% DraftKings",
+   "why": "Sim: DEN by 3.0 on average (DEN 120.6, UTAH 117.6) \u00b7 UTAH +5.5 covers in 55% of sims vs 49% DraftKings",
    "for": [
-    {
-     "tag": "simulation",
-     "t": "Covers in 56% of 10,000 simulated games.",
-     "rec": [
-      3215,
-      2804
-     ]
-    },
     {
      "tag": "line move",
      "t": "The line has moved this way since it opened (6.5 to 5.5): you're with the money, at a worse number.",
@@ -3928,26 +4022,36 @@
     },
     {
      "tag": "team model",
-     "t": "Team ratings with tonight's lineups make it UTAH by 0.8, 6.3 better than this number.",
+     "t": "Team ratings with tonight's lineups make it UTAH by 0.9, 6.4 better than this number.",
      "rec": null
     }
    ],
    "against": [],
    "story": {
-    "angle": "Model",
-    "lead": "Covers in 56% of 10,000 simulated games.",
+    "angle": "Market",
+    "lead": "The line has moved this way since it opened (6.5 to 5.5): you're with the money, at a worse number.",
     "risk": null
    },
    "play_to": {
-    "floor_dec": 2.02,
+    "floor_dec": 2.024,
     "floor_am": 102,
     "line": null,
     "next": 4.5
    },
-   "watch": [],
+   "watch": [
+    {
+     "pid": "3133602",
+     "name": "Svi Mykhailiuk",
+     "team": "UTAH",
+     "status": "Ques",
+     "self": false,
+     "min": 20.6
+    }
+   ],
    "kill": [
     "The line reaching 4.5",
-    "The price at 5.5 going past +102"
+    "The price at 5.5 going past +102",
+    "A change in Svi Mykhailiuk (ques): the model re-prices on the next run"
    ],
    "market": {
     "open": null,
@@ -3972,11 +4076,8 @@
     }
    },
    "first_seen": "2026-12-12T11:45:32Z",
-   "removed": {
-    "at": "2026-12-13T00:39:27Z",
-    "why": "confidence fell 28 \u2192 26"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "Past play-to"
   },
   "g|401910093|total|Under": {
    "key": "g|401910093|total|Under",
@@ -4378,8 +4479,11 @@
     }
    },
    "first_seen": "2026-12-12T14:46:35Z",
-   "removed": null,
-   "status": "New"
+   "removed": {
+    "at": "2026-12-13T01:41:20Z",
+    "why": "other plays ranked higher"
+   },
+   "status": "Removed"
   },
   "g|401910090|total|Over": {
    "key": "g|401910090|total|Over",
@@ -4600,7 +4704,7 @@
     "now": 221.5,
     "kalshi": null
    },
-   "started": false,
+   "started": true,
    "published": {
     "at": "2026-12-12T16:01:49Z",
     "edition": "update",
@@ -4619,7 +4723,7 @@
    },
    "first_seen": "2026-12-12T16:01:49Z",
    "removed": null,
-   "status": "New"
+   "status": "Started"
   },
   "g|401910093|spread|away": {
    "key": "g|401910093|spread|away",
@@ -4694,7 +4798,7 @@
     "now": 3.5,
     "kalshi": null
    },
-   "started": false,
+   "started": true,
    "published": {
     "at": "2026-12-12T17:32:00Z",
     "edition": "update",
@@ -4713,7 +4817,7 @@
    },
    "first_seen": "2026-12-12T17:32:00Z",
    "removed": null,
-   "status": "New"
+   "status": "Started"
   },
   "g|401910091|total|Over": {
    "key": "g|401910091|total|Over",
@@ -6130,6 +6234,62 @@
    "kind": "line",
    "text": "GS +3.5 (GS @ CLE): line 2.5 at \u2212104 \u2192 3.5 at \u2212116",
    "alert": false
+  },
+  {
+   "at": "2026-12-13T01:41:20Z",
+   "key": "p|4397077|reb|Under",
+   "kind": "added",
+   "text": "Added: Jaxson Hayes Under 6.5 rebounds at \u2212152, conviction 36",
+   "alert": true
+  },
+  {
+   "at": "2026-12-13T01:41:20Z",
+   "key": "p|5149077|pts|Under",
+   "kind": "line",
+   "text": "Kingston Flemings: line 7.5 at \u2212114 \u2192 7.5 at +101",
+   "alert": false
+  },
+  {
+   "at": "2026-12-13T01:41:20Z",
+   "key": "p|5149077|pts|Under",
+   "kind": "injury",
+   "text": "Damian Lillard doubtful \u2192 out (Kingston Flemings Under 7.5 points re-priced: 7.5 at +101, conviction 36)",
+   "alert": false
+  },
+  {
+   "at": "2026-12-13T01:41:20Z",
+   "key": "p|4279888|pts|Under",
+   "kind": "line",
+   "text": "Ja Morant: line 19.5 at \u2212125 \u2192 19.5 at \u2212127",
+   "alert": false
+  },
+  {
+   "at": "2026-12-13T01:41:20Z",
+   "key": "p|4279888|pts|Under",
+   "kind": "injury",
+   "text": "Damian Lillard doubtful \u2192 out (Ja Morant Under 19.5 points re-priced: 19.5 at \u2212127, conviction 35)",
+   "alert": false
+  },
+  {
+   "at": "2026-12-13T01:41:20Z",
+   "key": "p|4066383|pts|Under",
+   "kind": "removed",
+   "text": "Removed: Miles Bridges Under 13.5 points \u2014 no longer +EV at tonight's line (13.5 at -120)",
+   "alert": true
+  },
+  {
+   "at": "2026-12-13T01:41:20Z",
+   "key": "g|401910096|spread|home",
+   "kind": "back",
+   "text": "Back on the board: UTAH +5.5 (DEN @ UTAH) at \u2212105",
+   "alert": false
+  },
+  {
+   "at": "2026-12-13T01:41:20Z",
+   "key": "g|401910096|total|Over",
+   "kind": "removed",
+   "text": "Removed: DEN @ UTAH Over 236.5 \u2014 other plays ranked higher",
+   "alert": false
   }
  ],
  "narratives": [
@@ -6264,16 +6424,10 @@
  "alerts": 6,
  "slate": {
   "games": 8,
-  "to_tip": 5,
+  "to_tip": 3,
   "first": "2026-12-12T22:00Z",
-  "questionable": [
-   {
-    "name": "Damian Lillard",
-    "team": "POR",
-    "status": "Doubtful"
-   }
-  ],
-  "picks": 23
+  "questionable": [],
+  "picks": 24
  },
  "leans_record": {
   "w": 56,
@@ -6371,5 +6525,5 @@
   ]
  },
  "patterns_n": 11579,
- "updated": "2026-12-13T01:31:59Z"
+ "updated": "2026-12-13T01:41:20Z"
 }
