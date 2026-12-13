@@ -42637,7 +42637,7 @@
       "price": 7.847,
       "book": "kalshi",
       "fair_p": 0.1382,
-      "close_p": null,
+      "close_p": 0.1183,
       "result": "loss",
       "shop": {
        "median": 7.0,
@@ -42647,7 +42647,10 @@
       "final": {
        "home": 82.0,
        "away": 80.0
-      }
+      },
+      "close_at": "2026-12-12T16:55:36Z",
+      "close_mins": 4,
+      "close_src": "historical"
      }
     ],
     "dec": 7.847,
@@ -44449,8 +44452,8 @@
    "bets": 62,
    "staked": 310.0,
    "profit": -38.780000000000015,
-   "clv_n": 61,
-   "clv_sum": 2.0491265000000016,
+   "clv_n": 62,
+   "clv_sum": 1.9774266000000016,
    "tags": {
     "lost-closing-line": {
      "n": 20,
@@ -44982,11 +44985,6 @@
   }
  },
  "journal": [
-  {
-   "ts": "2026-12-06T01:45:31Z",
-   "kind": "research",
-   "text": "Research refresh for Sat Dec 5: 2 games, 49 players projected, lineups for 2 games."
-  },
   {
    "ts": "2026-12-06T01:55:11Z",
    "kind": "research",
@@ -46481,6 +46479,11 @@
    "ts": "2026-12-13T08:28:14Z",
    "kind": "scan",
    "text": "No scan this run (allowance 0 credits, 4141 left this cycle)."
+  },
+  {
+   "ts": "2026-12-13T08:30:28Z",
+   "kind": "research",
+   "text": "Backtester (10 credits): Agent's bets: 201 of 216 settled legs have a closing price; average CLV +0.9% (beating the close). Prop model side, 3732 lines: CLV -4.0% on average, positive on 7%; the market moved toward the model 57% of the time it moved (1916 lines). Above 50% means the model sees moves before the market makes them. Best stat by CLV: tpm (-2.9%, 352 lines); worst: pra (-4.6%)."
   }
  ],
  "learned_ids": [
@@ -46702,7 +46705,7 @@
   "53ea65bd"
  ],
  "strategist": null,
- "updated": "2026-12-13T08:28:14Z",
+ "updated": "2026-12-13T08:30:33Z",
  "stats": {
   "bets": 216,
   "won": 64,
@@ -46713,9 +46716,9 @@
   "staked": 1176.27,
   "profit": -143.64,
   "roi": -0.1221,
-  "clv": 0.009,
-  "clv_n": 206,
-  "clv_no_close": 16,
+  "clv": 0.0086,
+  "clv_n": 207,
+  "clv_no_close": 15,
   "close_mins_median": 14,
   "open": 6,
   "equity": 112.35
@@ -46723,7 +46726,7 @@
  "weights": {
   "value_fav": 1.128,
   "value_dog": 0.956,
-  "longshot": 0.891,
+  "longshot": 0.886,
   "arb": 1.109,
   "parlay_ev": 1.0,
   "matchup_over": 0.921,
@@ -46756,7 +46759,7 @@
     "staked": 280.0,
     "profit": -8.78,
     "roi": -0.0314,
-    "clv": 0.0338,
+    "clv": 0.0319,
     "open": 0,
     "paused": false
    },
@@ -46818,7 +46821,7 @@
     "staked": 310.0,
     "profit": -38.78,
     "roi": -0.1251,
-    "clv": 0.0336,
+    "clv": 0.0319,
     "open": 0,
     "paused": false
    },
