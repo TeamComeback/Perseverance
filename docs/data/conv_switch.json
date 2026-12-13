@@ -261,6 +261,16 @@
     "current": 0.6866,
     "line": 0.6862
    }
+  },
+  {
+   "d": "2026-12-13",
+   "pass": false,
+   "n": 15777,
+   "ll": {
+    "market": 0.6864,
+    "current": 0.6865,
+    "line": 0.6861
+   }
   }
  ],
  "switched": {
@@ -271,40 +281,33 @@
   "note": "Conviction is scored on the side vs the line, not the matchup direction. Test at switch: log loss line 0.6872 vs current 0.6871 on 8061 props (equal within noise)."
  },
  "latest": {
-  "n": 15715,
-  "days": 34,
+  "n": 15777,
+  "days": 35,
   "from": "2026-11-05",
-  "to": "2026-12-10",
+  "to": "2026-12-11",
   "ll": {
    "market": 0.6864,
-   "current": 0.6866,
-   "line": 0.6862
+   "current": 0.6865,
+   "line": 0.6861
   },
   "top": {
    "current": {
-    "n": 2365,
-    "w": 1470
+    "n": 2392,
+    "w": 1489
    },
    "line": {
-    "n": 3355,
-    "w": 2052
+    "n": 3377,
+    "w": 2061
    }
   },
   "days_better": 22,
   "by_day": [
    {
-    "d": "2026-11-18",
-    "n": 821,
-    "market": 0.6834,
-    "current": 0.6837,
-    "line": 0.6823
-   },
-   {
     "d": "2026-11-19",
     "n": 279,
     "market": 0.688,
-    "current": 0.6882,
-    "line": 0.6873
+    "current": 0.6883,
+    "line": 0.6872
    },
    {
     "d": "2026-11-20",
@@ -318,13 +321,13 @@
     "n": 393,
     "market": 0.6835,
     "current": 0.6825,
-    "line": 0.6824
+    "line": 0.6825
    },
    {
     "d": "2026-11-22",
     "n": 417,
     "market": 0.6868,
-    "current": 0.6874,
+    "current": 0.6875,
     "line": 0.6901
    },
    {
@@ -338,8 +341,8 @@
     "d": "2026-11-24",
     "n": 187,
     "market": 0.6875,
-    "current": 0.6892,
-    "line": 0.6862
+    "current": 0.6893,
+    "line": 0.6863
    },
    {
     "d": "2026-11-25",
@@ -366,14 +369,14 @@
     "d": "2026-11-29",
     "n": 663,
     "market": 0.6811,
-    "current": 0.6827,
+    "current": 0.6826,
     "line": 0.6815
    },
    {
     "d": "2026-11-30",
     "n": 440,
     "market": 0.68,
-    "current": 0.6786,
+    "current": 0.6785,
     "line": 0.6768
    },
    {
@@ -388,34 +391,34 @@
     "n": 736,
     "market": 0.6883,
     "current": 0.6884,
-    "line": 0.6877
+    "line": 0.6878
    },
    {
     "d": "2026-12-03",
     "n": 212,
     "market": 0.6864,
     "current": 0.6894,
-    "line": 0.6875
+    "line": 0.6874
    },
    {
     "d": "2026-12-04",
     "n": 139,
     "market": 0.6906,
-    "current": 0.6904,
+    "current": 0.6905,
     "line": 0.6913
    },
    {
     "d": "2026-12-05",
     "n": 140,
     "market": 0.6746,
-    "current": 0.6727,
-    "line": 0.671
+    "current": 0.6725,
+    "line": 0.6709
    },
    {
     "d": "2026-12-06",
     "n": 461,
     "market": 0.6793,
-    "current": 0.6787,
+    "current": 0.6786,
     "line": 0.677
    },
    {
@@ -429,8 +432,8 @@
     "d": "2026-12-08",
     "n": 164,
     "market": 0.6867,
-    "current": 0.6856,
-    "line": 0.6819
+    "current": 0.6855,
+    "line": 0.6818
    },
    {
     "d": "2026-12-10",
@@ -438,30 +441,37 @@
     "market": 0.6901,
     "current": 0.6898,
     "line": 0.6905
+   },
+   {
+    "d": "2026-12-11",
+    "n": 62,
+    "market": 0.671,
+    "current": 0.6689,
+    "line": 0.6688
    }
   ],
   "coef_line": {
-   "b0": 0.031,
-   "cv2a": 0.0123,
-   "cv3a": -0.0474,
-   "cv4a": 0.0187,
-   "split": 0.0046,
-   "under": 0.0707,
-   "agree": 0.0141,
-   "edge": -0.0572
+   "b0": 0.0309,
+   "cv2a": 0.0158,
+   "cv3a": -0.0497,
+   "cv4a": 0.016,
+   "split": 0.0027,
+   "under": 0.0724,
+   "agree": 0.0142,
+   "edge": -0.0594
   },
   "checks": [
    {
     "ok": true,
-    "t": "15,715 graded props (needs 3,000)"
+    "t": "15,777 graded props (needs 3,000)"
    },
    {
     "ok": true,
-    "t": "34 days (needs 14)"
+    "t": "35 days (needs 14)"
    },
    {
     "ok": false,
-    "t": "log loss 0.6862 vs current 0.6866 (needs 0.001 better)"
+    "t": "log loss 0.6861 vs current 0.6865 (needs 0.001 better)"
    },
    {
     "ok": true,
@@ -476,6 +486,6 @@
    "streak": 3
   }
  },
- "updated": "2026-12-12T02:36:04Z",
+ "updated": "2026-12-13T01:22:58Z",
  "ready": false
 }
