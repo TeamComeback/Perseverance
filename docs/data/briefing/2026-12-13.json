@@ -1231,7 +1231,7 @@
     "now": 6.5,
     "kalshi": 0.547
    },
-   "started": false,
+   "started": true,
    "published": {
     "at": "2026-12-13T14:31:48Z",
     "edition": "update",
@@ -1250,7 +1250,7 @@
    },
    "first_seen": "2026-12-13T14:31:48Z",
    "removed": null,
-   "status": "New"
+   "status": "Started"
   },
   "p|4065732|pts|Under": {
    "key": "p|4065732|pts|Under",
@@ -2594,8 +2594,11 @@
     }
    },
    "first_seen": "2026-12-13T11:45:33Z",
-   "removed": null,
-   "status": "Holding"
+   "removed": {
+    "at": "2026-12-13T23:23:47Z",
+    "why": "confidence fell 29 \u2192 28"
+   },
+   "status": "Removed"
   },
   "g|401910099|total|Over": {
    "key": "g|401910099|total|Over",
@@ -2696,7 +2699,18 @@
    },
    "first_seen": "2026-12-13T11:45:33Z",
    "removed": null,
-   "status": "Started"
+   "status": "Won",
+   "result": {
+    "res": "win",
+    "units": 0.9,
+    "actual": 226
+   },
+   "result_final": {
+    "res": "win",
+    "units": 0.86,
+    "actual": 226
+   },
+   "clv": null
   },
   "g|401910101|spread|away": {
    "key": "g|401910101|spread|away",
@@ -3214,29 +3228,29 @@
   "g|401910102|total|Over": {
    "key": "g|401910102|total|Over",
    "kind": "total",
-   "label": "LAC @ SA Over 220.5",
+   "label": "LAC @ SA Over 219.5",
    "espn_id": "401910102",
    "game": "LAC @ SA",
    "start": "2026-12-14T00:00Z",
    "side": "Over",
-   "point": 220.5,
-   "dec": 1.9,
-   "am": -111,
-   "conv": 30,
+   "point": 219.5,
+   "dec": 1.95,
+   "am": -105,
+   "conv": 31,
    "tier": "Pass",
-   "p": 0.51,
-   "p_sim": 0.589,
-   "p_mkt": 0.501,
+   "p": 0.497,
+   "p_sim": 0.582,
+   "p_mkt": 0.488,
    "p_kalshi": null,
-   "ev": -0.031,
-   "verdict": "Pass \u00b7 Model story: the numbers are the case; main risk: blowout.",
+   "ev": -0.03,
+   "verdict": "Pass \u00b7 Model story: simulation carries it; main risk: blowout.",
    "home": "SA",
    "away": "LAC",
-   "why": "Sim total 225.0 vs 220.5 \u00b7 over in 59% of sims vs 50% DraftKings",
+   "why": "Sim total 223.4 vs 219.5 \u00b7 over in 58% of sims vs 49% DraftKings",
    "for": [
     {
      "tag": "simulation",
-     "t": "Goes over in 59% of 10,000 simulated games.",
+     "t": "Goes over in 58% of 10,000 simulated games.",
      "rec": [
       3146,
       2761
@@ -3246,7 +3260,7 @@
    "against": [
     {
      "tag": "line move",
-     "t": "The line has moved against this side since it opened (221.5 to 220.5).",
+     "t": "The line has moved against this side since it opened (221.5 to 219.5).",
      "rec": [
       364,
       323
@@ -3263,31 +3277,23 @@
    ],
    "story": {
     "angle": "Model",
-    "lead": "Goes over in 59% of 10,000 simulated games.",
+    "lead": "Goes over in 58% of 10,000 simulated games.",
     "risk": "46% of sims are blowouts, and benches slow the scoring late."
    },
    "play_to": {
-    "floor_dec": 1.961,
-    "floor_am": -104,
+    "floor_dec": 2.012,
+    "floor_am": 101,
     "line": null,
-    "next": 221.5
+    "next": 220.5
    },
    "watch": [
     {
      "pid": "5104157",
      "name": "Victor Wembanyama",
      "team": "SA",
-     "status": "Questionable",
+     "status": "Ques",
      "self": false,
-     "min": 40.6
-    },
-    {
-     "pid": "5037871",
-     "name": "Dylan Harper",
-     "team": "SA",
-     "status": "Questionable",
-     "self": false,
-     "min": 29.3
+     "min": 42.0
     },
     {
      "pid": "4066259",
@@ -3296,16 +3302,24 @@
      "status": "Out",
      "self": false,
      "min": 28.6
+    },
+    {
+     "pid": "5037871",
+     "name": "Dylan Harper",
+     "team": "SA",
+     "status": "Out",
+     "self": false,
+     "min": 26.6
     }
    ],
    "kill": [
-    "The line reaching 221.5",
-    "The price at 220.5 going past \u2212104",
-    "A change in Victor Wembanyama (questionable), Dylan Harper (questionable): the model re-prices on the next run"
+    "The line reaching 220.5",
+    "The price at 219.5 going past +101",
+    "A change in Victor Wembanyama (ques): the model re-prices on the next run"
    ],
    "market": {
     "open": null,
-    "now": 220.5,
+    "now": 219.5,
     "kalshi": null
    },
    "started": false,
@@ -3326,11 +3340,8 @@
     }
    },
    "first_seen": "2026-12-13T15:46:17Z",
-   "removed": {
-    "at": "2026-12-13T22:09:17Z",
-    "why": "confidence fell 29 \u2192 28"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "New"
   },
   "g|401910100|spread|away": {
    "key": "g|401910100|spread|away",
@@ -3448,15 +3459,15 @@
    "am": -106,
    "conv": 30,
    "tier": "Pass",
-   "p": 0.499,
-   "p_sim": 0.583,
+   "p": 0.498,
+   "p_sim": 0.576,
    "p_mkt": 0.489,
    "p_kalshi": null,
-   "ev": -0.032,
-   "verdict": "Pass \u00b7 Role story: who's out and team model line up.",
+   "ev": -0.034,
+   "verdict": "Pass \u00b7 Model story: team model and who's out line up.",
    "home": "SAC",
    "away": "NO",
-   "why": "Sim: NO by 1.1 on average (NO 115.4, SAC 114.3) \u00b7 SAC +4.5 covers in 58% of sims vs 49% DraftKings",
+   "why": "Sim: NO by 1.3 on average (NO 115.7, SAC 114.4) \u00b7 SAC +4.5 covers in 58% of sims vs 49% DraftKings",
    "for": [
     {
      "tag": "simulation",
@@ -3467,25 +3478,25 @@
      ]
     },
     {
-     "tag": "who's out",
-     "t": "NO without Trey Murphy III, Jordan Poole: worth about 2.4 points.",
+     "tag": "team model",
+     "t": "Team ratings with tonight's lineups make it SAC by 1.0, 5.5 better than this number.",
      "rec": null
     },
     {
-     "tag": "team model",
-     "t": "Team ratings with tonight's lineups make it SAC by 1.0, 5.5 better than this number.",
+     "tag": "who's out",
+     "t": "NO without Trey Murphy III, Jordan Poole: worth about 2.4 points.",
      "rec": null
     }
    ],
    "against": [],
    "story": {
-    "angle": "Role",
-    "lead": "NO without Trey Murphy III, Jordan Poole: worth about 2.4 points.",
+    "angle": "Model",
+    "lead": "Team ratings with tonight's lineups make it SAC by 1.0, 5.5 better than this number.",
     "risk": null
    },
    "play_to": {
-    "floor_dec": 2.004,
-    "floor_am": 100,
+    "floor_dec": 2.008,
+    "floor_am": 101,
     "line": null,
     "next": 3.5
    },
@@ -3501,7 +3512,7 @@
    ],
    "kill": [
     "The line reaching 3.5",
-    "The price at 4.5 going past +100"
+    "The price at 4.5 going past +101"
    ],
    "market": {
     "open": null,
@@ -3597,7 +3608,7 @@
     "now": 227.5,
     "kalshi": null
    },
-   "started": false,
+   "started": true,
    "published": {
     "at": "2026-12-13T22:53:50Z",
     "edition": "update",
@@ -3616,7 +3627,7 @@
    },
    "first_seen": "2026-12-13T22:53:50Z",
    "removed": null,
-   "status": "New"
+   "status": "Started"
   }
  },
  "changes": [
@@ -4424,6 +4435,41 @@
    "kind": "line",
    "text": "HOU @ CHI Under 227.5: line 228.5 at \u2212116 \u2192 227.5 at \u2212105",
    "alert": false
+  },
+  {
+   "at": "2026-12-13T23:23:47Z",
+   "key": "g|401910102|total|Over",
+   "kind": "back",
+   "text": "Back on the board: LAC @ SA Over 219.5 at \u2212105",
+   "alert": false
+  },
+  {
+   "at": "2026-12-13T23:23:47Z",
+   "key": "g|401910102|total|Over",
+   "kind": "line",
+   "text": "LAC @ SA Over 219.5: line 220.5 at \u2212111 \u2192 219.5 at \u2212105",
+   "alert": false
+  },
+  {
+   "at": "2026-12-13T23:23:47Z",
+   "key": "g|401910102|total|Over",
+   "kind": "injury",
+   "text": "Victor Wembanyama questionable \u2192 ques (LAC @ SA Over 219.5 re-priced: 219.5 at \u2212105, conviction 31)",
+   "alert": false
+  },
+  {
+   "at": "2026-12-13T23:23:47Z",
+   "key": "g|401910102|total|Over",
+   "kind": "injury",
+   "text": "Dylan Harper questionable \u2192 out (LAC @ SA Over 219.5 re-priced: 219.5 at \u2212105, conviction 31)",
+   "alert": false
+  },
+  {
+   "at": "2026-12-13T23:23:47Z",
+   "key": "g|401910102|spread|home",
+   "kind": "removed",
+   "text": "Removed: SA -6.5 (LAC @ SA) \u2014 confidence fell 29 \u2192 28",
+   "alert": false
   }
  ],
  "narratives": [
@@ -4502,18 +4548,13 @@
  "alerts": 6,
  "slate": {
   "games": 6,
-  "to_tip": 3,
+  "to_tip": 2,
   "first": "2026-12-13T20:00Z",
   "questionable": [
    {
     "name": "Victor Wembanyama",
     "team": "SA",
-    "status": "Questionable"
-   },
-   {
-    "name": "Dylan Harper",
-    "team": "SA",
-    "status": "Questionable"
+    "status": "Ques"
    }
   ],
   "picks": 16
@@ -4526,12 +4567,12 @@
  },
  "patterns_agent": {
   "day": "2026-12-13",
-  "updated": "2026-12-13T22:53:23Z",
+  "updated": "2026-12-13T23:15:48Z",
   "counts": {
    "Confident": 0,
    "Consider": 0,
-   "Building": 79,
-   "Watching": 15,
+   "Building": 81,
+   "Watching": 13,
    "Retired": 0
   },
   "cards": [
@@ -4577,5 +4618,5 @@
   ]
  },
  "patterns_n": 11525,
- "updated": "2026-12-13T23:09:09Z"
+ "updated": "2026-12-13T23:23:47Z"
 }
