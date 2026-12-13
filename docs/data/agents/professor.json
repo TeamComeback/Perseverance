@@ -1,15 +1,35 @@
 {
- "updated": "2026-12-13T10:34:57Z",
+ "updated": "2026-12-13T19:10:00Z",
  "by": "professor",
- "summary": "Nothing stuck and nothing needs approval: live-total-blowout-bench was rejected (log-loss gain -0.0070, z -0.98, bar 2.189), the third straight Professor card to fail its backtest. I registered no new card and did no dry runs because the weekly cap of 3 is used up; the next idea to consider is whether close games entering Q4 push live overs above their price through late fouling (untested). Calibrated sim scores 0.6456 vs market 0.6497 and the prop model gap is 0.0298 (down 0.0021 over 7 days), but agent ROI is -12.2% (from -7.6%), bankroll $112.35 (from $187.92) and CLV +0.86% (from +1.0%). Build request still open: the change ledger repeats one id (2026-12-13-301) and logs watch commits as code changes, which needs fixing before the Dec 20 and Dec 27 reviews.",
+ "summary": "Nothing stuck: 6 of 7 lab cards are rejected, and live-total-stack is the only one alive (gain +0.0071, z 1.17 vs bar 2.333, retest about Dec 20). Counter-check: in my re-score of live rows, sim edges made +41.0 units on 828 bets over 32 days, but 27.9 came from the best 3 days (day z 1.35), so the live edge is unproven. No new card (weekly cap used, no dry runs). Next week: Q4 close-game late fouling on overs; moneyline sim gap weighted by time left; the total-stack retest. Calibrated sim 0.6456 vs market 0.6497, but agent ROI -12.2% and bankroll $112.35 (from $187.92).",
  "cards": [],
  "retire": [],
- "strategist_notes": "No new lab support for any setting: blowout-bench failed out of sample, and Synapse h2_live is not helping yet (n 203, log loss 0.5613 vs 0.5549). The Skeptic's holds look strong but are 15 of the 40 needed, so the owner review is not ready even with 155 calls graded. prop_max_bets 3 has been re-proposed for weeks on unchanged evidence; say what new evidence would change it instead of restating it. Learning loop moved value_dog and longshot down on Dec 13; watch the Dec 20 review.",
- "patterns_notes": "All 7 top cards are one trend (RA under, game total 216 or less; n 259, hit 55.6%, ROI +3.7%) in one game, BOS@BKN: treat as one lead. Status is Building, none Confident. Its own risk note says player lines already include the game total. Danny Wolf's line has moved from 7.5 to 8.5, against the under lean; recheck before showing it at 7.5.",
+ "strategist_notes": "Do not size up on live edges: +9.3% sim / +9.9% script headline, but my re-score (3% edge, one bet per game side) gives about +5% with day z 1.35 / 1.76 and most units from 3 days. No setting has new lab support. Overseer says Skeptic is not ready (15 of 40 holds, all made after placement). For prop_max_bets 3, state what new evidence would change it. prop-market-shrink backtest is the props item to watch.",
+ "patterns_notes": "Top cards are one trend (RA under, total 216 or less; n 259, hit 55.6%, ROI +3.7%, not past correction) in one game, BOS@BKN: one lead, and lines may already price it. White shows under 7.5 but the line is now 8.5 (my last note wrongly named Wolf). TOR@OKC lists both sides of one over/under trend (n 75, 60% vs 40%, no edge). Total-moved-up 75% is n 12: noise. Trend hot/cold and ATS records are not priced against lines.",
  "hall_notes": [
   {
+   "id": "live-stack-ml",
+   "lesson": "Blending sim and script did not beat the live moneyline price (gain -0.0015, z -0.03). Positive bet ROI (+10.3%, z 1.05) without log-loss gain is not evidence."
+  },
+  {
+   "id": "live-stack-spread",
+   "lesson": "The blend did not fix sim overconfidence on spreads (gain -0.0024, ROI 0.0% on 119 bets). Treat live spread disagreement as noise."
+  },
+  {
+   "id": "live-ml-dogs",
+   "lesson": "An odds band found by looking back gave only 26 out-of-sample bets (z 0.34). Narrow slices starve the test."
+  },
+  {
+   "id": "live-total-pace-gap",
+   "lesson": "Pace versus the pregame total added nothing over the live over price (gain -0.0218, z -1.95). Early pace looks priced."
+  },
+  {
+   "id": "live-spread-surprise-gap",
+   "lesson": "Score surprise versus the pregame spread added nothing (gain -0.0099, z -1.99). Do not flip the sign and retry on the same rows."
+  },
+  {
    "id": "live-total-blowout-bench",
-   "lesson": "Lead size in Q3-Q4 added nothing over the live over price: it hurt out of sample (gain -0.0070, z -0.98). Do not retune the 12-point cutoff on the same rows."
+   "lesson": "Lead size in Q3-Q4 added nothing over the live over price (gain -0.0070, z -0.98). Do not retune the 12-point cutoff on the same rows."
   }
  ]
 }
