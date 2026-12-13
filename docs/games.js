@@ -16,6 +16,7 @@ function gState(g) {
 async function renderGames() {
   if (!D.sims) D.sims = await get("sims.json", {games: {}});
   if (D.tm === undefined) D.tm = await get("team_model.json", null);
+  if (D.situ === undefined) D.situ = await get("spots.json", null);
   if (!D.dkday || D.dkday.date !== D.players.date) D.dkday = await get(`dk/${D.players.date}.json`, {date: D.players.date, games: {}});
   if (D.gtr === undefined) D.gtr = await get("patterns/game_trends.json", null);
   clearInterval(GV.timer);
@@ -194,7 +195,7 @@ function gameSub(g, n) {
       ${vegasLine(g) ? `<div class="desc" style="margin-top:6px">${vegasLine(g).replace(/^<div class="mdl">|<\/div>$/g, "")}</div>` : ""}
       ${sim && sim.mh ? coverHtml(sim.mh, sim.th, c && c.sp != null ? c.sp : sim.vegas && sim.vegas.spread_home, c && c.tot != null ? c.tot : sim.vegas && sim.vegas.total, H, A, c) : ""}
       <div class="desc" style="margin-top:6px">Live tracking (score, box score, live value) starts at tip-off.</div></div>
-    ${researchHtml(g, "pre")}${spotsHtml(g)}${topProps(g, 3, true)}`;
+    ${researchHtml(g, "pre")}${spotsHtml(g)}${window.SPOTS && D.situ ? SPOTS.gameHtml(D.situ, g, svwColors(g.away, g.home)) : ""}${topProps(g, 3, true)}`;
 }
 // schedule spots (rest, travel, time zones, altitude) and tonight's referee crew
 function spotsHtml(g) {

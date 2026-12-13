@@ -11,7 +11,7 @@ let fails = 0; const ok = m => console.log("  ok   " + m), bad = m => { fails++;
 const read = f => JSON.parse(fs.readFileSync(path.join(DATA, f), "utf8"));
 
 console.log("1. scripts parse");
-for (const f of ["legstory.js", "svw.js", "form.js", "case.js", "story.js", "refresh.js", "sim.js", "games.js", "city.js", "city3d.js", "quantum.js", "livewave.js", "propwave.js"]) { try { new Function(fs.readFileSync(path.join(DOCS, f), "utf8")); ok(f); } catch (e) { bad(`${f}: ${e.message}`); } }
+for (const f of ["legstory.js", "svw.js", "form.js", "spots.js", "case.js", "story.js", "refresh.js", "sim.js", "games.js", "city.js", "city3d.js", "quantum.js", "livewave.js", "propwave.js"]) { try { new Function(fs.readFileSync(path.join(DOCS, f), "utf8")); ok(f); } catch (e) { bad(`${f}: ${e.message}`); } }
 const html = fs.readFileSync(path.join(DOCS, "index.html"), "utf8");
 try { new Function(html.slice(html.indexOf("<script>\nconst $") + 8, html.indexOf("</script>\n<script src="))); ok("index.html inline script"); } catch (e) { bad("index.html inline script: " + e.message); }
 
@@ -336,6 +336,19 @@ catch (e) { bad("city map: " + ((e.stderr || "") + (e.stdout || "")).trim().repl
         const cb = await p.evaluate(() => { const L = [...document.querySelectorAll("#b-t-carpet .ur")]; return {n: L.length, game: L.filter(e => / @ /.test(e.textContent)).length, rate: L.filter(e => /Hit chance:|Hit \d+ of \d+ rungs/.test(e.textContent)).length, empty: !!document.querySelector("#b-t-carpet .empty")}; });
         !cb.n && cb.empty ? ok("Carpet Bombs: no ladders tonight") : cb.n && cb.game === cb.n && cb.rate === cb.n ? ok(`Carpet Bombs: all ${cb.n} ladders name their game and show their hit chance`) : bad("Carpet Bombs cards: " + JSON.stringify(cb));
       } catch (e) { bad("5s: " + e.message); }
+      console.log("5t. the game behind the game (spots)");
+      try {
+        const gid = await p.evaluate(() => { const S = D.situ || {}; const g = (D.players.games || []).find(x => (S.tonight || {})[x.espn_id]); return g && g.espn_id; });
+        if (!gid) ok("no spots for tonight's games (skipped)");
+        else {
+          await p.evaluate(g => { go("games"); openGame(g, "game"); }, gid); await p.waitForTimeout(1500);
+          const s = await p.evaluate(() => { const c = document.querySelector("#gBody .spg"); return c ? {rows: c.querySelectorAll(".spr").length, tags: c.querySelectorAll(".spt").length, both: [...c.querySelectorAll(".spr")].every(r => r.querySelectorAll(".spq").length === 2), gold: c.querySelectorAll(".spt.y").length, proven: Object.values((D.situ || {}).study || {}).filter(x => x.proven).length} : null; });
+          const want = await p.evaluate(g => { const T = D.situ.tonight[g]; return T.home.length + T.away.length; }, gid);
+          s && s.rows === want && s.tags === s.rows ? ok(`spots card: ${s.rows} spots, each with a verdict tag`) : bad("spots card: " + JSON.stringify(s) + " want " + want);
+          s && s.both ? ok("every spot shows both readings") : bad("a spot is missing one of its two readings");
+          s && (s.gold === 0 || s.proven > 0) ? ok(`gold only for proven spots (${s.proven} proven)`) : bad("gold tag on an unproven spot");
+        }
+      } catch (e) { bad("5t: " + e.message); }
       console.log("5s. form ladder on the player card");
       try {
         const pid = await p.evaluate(() => { const r = propRows().find(x => x.line != null) || propRows()[0]; return r ? [r.pid, r.stat] : null; });
@@ -343,7 +356,7 @@ catch (e) { bad("city map: " + ((e.stderr || "") + (e.stdout || "")).trim().repl
         else {
           await p.evaluate(x => { store.set("o-cg-match", true); openPlayer(x[0], x[1]); }, pid); await p.waitForTimeout(1500);
           const f = await p.evaluate(() => { const d = document.querySelector('[data-id="c-form"]'); if (!d) return null;
-            return {rows: [...d.querySelectorAll(".fltab tbody tr")].map(r => r.cells[0].firstChild.textContent), chips: [...d.querySelectorAll(".fl")].map(x => x.className + ":" + x.textContent),
+            return {rows: [...d.querySelectorAll(".fltab tbody tr")].map(r => r.cells[0].firstChild.textContent), chips: [...(d.querySelector(".flrow") || d).querySelectorAll(".fl")].map(x => x.className + ":" + x.textContent),
               gold: d.querySelectorAll(".fl.y").length, text: d.innerText}; });
           const want = ["L5", "L10", "L15", "L20", "Season"];
           f && want.every(w => f.rows.includes(w)) ? ok(`form ladder rows: ${f.rows.join(" ")}`) : bad("form ladder rows: " + JSON.stringify(f && f.rows));

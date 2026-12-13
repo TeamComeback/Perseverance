@@ -76,7 +76,7 @@
     const tv = L.label ? tonightVs(L.sched10, tonightF) : null;
     const chip = (lab, group) => {
       const d = sgn(lab, side), e = edge(study, group, lab, side), gold = e && e.z >= 2;
-      return `<span class="fl ${gold ? "y" : d > 0 ? "g" : d < 0 ? "r" : "n"}">${gold ? "★ " : ""}${esc(lab === "Easier" || lab === "Tougher" || lab === "Similar" ? lab + " than his L10 defenses" : lab)}</span>`;
+      return `<span class="fl ${gold ? "y" : d > 0 ? "g" : d < 0 ? "r" : "n"}">${gold ? "★ " : ""}${esc(lab === "Easier" || lab === "Tougher" ? lab + " than his L10 defenses" : lab === "Similar" ? "Similar to his L10 defenses" : lab)}</span>`;
     };
     const rec = (lab, group) => { const e = edge(study, group, lab, side); return e && e.n ? `${e.rec} over-under at the close${e.pct != null ? ` (${e.pct}% over vs ${e.base}% for all props)` : ""}` : "not enough graded props yet"; };
     const tvTxt = tv && `${opp} gives up ${Math.round(Math.abs(tonightF - 1) * 100)}% ${tonightF >= 1 ? "more" : "less"} than average; his last 10 opponents averaged ${Math.round(Math.abs(L.sched10 - 1) * 100)}% ${L.sched10 >= 1 ? "more" : "less"}.`;

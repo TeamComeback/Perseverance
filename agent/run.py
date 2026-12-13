@@ -403,6 +403,11 @@ def run_sims():
             print(r2.stdout[-400:], r2.stderr[-400:])
         except Exception as e:
             print(f"[svw] failed: {e}")
+        try:                                   # the game behind the game: schedule/streak/standings spots, measured 4 ways (tracked only)
+            from . import spots
+            spots.run()
+        except Exception as e:
+            print(f"[spots] failed: {e}")
         try:                                   # form ladder study: L5-L20 shapes vs DraftKings closing lines (tracked only)
             from . import form
             form.run()

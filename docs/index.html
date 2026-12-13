@@ -484,6 +484,9 @@ details.sec[open]>summary{border-bottom:1px solid var(--line)}
 .svwm{margin:2px 0 8px} .svwml{display:flex;justify-content:space-between;font-size:12.5px;color:var(--dim)} .svwml b{color:var(--text);font-size:13px} .svwmt{position:relative;height:9px;border-radius:99px;background:var(--panel2);margin-top:4px} .svwmt i{position:absolute;top:0;height:9px;border-radius:99px} .svwmt i.mid{left:50%;width:2px;top:-3px;height:15px;background:var(--line);border-radius:0}
 .svwg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:4px;align-items:center;padding:3px 0;cursor:pointer;font-size:12px} .svwg.hd{background:none;border:0;cursor:default;color:var(--dim);font-size:12.5px} .svwg.hd .v{background:none;padding:0;font-weight:600} .svwg .a{color:var(--text);font-weight:600} .svwg .c{text-align:center;color:var(--dim)} .svwg .c.up{color:var(--text)} .svwg .c.dn{color:var(--text)}
 .svwg .v{text-align:center;border-radius:8px;padding:7px 2px;font-weight:700;background:var(--panel2);color:var(--dim)} .svwg .v.g.s1{background:var(--win-d);color:var(--win)} .svwg .v.g.s2{background:var(--win);color:#06140d} .svwg .v.r.s1{background:var(--loss-d);color:var(--loss)} .svwg .v.r.s2{background:var(--loss);color:#fff} .svwg.sel .a{text-decoration:underline}
+.spg .spr{padding:8px 0;border-top:1px solid var(--line)} .spg .spl{display:flex;justify-content:space-between;align-items:center;gap:8px} .spg .spl b{font-size:13.5px}
+.spt{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;border:1px solid;white-space:nowrap} .spt.n{color:var(--dim);border-color:var(--line)} .spt.y{color:var(--gold);background:var(--gold-d);border-color:var(--gold)}
+.spg .spq{color:var(--text)} .spg .spd{font-size:11.5px;margin-top:2px}
 .fltab{width:100%;border-collapse:collapse;font-size:12.5px;margin:2px 0 8px} .fltab th{color:var(--dim);font-weight:600;font-size:12.5px;text-align:center;padding:3px 2px} .fltab td{text-align:center;padding:6px 2px;border-top:1px solid var(--line);color:var(--text)}
 .fltab td.w{text-align:left;font-weight:700} .fltab td.w span{color:var(--dim);font-weight:400;font-size:12.5px;margin-left:4px} .fltab td.g{color:var(--win);font-weight:700} .fltab td.r{color:var(--loss);font-weight:700} .fltab td.d{color:var(--dim);font-size:12.5px}
 .flrow{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 6px} .fl{font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:99px;border:1px solid currentColor} .fl.g{color:var(--win);background:var(--win-d)} .fl.r{color:var(--loss);background:var(--loss-d)} .fl.n{color:var(--dim)} .fl.y{color:var(--gold);background:var(--gold-d)}
@@ -3892,7 +3895,9 @@ function formMeta(p, s, priced) {
 }
 function formCard(p, s, priced) {
   if (!window.FORM) return "";
-  return FORM.html(formRows(p, s), formLine(p, s, priced), formSide(p, s, priced), dvpF(p.opp, p.role, s), D.formStudy, p.opp);
+  if (D.situ === undefined && !D._sitl) { D._sitl = 1; get("spots.json", null).then(x => { D.situ = x; }); }
+  return FORM.html(formRows(p, s), formLine(p, s, priced), formSide(p, s, priced), dvpF(p.opp, p.role, s), D.formStudy, p.opp)
+    + (window.SPOTS && D.situ ? SPOTS.playerHtml(D.situ, p, formSide(p, s, priced)) : "");
 }
 // Strength vs weakness (docs/svw.js): his skills against how tonight's defense handles the same thing, green/red for the bet side
 function svwSide(p, s, priced) { const pj = p.proj[s]; return (priced && priced.side) || (pj && pj.mult < 1 ? "Under" : "Over"); }
@@ -5428,7 +5433,7 @@ window.addEventListener("hashchange", () => { const v = location.hash.slice(1); 
 async function coreLoad() {
   const [state, manual, budget, bd, hist, pz, players, saved, dvp] = await Promise.all([
     getLite("state_lite.json", "state.json", null).then(x => { attachRecaps(x); return x; }), get("manual.json", null), getLite("budget_page.json", "budget.json", {}), get("board.json", {events: []}), get("history.json", []),
-    get("props.json", {}), get("players.json", {games: [], players: {}}), get("saved.json", {items: []}), get("dvp.json", null).then(x => { if (D.tm === undefined && !D._tml) { D._tml = 1; get("team_model.json", null).then(t => { if (D.tm === undefined) D.tm = t; }); } return x; }), getLite("best_today.json", "best.json", {days: {}}).then(x => D.best = x), get("ranked.json", null).then(x => D.rank = x), get("conv_switch.json", null).then(x => D.convsw = x), get("players.json", null).then(pj => pj && pj.date ? get(`dk/${pj.date}.json`, null).then(x => { if (x) D.dkday = {date: pj.date, ...x}; }) : null), get("scoreboard.json", {}).then(x => D.sb = x), get("kalshi_track.json", null).then(x => D.kt = x), get("book_flags.json", null).then(x => D.bf = x),
+    get("props.json", {}), get("players.json", {games: [], players: {}}), get("saved.json", {items: []}), get("dvp.json", null).then(x => { if (D.tm === undefined && !D._tml) { D._tml = 1; get("team_model.json", null).then(t => { if (D.tm === undefined) D.tm = t; }); } if (D.formStudy === undefined && !D._fsl) { D._fsl = 1; get("form_study.json", null).then(t => { D.formStudy = t; }); } if (D.situ === undefined && !D._sitl) { D._sitl = 1; get("spots.json", null).then(t => { D.situ = t; }); } return x; }), getLite("best_today.json", "best.json", {days: {}}).then(x => D.best = x), get("ranked.json", null).then(x => D.rank = x), get("conv_switch.json", null).then(x => D.convsw = x), get("players.json", null).then(pj => pj && pj.date ? get(`dk/${pj.date}.json`, null).then(x => { if (x) D.dkday = {date: pj.date, ...x}; }) : null), get("scoreboard.json", {}).then(x => D.sb = x), get("kalshi_track.json", null).then(x => D.kt = x), get("book_flags.json", null).then(x => D.bf = x),
       get("players.json", null).then(pj => pj && pj.date ? get(`kalshi/${pj.date}.json`, null).then(x => { if (x) D.kalshi = {date: pj.date, ...x}; }) : null),
       get("patterns/patterns.json", null).then(x => { if (x) { PTD = x; D.ptfits = {}; ((x.today.fits || {}).games || []).forEach(g => g.fits.forEach(f => { if (f.p) (D.ptfits[f.p] = D.ptfits[f.p] || []).push(f); })); } }),
       get("players.json", null).then(pj => pj && pj.date ? get(`briefing/${pj.date}.json`, null).then(x => { D.brief = x; }) : null), get("briefing_track.json", null).then(x => D.btrack = x)]);
@@ -5489,6 +5494,7 @@ async function softRefresh(manualTap) {
 <script src="legstory.js"></script>
 <script src="svw.js"></script>
 <script src="form.js"></script>
+<script src="spots.js"></script>
 <script src="case.js"></script>
 <script src="story.js"></script>
 <script src="refresh.js"></script>
