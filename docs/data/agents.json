@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T03:38:13Z",
+ "updated": "2026-12-13T03:53:08Z",
  "agents": [
   {
    "name": "Scout",
@@ -41,21 +41,21 @@
    "kind": "claude",
    "status": "shadow",
    "when": "~11:05am and ~5:05pm ET",
-   "detail": "updated 6h ago \u00b7 151 graded calls \u00b7 would have held 2 bets (1-1, -0.95) \u00b7 saved $0.95"
+   "detail": "updated 6h ago \u00b7 held 2 of 151 graded bets (1-1, -0.95) \u00b7 saved $0.95 \u00b7 promotion bar: 2/30 holds, z -0.01/2"
   },
   {
    "name": "Skeptic",
    "kind": "claude",
    "status": "shadow",
    "when": "~5:45pm and ~9:15pm ET",
-   "detail": "updated 1h ago \u00b7 151 graded calls \u00b7 would have held 15 bets (1-13, -61.25) \u00b7 saved $61.25"
+   "detail": "updated 2h ago \u00b7 held 15 of 151 graded bets (1-13, -61.25) \u00b7 saved $61.25 \u00b7 promotion bar: 15/40 holds, z 4.03/2"
   },
   {
    "name": "Strategist",
    "kind": "claude",
    "status": "shadow",
    "when": "nightly ~3:10am ET",
-   "detail": "updated 17h ago \u00b7 1 proposal(s) last night (shadow: recorded, not applied)"
+   "detail": "updated 18h ago \u00b7 1 proposal(s) last night (shadow: recorded, not applied)"
   },
   {
    "name": "Auditor",
@@ -103,7 +103,20 @@
     "clv": 0.0204
    },
    "calls": 151,
-   "saved": 0.95
+   "saved": 0.95,
+   "pulled": 0,
+   "gate": {
+    "ready": false,
+    "n": 2,
+    "need": 30,
+    "z": -0.01,
+    "roi_held": -0.09500000000000003,
+    "roi_rest": -0.10767070374490909,
+    "recent_n": 2,
+    "recent_ok": false,
+    "bench": false,
+    "text": "2 holds graded (needs 30) \u00b7 held bets ROI -10% vs -11% on the rest \u00b7 z -0.01 (needs 2) \u00b7 last 30 days: 2 holds, -10% vs -11%"
+   }
   },
   "skeptic": {
    "held": {
@@ -121,8 +134,21 @@
     "clv": 0.0264
    },
    "calls": 151,
-   "saved": 61.25
+   "saved": 61.25,
+   "pulled": 0,
+   "gate": {
+    "ready": false,
+    "n": 15,
+    "need": 40,
+    "z": 4.03,
+    "roi_held": -0.8166666666666667,
+    "roi_rest": -0.0292862857205254,
+    "recent_n": 15,
+    "recent_ok": true,
+    "bench": false,
+    "text": "15 holds graded (needs 40) \u00b7 held bets ROI -82% vs -3% on the rest \u00b7 z 4.03 (needs 2) \u00b7 last 30 days: 15 holds, -82% vs -3%"
+   }
   }
  },
- "note": "Claude agents start in shadow: their calls are recorded and graded, not acted on. An agent goes live after about 150 graded calls show it helps, and only with the owner's approval."
+ "note": "Claude agents start in shadow: their calls are recorded and graded, not acted on. An agent is offered for promotion once it has 40 (Skeptic) or 30 (Newsroom) graded holds whose bets did worse than the rest by 2+ standard errors, still true over the last 30 days. It goes live only when the owner taps Approve."
 }
