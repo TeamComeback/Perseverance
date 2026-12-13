@@ -1,41 +1,67 @@
 {
- "summary": "We are not beating the books on props: over the last 14 days priced props hit 52.4% against the 54.4% the price needs (5,290 props, -199.79 units, z -2.98), and all-time it is 51.5% vs 53.9% (12,164 props, z -5.52); the 14-day z has slid from -2.79 on 12-09 to -2.98 today with lift steady near -2.0 pts. The out-of-sample check turned positive for the first time in the series (+0.00025 vs base and +0.00039 vs the price on 2,575 unseen rows, after -0.00033 the last two days), but that gain is tiny and one day old, so it is not yet an edge; no input earns a verdict (0 earning, 0 costing, 27 dead weight), and the big raw losers (simulation for z -3.8, projection for z -3.58, model record against z -3.97) have marginal z between -1.2 and 0.4, so they ride the base loss. The prop model still loses to the market on log loss (0.7168 vs 0.6870, z -8.73, best blend weight 0.05), and the agent book has CLV +0.86% on 207 bets but ROI -12.2%, even with the books (z -1.74). The one real winner is still Live edge (huge edges): 336-237, 58.6% vs 50.0% needed, +111.69 units, z 4.15 on 573, while Live edge (large edges) is even (591, z -0.39). No new proposal clears the gate today: every z-2+ input ",
- "proposals": [],
+ "summary": "We are not beating the books on props this week: last 14 days priced props hit 52.4% vs the 54.4% the price needs (5,290 props, -199.79 units, z -2.98), and the 14-day z has drifted from -2.79 on 12-09 to -2.98 with lift flat near -2.0 pts. The out-of-sample check is +0.00025 vs base on 2,575 unseen rows, up from -0.0025 on 12-09, which is real progress but far too small to be an edge; no input has a verdict (0 earning, 0 costing, 27 dead weight). The prop model still loses to the market on log loss (0.7168 vs 0.6870, z -8.73), a gap that has not moved since its 12-09 runbook (0.0302 to 0.0298), and agent-book CLV has slid from +1.03% to +0.85% on 207 bets with ROI -12.2%. The only agent beating the books is Live edge (huge edges): 336-237, 58.6% vs 50.0% needed, +111.69 units, z 4.15 on 573, but the Professor's re-score found most live sim profit came from 3 days (day z 1.35), so that z needs a day-level check. The Professor's lab holds only live-market cards, so none of the six prop-input studies sent 12-10 to 12-12 has been tested yet.",
+ "proposals": [
+  {
+   "id": "mind-study-live_huge-2026-12-13",
+   "kind": "study",
+   "target": "live_huge",
+   "title": "Check that Live edge (huge edges) still beats the price when graded by day, not by bet",
+   "evidence": "573 graded, 336-237, hit 58.6% vs 50.0% needed, +111.69 units, z 4.15 by bet; the Professor's re-score of live sim edges found 27.9 of +41.0 units on 828 bets came from the best 3 days (day z 1.35).",
+   "n": 573,
+   "z": 4.15,
+   "note": "Bets in the same game and day are correlated, so a per-bet z can overstate. Test the huge-edge band with a day-clustered z and with the best 3 days removed, using the band boundary as it stands (the Hall's live-ml-dogs lesson: do not re-cut the band on the same rows). If it survives, it is the one place to lean; if not, the team has no proven edge anywhere."
+  },
+  {
+   "id": "mind-runbook-prop_model-2026-12-13",
+   "kind": "runbook",
+   "target": "prop_model",
+   "title": "Prop model: anchor every prop on the market price and let the model only nudge it",
+   "evidence": "21,464 graded, model log loss 0.7168 vs market 0.6870 (z -8.73), best blend weight on the model 0.05; the gap was 0.0302 on 12-09 when the first runbook (no concrete change) was applied and is 0.0298 today.",
+   "n": 21464,
+   "z": -8.73,
+   "note": "Follow-up to the 12-09 runbook, which named no change. Approach: start each prop from the market's no-vig chance, move it only by the measured 0.05 blend weight, and judge and rank props by lift over that anchor rather than by the model's raw projection; report the model-only and blended log loss side by side each day so the team can see whether the model ever earns more weight."
+  }
+ ],
  "agent_notes": [
   {
    "agent": "live_huge",
-   "note": "Still the only agent beating the books with a real sample: 573 bets, +8.7 pts over the price, z 4.15 (up from 4.12), +111.69 units. Large edges just below it stay even (591, z -0.39), so the edge lives only at the top of the scale; keep grading at the current boundary."
+   "note": "Only agent beating the books (573, z 4.15, +111.69 units) while Live edge (large edges) just below it is even (591, z -0.39); until a day-clustered check confirms it, treat the edge as likely but not proven."
   },
   {
    "agent": "prop_model",
-   "note": "Log loss 0.7168 vs market 0.6870 on 21,464 (z -8.73); the gap is 0.0298 for the third straight day, so the model should keep deferring to the market (blend weight 0.05) until that gap closes."
+   "note": "Log loss gap to the market has sat at 0.0298 to 0.0302 all week on 21,464 (z -8.73); the 12-09 runbook changed nothing measurable, so the model should defer to the price (blend weight 0.05)."
   },
   {
    "agent": "tier_consider",
-   "note": "Still 18-40 on 58 (z -3.12), unchanged since the 12-09 runbook: no new graded Consider bets, so the change still cannot be judged."
+   "note": "18-40 on 58 (z -3.12) with no new graded bets since its 12-09 runbook, so the change still cannot be judged."
   },
   {
    "agent": "agent_book",
-   "note": "CLV has drifted from +1.03% on 12-09 to +0.86% today on 207 bets while ROI sits at -12.2% (z -1.74); CLV is the only early sign of an edge here and it is shrinking."
+   "note": "CLV fell from +1.03% (12-09) to +0.85% on 207 bets while ROI is -12.2% (z -1.74); the one early edge signal is shrinking, not growing."
+  },
+  {
+   "agent": "professor",
+   "note": "All 7 lab cards and 6 Hall lessons are live markets; the six prop-input studies (similar players, minutes, usage, price, second market, blowout) have no lab card, so they are guidance nobody has tested. One of them, out of sample, would be worth more than another live retune."
   },
   {
    "agent": "briefing",
-   "note": "56-58 on 114 (z -1.07), with writer overrides right 44 and wrong 32, so the overrides keep adding value and the base card is what lags."
+   "note": "56-58 on 114 (z -1.07) with writer overrides right 44, wrong 32; the overrides help and the base card lags."
   },
   {
    "agent": "edgelab",
-   "note": "Best z 3.11 out of 616 rules tested with 0 candidates is about what luck alone produces at that many tests; nothing should be promoted before day 28 (now day 14) and an out-of-sample hold."
+   "note": "Best z 3.11 from 616 rules with 0 candidates is what luck gives at that many tests; hold to day 28 (now 14) and an out-of-sample check."
   },
   {
-   "agent": "carpet",
-   "note": "First rung even (78, z 0.14) but ladder ROI +4.2% on 78 ladders; far too small to tell whether the upper rungs carry anything."
+   "agent": "patterns",
+   "note": "36-42 on 78 (z -0.65) with every trend still Building or Watching; nothing has earned Confident, so no pattern should be leaned on yet."
   },
   {
    "agent": "skeptic",
-   "note": "Held bets lost 13 of 14 (z 2.05), would have saved $61.25; no new graded holds, and 14 is far too small to act on."
+   "note": "Held bets lost 13 of 14 (z 2.05, would have saved $61.25); promising but 14 is far too small, and it has not grown this week."
   }
  ],
- "self_review": "Yesterday I quoted the 14-day window as 5,008 props at z -2.89 and agent CLV +0.87% on 199, but the daily series stores 4,705 props at z -2.95 and +0.89% on 202 for 12-12, so the series snapshot and my run read different moments; I took every figure today from the victory block and quoted the series only for trend. I filed no proposal because nothing new clears 300 graded and |z| 2; next I will watch whether the out-of-sample gain stays positive, whether the 'price' warning coefficient (now z 2.",
- "updated": "2026-12-13T10:54:09Z",
+ "self_review": "Deep review: own_verdict_checks is empty and hold_rate null because no input reached a z-3 verdict in 30 days, so my bar is untested, not proven right; I file no self change (raising needs failed checks, lowering needs 20+ held). Drift since my 12-10 to 12-12 studies: minutes faded (coef z 2.02 to 1.59) and usage slipped (2.18 to 1.99) while price (2.11 to 2.59) and similar players (2.65 to 2.74) firmed; I will watch those two and whether OOS stays positive.",
+ "updated_note": "sunday deep run",
+ "updated": "2026-12-13T19:29:36Z",
  "by": "sentinel"
 }
