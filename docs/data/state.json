@@ -2,7 +2,7 @@
  "book": {
   "name": "Perseverance",
   "run": 3,
-  "cash": 50.61,
+  "cash": 66.02,
   "start": 100.0,
   "goal": 1000.0,
   "peak": 207.69,
@@ -43175,7 +43175,7 @@
       "book": "betrivers",
       "fair_p": 0.4658,
       "close_p": null,
-      "result": null,
+      "result": "loss",
       "shop": {
        "median": 2.02,
        "gain": 0.0297,
@@ -43211,6 +43211,22 @@
          "txt": "WSH games have +8% rebounds up for grabs vs the league (missed shots and extra possessions)"
         }
        ]
+      },
+      "final": {
+       "home": 90.0,
+       "away": 96.0
+      },
+      "actual": 2.0,
+      "box": {
+       "min": 21.0,
+       "pts": 12.0,
+       "reb": 1.0,
+       "ast": 2.0,
+       "tpm": 2.0,
+       "tpa": 3.0,
+       "fga": 6.0,
+       "fta": 4.0,
+       "tov": 1.0
       }
      }
     ],
@@ -43221,10 +43237,10 @@
     "note": "Proj 3.6 vs line 2.5 (norm 3.1, 20 min). Model 63% vs market 47%. WSH gives point guards +15% assists vs their norm (#3 softest of 30) \u00b7 Players with his profile: +6% assists vs WSH (80 close comps) \u00b7 His history vs WSH: 5.0 assists/g in 4 games (+9%)",
     "group": null,
     "issue": null,
-    "status": "open",
-    "payout": null,
-    "profit": null,
-    "settled": null,
+    "status": "lost",
+    "payout": 0.0,
+    "profit": -5.0,
+    "settled": "2026-12-13T05:55:08Z",
     "shadow": {
      "newsroom": {
       "hold": false,
@@ -43234,6 +43250,244 @@
       "hold": false,
       "final": true
      }
+    },
+    "review": {
+     "headline": "LOST: 2 assists vs Over 2.5",
+     "final": "Charlotte Hornets 96 \u2013 Washington Wizards 90",
+     "legs": [
+      {
+       "outcome": "Dennis Schroder Over",
+       "result": "loss",
+       "headline": "2 assists vs Over 2.5",
+       "final": "Charlotte Hornets 96 \u2013 Washington Wizards 90",
+       "why": [
+        "Dennis Schroder finished with 2 assists against a line of 2.5: over missed by 0.5.",
+        "Minutes: played 21 vs 20.4 projected.",
+        "Box score: 2 ast, 1 TO.",
+        "Model projected 3.6 (3.1 norm \u00d7 1.14 matchup); actual was -1.6 off (-0.9 standard deviations).",
+        "Matchup read was wrong: he fell short of his own norm for the minutes played (3.2) in a matchup the model rated soft.",
+        "Signal: WSH gives point guards +15% assists vs their norm (#3 softest of 30)",
+        "Signal: Players with his profile: +6% assists vs WSH (80 close comps)",
+        "Signal: His history vs WSH: 5.0 assists/g in 4 games (+9%)",
+        "We priced it at 50% to hit vs 48% needed to break even at 2.08x (+3.1% expected edge).",
+        "Consensus fair probability when placed: 47% (no closing price captured)."
+       ],
+       "tags": [
+        "ordinary-variance",
+        "matchup-read-wrong",
+        "near-miss"
+       ]
+      }
+     ],
+     "tags": [
+      "matchup-read-wrong",
+      "near-miss",
+      "ordinary-variance"
+     ],
+     "recaps": [
+      {
+       "kind": "basketball",
+       "teams": {
+        "home": "WSH",
+        "away": "CHA"
+       },
+       "final": "CHA 96 \u2013 WSH 90",
+       "periods": {
+        "away": [
+         19,
+         24,
+         29,
+         24
+        ],
+        "home": [
+         33,
+         25,
+         17,
+         15
+        ]
+       },
+       "largest_lead": {
+        "CHA": 6,
+        "WSH": 23
+       },
+       "largest_lead_at": {
+        "CHA": "4.0 4th Q",
+        "WSH": "6:11 2nd Q"
+       },
+       "lead_changes": 6,
+       "ties": 8,
+       "runs": [
+        {
+         "team": "CHA",
+         "pts": 11,
+         "from": "6:39 4th Q",
+         "to": "3:57 4th Q",
+         "score": "CHA 87-87 WSH"
+        },
+        {
+         "team": "WSH",
+         "pts": 10,
+         "from": "7:28 1st Q",
+         "to": "5:46 1st Q",
+         "score": "CHA 10-22 WSH"
+        },
+        {
+         "team": "CHA",
+         "pts": 10,
+         "from": "7:06 3rd Q",
+         "to": "5:35 3rd Q",
+         "score": "CHA 62-60 WSH"
+        },
+        {
+         "team": "CHA",
+         "pts": 9,
+         "from": "10:16 3rd Q",
+         "to": "8:35 3rd Q",
+         "score": "CHA 52-58 WSH"
+        }
+       ],
+       "swings": [
+        {
+         "team": "CHA",
+         "swing": 18,
+         "from": "2:33 2nd Q",
+         "to": "6:38 3rd Q",
+         "mins": 7.9,
+         "from_score": "CHA 35-56 WSH",
+         "to_score": "CHA 57-60 WSH",
+         "pts_for": 22,
+         "pts_against": 4
+        },
+        {
+         "team": "WSH",
+         "swing": 17,
+         "from": "9:44 1st Q",
+         "to": "1:59 1st Q",
+         "mins": 7.8,
+         "from_score": "CHA 8-6 WSH",
+         "to_score": "CHA 16-31 WSH",
+         "pts_for": 25,
+         "pts_against": 8
+        }
+       ],
+       "clutch": [
+        "3:57 4th Q: Moussa Diabate makes running dunk (Coby White assists) (CHA 87-87 WSH)",
+        "2:14 4th Q: Kyshawn George makes 26-foot three point jumper (Khris Middleton assists) (CHA 87-90 WSH)",
+        "38.5 4th Q: Brandon Miller makes 26-foot three point jumper (Dennis Schroder assists) (CHA 90-90 WSH)",
+        "24.1 4th Q: Coby White makes layup (CHA 92-90 WSH)",
+        "8.5 4th Q: Naz Reid makes free throw 1 of 2 (CHA 93-90 WSH)",
+        "8.5 4th Q: Naz Reid makes free throw 2 of 2 (CHA 94-90 WSH)",
+        "4.0 4th Q: Dennis Schroder makes free throw 1 of 2 (CHA 95-90 WSH)",
+        "4.0 4th Q: Dennis Schroder makes free throw 2 of 2 (CHA 96-90 WSH)"
+       ],
+       "leaders": [
+        "Brandon Miller (CHA): 25 pts, 9 reb, 1 ast, 4-10 3PT in 36 min",
+        "Coby White (CHA): 16 pts, 2 reb, 8 ast, 2-9 3PT in 33 min",
+        "Anthony Davis (WSH): 12 pts, 11 reb, 2 ast, 0-0 3PT in 32 min",
+        "Kyshawn George (WSH): 12 pts, 7 reb, 5 ast, 2-6 3PT in 33 min"
+       ],
+       "player": {
+        "by_period": [
+         {
+          "per": 1,
+          "label": "Q1",
+          "pts": 2,
+          "reb": 1,
+          "ast": 1,
+          "tpm": 0,
+          "pf": 0,
+          "fga": 2,
+          "fgm": 0
+         },
+         {
+          "per": 3,
+          "label": "Q3",
+          "pts": 3,
+          "reb": 0,
+          "ast": 0,
+          "tpm": 1,
+          "pf": 0,
+          "fga": 2,
+          "fgm": 1
+         },
+         {
+          "per": 4,
+          "label": "Q4",
+          "pts": 7,
+          "reb": 0,
+          "ast": 1,
+          "tpm": 1,
+          "pf": 1,
+          "fga": 2,
+          "fgm": 2
+         }
+        ],
+        "threes_at": [
+         "6:38 3rd Q",
+         "6:39 4th Q"
+        ],
+        "box": {
+         "id": "3032979",
+         "name": "Dennis Schroder",
+         "team": "CHA",
+         "min": "21",
+         "pts": 12,
+         "reb": 1,
+         "ast": 2,
+         "3pt": "2-3",
+         "fg": "3-6",
+         "pf": "1",
+         "starter": false
+        }
+       },
+       "story": [
+        "Halftime: CHA 43-58 WSH, WSH up 15.",
+        "The 1st quarter decided the most: WSH won it 33-19.",
+        "Largest leads: CHA 6 (4.0 4th Q), WSH 23 (6:11 2nd Q). 6 lead changes, 8 ties.",
+        "Momentum swing: CHA outscored them 22-4 in 7.9 minutes (2:33 2nd Q to 6:38 3rd Q), moving it from CHA 35-56 WSH to CHA 57-60 WSH.",
+        "Momentum swing: WSH outscored them 25-8 in 7.8 minutes (9:44 1st Q to 1:59 1st Q), moving it from CHA 8-6 WSH to CHA 16-31 WSH.",
+        "CHA went on a 11-0 run (6:39 4th Q to 3:57 4th Q), making it CHA 87-87 WSH.",
+        "WSH went on a 10-0 run (7:28 1st Q to 5:46 1st Q), making it CHA 10-22 WSH.",
+        "Close finish: 8 scoring plays in the last five minutes with the game within six.",
+        "Dennis Schroder by period (AST): Q1 1, Q3 0, Q4 1.",
+        "He never got past 2.5.",
+        "Threes made at: 6:38 3rd Q, 6:39 4th Q."
+       ],
+       "espn_id": "401910091",
+       "leg": {
+        "lines": [
+         {
+          "k": "Path",
+          "t": "Finished 0.5 short of 2.5: 1 at the half left 1.5 to find after it and he added 1. By quarter: Q1 1 \u00b7 Q2 0 \u00b7 Q3 0 \u00b7 Q4 1."
+         },
+         {
+          "k": "Minutes",
+          "t": "Played 21 minutes against 20.4 projected: rested 17.6 min from 0:25 Q1 (score down 14)."
+         },
+         {
+          "k": "Passing",
+          "t": "CHA teammates made 13 of 35 shots (37%) in his 21 minutes and 38% (18-48) when he sat. He assisted on 2 of those 13 (15%), 6 were unassisted, and he had 1 turnover. His assists went to Miller (1), Anderson (1)."
+         },
+         {
+          "k": "Teammates",
+          "t": "White had the most CHA assists (8); the team had 20 assists on ? baskets. Not playing for CHA: R. O'Neale, T. Salaun."
+         },
+         {
+          "k": "Pre-game read",
+          "t": "Model had 3.6 (3.1 norm \u00d7 1.14 matchup over 20.4 min); he finished -1.6 from that (-0.9 standard deviations). Scaled to the 21 minutes he played his norm was 3.2; he fell short of it in a matchup rated soft, so the matchup read did not show up (WSH gives point guards +15% assists vs their norm (#3 softest of 30))."
+         }
+        ],
+        "verdict": {
+         "label": "Matchup read wrong",
+         "cause": "matchup-wrong"
+        },
+        "stat": 2,
+        "line": 2.5,
+        "v": 1
+       },
+       "link": "https://www.espn.com/nba/game/_/gameId/401910091"
+      }
+     ]
     }
    },
    {
@@ -43256,14 +43510,18 @@
       "book": "fanduel",
       "fair_p": 0.1834,
       "close_p": 0.1754,
-      "result": null,
+      "result": "loss",
       "shop": {
        "median": 5.258,
        "gain": 0.1221,
        "n": 9
       },
       "close_at": "2026-12-12T22:00:34Z",
-      "close_mins": 119
+      "close_mins": 119,
+      "final": {
+       "home": 72.0,
+       "away": 104.0
+      }
      }
     ],
     "dec": 5.9,
@@ -43273,10 +43531,10 @@
     "note": "8.2% edge vs 9-book consensus",
     "group": null,
     "issue": null,
-    "status": "open",
-    "payout": null,
-    "profit": null,
-    "settled": null,
+    "status": "lost",
+    "payout": 0.0,
+    "profit": -5.0,
+    "settled": "2026-12-13T05:55:09Z",
     "shadow": {
      "newsroom": {
       "hold": false,
@@ -43286,7 +43544,35 @@
       "hold": false,
       "final": true
      }
-    }
+    },
+    "review": {
+     "headline": "LOST: Albany Great Danes lost by 32",
+     "final": "Siena Saints 104 \u2013 Albany Great Danes 72",
+     "legs": [
+      {
+       "outcome": "Albany Great Danes",
+       "result": "loss",
+       "headline": "Albany Great Danes lost by 32",
+       "final": "Siena Saints 104 \u2013 Albany Great Danes 72",
+       "why": [
+        "Albany Great Danes lost by 32.",
+        "We priced it at 18% to hit vs 17% needed to break even at 5.9x (+8.2% expected edge).",
+        "Closing consensus 18% vs 17% implied by our price: we beat the closing line."
+       ],
+       "tags": [
+        "underdog-lost",
+        "blowout",
+        "beat-closing-line"
+       ]
+      }
+     ],
+     "tags": [
+      "beat-closing-line",
+      "blowout",
+      "underdog-lost"
+     ]
+    },
+    "recap_tried": 1
    },
    {
     "id": "53ea65bd",
@@ -43308,14 +43594,18 @@
       "book": "kalshi",
       "fair_p": 0.1713,
       "close_p": 0.1694,
-      "result": null,
+      "result": "win",
       "shop": {
        "median": 5.6,
        "gain": 0.1242,
        "n": 9
       },
       "close_at": "2026-12-12T22:00:34Z",
-      "close_mins": 239
+      "close_mins": 239,
+      "final": {
+       "home": 70.0,
+       "away": 72.0
+      }
      }
     ],
     "dec": 6.295,
@@ -43325,10 +43615,10 @@
     "note": "7.8% edge vs 9-book consensus",
     "group": null,
     "issue": null,
-    "status": "open",
-    "payout": null,
-    "profit": null,
-    "settled": null,
+    "status": "won",
+    "payout": 31.48,
+    "profit": 26.48,
+    "settled": "2026-12-13T05:55:09Z",
     "shadow": {
      "newsroom": {
       "hold": false,
@@ -43338,6 +43628,158 @@
       "hold": false,
       "final": true
      }
+    },
+    "review": {
+     "headline": "WON: Central Arkansas Bears won by 2",
+     "final": "Central Arkansas Bears 72 \u2013 Colorado Buffaloes 70",
+     "legs": [
+      {
+       "outcome": "Central Arkansas Bears",
+       "result": "win",
+       "headline": "Central Arkansas Bears won by 2",
+       "final": "Central Arkansas Bears 72 \u2013 Colorado Buffaloes 70",
+       "why": [
+        "Central Arkansas Bears won by 2.",
+        "We priced it at 17% to hit vs 16% needed to break even at 6.295x (+7.8% expected edge).",
+        "Closing consensus 17% vs 16% implied by our price: we beat the closing line."
+       ],
+       "tags": [
+        "upset-hit",
+        "narrow-win",
+        "beat-closing-line"
+       ]
+      }
+     ],
+     "tags": [
+      "beat-closing-line",
+      "narrow-win",
+      "upset-hit"
+     ],
+     "recaps": [
+      {
+       "kind": "basketball",
+       "teams": {
+        "home": "COLO",
+        "away": "CARK"
+       },
+       "final": "CARK 72 \u2013 COLO 70",
+       "periods": {
+        "away": [
+         37,
+         35
+        ],
+        "home": [
+         25,
+         45
+        ]
+       },
+       "largest_lead": {
+        "CARK": 16,
+        "COLO": 5
+       },
+       "largest_lead_at": {
+        "CARK": "4:31 1st half",
+        "COLO": "6:51 2nd half"
+       },
+       "lead_changes": 8,
+       "ties": 3,
+       "runs": [
+        {
+         "team": "COLO",
+         "pts": 14,
+         "from": "11:57 2nd half",
+         "to": "6:51 2nd half",
+         "score": "CARK 51-56 COLO"
+        },
+        {
+         "team": "CARK",
+         "pts": 9,
+         "from": "2:24 2nd half",
+         "to": "0:27 2nd half",
+         "score": "CARK 70-62 COLO"
+        },
+        {
+         "team": "CARK",
+         "pts": 8,
+         "from": "11:09 1st half",
+         "to": "9:22 1st half",
+         "score": "CARK 23-12 COLO"
+        }
+       ],
+       "swings": [
+        {
+         "team": "COLO",
+         "swing": 15,
+         "from": "14:42 2nd half",
+         "to": "6:51 2nd half",
+         "mins": 7.8,
+         "from_score": "CARK 45-35 COLO",
+         "to_score": "CARK 51-56 COLO",
+         "pts_for": 21,
+         "pts_against": 6
+        },
+        {
+         "team": "CARK",
+         "swing": 13,
+         "from": "12:04 1st half",
+         "to": "4:31 1st half",
+         "mins": 7.5,
+         "from_score": "CARK 15-12 COLO",
+         "to_score": "CARK 34-18 COLO",
+         "pts_for": 19,
+         "pts_against": 6
+        }
+       ],
+       "clutch": [
+        "2:24 2nd half: Ty Robinson makes driving layup (CARK 63-62 COLO)",
+        "1:38 2nd half: Ty Robinson makes layup (CARK 65-62 COLO)",
+        "1:38 2nd half: Ty Robinson makes free throw 1 of 1 (CARK 66-62 COLO)",
+        "0:45 2nd half: Ty Robinson makes 16-foot step back jumpshot (CARK 68-62 COLO)",
+        "0:27 2nd half: Ty Robinson makes free throw 1 of 2 (CARK 69-62 COLO)",
+        "0:13 2nd half: Simm-Marten Saadi makes free throw 1 of 2 (CARK 71-65 COLO)",
+        "0:13 2nd half: Simm-Marten Saadi makes free throw 2 of 2 (CARK 72-65 COLO)",
+        "0:02 2nd half: Noah Feddersen makes 0-foot tip in layup (CARK 72-70 COLO)"
+       ],
+       "leaders": [
+        "Ty Robinson (CARK): 30 pts, 5 reb, 4 ast, 1-5 3PT in 32 min",
+        "Simm-Marten Saadi (CARK): 10 pts, 4 reb, 1 ast, 2-3 3PT in 18 min",
+        "Barrington Hargress (COLO): 20 pts, 3 reb, 6 ast, 3-13 3PT in 37 min",
+        "Alex Dickeson (COLO): 17 pts, 1 reb, 5 ast, 2-7 3PT in 33 min"
+       ],
+       "story": [
+        "Halftime: CARK 72-70 COLO, CARK up 2.",
+        "Largest leads: CARK 16 (4:31 1st half), COLO 5 (6:51 2nd half). 8 lead changes, 3 ties.",
+        "Momentum swing: COLO outscored them 21-6 in 7.8 minutes (14:42 2nd half to 6:51 2nd half), moving it from CARK 45-35 COLO to CARK 51-56 COLO.",
+        "Momentum swing: CARK outscored them 19-6 in 7.5 minutes (12:04 1st half to 4:31 1st half), moving it from CARK 15-12 COLO to CARK 34-18 COLO.",
+        "COLO went on a 14-0 run (11:57 2nd half to 6:51 2nd half), making it CARK 51-56 COLO.",
+        "CARK went on a 9-0 run (2:24 2nd half to 0:27 2nd half), making it CARK 70-62 COLO.",
+        "Close finish: 8 scoring plays in the last five minutes with the game within six."
+       ],
+       "espn_id": "401909766",
+       "leg": {
+        "lines": [
+         {
+          "k": "How it went",
+          "t": "CARK won 72-70. They led on 83% of scoring plays; biggest lead 16 (4:31 Q1), biggest deficit 5 (6:51 Q2)."
+         },
+         {
+          "k": "Decided",
+          "t": "They went ahead for good at 2:24 Q2 (CARK 63-62 COLO): Ty Robinson makes driving layup."
+         },
+         {
+          "k": "Shooting",
+          "t": "CARK 22-51 FG, 9-19 3PT, 19-23 FT; COLO 28-61 FG, 9-33 3PT, 5-8 FT."
+         }
+        ],
+        "verdict": {
+         "label": "Won",
+         "cause": "moneyline"
+        },
+        "v": 1
+       },
+       "link": "https://www.espn.com/mens-college-basketball/game/_/gameId/401909766"
+      }
+     ]
     }
    },
    {
@@ -43365,7 +43807,7 @@
       "book": "betmgm",
       "fair_p": 0.5608,
       "close_p": null,
-      "result": null,
+      "result": "win",
       "shop": {
        "median": 1.64,
        "gain": 0.0793,
@@ -43401,6 +43843,22 @@
          "txt": "MIA games have +5% rebounds up for grabs vs the league (missed shots and extra possessions)"
         }
        ]
+      },
+      "final": {
+       "home": 104.0,
+       "away": 98.0
+      },
+      "actual": 4.0,
+      "box": {
+       "min": 38.0,
+       "pts": 16.0,
+       "reb": 7.0,
+       "ast": 4.0,
+       "tpm": 4.0,
+       "tpa": 9.0,
+       "fga": 11.0,
+       "fta": 6.0,
+       "tov": 1.0
       }
      }
     ],
@@ -43411,10 +43869,10 @@
     "note": "Proj 3.5 vs line 2.5 (norm 3.2, 34 min). Model 60% vs market 56%. MIA gives shooting guards +7% assists vs their norm (#5 softest of 30) \u00b7 Players with his profile: +5% assists vs MIA (78 close comps) \u00b7 His history vs MIA: 3.8 assists/g in 5 games (+0%)",
     "group": null,
     "issue": null,
-    "status": "open",
-    "payout": null,
-    "profit": null,
-    "settled": null,
+    "status": "won",
+    "payout": 8.85,
+    "profit": 3.85,
+    "settled": "2026-12-13T05:55:08Z",
     "shadow": {
      "newsroom": {
       "hold": false,
@@ -43424,6 +43882,251 @@
       "hold": false,
       "final": true
      }
+    },
+    "review": {
+     "headline": "WON: 4 assists vs Over 2.5",
+     "final": "New York Knicks 98 \u2013 Miami Heat 104",
+     "legs": [
+      {
+       "outcome": "Mikal Bridges Over",
+       "result": "win",
+       "headline": "4 assists vs Over 2.5",
+       "final": "New York Knicks 98 \u2013 Miami Heat 104",
+       "why": [
+        "Mikal Bridges finished with 4 assists against a line of 2.5: over cleared by 1.5.",
+        "Minutes: played 38 vs 33.5 projected.",
+        "Box score: 4 ast, 1 TO.",
+        "Model projected 3.5 (3.2 norm \u00d7 1.07 matchup); actual was +0.5 off (+0.3 standard deviations).",
+        "Signal: MIA gives shooting guards +7% assists vs their norm (#5 softest of 30)",
+        "Signal: Players with his profile: +5% assists vs MIA (78 close comps)",
+        "Signal: His history vs MIA: 3.8 assists/g in 5 games (+0%)",
+        "We priced it at 59% to hit vs 56% needed to break even at 1.77x (+4.3% expected edge).",
+        "Consensus fair probability when placed: 56% (no closing price captured)."
+       ],
+       "tags": [
+        "ordinary-variance"
+       ]
+      }
+     ],
+     "tags": [
+      "ordinary-variance"
+     ],
+     "recaps": [
+      {
+       "kind": "basketball",
+       "teams": {
+        "home": "MIA",
+        "away": "NY"
+       },
+       "final": "NY 98 \u2013 MIA 104",
+       "periods": {
+        "away": [
+         17,
+         27,
+         24,
+         30
+        ],
+        "home": [
+         27,
+         27,
+         29,
+         21
+        ]
+       },
+       "largest_lead": {
+        "NY": 2,
+        "MIA": 17
+       },
+       "largest_lead_at": {
+        "NY": "11:42 1st Q",
+        "MIA": "3:42 3rd Q"
+       },
+       "lead_changes": 3,
+       "ties": 6,
+       "runs": [
+        {
+         "team": "MIA",
+         "pts": 14,
+         "from": "4:40 1st Q",
+         "to": "1:58 1st Q",
+         "score": "NY 12-26 MIA"
+        },
+        {
+         "team": "NY",
+         "pts": 10,
+         "from": "11:47 2nd Q",
+         "to": "9:49 2nd Q",
+         "score": "NY 27-27 MIA"
+        },
+        {
+         "team": "MIA",
+         "pts": 9,
+         "from": "9:36 2nd Q",
+         "to": "8:27 2nd Q",
+         "score": "NY 27-36 MIA"
+        },
+        {
+         "team": "MIA",
+         "pts": 9,
+         "from": "7:43 3rd Q",
+         "to": "6:05 3rd Q",
+         "score": "NY 56-69 MIA"
+        }
+       ],
+       "swings": [
+        {
+         "team": "MIA",
+         "swing": 16,
+         "from": "9:40 1st Q",
+         "to": "1:58 1st Q",
+         "mins": 7.7,
+         "from_score": "NY 4-2 MIA",
+         "to_score": "NY 12-26 MIA",
+         "pts_for": 24,
+         "pts_against": 8
+        },
+        {
+         "team": "NY",
+         "swing": 14,
+         "from": "1:58 1st Q",
+         "to": "9:49 2nd Q",
+         "mins": 4.2,
+         "from_score": "NY 12-26 MIA",
+         "to_score": "NY 27-27 MIA",
+         "pts_for": 15,
+         "pts_against": 1
+        }
+       ],
+       "clutch": [
+        "2:26 4th Q: Tyler Kolek makes 23-foot three point jumper (Mikal Bridges assists) (NY 93-95 MIA)",
+        "2:01 4th Q: Giannis Antetokounmpo makes 26-foot three point jumper (Davion Mitchell assists) (NY 93-98 MIA)",
+        "1:35 4th Q: Klay Thompson makes free throw 1 of 3 (NY 93-99 MIA)",
+        "1:35 4th Q: Klay Thompson makes free throw 2 of 3 (NY 93-100 MIA)",
+        "34.5 4th Q: Klay Thompson makes 2-foot jump bank shot (Bam Adebayo assists) (NY 95-102 MIA)",
+        "14.2 4th Q: Klay Thompson makes free throw 1 of 2 (NY 98-103 MIA)",
+        "14.2 4th Q: Klay Thompson makes free throw 2 of 2 (NY 98-104 MIA)"
+       ],
+       "leaders": [
+        "Jalen Brunson (NY): 24 pts, 3 reb, 6 ast, 2-9 3PT in 37 min",
+        "OG Anunoby (NY): 21 pts, 8 reb, 1 ast, 7-13 3PT in 26 min",
+        "Giannis Antetokounmpo (MIA): 23 pts, 16 reb, 7 ast, 1-2 3PT in 33 min",
+        "Bam Adebayo (MIA): 11 pts, 14 reb, 2 ast, 0-3 3PT in 31 min"
+       ],
+       "player": {
+        "by_period": [
+         {
+          "per": 1,
+          "label": "Q1",
+          "pts": 3,
+          "reb": 0,
+          "ast": 2,
+          "tpm": 0,
+          "pf": 0,
+          "fga": 0,
+          "fgm": 0
+         },
+         {
+          "per": 2,
+          "label": "Q2",
+          "pts": 6,
+          "reb": 2,
+          "ast": 0,
+          "tpm": 2,
+          "pf": 0,
+          "fga": 4,
+          "fgm": 2
+         },
+         {
+          "per": 3,
+          "label": "Q3",
+          "pts": 3,
+          "reb": 3,
+          "ast": 1,
+          "tpm": 1,
+          "pf": 0,
+          "fga": 6,
+          "fgm": 1
+         },
+         {
+          "per": 4,
+          "label": "Q4",
+          "pts": 4,
+          "reb": 2,
+          "ast": 1,
+          "tpm": 1,
+          "pf": 0,
+          "fga": 2,
+          "fgm": 1
+         }
+        ],
+        "threes_at": [
+         "11:47 2nd Q",
+         "9:49 2nd Q",
+         "11:05 3rd Q",
+         "11:03 4th Q"
+        ],
+        "box": {
+         "id": "3147657",
+         "name": "Mikal Bridges",
+         "team": "NY",
+         "min": "38",
+         "pts": 16,
+         "reb": 7,
+         "ast": 4,
+         "3pt": "4-9",
+         "fg": "4-11",
+         "pf": "0",
+         "starter": true
+        }
+       },
+       "story": [
+        "Halftime: NY 44-54 MIA, MIA up 10.",
+        "The 1st quarter decided the most: MIA won it 27-17.",
+        "Largest leads: NY 2 (11:42 1st Q), MIA 17 (3:42 3rd Q). 3 lead changes, 6 ties.",
+        "Momentum swing: MIA outscored them 24-8 in 7.7 minutes (9:40 1st Q to 1:58 1st Q), moving it from NY 4-2 MIA to NY 12-26 MIA.",
+        "Momentum swing: NY outscored them 15-1 in 4.2 minutes (1:58 1st Q to 9:49 2nd Q), moving it from NY 12-26 MIA to NY 27-27 MIA.",
+        "MIA went on a 14-0 run (4:40 1st Q to 1:58 1st Q), making it NY 12-26 MIA.",
+        "NY went on a 10-0 run (11:47 2nd Q to 9:49 2nd Q), making it NY 27-27 MIA.",
+        "Close finish: 7 scoring plays in the last five minutes with the game within six.",
+        "Mikal Bridges by period (AST): Q1 2, Q2 0, Q3 1, Q4 1.",
+        "He went over 2.5 in Q3.",
+        "Threes made at: 11:47 2nd Q, 9:49 2nd Q, 11:05 3rd Q, 11:03 4th Q."
+       ],
+       "espn_id": "401910094",
+       "leg": {
+        "lines": [
+         {
+          "k": "Path",
+          "t": "Over 2.5 was cashed at 5:13 Q3 (NY 61-69 MIA) on an assist; he had 2 at the half and finished with 4. By quarter: Q1 2 \u00b7 Q2 0 \u00b7 Q3 1 \u00b7 Q4 1."
+         },
+         {
+          "k": "Minutes",
+          "t": "Played 38 minutes against 33.5 projected \u2014 right on the projection, so minutes aren't the story."
+         },
+         {
+          "k": "Passing",
+          "t": "NY teammates made 23 of 65 shots (35%) in his 38 minutes and 40% (8-20) when he sat. He assisted on 4 of those 23 (17%), 10 were unassisted, and he had 1 turnover. His assists went to Anunoby (2), Brunson (1)."
+         },
+         {
+          "k": "Teammates",
+          "t": "Brunson had the most NY assists (6); the team had 20 assists on ? baskets. Not playing for NY: D. Knecht, P. Dadiet."
+         },
+         {
+          "k": "Pre-game read",
+          "t": "Model had 3.5 (3.2 norm \u00d7 1.07 matchup over 33.5 min); he finished +0.5 from that (+0.3 standard deviations)."
+         }
+        ],
+        "verdict": {
+         "label": "Ordinary variance",
+         "cause": "ordinary"
+        },
+        "stat": 4,
+        "line": 2.5,
+        "v": 1
+       },
+       "link": "https://www.espn.com/nba/game/_/gameId/401910094"
+      }
+     ]
     }
    },
    {
@@ -43445,13 +44148,15 @@
       "price": 2.15,
       "book": "espnbet",
       "fair_p": 0.4728,
-      "close_p": null,
+      "close_p": 0.4687,
       "result": null,
       "shop": {
        "median": 2.007,
        "gain": 0.0712,
        "n": 5
-      }
+      },
+      "close_at": "2026-12-13T05:55:12Z",
+      "close_mins": 904
      }
     ],
     "dec": 2.15,
@@ -43486,13 +44191,15 @@
       "price": 1.91,
       "book": "williamhill_us",
       "fair_p": 0.5415,
-      "close_p": null,
+      "close_p": 0.5313,
       "result": null,
       "shop": {
        "median": 1.74,
        "gain": 0.0977,
        "n": 5
-      }
+      },
+      "close_at": "2026-12-13T05:55:12Z",
+      "close_mins": 904
      }
     ],
     "dec": 1.91,
@@ -43501,6 +44208,88 @@
     "p": 0.5296,
     "note": "Arb: 1.13% locked across 2 books",
     "group": "arb-d6afa96f74",
+    "issue": null,
+    "status": "open",
+    "payout": null,
+    "profit": null,
+    "settled": null,
+    "shadow": {}
+   },
+   {
+    "id": "857e0394",
+    "placed": "2026-12-13T05:55:12Z",
+    "run": 3,
+    "source": "agent",
+    "playbook": "arb",
+    "legs": [
+     {
+      "event_id": "29b707676a87baf783a3a381df5b203e",
+      "sport": "basketball_ncaab",
+      "commence": "2026-12-13T22:00:00Z",
+      "home": "Fairfield Stags",
+      "away": "Le Moyne Dolphins",
+      "market": "h2h",
+      "outcome": "Fairfield Stags",
+      "point": null,
+      "price": 1.44,
+      "book": "draftkings",
+      "fair_p": 0.6969,
+      "close_p": null,
+      "result": null,
+      "shop": {
+       "median": 1.38,
+       "gain": 0.0435,
+       "n": 7
+      }
+     }
+    ],
+    "dec": 1.44,
+    "stake": 17.43,
+    "ev": 0.007,
+    "p": 0.6994,
+    "note": "Arb: 0.70% locked across 2 books",
+    "group": "arb-29b707676a",
+    "issue": null,
+    "status": "open",
+    "payout": null,
+    "profit": null,
+    "settled": null,
+    "shadow": {}
+   },
+   {
+    "id": "b94c4bf3",
+    "placed": "2026-12-13T05:55:12Z",
+    "run": 3,
+    "source": "agent",
+    "playbook": "arb",
+    "legs": [
+     {
+      "event_id": "29b707676a87baf783a3a381df5b203e",
+      "sport": "basketball_ncaab",
+      "commence": "2026-12-13T22:00:00Z",
+      "home": "Fairfield Stags",
+      "away": "Le Moyne Dolphins",
+      "market": "h2h",
+      "outcome": "Le Moyne Dolphins",
+      "point": null,
+      "price": 3.35,
+      "book": "betrivers",
+      "fair_p": 0.3114,
+      "close_p": null,
+      "result": null,
+      "shop": {
+       "median": 3.1,
+       "gain": 0.0806,
+       "n": 7
+      }
+     }
+    ],
+    "dec": 3.35,
+    "stake": 7.49,
+    "ev": 0.007,
+    "p": 0.3006,
+    "note": "Arb: 0.70% locked across 2 books",
+    "group": "arb-29b707676a",
     "issue": null,
     "status": "open",
     "payout": null,
@@ -43653,11 +44442,11 @@
    "bench_noted": false
   },
   "longshot": {
-   "bets": 60,
-   "staked": 300.0,
-   "profit": -60.26000000000001,
-   "clv_n": 59,
-   "clv_sum": 1.9478935000000013,
+   "bets": 62,
+   "staked": 310.0,
+   "profit": -38.780000000000015,
+   "clv_n": 61,
+   "clv_sum": 2.0491265000000016,
    "tags": {
     "lost-closing-line": {
      "n": 20,
@@ -43670,23 +44459,23 @@
      "lost": 9
     },
     "underdog-lost": {
-     "n": 43,
+     "n": 44,
      "won": 0,
-     "lost": 43
+     "lost": 44
     },
     "beat-closing-line": {
-     "n": 38,
-     "won": 6,
-     "lost": 31
+     "n": 40,
+     "won": 7,
+     "lost": 32
     },
     "blowout": {
-     "n": 14,
+     "n": 15,
      "won": 0,
-     "lost": 14
+     "lost": 15
     },
     "upset-hit": {
-     "n": 7,
-     "won": 7,
+     "n": 8,
+     "won": 8,
      "lost": 0
     },
     "void": {
@@ -43695,8 +44484,8 @@
      "lost": 0
     },
     "narrow-win": {
-     "n": 2,
-     "won": 2,
+     "n": 3,
+     "won": 3,
      "lost": 0
     }
    },
@@ -43751,16 +44540,16 @@
    "clv_gate": false
   },
   "matchup_over": {
-   "bets": 21,
-   "staked": 105.0,
-   "profit": -3.1499999999999964,
+   "bets": 23,
+   "staked": 115.0,
+   "profit": -4.299999999999997,
    "clv_n": 18,
    "clv_sum": -0.19911499999999982,
    "tags": {
     "ordinary-variance": {
-     "n": 11,
-     "won": 6,
-     "lost": 5
+     "n": 13,
+     "won": 7,
+     "lost": 6
     },
     "blowout": {
      "n": 10,
@@ -43778,9 +44567,9 @@
      "lost": 2
     },
     "matchup-read-wrong": {
-     "n": 5,
+     "n": 6,
      "won": 0,
-     "lost": 5
+     "lost": 6
     },
     "model-miss": {
      "n": 4,
@@ -43793,9 +44582,9 @@
      "lost": 0
     },
     "near-miss": {
-     "n": 5,
+     "n": 6,
      "won": 0,
-     "lost": 5
+     "lost": 6
     },
     "lost-closing-line": {
      "n": 6,
@@ -43879,19 +44668,19 @@
  },
  "sports": {
   "basketball_nba": {
-   "last_scanned": "2026-12-13T05:08:09Z",
-   "bets": 90.0,
-   "staked": 471.16999999999996,
-   "profit": -59.970000000000006
+   "last_scanned": "2026-12-13T05:55:11Z",
+   "bets": 92.0,
+   "staked": 481.16999999999996,
+   "profit": -61.12
   },
   "icehockey_nhl": {
-   "last_scanned": "2026-12-13T05:08:09Z",
+   "last_scanned": "2026-12-13T05:55:12Z",
    "bets": 9.0,
    "staked": 54.01,
    "profit": -23.98
   },
   "americanfootball_nfl": {
-   "last_scanned": "2026-12-13T05:08:09Z",
+   "last_scanned": "2026-12-13T05:55:11Z",
    "bets": 1.0,
    "staked": 5.0,
    "profit": -5.0
@@ -43906,7 +44695,7 @@
    "profit": -29.89
   },
   "soccer_italy_serie_a": {
-   "last_scanned": "2026-12-13T05:08:09Z",
+   "last_scanned": "2026-12-13T05:55:11Z",
    "bets": 2.0,
    "staked": 10.0,
    "profit": 29.229999999999997
@@ -43954,7 +44743,7 @@
    "last_scanned": "2026-12-12T22:00:33Z"
   },
   "soccer_spain_la_liga": {
-   "last_scanned": "2026-12-13T05:08:09Z",
+   "last_scanned": "2026-12-13T05:55:11Z",
    "bets": 4.0,
    "staked": 20.0,
    "profit": 6.289999999999999
@@ -43966,7 +44755,7 @@
    "profit": 0.0
   },
   "soccer_germany_bundesliga": {
-   "last_scanned": "2026-12-13T05:08:09Z",
+   "last_scanned": "2026-12-13T05:55:11Z",
    "bets": 2.0,
    "staked": 10.0,
    "profit": 11.5
@@ -43981,16 +44770,16 @@
    "last_scanned": "2026-10-29T23:54:28Z"
   },
   "soccer_epl": {
-   "last_scanned": "2026-12-13T05:08:09Z",
+   "last_scanned": "2026-12-13T05:55:12Z",
    "bets": 6.0,
    "staked": 30.0,
    "profit": -8.0
   },
   "basketball_ncaab": {
-   "last_scanned": "2026-12-13T05:08:09Z",
-   "bets": 62.0,
-   "staked": 351.36,
-   "profit": -44.42
+   "last_scanned": "2026-12-13T05:55:11Z",
+   "bets": 64.0,
+   "staked": 361.36,
+   "profit": -22.94
   },
   "soccer_netherlands_eredivisie": {
    "last_scanned": "2026-12-13T05:30:29Z",
@@ -44044,7 +44833,7 @@
    "last_scanned": "2026-11-17T19:01:11Z"
   },
   "icehockey_liiga": {
-   "last_scanned": "2026-12-13T05:30:29Z",
+   "last_scanned": "2026-12-13T05:55:12Z",
    "bets": 6.0,
    "staked": 30.0,
    "profit": 0.0
@@ -44056,7 +44845,7 @@
    "last_scanned": "2026-12-12T07:30:35Z"
   },
   "soccer_australia_aleague": {
-   "last_scanned": "2026-12-12T20:30:31Z"
+   "last_scanned": "2026-12-13T05:55:12Z"
   },
   "americanfootball_ncaaf_fcs": {
    "last_scanned": "2026-12-12T07:30:35Z"
@@ -44131,7 +44920,7 @@
    "last_scanned": "2026-12-12T18:00:33Z"
   },
   "soccer_norway_eliteserien": {
-   "last_scanned": "2026-12-13T05:45:25Z",
+   "last_scanned": "2026-12-13T05:55:12Z",
    "bets": 1.0,
    "staked": 5.0,
    "profit": -5.0
@@ -44143,7 +44932,7 @@
    "profit": -5.0
   },
   "soccer_france_ligue_one": {
-   "last_scanned": "2026-12-12T20:30:30Z"
+   "last_scanned": "2026-12-13T05:55:12Z"
   },
   "soccer_austria_bundesliga": {
    "last_scanned": "2026-12-13T05:08:09Z"
@@ -44189,31 +44978,6 @@
   }
  },
  "journal": [
-  {
-   "ts": "2026-12-05T23:30:51Z",
-   "kind": "props",
-   "text": "NBA matchups: 2 games, strongest spots: Neemias Queta pra -10% vs DET; Paul George ast -10% vs DET; Payton Pritchard ast -8% vs DET. Bought prop odds for BOS@DET (pra, ast, ra, team totals) (10 credits). Nothing cleared the bar."
-  },
-  {
-   "ts": "2026-12-05T23:45:26Z",
-   "kind": "scan",
-   "text": "Scout: basketball_ncaab (63), soccer_italy_serie_a (4) for 5 credits. Placed 5: Pacific Tigers @ +550 (Caesars); Missouri St Bears @ +456 (Polymarket); Air Force Falcons -6.5 @ -114 (DraftKings); Massachusetts Minutemen @ +450 (FanDuel); Arkansas-Little Rock Trojans @ +426 (Kalshi). Equity $180.23."
-  },
-  {
-   "ts": "2026-12-06T00:00:42Z",
-   "kind": "research",
-   "text": "Research refresh for Sat Dec 5: 2 games, 50 players projected, lineups for 2 games."
-  },
-  {
-   "ts": "2026-12-06T00:45:31Z",
-   "kind": "research",
-   "text": "Research refresh for Sat Dec 5: 2 games, 49 players projected, lineups for 2 games."
-  },
-  {
-   "ts": "2026-12-06T00:48:17Z",
-   "kind": "props",
-   "text": "NBA matchups: 1 games, strongest spots: Deni Avdija ra +8% vs MEM; Deni Avdija ast +7% vs MEM; Cam Spencer tpm -7% vs POR. No credits to price props this run (allowance 150). "
-  },
   {
    "ts": "2026-12-06T01:15:44Z",
    "kind": "research",
@@ -45688,6 +46452,31 @@
    "ts": "2026-12-13T05:23:56Z",
    "kind": "research",
    "text": "Research refresh for Sun Dec 13: 6 games, 148 players projected, lineups for 8 games."
+  },
+  {
+   "ts": "2026-12-13T05:55:08Z",
+   "kind": "result",
+   "text": "LOST -$5.00: Dennis Schroder Over 2.5 @ +108 (BetRivers) \u2014 LOST: 2 assists vs Over 2.5 [matchup-read-wrong, near-miss, ordinary-variance]"
+  },
+  {
+   "ts": "2026-12-13T05:55:08Z",
+   "kind": "result",
+   "text": "WON +$3.85: Mikal Bridges Over 2.5 @ -130 (BetMGM) \u2014 WON: 4 assists vs Over 2.5 [ordinary-variance]"
+  },
+  {
+   "ts": "2026-12-13T05:55:09Z",
+   "kind": "result",
+   "text": "LOST -$5.00: Albany Great Danes @ +490 (FanDuel) \u2014 LOST: Albany Great Danes lost by 32 [beat-closing-line, blowout, underdog-lost]"
+  },
+  {
+   "ts": "2026-12-13T05:55:09Z",
+   "kind": "result",
+   "text": "WON +$26.48: Central Arkansas Bears @ +530 (Kalshi) \u2014 WON: Central Arkansas Bears won by 2 [beat-closing-line, narrow-win, upset-hit]"
+  },
+  {
+   "ts": "2026-12-13T05:55:12Z",
+   "kind": "scan",
+   "text": "Scanned americanfootball_nfl (13), soccer_italy_serie_a (5), basketball_nba (6), basketball_ncaab (28), soccer_spain_la_liga (4), soccer_germany_bundesliga (3), soccer_epl (5), icehockey_nhl (4), soccer_france_ligue_one (3), soccer_norway_eliteserien (8), soccer_australia_aleague (1), icehockey_liiga (1) for 35 credits. Placed 2: Fairfield Stags @ -227 (DraftKings); Le Moyne Dolphins @ +235 (BetRivers) Equity $112.35."
   }
  ],
  "learned_ids": [
@@ -45902,40 +46691,44 @@
   "d4f3cd96",
   "6625ab9f",
   "dd4ed040",
-  "ff134840"
+  "ff134840",
+  "668f6205",
+  "cafd13e3",
+  "63bd1eb5",
+  "53ea65bd"
  ],
  "strategist": null,
- "updated": "2026-12-13T05:45:25Z",
+ "updated": "2026-12-13T05:55:12Z",
  "stats": {
-  "bets": 212,
-  "won": 62,
-  "lost": 138,
-  "shop_n": 159,
-  "shop_avg": 0.0766,
+  "bets": 216,
+  "won": 64,
+  "lost": 140,
+  "shop_n": 161,
+  "shop_avg": 0.0764,
   "push": 12,
-  "staked": 1156.27,
-  "profit": -163.97,
-  "roi": -0.1418,
-  "clv": 0.0089,
-  "clv_n": 202,
-  "clv_no_close": 14,
+  "staked": 1176.27,
+  "profit": -143.64,
+  "roi": -0.1221,
+  "clv": 0.009,
+  "clv_n": 204,
+  "clv_no_close": 16,
   "close_mins_median": 14,
-  "open": 8,
-  "equity": 92.02
+  "open": 6,
+  "equity": 112.35
  },
  "weights": {
   "value_fav": 1.128,
   "value_dog": 0.956,
-  "longshot": 0.764,
+  "longshot": 0.891,
   "arb": 1.109,
   "parlay_ev": 1.0,
-  "matchup_over": 0.932,
+  "matchup_over": 0.921,
   "matchup_under": 0.3
  },
  "paused": [
   "matchup_under"
  ],
- "dry_scans": 3,
+ "dry_scans": 0,
  "scorecard": {
   "run": 3,
   "current": {
@@ -45947,32 +46740,32 @@
     "staked": 63.7,
     "profit": 0.58,
     "roi": 0.0091,
-    "clv": 0.014,
-    "open": 2,
+    "clv": 0.0133,
+    "open": 4,
     "paused": false
    },
    "longshot": {
-    "bets": 54,
-    "won": 7,
-    "lost": 45,
+    "bets": 56,
+    "won": 8,
+    "lost": 46,
     "push": 2,
-    "staked": 270.0,
-    "profit": -30.26,
-    "roi": -0.1121,
+    "staked": 280.0,
+    "profit": -8.78,
+    "roi": -0.0314,
     "clv": 0.0338,
-    "open": 2,
+    "open": 0,
     "paused": false
    },
    "matchup_over": {
-    "bets": 10,
-    "won": 3,
-    "lost": 7,
+    "bets": 12,
+    "won": 4,
+    "lost": 8,
     "push": 0,
-    "staked": 50.0,
-    "profit": -22.35,
-    "roi": -0.447,
+    "staked": 60.0,
+    "profit": -23.5,
+    "roi": -0.3917,
     "clv": -0.0055,
-    "open": 2,
+    "open": 0,
     "paused": false
    },
    "value_dog": {
@@ -46009,32 +46802,32 @@
     "staked": 206.27,
     "profit": 2.14,
     "roi": 0.0104,
-    "clv": 0.0311,
-    "open": 2,
+    "clv": 0.0294,
+    "open": 4,
     "paused": false
    },
    "longshot": {
-    "bets": 60,
-    "won": 7,
-    "lost": 51,
+    "bets": 62,
+    "won": 8,
+    "lost": 52,
     "push": 2,
-    "staked": 300.0,
-    "profit": -60.26,
-    "roi": -0.2009,
+    "staked": 310.0,
+    "profit": -38.78,
+    "roi": -0.1251,
     "clv": 0.0336,
-    "open": 2,
+    "open": 0,
     "paused": false
    },
    "matchup_over": {
-    "bets": 21,
-    "won": 10,
-    "lost": 11,
+    "bets": 23,
+    "won": 11,
+    "lost": 12,
     "push": 0,
-    "staked": 105.0,
-    "profit": -3.15,
-    "roi": -0.03,
+    "staked": 115.0,
+    "profit": -4.3,
+    "roi": -0.0374,
     "clv": -0.0111,
-    "open": 2,
+    "open": 0,
     "paused": false
    },
    "matchup_under": {
