@@ -804,7 +804,7 @@
    "p_mkt": 0.501,
    "p_kalshi": 0.464,
    "ev": -0.013,
-   "verdict": "Pass \u00b7 Spot story: venue and cushion line up; main risk: minutes.",
+   "verdict": "Pass \u00b7 Spot story: venue and cushion line up; main risk: shot volume.",
    "home": "POR",
    "away": "ATL",
    "pid": "5149077",
@@ -896,7 +896,7 @@
    "story": {
     "angle": "Spot",
     "lead": "Away split -7%.",
-    "risk": "It misses when he plays long: 25.5 minutes in the games he went over vs 21.6 otherwise. He's projected for 28 tonight."
+    "risk": "Depends on shot volume: 8.6 shots in the misses vs 4.7 in the hits."
    },
    "play_to": {
     "floor_dec": 1.905,
@@ -1110,7 +1110,7 @@
     "now": 21.5,
     "kalshi": 0.511
    },
-   "started": false,
+   "started": true,
    "published": {
     "at": "2026-12-12T12:20:32Z",
     "edition": "update",
@@ -1129,7 +1129,7 @@
    },
    "first_seen": "2026-12-12T12:20:32Z",
    "removed": null,
-   "status": "Past play-to"
+   "status": "Started"
   },
   "p|4066383|pts|Under": {
    "key": "p|4066383|pts|Under",
@@ -1140,16 +1140,16 @@
    "start": "2026-12-13T02:00Z",
    "side": "Under",
    "point": 13.5,
-   "dec": 1.8,
-   "am": -125,
+   "dec": 1.79,
+   "am": -127,
    "conv": 35,
    "tier": "Pass",
-   "p": 0.548,
-   "p_sim": 0.552,
-   "p_mkt": 0.524,
-   "p_kalshi": 0.518,
+   "p": 0.551,
+   "p_sim": 0.542,
+   "p_mkt": 0.526,
+   "p_kalshi": 0.526,
    "ev": -0.014,
-   "verdict": "Pass \u00b7 Model story: simulation and recent form line up; main risk: history.",
+   "verdict": "Pass \u00b7 Form story: recent form and shot diet line up; main risk: history.",
    "home": "PHX",
    "away": "MIN",
    "pid": "4066383",
@@ -1158,25 +1158,25 @@
    "opp": "MIN",
    "stat": "pts",
    "proj": 13.1,
-   "sim": 13,
+   "sim": 13.1,
    "ob_ind": 13.5,
    "avg10": 12.9,
    "minutes": 27.9,
    "for": [
-    {
-     "tag": "simulation",
-     "t": "Goes under in 55% of 10,000 simulated games (sim average 13).",
-     "rec": [
-      3215,
-      2804
-     ]
-    },
     {
      "tag": "recent form",
      "t": "Stayed under 13.5 in 6 of his last 10 (3 of the last 5).",
      "rec": [
       2981,
       2632
+     ]
+    },
+    {
+     "tag": "blowout",
+     "t": "Blowout risk: 37% of sims end 15+ points apart, when starters sit late.",
+     "rec": [
+      1944,
+      1825
      ]
     },
     {
@@ -1231,18 +1231,18 @@
     },
     {
      "tag": "game script",
-     "t": "Game script: the sim has PHX losing by 1.2 on average. He goes under in 66% of sims where PHX loses by 10+ (30% of games) but 48% when PHX wins by 10+ (25%).",
+     "t": "Game script: the sim has PHX losing by 2.0 on average. He goes under in 65% of sims where PHX loses by 10+ (32% of games) but 46% when PHX wins by 10+ (23%).",
      "rec": null
     }
    ],
    "story": {
-    "angle": "Model",
-    "lead": "Goes under in 55% of 10,000 simulated games (sim average 13).",
+    "angle": "Form",
+    "lead": "Stayed under 13.5 in 6 of his last 10 (3 of the last 5).",
     "risk": "His history vs MIN: 27.5 points/g in 2 games (+7%)."
    },
    "play_to": {
-    "floor_dec": 1.825,
-    "floor_am": -121,
+    "floor_dec": 1.815,
+    "floor_am": -123,
     "line": 13.5,
     "next": 12.5
    },
@@ -1254,17 +1254,25 @@
      "status": "Out",
      "self": false,
      "min": 30.1
+    },
+    {
+     "pid": "4432847",
+     "name": "Terrence Shannon Jr.",
+     "team": "MIN",
+     "status": "Out",
+     "self": false,
+     "min": 28.7
     }
    ],
    "kill": [
     "The line reaching 12.5",
-    "The price at 13.5 going past \u2212121",
+    "The price at 13.5 going past \u2212123",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 14.5,
     "now": 13.5,
-    "kalshi": 0.518
+    "kalshi": 0.526
    },
    "started": false,
    "published": {
@@ -1284,11 +1292,8 @@
     }
    },
    "first_seen": "2026-12-12T14:16:27Z",
-   "removed": {
-    "at": "2026-12-12T15:01:56Z",
-    "why": "no longer +EV at tonight's line (13.5 at -120)"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "Past play-to"
   },
   "p|4348700|pts|Under": {
    "key": "p|4348700|pts|Under",
@@ -2633,8 +2638,11 @@
     }
    },
    "first_seen": "2026-12-12T18:01:42Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-12-13T01:10:18Z",
+    "why": "no longer +EV at tonight's line (3.5 at -145)"
+   },
+   "status": "Removed"
   },
   "p|3032976|pts|Under": {
    "key": "p|3032976|pts|Under",
@@ -3648,7 +3656,7 @@
     "now": 211.5,
     "kalshi": null
    },
-   "started": false,
+   "started": true,
    "published": {
     "at": "2026-12-12T11:45:32Z",
     "edition": "morning",
@@ -3667,7 +3675,7 @@
    },
    "first_seen": "2026-12-12T11:45:32Z",
    "removed": null,
-   "status": "Holding"
+   "status": "Started"
   },
   "g|401910090|spread|away": {
    "key": "g|401910090|spread|away",
@@ -4525,7 +4533,7 @@
    "p_mkt": 0.496,
    "p_kalshi": null,
    "ev": -0.034,
-   "verdict": "Pass \u00b7 Model story: simulation and team model line up; main risk: line move.",
+   "verdict": "Pass \u00b7 Model story: simulation carries it; main risk: line move.",
    "home": "MIA",
    "away": "NY",
    "why": "Sim total 224.8 vs 221.5 \u00b7 over in 57% of sims vs 50% DraftKings",
@@ -4616,32 +4624,32 @@
   "g|401910093|spread|away": {
    "key": "g|401910093|spread|away",
    "kind": "spread",
-   "label": "GS +2.5 (GS @ CLE)",
+   "label": "GS +3.5 (GS @ CLE)",
    "espn_id": "401910093",
    "game": "GS @ CLE",
    "start": "2026-12-13T01:00Z",
    "side": "away",
-   "point": 2.5,
-   "dec": 1.96,
-   "am": -104,
-   "conv": 30,
+   "point": 3.5,
+   "dec": 1.86,
+   "am": -116,
+   "conv": 28,
    "tier": "Pass",
-   "p": 0.493,
-   "p_sim": 0.549,
-   "p_mkt": 0.487,
+   "p": 0.518,
+   "p_sim": 0.575,
+   "p_mkt": 0.512,
    "p_kalshi": null,
-   "ev": -0.034,
-   "verdict": "Pass \u00b7 Role story: who's out and team model line up.",
+   "ev": -0.036,
+   "verdict": "Pass \u00b7 Model story: simulation and who's out line up.",
    "home": "CLE",
    "away": "GS",
-   "why": "Sim: dead even on average (GS 117.4, CLE 117.4) \u00b7 GS +2.5 covers in 55% of sims vs 49% DraftKings",
+   "why": "Sim: dead even on average (GS 117.4, CLE 117.4) \u00b7 GS +3.5 covers in 58% of sims vs 51% DraftKings",
    "for": [
     {
-     "tag": "line move",
-     "t": "The line has moved this way since it opened (-3.5 to -2.5): you're with the money, at a worse number.",
+     "tag": "simulation",
+     "t": "Covers in 58% of 10,000 simulated games.",
      "rec": [
-      428,
-      486
+      3215,
+      2804
      ]
     },
     {
@@ -4651,21 +4659,21 @@
     },
     {
      "tag": "team model",
-     "t": "Team ratings with tonight's lineups make it GS by 2.8, 5.3 better than this number.",
+     "t": "Team ratings with tonight's lineups make it GS by 2.8, 6.3 better than this number.",
      "rec": null
     }
    ],
    "against": [],
    "story": {
-    "angle": "Role",
-    "lead": "CLE without Thomas Bryant, Mario Hezonja: worth about 1.0 points.",
+    "angle": "Model",
+    "lead": "Covers in 58% of 10,000 simulated games.",
     "risk": null
    },
    "play_to": {
-    "floor_dec": 2.028,
-    "floor_am": 103,
+    "floor_dec": 1.931,
+    "floor_am": -107,
     "line": null,
-    "next": 1.5
+    "next": 2.5
    },
    "watch": [
     {
@@ -4675,24 +4683,15 @@
      "status": "Out",
      "self": false,
      "min": 25.6
-    },
-    {
-     "pid": "4397886",
-     "name": "Charles Bassey",
-     "team": "GS",
-     "status": "Ques",
-     "self": false,
-     "min": 22.0
     }
    ],
    "kill": [
-    "The line reaching 1.5",
-    "The price at 2.5 going past +103",
-    "A change in Charles Bassey (ques): the model re-prices on the next run"
+    "The line reaching 2.5",
+    "The price at 3.5 going past \u2212107"
    ],
    "market": {
     "open": null,
-    "now": 2.5,
+    "now": 3.5,
     "kalshi": null
    },
    "started": false,
@@ -4714,7 +4713,7 @@
    },
    "first_seen": "2026-12-12T17:32:00Z",
    "removed": null,
-   "status": "Past play-to"
+   "status": "New"
   },
   "g|401910091|total|Over": {
    "key": "g|401910091|total|Over",
@@ -6096,6 +6095,41 @@
    "kind": "removed",
    "text": "Removed: UTAH +5.5 (DEN @ UTAH) \u2014 confidence fell 28 \u2192 26",
    "alert": false
+  },
+  {
+   "at": "2026-12-13T01:10:18Z",
+   "key": "p|4066383|pts|Under",
+   "kind": "back",
+   "text": "Back on the board: Miles Bridges Under 13.5 points at \u2212127",
+   "alert": false
+  },
+  {
+   "at": "2026-12-13T01:10:18Z",
+   "key": "p|4066383|pts|Under",
+   "kind": "line",
+   "text": "Miles Bridges: line 13.5 at \u2212125 \u2192 13.5 at \u2212127",
+   "alert": false
+  },
+  {
+   "at": "2026-12-13T01:10:18Z",
+   "key": "p|4066383|pts|Under",
+   "kind": "injury",
+   "text": "Terrence Shannon Jr. ruled out (Miles Bridges Under 13.5 points re-priced: 13.5 at \u2212127, conviction 35)",
+   "alert": false
+  },
+  {
+   "at": "2026-12-13T01:10:18Z",
+   "key": "p|3975|reb|Under",
+   "kind": "removed",
+   "text": "Removed: Stephen Curry Under 3.5 rebounds \u2014 no longer +EV at tonight's line (3.5 at -145)",
+   "alert": true
+  },
+  {
+   "at": "2026-12-13T01:10:18Z",
+   "key": "g|401910093|spread|away",
+   "kind": "line",
+   "text": "GS +3.5 (GS @ CLE): line 2.5 at \u2212104 \u2192 3.5 at \u2212116",
+   "alert": false
   }
  ],
  "narratives": [
@@ -6230,7 +6264,7 @@
  "alerts": 6,
  "slate": {
   "games": 8,
-  "to_tip": 6,
+  "to_tip": 5,
   "first": "2026-12-12T22:00Z",
   "questionable": [
    {
@@ -6249,7 +6283,7 @@
  },
  "patterns_agent": {
   "day": "2026-12-12",
-  "updated": "2026-12-13T00:00:41Z",
+  "updated": "2026-12-13T01:00:54Z",
   "counts": {
    "Confident": 0,
    "Consider": 1,
@@ -6318,7 +6352,7 @@
     "tier": "Consider",
     "mkt": "tpm",
     "label": "Cleared this line in 8+ of his last 10 (fade it)",
-    "score": 59.4,
+    "score": 55.4,
     "n": 165,
     "hit": 0.509090909090909,
     "live_n": 26,
@@ -6337,5 +6371,5 @@
   ]
  },
  "patterns_n": 11579,
- "updated": "2026-12-13T00:53:18Z"
+ "updated": "2026-12-13T01:10:18Z"
 }
