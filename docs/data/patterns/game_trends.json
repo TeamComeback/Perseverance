@@ -21,7 +21,7 @@
       "hit": 0.5128205128205128
      },
      "model": {
-      "txt": "model total 211.6: no lean",
+      "txt": "model total 213.2: no lean",
       "agree": null
      },
      "score": 1.64
@@ -43,7 +43,7 @@
       "hit": 0.5240384615384616
      },
      "model": {
-      "txt": "model has BKN losing by 7.5 vs a +8.5 line",
+      "txt": "model has BKN losing by 7.4 vs a +8.5 line",
       "agree": true
      },
      "score": 1.29,
@@ -71,7 +71,7 @@
       "hit": 0.5136612021857924
      },
      "model": {
-      "txt": "model has BOS by 7.5 vs a -8.5 line",
+      "txt": "model has BOS by 7.4 vs a -8.5 line",
       "agree": false
      },
      "score": 0.92
@@ -93,7 +93,7 @@
       "hit": 0.507451564828614
      },
      "model": {
-      "txt": "model has BKN losing by 7.5 vs a +8.5 line",
+      "txt": "model has BKN losing by 7.4 vs a +8.5 line",
       "agree": true
      },
      "score": 0.65
@@ -115,7 +115,7 @@
       "hit": 0.48120300751879697
      },
      "model": {
-      "txt": "model has BKN losing by 7.5 vs a +8.5 line",
+      "txt": "model has BKN losing by 7.4 vs a +8.5 line",
       "agree": true
      },
      "score": 0.52
@@ -137,7 +137,7 @@
       "hit": 0.5
      },
      "model": {
-      "txt": "model has BOS by 7.5 vs a -8.5 line",
+      "txt": "model has BOS by 7.4 vs a -8.5 line",
       "agree": false
      },
      "score": 0.33
@@ -159,7 +159,7 @@
       "hit": 0.48633879781420764
      },
      "model": {
-      "txt": "model has BKN losing by 7.5 vs a +8.5 line",
+      "txt": "model has BKN losing by 7.4 vs a +8.5 line",
       "agree": true
      },
      "score": 0.18
@@ -181,7 +181,7 @@
       "hit": 0.4647887323943662
      },
      "model": {
-      "txt": "model total 211.6: no lean",
+      "txt": "model total 213.2: no lean",
       "agree": null
      },
      "score": 0.02
@@ -206,7 +206,7 @@
      "hit": 0.5128205128205128
     },
     "model": {
-     "txt": "model total 211.6: no lean",
+     "txt": "model total 213.2: no lean",
      "agree": null
     },
     "score": 1.64
@@ -245,7 +245,7 @@
      "fam": "streak",
      "x": "the two teams' last 10 went over 70% of the time",
      "label": "Both teams' last 10 hit the over 65%+ (fade it)",
-     "pick": "Under 223.5",
+     "pick": "Under 222.5",
      "proof": {
       "label": "No edge yet",
       "cls": "dim",
@@ -289,7 +289,7 @@
      "fam": "streak",
      "x": "the two teams' last 10 went over 70% of the time",
      "label": "Both teams' last 10 hit the over 65%+ (continuation)",
-     "pick": "Over 223.5",
+     "pick": "Over 222.5",
      "proof": {
       "label": "No edge yet",
       "cls": "dim",
@@ -326,6 +326,28 @@
      "score": 0.35
     },
     {
+     "id": "total:tot_steam_under",
+     "mkt": "total",
+     "bet": "under",
+     "team": null,
+     "fam": "market",
+     "x": "Total moved down 2 since the open (224.5 \u2192 222.5)",
+     "label": "Total moved down 1.5+ since the open",
+     "pick": "Under 222.5",
+     "proof": {
+      "label": "Watching \u00b7 small sample",
+      "cls": "gold",
+      "txt": "7-10 (41%) in 17 past games, 8 since it was registered",
+      "n": 17,
+      "hit": 0.4117647058823529
+     },
+     "model": {
+      "txt": "model total 225.6 leans over",
+      "agree": false
+     },
+     "score": 0.34
+    },
+    {
      "id": "total:over_rested",
      "mkt": "total",
      "bet": "over",
@@ -333,7 +355,7 @@
      "fam": "schedule",
      "x": "Both teams rested 3+ days",
      "label": "Both teams rested 3+ days",
-     "pick": "Over 223.5",
+     "pick": "Over 222.5",
      "proof": {
       "label": "No edge yet",
       "cls": "dim",
@@ -368,31 +390,9 @@
       "agree": null
      },
      "score": -0.12
-    },
-    {
-     "id": "side:opp_letdown",
-     "mkt": "side",
-     "bet": "team",
-     "team": "TOR",
-     "fam": "situation",
-     "x": "OKC won by 19.0 last game",
-     "label": "Team facing an opponent coming off a 15+ point win",
-     "pick": "TOR +5.5",
-     "proof": {
-      "label": "No edge yet",
-      "cls": "dim",
-      "txt": "229-260 (47%) in 489 past games, 14 since it was registered",
-      "n": 489,
-      "hit": 0.46830265848670755
-     },
-     "model": {
-      "txt": "model has TOR by -5: right on the number",
-      "agree": null
-     },
-     "score": -0.13
     }
    ],
-   "n": 9,
+   "n": 10,
    "conflict": "Trends split on the total: over vs under",
    "head": {
     "id": "side:ats_cold",
