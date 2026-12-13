@@ -223,7 +223,7 @@
      "fam": "streak",
      "x": "OKC covered 1 of its last 10",
      "label": "Team that covered 30% or less of its last 10",
-     "pick": "OKC -5.5",
+     "pick": "OKC -4.5",
      "proof": {
       "label": "No edge yet",
       "cls": "dim",
@@ -267,7 +267,7 @@
      "fam": "streak",
      "x": "TOR covered 7 of its last 10",
      "label": "Team facing an opponent that covered 70%+ of its last 10",
-     "pick": "OKC -5.5",
+     "pick": "OKC -4.5",
      "proof": {
       "label": "No edge yet",
       "cls": "dim",
@@ -280,6 +280,28 @@
       "agree": null
      },
      "score": 0.92
+    },
+    {
+     "id": "side:steam_with",
+     "mkt": "side",
+     "bet": "team",
+     "team": "TOR",
+     "fam": "market",
+     "x": "Line moved 1 toward TOR since the open",
+     "label": "Team the line moved toward by 1+ point since the open (steam)",
+     "pick": "TOR +4.5",
+     "proof": {
+      "label": "Watching \u00b7 small sample",
+      "cls": "gold",
+      "txt": "22-16 (58%) in 38 past games, 18 since it was registered",
+      "n": 38,
+      "hit": 0.5789473684210527
+     },
+     "model": {
+      "txt": "model has TOR by -5: right on the number",
+      "agree": null
+     },
+     "score": 0.55
     },
     {
      "id": "total:over_hot",
@@ -311,7 +333,7 @@
      "fam": "h2h",
      "x": "TOR lost the last meeting 107-116 (2026-02-25)",
      "label": "Team that lost the last meeting (revenge spot)",
-     "pick": "TOR +5.5",
+     "pick": "TOR +4.5",
      "proof": {
       "label": "No edge yet",
       "cls": "dim",
@@ -348,52 +370,30 @@
      "score": 0.34
     },
     {
-     "id": "total:over_rested",
-     "mkt": "total",
-     "bet": "over",
-     "team": null,
-     "fam": "schedule",
-     "x": "Both teams rested 3+ days",
-     "label": "Both teams rested 3+ days",
-     "pick": "Over 222.5",
-     "proof": {
-      "label": "No edge yet",
-      "cls": "dim",
-      "txt": "84-93 (47%) in 177 past games, 22 since it was registered",
-      "n": 177,
-      "hit": 0.4745762711864407
-     },
-     "model": {
-      "txt": "model total 225.6 leans over",
-      "agree": true
-     },
-     "score": -0.08
-    },
-    {
-     "id": "side:ats_hot",
+     "id": "side:steam_against",
      "mkt": "side",
      "bet": "team",
-     "team": "TOR",
-     "fam": "streak",
-     "x": "TOR covered 7 of its last 10",
-     "label": "Team that covered 70%+ of its last 10",
-     "pick": "TOR +5.5",
+     "team": "OKC",
+     "fam": "market",
+     "x": "Line moved 1 away from OKC since the open",
+     "label": "Team the line moved against by 1+ point since the open (contrarian)",
+     "pick": "OKC -4.5",
      "proof": {
-      "label": "No edge yet",
-      "cls": "dim",
-      "txt": "178-188 (49%) in 366 past games, 18 since it was registered",
-      "n": 366,
-      "hit": 0.48633879781420764
+      "label": "Watching \u00b7 small sample",
+      "cls": "gold",
+      "txt": "16-22 (42%) in 38 past games, 18 since it was registered",
+      "n": 38,
+      "hit": 0.42105263157894735
      },
      "model": {
-      "txt": "model has TOR by -5: right on the number",
+      "txt": "model has OKC by 5: right on the number",
       "agree": null
      },
-     "score": -0.12
+     "score": 0.05
     }
    ],
-   "n": 10,
-   "conflict": "Trends split on the total: over vs under",
+   "n": 12,
+   "conflict": "Trends split on the side: OKC vs TOR",
    "head": {
     "id": "side:ats_cold",
     "mkt": "side",
@@ -402,7 +402,7 @@
     "fam": "streak",
     "x": "OKC covered 1 of its last 10",
     "label": "Team that covered 30% or less of its last 10",
-    "pick": "OKC -5.5",
+    "pick": "OKC -4.5",
     "proof": {
      "label": "No edge yet",
      "cls": "dim",
