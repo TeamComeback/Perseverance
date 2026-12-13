@@ -2318,7 +2318,7 @@
    "p": 0.526,
    "p_sim": 0.684,
    "p_mkt": 0.504,
-   "p_kalshi": 0.526,
+   "p_kalshi": 0.518,
    "ev": -0.015,
    "verdict": "Pass \u00b7 Spot story: tonight's spot and Vegas line up; main risk: teammate out.",
    "home": "SA",
@@ -2452,7 +2452,7 @@
    "market": {
     "open": 15.5,
     "now": 15.5,
-    "kalshi": 0.526
+    "kalshi": 0.518
    },
    "started": false,
    "published": {
@@ -2711,7 +2711,7 @@
    "p_mkt": 0.5,
    "p_kalshi": null,
    "ev": -0.036,
-   "verdict": "Pass \u00b7 Model story: simulation carries it; main risk: line move.",
+   "verdict": "Pass \u00b7 Model story: the numbers are the case; main risk: line move.",
    "home": "CHI",
    "away": "HOU",
    "why": "Sim: HOU by 13.3 on average (HOU 119.6, CHI 106.3) \u00b7 HOU -10.5 covers in 57% of sims vs 50% DraftKings",
@@ -2797,18 +2797,26 @@
    "point": 230.5,
    "dec": 1.93,
    "am": -108,
-   "conv": 27,
+   "conv": 29,
    "tier": "Pass",
-   "p": 0.497,
-   "p_sim": 0.529,
+   "p": 0.499,
+   "p_sim": 0.553,
    "p_mkt": 0.493,
    "p_kalshi": null,
-   "ev": -0.041,
+   "ev": -0.036,
    "verdict": "Pass \u00b7 Market story: line move carries it.",
    "home": "SAC",
    "away": "NO",
-   "why": "Sim total 232.1 vs 230.5 \u00b7 over in 53% of sims vs 49% DraftKings",
+   "why": "Sim total 233.2 vs 230.5 \u00b7 over in 55% of sims vs 49% DraftKings",
    "for": [
+    {
+     "tag": "simulation",
+     "t": "Goes over in 55% of 10,000 simulated games.",
+     "rec": [
+      3146,
+      2761
+     ]
+    },
     {
      "tag": "line move",
      "t": "The line has moved this way since it opened (229.5 to 230.5): you're with the money, at a worse number.",
@@ -2825,8 +2833,8 @@
     "risk": null
    },
    "play_to": {
-    "floor_dec": 2.012,
-    "floor_am": 101,
+    "floor_dec": 2.004,
+    "floor_am": 100,
     "line": null,
     "next": 231.5
    },
@@ -2835,15 +2843,14 @@
      "pid": "4594327",
      "name": "Keegan Murray",
      "team": "SAC",
-     "status": "Questionable",
+     "status": "Out",
      "self": false,
-     "min": 33.1
+     "min": 34.5
     }
    ],
    "kill": [
     "The line reaching 231.5",
-    "The price at 230.5 going past +101",
-    "A change in Keegan Murray (questionable): the model re-prices on the next run"
+    "The price at 230.5 going past +100"
    ],
    "market": {
     "open": null,
@@ -3222,7 +3229,7 @@
    "p_mkt": 0.501,
    "p_kalshi": null,
    "ev": -0.031,
-   "verdict": "Pass \u00b7 Model story: simulation carries it; main risk: blowout.",
+   "verdict": "Pass \u00b7 Model story: the numbers are the case; main risk: blowout.",
    "home": "SA",
    "away": "LAC",
    "why": "Sim total 225.0 vs 220.5 \u00b7 over in 59% of sims vs 50% DraftKings",
@@ -4091,6 +4098,13 @@
    "kind": "removed",
    "text": "Removed: Max Strus Under 7.5 points \u2014 no longer +EV at tonight's line (7.5 at -123)",
    "alert": true
+  },
+  {
+   "at": "2026-12-13T21:24:43Z",
+   "key": "g|401910103|total|Over",
+   "kind": "injury",
+   "text": "Keegan Murray questionable \u2192 out (NO @ SAC Over 230.5 re-priced: 230.5 at \u2212108, conviction 29)",
+   "alert": false
   }
  ],
  "narratives": [
@@ -4178,11 +4192,6 @@
     "status": "Questionable"
    },
    {
-    "name": "Keegan Murray",
-    "team": "SAC",
-    "status": "Questionable"
-   },
-   {
     "name": "Dylan Harper",
     "team": "SA",
     "status": "Questionable"
@@ -4198,7 +4207,7 @@
  },
  "patterns_agent": {
   "day": "2026-12-13",
-  "updated": "2026-12-13T20:30:48Z",
+  "updated": "2026-12-13T21:16:24Z",
   "counts": {
    "Confident": 0,
    "Consider": 0,
@@ -4249,5 +4258,5 @@
   ]
  },
  "patterns_n": 11525,
- "updated": "2026-12-13T21:09:17Z"
+ "updated": "2026-12-13T21:24:43Z"
 }
