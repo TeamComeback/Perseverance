@@ -1,36 +1,41 @@
 {
- "updated": "2026-12-13T01:23:06Z",
+ "updated": "2026-12-13T20:21:22Z",
  "rules": {
   "cap": 6,
-  "caps": {}
+  "caps": {
+   "t-slate": 15,
+   "t-best": 10,
+   "t-open": 10,
+   "a-books": 10
+  }
  },
  "audit": {
-  "at": "2026-12-13T01:23:06Z",
-  "files": 89,
+  "at": "2026-12-13T20:21:22Z",
+  "files": 91,
   "long_lists": {
-   "alerts.json": 281,
-   "board.json": 199,
+   "alerts.json": 297,
+   "board.json": 78,
    "budget.json": 1500,
    "budget_page.json": 60,
-   "city_log.json": 159,
+   "city_log.json": 167,
    "city_trace.json": 213,
    "edgelab_state.json": 784,
    "h2h.json": 441,
-   "history.json": 447,
-   "inj_seen.json": 182,
-   "lines.json": 5453,
+   "history.json": 460,
+   "inj_seen.json": 144,
+   "lines.json": 5649,
    "live_track.json": 400,
    "matchup_hist.json": 16561,
-   "orion.json": 3214,
+   "orion.json": 4288,
    "overseer_ledger.json": 300,
-   "overseer_log.json": 199,
+   "overseer_log.json": 247,
    "overseer_series.json": 192,
-   "players.json": 182,
-   "props.json": 248,
-   "ranked.json": 573,
-   "sentinel_archive.json": 11579,
-   "sentinel_veto.json": 1733,
-   "stamp.json": 307,
+   "players.json": 144,
+   "props.json": 193,
+   "ranked.json": 354,
+   "sentinel_archive.json": 12164,
+   "sentinel_veto.json": 2123,
+   "stamp.json": 306,
    "state.json": 300,
    "state_lite.json": 300,
    "synapse_hist.json": 150,
@@ -56,6 +61,7 @@
    "orion_watch.json",
    "overseer_log.json",
    "overseer_review.json",
+   "promotions.json",
    "props_ran.json",
    "ranked_log.json",
    "sentinel_archive.json",
@@ -74,20 +80,66 @@
    "ui_perf.json"
   ]
  },
- "proposals": [],
+ "proposals": [
+  {
+   "title": "Tonight's game fits: one line per game",
+   "why": "58 fits across 6 games run 16 phone screens. Show each game as one line (how many trends lean each way, green and red from their last 10) and tap to open the fits.",
+   "where": "Model > Patterns, Tonight's game fits"
+  },
+  {
+   "title": "Briefing: top changes first, the rest grouped by game",
+   "why": "The afternoon edition lists 82 changes and the section is 9.8 phone screens. Lead with the five that moved a pick, then one tap-to-open row per game.",
+   "where": "Tonight > More from the model, Daily Briefing"
+  },
+  {
+   "title": "Rules being built: a compact scoreboard",
+   "why": "44 Building rules take 10.9 screens on Patterns and 34 take 8.1 on Edge Lab. One row each (rule in plain words, bets, hit rate, ROI in green or red) with today's players behind a tap.",
+   "where": "Model > Patterns and Edge Lab, Building"
+  },
+  {
+   "title": "Time log grouped by day",
+   "why": "259 bets, with 80 entries shown, make an 8.7-screen list. One row per day with bets, wins, losses and dollars in green or red; tap a day for the timeline.",
+   "where": "My bets > Time log"
+  },
+  {
+   "title": "Journal: latest of each kind first",
+   "why": "300 entries make a 6.8-screen section. Show the newest entry for each type (adapt, scan, props, research, result, daily, error) and open the full history on tap.",
+   "where": "Model > Agent, Journal"
+  },
+  {
+   "title": "Live betting: one answer, then the detail",
+   "why": "4044 graded live bets spread over 91 table rows and 6.1 screens. Open with one line saying whether it would have paid, a small chart by edge size, and fold the tables.",
+   "where": "Model > Trends, Live betting"
+  },
+  {
+   "title": "Today's fits: best ten first",
+   "why": "118 fits are ahead and the section is 4.9 screens. Show the ten strongest by record against the price, one per player, with a button for the rest.",
+   "where": "Model > Edge Lab, Today's fits"
+  },
+  {
+   "title": "Expected starters on each game card",
+   "why": "lineups.json holds starters and play chances for tonight's 6 games and no screen reads it. A tap-to-open line would show who starts and who is in doubt.",
+   "where": "Tonight > Tonight's games"
+  },
+  {
+   "title": "Model against the closing line, as a chart",
+   "why": "team_track.json has 33 days and 204 finished games with the model's margin and total beside the close and the final, and no screen reads it. A weekly chart would show whether the model or the close misses by less.",
+   "where": "Model > Trends"
+  }
+ ],
  "load": {
   "latest": {
-   "at": "2026-12-12T02:36:31.226Z",
-   "cold_ms": 851,
-   "warm_ms": 507,
-   "kb": 2870,
+   "at": "2026-12-13T01:23:25.881Z",
+   "cold_ms": 975,
+   "warm_ms": 1073,
+   "kb": 3895,
    "requests": 42,
    "errors": []
   },
   "flag": null,
   "budget_ms": 3500
  },
- "notes": null,
+ "notes": "Lists still fold at 6 rows; Tonight's games, Best bets, Open bets and the ten-book list now show in full on a normal night. The biggest clutter left is long non-row blocks (game fits, briefing, building rules) that folding can't reach, so those are listed as ideas. Phone load test is healthy at 975 ms cold against a 3500 ms budget, though page weight rose from 2870 to 3895 KB since the run before.",
  "history": [
   {
    "at": "2026-12-08T12:11:57Z",
@@ -124,6 +176,12 @@
    "cap": 6,
    "long": 27,
    "no_screen": 35
+  },
+  {
+   "at": "2026-12-13T20:21:22Z",
+   "cap": 6,
+   "long": 27,
+   "no_screen": 36
   }
  ]
 }
