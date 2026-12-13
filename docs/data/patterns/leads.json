@@ -519,6 +519,75 @@
    "source": "VSiN, Steve Makinen NBA trends, 2026-12-06 (https://vsin.com/nba/steve-makinens-nba-betting-trends-and-best-bets-for-sunday-december-6/); condition read from a page summary",
    "why": "A long losing run sours the public and can shade the price; a team still favored by 10+ is one the market rates well above its opponent",
    "added": "2026-12-13"
+  },
+  {
+   "id": "total:lead:tot_steam_under_6",
+   "mkt": "total",
+   "bet": "under",
+   "when": [
+    [
+     "tot_move",
+     "le",
+     -6
+    ]
+   ],
+   "label": "Total moved down 6+ points since the open",
+   "mech": "market",
+   "fam": "lead",
+   "source": "TeamRankings BetIQ over/under results by line movement (https://betiq.teamrankings.com/nba/betting-trends/over-under-results-by-line-movement/)",
+   "why": "A move that large usually reflects late lineup or rest news; the published table says totals kept going under even at the lower number",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "side:lead:road_3in4_vs_home_b2b",
+   "mkt": "side",
+   "bet": "team",
+   "when": [
+    [
+     "home",
+     "eq",
+     0
+    ],
+    [
+     "opp_rest",
+     "eq",
+     1
+    ],
+    [
+     "g4",
+     "ge",
+     2
+    ]
+   ],
+   "label": "Road team on its 3rd game in 4 nights against a home team on a back-to-back (fading the home team)",
+   "mech": "fatigue",
+   "fam": "lead",
+   "source": "VSiN, Steve Makinen NBA trends, 2026-12-02 (https://vsin.com/nba/steve-makinens-nba-betting-trends-and-best-bets-for-wednesday-december-2/); condition read from a page summary",
+   "why": "Home court gets priced in but the host's zero-rest legs are worse than a compressed schedule with a day off",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "side:lead:dd_dog_on_l5",
+   "mkt": "side",
+   "bet": "team",
+   "when": [
+    [
+     "streak",
+     "le",
+     -5
+    ],
+    [
+     "sp",
+     "ge",
+     10
+    ]
+   ],
+   "label": "Double-digit underdog on a 5+ game losing streak",
+   "mech": "market",
+   "fam": "lead",
+   "source": "VSiN, Steve Makinen NBA trends, 2026-11-11 (https://vsin.com/nba/steve-makinens-nba-betting-trends-and-best-bets-for-wednesday-november-11/); condition read from a page summary, streak wording unverified",
+   "why": "Nobody wants to back a team in freefall, so the number gets inflated past its real gap",
+   "added": "2026-12-13"
   }
  ]
 }
