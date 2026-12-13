@@ -1,35 +1,15 @@
 {
- "updated": "2026-12-12T10:35:17Z",
+ "updated": "2026-12-13T10:34:57Z",
  "by": "professor",
- "summary": "Nothing stuck and nothing needs approval: live-spread-surprise-gap was rejected (log-loss gain -0.0099, z -1.99, bar 1.987). I registered one card with no dry runs, live-total-blowout-bench: do live overs win less than priced once a second-half lead passes 12 and benches play? Calibrated sim scores 0.6452 vs market 0.6493 and the prop model gap is 0.0298 (down 0.0023 over 7 days), while agent ROI is -13.2% (from -9.3%) and CLV +0.87% (from +1.09%). Build request: the change ledger still repeats one id and logs on-shift and watch commits as code changes; fix it before the Dec 26 reviews.",
- "cards": [
-  {
-   "id": "live-total-blowout-bench",
-   "title": "Live overs: second-half blowouts and bench minutes",
-   "dataset": "live",
-   "filter": {
-    "mk": [
-     "total"
-    ],
-    "side": [
-     "over"
-    ]
-   },
-   "features": [
-    "(period>2)*max(abs(margin)-12,0)"
-   ],
-   "metric": "ll",
-   "why": "Rotation hypothesis: in Q3-Q4 blowouts starters sit and scoring slows; if the live total prices this too little, overs win less than priced as the lead passes 12. Expect a negative weight and a log-loss gain over the price.",
-   "dry_runs": 0
-  }
- ],
+ "summary": "Nothing stuck and nothing needs approval: live-total-blowout-bench was rejected (log-loss gain -0.0070, z -0.98, bar 2.189), the third straight Professor card to fail its backtest. I registered no new card and did no dry runs because the weekly cap of 3 is used up; the next idea to consider is whether close games entering Q4 push live overs above their price through late fouling (untested). Calibrated sim scores 0.6456 vs market 0.6497 and the prop model gap is 0.0298 (down 0.0021 over 7 days), but agent ROI is -12.2% (from -7.6%), bankroll $112.35 (from $187.92) and CLV +0.86% (from +1.0%). Build request still open: the change ledger repeats one id (2026-12-13-301) and logs watch commits as code changes, which needs fixing before the Dec 20 and Dec 27 reviews.",
+ "cards": [],
  "retire": [],
- "strategist_notes": "No setting is supported by new lab evidence: live-spread-surprise-gap failed out of sample (z -1.99), so do not treat the score vs the pregame spread as a live edge. Synapse's h2_live shadow link is not helping yet (n 201, log loss 0.5664 vs 0.5600). Skeptic and Newsroom shadows are at 143 of 150 graded calls; before the owner review, count holds sharing a player or news item as one.",
- "patterns_notes": "All six top Consider cards are the same trend (tpm under after clearing 8+ of 10; n 165, hit 50.9%, 26 live): treat as one lead, not six.",
+ "strategist_notes": "No new lab support for any setting: blowout-bench failed out of sample, and Synapse h2_live is not helping yet (n 203, log loss 0.5613 vs 0.5549). The Skeptic's holds look strong but are 15 of the 40 needed, so the owner review is not ready even with 155 calls graded. prop_max_bets 3 has been re-proposed for weeks on unchanged evidence; say what new evidence would change it instead of restating it. Learning loop moved value_dog and longshot down on Dec 13; watch the Dec 20 review.",
+ "patterns_notes": "All 7 top cards are one trend (RA under, game total 216 or less; n 259, hit 55.6%, ROI +3.7%) in one game, BOS@BKN: treat as one lead. Status is Building, none Confident. Its own risk note says player lines already include the game total. Danny Wolf's line has moved from 7.5 to 8.5, against the under lean; recheck before showing it at 7.5.",
  "hall_notes": [
   {
-   "id": "live-spread-surprise-gap",
-   "lesson": "The score vs the pregame spread added nothing over the live home spread price: it hurt out of sample (gain -0.0099, z -1.99). Do not flip the sign into a new card on the same rows."
+   "id": "live-total-blowout-bench",
+   "lesson": "Lead size in Q3-Q4 added nothing over the live over price: it hurt out of sample (gain -0.0070, z -0.98). Do not retune the 12-point cutoff on the same rows."
   }
  ]
 }
