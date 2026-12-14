@@ -665,11 +665,11 @@
    "am": -154,
    "conv": 36,
    "tier": "Pass",
-   "p": 0.6,
+   "p": 0.599,
    "p_sim": 0.669,
-   "p_mkt": 0.567,
+   "p_mkt": 0.566,
    "p_kalshi": null,
-   "ev": -0.01,
+   "ev": -0.012,
    "verdict": "Pass \u00b7 Form story: recent form and matchup line up; main risk: minutes.",
    "home": "ORL",
    "away": "PHI",
@@ -730,20 +730,12 @@
     "risk": "It misses when he plays long: 22.8 minutes in the games he went over vs 13.9 otherwise. He's projected for 18.5 tonight."
    },
    "play_to": {
-    "floor_dec": 1.667,
-    "floor_am": -150,
+    "floor_dec": 1.669,
+    "floor_am": -149,
     "line": 5.5,
     "next": 4.5
    },
    "watch": [
-    {
-     "pid": "4870562",
-     "name": "Dominick Barlow",
-     "team": "PHI",
-     "status": "Probable",
-     "self": true,
-     "min": 18.5
-    },
     {
      "pid": "4566434",
      "name": "Franz Wagner",
@@ -756,7 +748,7 @@
      "pid": "3059318",
      "name": "Joel Embiid",
      "team": "PHI",
-     "status": "Probable",
+     "status": "Prob",
      "self": false,
      "min": 31.2
     },
@@ -779,9 +771,8 @@
    ],
    "kill": [
     "The line reaching 4.5",
-    "The price at 5.5 going past \u2212150",
-    "Dominick Barlow is listed probable: if he is ruled out the bet is off",
-    "A change in Joel Embiid (probable): the model re-prices on the next run",
+    "The price at 5.5 going past \u2212149",
+    "A change in Joel Embiid (prob): the model re-prices on the next run",
     "His minutes projection falling 15% or more"
    ],
    "market": {
@@ -2229,16 +2220,16 @@
    "start": "2026-12-15T01:30Z",
    "side": "Under",
    "point": 21.5,
-   "dec": 1.8,
-   "am": -125,
-   "conv": 37,
+   "dec": 1.84,
+   "am": -119,
+   "conv": 36,
    "tier": "Pass",
-   "p": 0.55,
-   "p_sim": 0.49,
-   "p_mkt": 0.522,
-   "p_kalshi": 0.494,
-   "ev": -0.01,
-   "verdict": "Pass \u00b7 Matchup story: matchup and recent form line up; main risk: tonight's spot.",
+   "p": 0.537,
+   "p_sim": 0.495,
+   "p_mkt": 0.511,
+   "p_kalshi": 0.488,
+   "ev": -0.012,
+   "verdict": "Pass \u00b7 Form story: recent form and matchup line up; main risk: tonight's spot.",
    "home": "HOU",
    "away": "NY",
    "pid": "3202",
@@ -2247,8 +2238,8 @@
    "opp": "NY",
    "stat": "pts",
    "proj": 21.4,
-   "sim": 21.6,
-   "ob_ind": 22.5,
+   "sim": 21.7,
+   "ob_ind": 21.5,
    "avg10": 21.7,
    "minutes": 33.8,
    "for": [
@@ -2262,7 +2253,7 @@
     },
     {
      "tag": "Vegas",
-     "t": "Vegas team total -6 vs model.",
+     "t": "Vegas team total -5 vs model.",
      "rec": [
       570,
       551
@@ -2304,18 +2295,18 @@
     },
     {
      "tag": "game script",
-     "t": "Game script: the sim has HOU winning by 3.1 on average. He goes under in 64% of sims where HOU loses by 10+ (21% of games) but 42% when HOU wins by 10+ (35%).",
+     "t": "Game script: the sim has HOU winning by 3.5 on average. He goes under in 64% of sims where HOU loses by 10+ (21% of games) but 43% when HOU wins by 10+ (36%).",
      "rec": null
     }
    ],
    "story": {
-    "angle": "Matchup",
-    "lead": "NY gives small forwards -7% points vs their norm (#1 toughest of 30).",
+    "angle": "Form",
+    "lead": "Stayed under 21.5 in 6 of his last 10 (2 of the last 5).",
     "risk": "Without Fred VanVleet: 16 of 58 under 21.5 (28% vs 55% lately)."
    },
    "play_to": {
-    "floor_dec": 1.818,
-    "floor_am": -122,
+    "floor_dec": 1.862,
+    "floor_am": -116,
     "line": 21.5,
     "next": 20.5
    },
@@ -2347,14 +2338,14 @@
    ],
    "kill": [
     "The line reaching 20.5",
-    "The price at 21.5 going past \u2212122",
+    "The price at 21.5 going past \u2212116",
     "A change in Jalen Brunson (questionable), Alperen Sengun (questionable): the model re-prices on the next run",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 19.5,
     "now": 21.5,
-    "kalshi": 0.494
+    "kalshi": 0.488
    },
    "started": false,
    "published": {
@@ -2374,11 +2365,8 @@
     }
    },
    "first_seen": "2026-12-14T20:32:08Z",
-   "removed": {
-    "at": "2026-12-14T23:03:06Z",
-    "why": "no longer +EV at tonight's line (20.5 at -104)"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "New"
   },
   "p|4600663|pts|Under": {
    "key": "p|4600663|pts|Under",
@@ -2698,8 +2686,11 @@
     }
    },
    "first_seen": "2026-12-14T22:31:47Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-12-14T23:32:26Z",
+    "why": "no longer +EV at tonight's line (20.5 at -110)"
+   },
+   "status": "Removed"
   }
  },
  "leans": {
@@ -2774,7 +2765,7 @@
      "pid": "3059318",
      "name": "Joel Embiid",
      "team": "PHI",
-     "status": "Probable",
+     "status": "Prob",
      "self": false,
      "min": 31.2
     },
@@ -2798,7 +2789,7 @@
    "kill": [
     "The line reaching -2.5",
     "The price at -1.5 going past \u2212107",
-    "A change in Joel Embiid (probable): the model re-prices on the next run"
+    "A change in Joel Embiid (prob): the model re-prices on the next run"
    ],
    "market": {
     "open": null,
@@ -2962,7 +2953,7 @@
    "p_mkt": 0.5,
    "p_kalshi": null,
    "ev": -0.027,
-   "verdict": "Pass \u00b7 Model story: simulation and line move line up; main risk: team model.",
+   "verdict": "Pass \u00b7 Model story: simulation and line move line up; main risk: blowout.",
    "home": "UTAH",
    "away": "MIN",
    "why": "Sim total 234.2 vs 228.5 \u00b7 over in 62% of sims vs 50% DraftKings",
@@ -3002,7 +2993,7 @@
    "story": {
     "angle": "Model",
     "lead": "Goes over in 62% of 10,000 simulated games.",
-    "risk": "Team ratings project 225.3 points, 3.2 the wrong side of 228.5."
+    "risk": "41% of sims are blowouts, and benches slow the scoring late."
    },
    "play_to": {
     "floor_dec": 1.953,
@@ -5276,6 +5267,41 @@
    "kind": "removed",
    "text": "Removed: Zach Edey Under 10.5 points \u2014 no longer +EV at tonight's line (10.5 at -128)",
    "alert": true
+  },
+  {
+   "at": "2026-12-14T23:32:26Z",
+   "key": "p|4870562|reb|Under",
+   "kind": "injury",
+   "text": "Joel Embiid probable \u2192 prob (Dominick Barlow Under 5.5 rebounds re-priced: 5.5 at \u2212154, conviction 36)",
+   "alert": false
+  },
+  {
+   "at": "2026-12-14T23:32:26Z",
+   "key": "p|3202|pts|Under",
+   "kind": "back",
+   "text": "Back on the board: Kevin Durant Under 21.5 points at \u2212119",
+   "alert": false
+  },
+  {
+   "at": "2026-12-14T23:32:26Z",
+   "key": "p|3202|pts|Under",
+   "kind": "line",
+   "text": "Kevin Durant: line 21.5 at \u2212125 \u2192 21.5 at \u2212119",
+   "alert": false
+  },
+  {
+   "at": "2026-12-14T23:32:26Z",
+   "key": "p|3059318|pts|Under",
+   "kind": "removed",
+   "text": "Removed: Joel Embiid Under 20.5 points \u2014 no longer +EV at tonight's line (20.5 at -110)",
+   "alert": true
+  },
+  {
+   "at": "2026-12-14T23:32:26Z",
+   "key": "g|401910106|spread|away",
+   "kind": "injury",
+   "text": "Joel Embiid probable \u2192 prob (PHI -1.5 (PHI @ ORL) re-priced: -1.5 at \u2212115, conviction 29)",
+   "alert": false
   }
  ],
  "narratives": [
@@ -5339,11 +5365,6 @@
     "status": "Questionable"
    },
    {
-    "name": "Kyshawn George",
-    "team": "WSH",
-    "status": "Questionable"
-   },
-   {
     "name": "Kyrie Irving",
     "team": "DAL",
     "status": "Doubtful"
@@ -5351,7 +5372,7 @@
    {
     "name": "Joel Embiid",
     "team": "PHI",
-    "status": "Probable"
+    "status": "Prob"
    },
    {
     "name": "Luguentz Dort",
@@ -5470,5 +5491,5 @@
   ]
  },
  "patterns_n": 11611,
- "updated": "2026-12-14T23:15:25Z"
+ "updated": "2026-12-14T23:32:26Z"
 }
