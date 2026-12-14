@@ -874,8 +874,9 @@ const BOOKN = {draftkings:"DraftKings", fanduel:"FanDuel", williamhill_us:"Caesa
 const bookName = k => BOOKN[k] || k || "";
 const PB = {value_fav:"Value · favorite", value_dog:"Value · underdog", longshot:"Longshot", arb:"Arbitrage", parlay_ev:"+EV parlay",
   matchup_over:"Matchup · over", matchup_under:"Matchup · under", manual:"Yours"};
-const STATN = {ra:"R+A", ast:"AST", tpm:"3PM", pra:"PRA", pts:"PTS", reb:"REB"};
-const STATL = {ra:"Rebounds + assists", ast:"Assists", tpm:"Threes made", pra:"Pts + reb + ast", pts:"Points", reb:"Rebounds"};
+const STATN = {ra:"R+A", ast:"AST", tpm:"3PM", pra:"PRA", pts:"PTS", reb:"REB", pr:"P+R", pa:"P+A", stl:"STL", blk:"BLK", tov:"TO", sb:"S+B"};
+const STATL = {ra:"Rebounds + assists", ast:"Assists", tpm:"Threes made", pra:"Pts + reb + ast", pts:"Points", reb:"Rebounds",
+  pr:"Pts + reb", pa:"Pts + ast", stl:"Steals", blk:"Blocks", tov:"Turnovers", sb:"Steals + blocks"};   // last six: bets logged from slips (Dec 14)
 const PROP_STATS = ["ra", "ast", "tpm", "pra"], ALL_STATS = ["ra", "ast", "tpm", "pra", "pts", "reb"];
 const ODDS_KEY = {pts:"player_points", reb:"player_rebounds", ast:"player_assists", tpm:"player_threes", pra:"player_points_rebounds_assists", ra:"player_rebounds_assists"};
 const when = ts => new Date(ts).toLocaleString([], {weekday:"short", hour:"numeric", minute:"2-digit"});
@@ -3276,6 +3277,10 @@ function logSgp(i) {
     fair_am: s.fair_am || null, fair_dec: fd, book: "DraftKings",
     legs: s.legs.map(l => ({game: g.eid, player: l.player, stat: l.stat, line: l.line, side: l.bet === "under" ? "Under" : "Over"}))});
 }
+// Slip inbox (Dec 14 2026): share a sportsbook or Pikkit screenshot into a "Slip" issue; a scheduled Claude run reads it,
+// logs every bet (agent/slips.py, agent/team/SLIPS.md) and the book picks it up here on the next open.
+const SLIP_URL = "https://github.com/TeamComeback/Perseverance/issues/new?labels=slip&title=" + encodeURIComponent("Slip") + "&body="
+  + encodeURIComponent("Attach one or more bet-slip screenshots below (sportsbook or Pikkit). Add a note if anything is not on the screenshot, like the book or the time you placed it.\n\n");
 function openLogBet(pref) {
   pref = pref || {};
   const games = ((D.players && D.players.games) || []).filter(g => Date.now() < new Date(g.start).getTime() + 4 * 3600e3);
@@ -3286,7 +3291,8 @@ function openLogBet(pref) {
     const roster = Object.values((D.players && D.players.players) || {}).filter(p => games.some(x => x.espn_id === p.game)).sort((a, b) => a.name.localeCompare(b.name));
     const prop = st.kind === "prop", parlay = st.kind === "parlay";
     $("pane").innerHTML = `<div class="hd"><button class="x" onclick="history.back()">×</button><div class="name">Log a bet</div>
-      <div class="desc">Fake money. Saved in this app on this device; no GitHub needed.</div></div>
+      <div class="desc">Fake money. Saved in this app on this device; no GitHub needed.</div>
+      <a class="btn ghost" style="display:block;text-align:center;margin-top:8px" href="${SLIP_URL}" target="_blank" rel="noopener">📷 Add from a screenshot instead</a></div>
       <div class="fm">
         ${st.kind === "line" ? `<div class="card" style="padding:10px"><b>${esc(pref.title)}</b><div class="desc">${esc(pref.sub || "")}</div></div>` : `
         <div class="seg"><button data-k="prop" class="${prop ? "on" : ""}">NBA prop</button><button data-k="parlay" class="${parlay ? "on" : ""}">Parlay / SGP</button><button data-k="other" class="${st.kind === "other" ? "on" : ""}">Other bet</button></div>`}
@@ -4279,7 +4285,7 @@ function betList() {
   const seg = (id, opts, cur) => `<div class="seg" id="${id}" style="display:flex;gap:4px">${opts.map(([k, l]) => `<button data-k="${k}" class="${String(cur) === String(k) ? "on" : ""}" style="flex:1">${l}</button>`).join("")}</div>`;
   $("betList").innerHTML = (F.who !== "agent" ? orionWatchHtml() : "") + `
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
-      <b style="font-size:15px">Bets</b><button class="btn" style="border:0;font:inherit;font-weight:700;cursor:pointer;margin:0" onclick="openLogBet()">+ Log a bet</button></div>
+      <b style="font-size:15px">Bets</b><span><a class="btn ghost" style="margin:0 6px 0 0" href="${SLIP_URL}" target="_blank" rel="noopener">📷 Screenshot</a><button class="btn" style="border:0;font:inherit;font-weight:700;cursor:pointer;margin:0" onclick="openLogBet()">+ Log a bet</button></span></div>
     ${seg("bfWho", [["you", "Mine"], ["agent", "Agent"], ["both", "Both"]], F.who)}
     <div style="display:flex;gap:6px;margin-top:6px">${seg("bfSt", [["all", "All"], ["open", "Open"], ["settled", "Settled"]], F.status)}
       </div>
@@ -4788,6 +4794,8 @@ function statVal(row, stat) {
     case "pts": return n("PTS"); case "reb": return n("REB"); case "ast": return n("AST");
     case "tpm": return Number(String(row["3PT"] || "0-0").split("-")[0]) || 0;
     case "pra": return n("PTS") + n("REB") + n("AST"); case "ra": return n("REB") + n("AST");
+    case "pr": return n("PTS") + n("REB"); case "pa": return n("PTS") + n("AST");
+    case "stl": return n("STL"); case "blk": return n("BLK"); case "tov": return n("TO"); case "sb": return n("STL") + n("BLK");
   }
   return null;
 }
