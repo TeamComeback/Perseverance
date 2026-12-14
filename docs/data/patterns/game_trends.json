@@ -100,7 +100,7 @@
      "fam": "h2h",
      "x": "Under is 3-1 in the last 4 lined TOR-CHA meetings (avg -13.8 vs the total)",
      "label": "Under hit 3 of 4 or more in the last meetings (continuation)",
-     "pick": "Under 210.5",
+     "pick": "Under 211.5",
      "proof": {
       "label": "No edge yet",
       "cls": "dim",
@@ -159,26 +159,26 @@
      "score": 0.29
     },
     {
-     "id": "total:over_low_gap",
-     "mkt": "total",
-     "bet": "over",
-     "team": null,
-     "fam": "pace",
-     "x": "the total is 10.2 below their recent scoring",
-     "label": "Total 6+ below the two teams' recent scoring",
-     "pick": "Over 210.5",
+     "id": "side:h2h_cover_run",
+     "mkt": "side",
+     "bet": "team",
+     "team": "CHA",
+     "fam": "h2h",
+     "x": "CHA is 3-1 against the spread in the last 4 lined meetings",
+     "label": "Team that covered 3 of 4 or better in the last meetings (continuation)",
+     "pick": "CHA -1.5",
      "proof": {
       "label": "No edge yet",
       "cls": "dim",
-      "txt": "85-95 (47%) in 180 past games, 12 since it was registered",
-      "n": 180,
-      "hit": 0.4722222222222222
+      "txt": "55-64 (46%) in 119 past games, 9 since it was registered. Head-to-head records tested on 275 games: no sign it predicts anything the line misses",
+      "n": 119,
+      "hit": 0.46218487394957986
      },
      "model": {
-      "txt": "model total 211.2: no lean",
+      "txt": "model has CHA by 0.8: right on the number",
       "agree": null
      },
-     "score": -0.04
+     "score": -0.05
     }
    ],
    "n": 13,
@@ -1830,28 +1830,6 @@
    "game": "MIN@UTAH",
    "items": [
     {
-     "id": "total:tot_steam_over",
-     "mkt": "total",
-     "bet": "over",
-     "team": null,
-     "fam": "market",
-     "x": "Total moved up 3 since the open (222.5 \u2192 225.5)",
-     "label": "Total moved up 1.5+ since the open",
-     "pick": "Over 225.5",
-     "proof": {
-      "label": "Watching \u00b7 small sample",
-      "cls": "gold",
-      "txt": "10-4 (71%) in 14 past games, 9 since it was registered",
-      "n": 14,
-      "hit": 0.7142857142857143
-     },
-     "model": {
-      "txt": "model total 229.6 leans over",
-      "agree": true
-     },
-     "score": 1.13
-    },
-    {
      "id": "side:steam_with",
      "mkt": "side",
      "bet": "team",
@@ -1868,32 +1846,32 @@
       "hit": 0.5581395348837209
      },
      "model": {
-      "txt": "model has UTAH by -3.6: right on the number",
-      "agree": null
+      "txt": "model has UTAH losing by 3.4 vs a +4.5 line",
+      "agree": true
      },
-     "score": 1.02
+     "score": 1.32
     },
     {
-     "id": "side:steam_against",
-     "mkt": "side",
-     "bet": "team",
-     "team": "MIN",
+     "id": "total:tot_steam_over",
+     "mkt": "total",
+     "bet": "over",
+     "team": null,
      "fam": "market",
-     "x": "Line moved 2 away from MIN since the open",
-     "label": "Team the line moved against by 1+ point since the open (contrarian)",
-     "pick": "MIN -4.5",
+     "x": "Total moved up 3 since the open (222.5 \u2192 225.5)",
+     "label": "Total moved up 1.5+ since the open",
+     "pick": "Over 225.5",
      "proof": {
-      "label": "No edge yet",
-      "cls": "dim",
-      "txt": "19-24 (44%) in 43 past games, 23 since it was registered",
-      "n": 43,
-      "hit": 0.4418604651162791
+      "label": "Watching \u00b7 small sample",
+      "cls": "gold",
+      "txt": "10-4 (71%) in 14 past games, 9 since it was registered",
+      "n": 14,
+      "hit": 0.7142857142857143
      },
      "model": {
-      "txt": "model has MIN by 3.6: right on the number",
-      "agree": null
+      "txt": "model total 229.8 leans over",
+      "agree": true
      },
-     "score": 0.58
+     "score": 1.13
     },
     {
      "id": "side:revenge",
@@ -1912,10 +1890,32 @@
       "hit": 0.5066765578635015
      },
      "model": {
-      "txt": "model has UTAH by -3.6: right on the number",
-      "agree": null
+      "txt": "model has UTAH losing by 3.4 vs a +4.5 line",
+      "agree": true
      },
-     "score": 0.29
+     "score": 0.59
+    },
+    {
+     "id": "side:steam_against",
+     "mkt": "side",
+     "bet": "team",
+     "team": "MIN",
+     "fam": "market",
+     "x": "Line moved 2 away from MIN since the open",
+     "label": "Team the line moved against by 1+ point since the open (contrarian)",
+     "pick": "MIN -4.5",
+     "proof": {
+      "label": "No edge yet",
+      "cls": "dim",
+      "txt": "19-24 (44%) in 43 past games, 23 since it was registered",
+      "n": 43,
+      "hit": 0.4418604651162791
+     },
+     "model": {
+      "txt": "model has MIN by 3.4 vs a -4.5 line",
+      "agree": false
+     },
+     "score": 0.58
     },
     {
      "id": "side:home_dog",
@@ -1934,35 +1934,35 @@
       "hit": 0.49760765550239233
      },
      "model": {
-      "txt": "model has UTAH by -3.6: right on the number",
-      "agree": null
+      "txt": "model has UTAH losing by 3.4 vs a +4.5 line",
+      "agree": true
      },
-     "score": 0.2
+     "score": 0.5
     }
    ],
    "n": 5,
    "conflict": "Trends split on the side: MIN vs UTAH",
    "head": {
-    "id": "total:tot_steam_over",
-    "mkt": "total",
-    "bet": "over",
-    "team": null,
+    "id": "side:steam_with",
+    "mkt": "side",
+    "bet": "team",
+    "team": "UTAH",
     "fam": "market",
-    "x": "Total moved up 3 since the open (222.5 \u2192 225.5)",
-    "label": "Total moved up 1.5+ since the open",
-    "pick": "Over 225.5",
+    "x": "Line moved 2 toward UTAH since the open",
+    "label": "Team the line moved toward by 1+ point since the open (steam)",
+    "pick": "UTAH +4.5",
     "proof": {
-     "label": "Watching \u00b7 small sample",
-     "cls": "gold",
-     "txt": "10-4 (71%) in 14 past games, 9 since it was registered",
-     "n": 14,
-     "hit": 0.7142857142857143
+     "label": "No edge yet",
+     "cls": "dim",
+     "txt": "24-19 (56%) in 43 past games, 23 since it was registered",
+     "n": 43,
+     "hit": 0.5581395348837209
     },
     "model": {
-     "txt": "model total 229.6 leans over",
+     "txt": "model has UTAH losing by 3.4 vs a +4.5 line",
      "agree": true
     },
-    "score": 1.13
+    "score": 1.32
    }
   },
   "401910114": {
