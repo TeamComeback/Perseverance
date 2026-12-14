@@ -2190,6 +2190,19 @@
     "promotions.json",
     "overseer.json"
    ]
+  },
+  {
+   "id": "slips",
+   "company": "audit",
+   "title": "Slip reader",
+   "code": [
+    "agent/slips.py"
+   ],
+   "job": "Logs the owner's real bets from bet-slip screenshots (any sportsbook or Pikkit) shared into a \"Slip\" issue: a scheduled Claude run reads the image, this module finds the game, player, stat and odds, skips anything already logged, and adds the bets to the phone book's import file. They are tracked and graded like hand-logged bets.",
+   "reads": [],
+   "writes": [
+    "manual_import.json"
+   ]
   }
  ],
  "reason_desks": {
