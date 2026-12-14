@@ -354,14 +354,16 @@ def _gh(*args):
 
 
 def pending():
-    rows = json.loads(_gh("issue", "list", "-R", REPO, "--state", "open", "--limit", "30", "--json", "number,title,body,labels,createdAt"))
+    """Open issues titled "Slip" or labelled slip (REST only: GraphQL is not available to scheduled runs)."""
+    rows = json.loads(_gh("api", f"repos/{REPO}/issues?state=open&per_page=50"))
     out = []
     for r in rows:
-        if not (r["title"].strip().lower().startswith("slip") or any(l["name"] == "slip" for l in r.get("labels") or [])):
+        if r.get("pull_request"):
             continue
-        if any(l["name"] == "slip-needs-info" for l in r.get("labels") or []):
+        names = {l["name"] for l in r.get("labels") or []}
+        if not (r["title"].strip().lower().startswith("slip") or "slip" in names) or "slip-needs-info" in names:
             continue
-        out.append({"issue": r["number"], "created": r["createdAt"], "text": r["body"], "images": IMG.findall(r["body"] or "")})
+        out.append({"issue": r["number"], "created": r["created_at"], "text": r["body"], "images": IMG.findall(r["body"] or "")})
     return out
 
 
@@ -369,7 +371,10 @@ def images(issue, folder):
     import os
     import urllib.request
     os.makedirs(folder, exist_ok=True)
-    body = json.loads(_gh("issue", "view", str(issue), "-R", REPO, "--json", "body"))["body"] or ""
+    body = json.loads(_gh("api", f"repos/{REPO}/issues/{issue}"))["body"] or ""
+    for c in json.loads(_gh("api", f"repos/{REPO}/issues/{issue}/comments")):
+        if c.get("user", {}).get("type") != "Bot":
+            body += "\n" + (c.get("body") or "")      # screenshots added later in a comment count too
     tok = _gh("auth", "token").strip()
     paths = []
     for i, u in enumerate(IMG.findall(body)):

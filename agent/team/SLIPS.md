@@ -5,8 +5,8 @@ you never place, size or change a bet, a setting or a book.
 
 1. `python3 -m agent.slips pending` lists open issues titled "Slip" (or labelled `slip`) with their image links. None: stop.
 2. For each issue: `python3 -m agent.slips images <issue> /tmp/slips/<issue>`, then open every image with the Read tool.
-   Also read the issue text and its comments (`gh issue view <n> -R TeamComeback/Perseverance --comments`): the owner may
-   add the book, the time or a correction there.
+   Also read the issue text and its comments (`gh api repos/TeamComeback/Perseverance/issues/<n>/comments`): the owner may
+   add the book, the time or a correction there. Use `gh api` (REST) for everything: GraphQL `gh issue ...` commands fail here.
 3. Read everything the screenshot shows and write one slip JSON (format at the top of agent/slips.py):
    - source: the sportsbook, or "Pikkit" (Pikkit rows name the book: use it as the bet's book).
    - every bet: single / parlay / sgp, wager, odds (the ticket's odds for a parlay), to-pay or paid, status (open, won,
@@ -18,9 +18,10 @@ you never place, size or change a bet, a setting or a book.
    - Put anything you could not read in "unclear". Never guess a wager, a line or a side.
 4. `python3 -m agent.slips add /tmp/slip-<issue>.json`. It finds the ESPN game and player, converts odds, skips bets
    already logged (same bet id, or same legs + wager + day), and appends to docs/data/manual_import.json.
-5. Comment on the issue with what was logged (one line per bet: legs, wager, odds, status) and anything skipped or unclear.
-   Everything logged and nothing unclear: close the issue. Something unreadable: leave it open, add the label
-   `slip-needs-info`, and ask the owner the exact question in the comment (he answers there; remove the label when he does,
-   on the next run).
+5. Comment (`gh api repos/TeamComeback/Perseverance/issues/<n>/comments -f body=...`) with what was logged (one line per bet: legs, wager, odds, status) and anything skipped or unclear.
+   Everything logged and nothing unclear: close it (`gh api -X PATCH repos/TeamComeback/Perseverance/issues/<n> -f state=closed`).
+   Something unreadable: leave it open, add the label `slip-needs-info` (`gh api repos/TeamComeback/Perseverance/issues/<n>/labels -f "labels[]=slip-needs-info"`), and ask the owner the exact question in the comment (he answers there; remove the label when he does,
+   on the next run: `pending` skips issues with that label, so check `gh api "repos/TeamComeback/Perseverance/issues?labels=slip-needs-info"`
+   for new owner comments first).
 6. Commit only docs/data/manual_import.json ("Slips: logged N bets from #<issue>") and push to main. If the push is
    rejected, pull --rebase and push again. The phone book imports it on the next open; open legs grade themselves.
