@@ -328,15 +328,15 @@
    "start": "2026-12-15T00:00Z",
    "side": "Under",
    "point": 2.5,
-   "dec": 1.8,
-   "am": -125,
-   "conv": 37,
+   "dec": 1.76,
+   "am": -132,
+   "conv": 36,
    "tier": "Pass",
-   "p": 0.551,
+   "p": 0.562,
    "p_sim": 0.657,
-   "p_mkt": 0.519,
-   "p_kalshi": 0.525,
-   "ev": -0.009,
+   "p_mkt": 0.529,
+   "p_kalshi": 0.519,
+   "ev": -0.011,
    "verdict": "Pass \u00b7 Form story: recent form and vs his lines line up; main risk: tonight's spot.",
    "home": "DET",
    "away": "BKN",
@@ -413,8 +413,8 @@
     "risk": "Against BKN: 4 of 8 under 2.5 (50% vs 75% lately)."
    },
    "play_to": {
-    "floor_dec": 1.815,
-    "floor_am": -123,
+    "floor_dec": 1.779,
+    "floor_am": -128,
     "line": 2.5,
     "next": 1.5
    },
@@ -438,13 +438,13 @@
    ],
    "kill": [
     "The line reaching 1.5",
-    "The price at 2.5 going past \u2212123",
+    "The price at 2.5 going past \u2212128",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 2.5,
     "now": 2.5,
-    "kalshi": 0.525
+    "kalshi": 0.519
    },
    "started": false,
    "published": {
@@ -918,8 +918,11 @@
     }
    },
    "first_seen": "2026-12-14T14:17:14Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-12-14T15:02:19Z",
+    "why": "no longer +EV at tonight's line (7.5 at -123)"
+   },
+   "status": "Removed"
   },
   "p|4594326|pts|Under": {
    "key": "p|4594326|pts|Under",
@@ -937,7 +940,7 @@
    "p": 0.562,
    "p_sim": 0.592,
    "p_mkt": 0.536,
-   "p_kalshi": 0.557,
+   "p_kalshi": 0.564,
    "ev": -0.011,
    "verdict": "Pass \u00b7 Market story: Vegas and season line up; main risk: tonight's spot.",
    "home": "MEM",
@@ -1051,7 +1054,7 @@
    "market": {
     "open": 7.5,
     "now": 7.5,
-    "kalshi": 0.557
+    "kalshi": 0.564
    },
    "started": false,
    "published": {
@@ -1071,6 +1074,154 @@
     }
    },
    "first_seen": "2026-12-14T14:17:14Z",
+   "removed": null,
+   "status": "Past play-to"
+  },
+  "p|3908845|pra|Under": {
+   "key": "p|3908845|pra|Under",
+   "kind": "prop",
+   "label": "John Collins Under 21.5 pts+reb+ast",
+   "espn_id": "401910105",
+   "game": "BKN @ DET",
+   "start": "2026-12-15T00:00Z",
+   "side": "Under",
+   "point": 21.5,
+   "dec": 1.8,
+   "am": -125,
+   "conv": 36,
+   "tier": "Pass",
+   "p": 0.549,
+   "p_sim": 0.474,
+   "p_mkt": 0.52,
+   "p_kalshi": null,
+   "ev": -0.011,
+   "verdict": "Pass \u00b7 Form story: recent form and Vegas line up; main risk: simulation.",
+   "home": "DET",
+   "away": "BKN",
+   "pid": "3908845",
+   "name": "John Collins",
+   "team": "DET",
+   "opp": "BKN",
+   "stat": "pra",
+   "proj": 21.5,
+   "sim": 22,
+   "ob_ind": 22.5,
+   "avg10": 20,
+   "minutes": 28.2,
+   "for": [
+    {
+     "tag": "recent form",
+     "t": "Stayed under 21.5 in 6 of his last 10 (2 of the last 5).",
+     "rec": [
+      2943,
+      2644
+     ]
+    },
+    {
+     "tag": "blowout",
+     "t": "Blowout risk: 42% of sims end 15+ points apart, when starters sit late.",
+     "rec": [
+      1952,
+      1851
+     ]
+    },
+    {
+     "tag": "Vegas",
+     "t": "Vegas team total -9 vs model.",
+     "rec": [
+      570,
+      551
+     ]
+    }
+   ],
+   "against": [
+    {
+     "tag": "line move",
+     "t": "The line moved against it (20.5 to 21.5), though you now get a higher number than the opener's would have been.",
+     "rec": [
+      356,
+      318
+     ]
+    },
+    {
+     "tag": "tonight's spot",
+     "t": "Without Paul Reed: 0 of 3 under 21.5 (0% vs 70% lately).",
+     "rec": [
+      1803,
+      1731
+     ]
+    },
+    {
+     "tag": "simulation",
+     "t": "The simulation disagrees: only 47% of 10,000 games go under.",
+     "rec": [
+      1295,
+      1431
+     ]
+    },
+    {
+     "tag": "game script",
+     "t": "Game script: the sim has DET winning by 6.1 on average. He goes under in 67% of sims where DET loses by 10+ (17% of games) but 43% when DET wins by 10+ (42%).",
+     "rec": null
+    }
+   ],
+   "story": {
+    "angle": "Form",
+    "lead": "Stayed under 21.5 in 6 of his last 10 (2 of the last 5).",
+    "risk": "The simulation disagrees: only 47% of 10,000 games go under."
+   },
+   "play_to": {
+    "floor_dec": 1.821,
+    "floor_am": -122,
+    "line": 21.5,
+    "next": 20.5
+   },
+   "watch": [
+    {
+     "pid": "4432166",
+     "name": "Cade Cunningham",
+     "team": "DET",
+     "status": "Out",
+     "self": false,
+     "min": 36.2
+    },
+    {
+     "pid": "4278562",
+     "name": "Paul Reed",
+     "team": "DET",
+     "status": "Out",
+     "self": false,
+     "min": 21.4
+    }
+   ],
+   "kill": [
+    "The line reaching 20.5",
+    "The price at 21.5 going past \u2212122",
+    "His minutes projection falling 15% or more"
+   ],
+   "market": {
+    "open": 20.5,
+    "now": 21.5,
+    "kalshi": null
+   },
+   "started": false,
+   "published": {
+    "at": "2026-12-14T15:02:19Z",
+    "edition": "update",
+    "point": 21.5,
+    "dec": 1.8,
+    "am": -125,
+    "conv": 36,
+    "tier": "Pass",
+    "p": 0.549,
+    "play_to": {
+     "floor_dec": 1.821,
+     "floor_am": -122,
+     "line": 21.5,
+     "next": 20.5
+    }
+   },
+   "first_seen": "2026-12-14T15:02:19Z",
    "removed": null,
    "status": "Past play-to"
   }
@@ -1441,7 +1592,7 @@
    "p_mkt": 0.499,
    "p_kalshi": null,
    "ev": -0.033,
-   "verdict": "Pass \u00b7 Model story: team model and simulation line up; main risk: line move.",
+   "verdict": "Pass \u00b7 Model story: simulation and team model line up; main risk: line move.",
    "home": "DAL",
    "away": "MIL",
    "why": "Sim: DAL by 4.2 on average (MIL 114.1, DAL 118.3) \u00b7 MIL +7.5 covers in 57% of sims vs 50% DraftKings",
@@ -1477,7 +1628,7 @@
    ],
    "story": {
     "angle": "Model",
-    "lead": "Team ratings with tonight's lineups make it DAL by 4.8, 2.7 better than this number.",
+    "lead": "Covers in 57% of 10,000 simulated games.",
     "risk": "The line has moved against this side since it opened (-6.5 to -7.5)."
    },
    "play_to": {
@@ -1911,6 +2062,27 @@
    "kind": "line",
    "text": "MIL +7.5 (MIL @ DAL): line 7.5 at \u2212112 \u2192 7.5 at \u2212110",
    "alert": false
+  },
+  {
+   "at": "2026-12-14T15:02:19Z",
+   "key": "p|3157465|reb|Under",
+   "kind": "line",
+   "text": "Duncan Robinson: line 2.5 at \u2212125 \u2192 2.5 at \u2212132",
+   "alert": false
+  },
+  {
+   "at": "2026-12-14T15:02:19Z",
+   "key": "p|3908845|pra|Under",
+   "kind": "added",
+   "text": "Added: John Collins Under 21.5 pts+reb+ast at \u2212125, conviction 36",
+   "alert": true
+  },
+  {
+   "at": "2026-12-14T15:02:19Z",
+   "key": "p|4592691|pts|Under",
+   "kind": "removed",
+   "text": "Removed: Jake LaRavia Under 7.5 points \u2014 no longer +EV at tonight's line (7.5 at -123)",
+   "alert": true
   }
  ],
  "narratives": [
@@ -1934,7 +2106,7 @@
   }
  ],
  "overrides": [],
- "alerts": 5,
+ "alerts": 6,
  "slate": {
   "games": 11,
   "to_tip": 11,
@@ -1981,7 +2153,7 @@
     "status": "Questionable"
    }
   ],
-  "picks": 7
+  "picks": 8
  },
  "leans_record": {
   "w": 63,
@@ -2087,5 +2259,5 @@
   ]
  },
  "patterns_n": 11611,
- "updated": "2026-12-14T14:45:25Z"
+ "updated": "2026-12-14T15:02:19Z"
 }
