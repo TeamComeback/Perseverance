@@ -2,7 +2,7 @@
  "book": {
   "name": "Perseverance",
   "run": 3,
-  "cash": 72.67,
+  "cash": 67.67,
   "start": 100.0,
   "goal": 1000.0,
   "peak": 207.69,
@@ -45335,13 +45335,15 @@
       "price": 7.0,
       "book": "fanduel",
       "fair_p": 0.1518,
-      "close_p": null,
+      "close_p": 0.1472,
       "result": null,
       "shop": {
        "median": 6.05,
        "gain": 0.157,
        "n": 6
-      }
+      },
+      "close_at": "2026-12-14T03:53:00Z",
+      "close_mins": 981
      }
     ],
     "dec": 7.0,
@@ -45390,6 +45392,47 @@
     "ev": 0.0455,
     "p": 0.5,
     "note": "4.6% edge vs 3-book consensus",
+    "group": null,
+    "issue": null,
+    "status": "open",
+    "payout": null,
+    "profit": null,
+    "settled": null,
+    "shadow": {}
+   },
+   {
+    "id": "7f3ea654",
+    "placed": "2026-12-14T03:53:00Z",
+    "run": 3,
+    "source": "agent",
+    "playbook": "value_dog",
+    "legs": [
+     {
+      "event_id": "1ba93c0497ed5ebd4300fb0438b05214",
+      "sport": "icehockey_liiga",
+      "commence": "2026-12-14T16:30:00Z",
+      "home": "Kiekko-Espoo",
+      "away": "Jukurit",
+      "market": "spreads",
+      "outcome": "Kiekko-Espoo",
+      "point": -1.5,
+      "price": 2.85,
+      "book": "betrivers",
+      "fair_p": 0.3592,
+      "close_p": null,
+      "result": null,
+      "shop": {
+       "median": 2.7,
+       "gain": 0.0556,
+       "n": 3
+      }
+     }
+    ],
+    "dec": 2.85,
+    "stake": 5.0,
+    "ev": 0.0236,
+    "p": 0.3592,
+    "note": "2.4% edge vs 3-book consensus",
     "group": null,
     "issue": null,
     "status": "open",
@@ -45854,7 +45897,7 @@
    "last_scanned": "2026-12-12T22:00:33Z"
   },
   "soccer_spain_la_liga": {
-   "last_scanned": "2026-12-14T02:53:04Z",
+   "last_scanned": "2026-12-14T03:52:59Z",
    "bets": 4.0,
    "staked": 20.0,
    "profit": 6.289999999999999
@@ -45881,7 +45924,7 @@
    "last_scanned": "2026-10-29T23:54:28Z"
   },
   "soccer_epl": {
-   "last_scanned": "2026-12-14T02:53:04Z",
+   "last_scanned": "2026-12-14T03:52:59Z",
    "bets": 6.0,
    "staked": 30.0,
    "profit": -8.0
@@ -45944,7 +45987,7 @@
    "last_scanned": "2026-11-17T19:01:11Z"
   },
   "icehockey_liiga": {
-   "last_scanned": "2026-12-14T00:08:09Z",
+   "last_scanned": "2026-12-14T03:53:00Z",
    "bets": 7.0,
    "staked": 35.0,
    "profit": 0.0
@@ -46025,7 +46068,7 @@
    "last_scanned": "2026-12-13T18:00:36Z"
   },
   "cricket_international_t20": {
-   "last_scanned": "2026-12-14T02:53:04Z"
+   "last_scanned": "2026-12-14T03:53:00Z"
   },
   "soccer_belgium_first_div": {
    "last_scanned": "2026-12-13T16:45:22Z"
@@ -46064,7 +46107,7 @@
    "last_scanned": "2026-12-14T03:08:08Z"
   },
   "soccer_portugal_primeira_liga": {
-   "last_scanned": "2026-12-14T01:53:10Z"
+   "last_scanned": "2026-12-14T03:53:00Z"
   },
   "soccer_conmebol_copa_libertadores": {
    "last_scanned": "2026-11-28T07:45:29Z"
@@ -46089,11 +46132,6 @@
   }
  },
  "journal": [
-  {
-   "ts": "2026-12-06T23:00:41Z",
-   "kind": "research",
-   "text": "Research refresh for Sun Dec 6: 7 games, 164 players projected, lineups for 7 games."
-  },
   {
    "ts": "2026-12-06T23:01:25Z",
    "kind": "props",
@@ -47588,6 +47626,11 @@
    "ts": "2026-12-14T03:38:15Z",
    "kind": "scan",
    "text": "Scout: soccer_italy_serie_a (2), basketball_ncaab (11), americanfootball_nfl (1), icehockey_nhl (5), cricket_big_bash (1), soccer_germany_bundesliga_women (1) for 16 credits. Placed 1: Winthrop Eagles +20.5 @ +109 (Kalshi). Equity $107.67."
+  },
+  {
+   "ts": "2026-12-14T03:53:00Z",
+   "kind": "scan",
+   "text": "Scout: soccer_spain_la_liga (1), soccer_epl (1), icehockey_liiga (1), soccer_portugal_primeira_liga (1), cricket_international_t20 (1) for 12 credits. Placed 1: Kiekko-Espoo -1.5 @ +185 (BetRivers). Equity $107.67."
   }
  ],
  "learned_ids": [
@@ -47815,22 +47858,22 @@
   "4d422653"
  ],
  "strategist": null,
- "updated": "2026-12-14T03:38:15Z",
+ "updated": "2026-12-14T03:53:00Z",
  "stats": {
   "bets": 222,
   "won": 66,
   "lost": 143,
-  "shop_n": 168,
-  "shop_avg": 0.0763,
+  "shop_n": 169,
+  "shop_avg": 0.0762,
   "push": 13,
   "staked": 1222.6,
   "profit": -148.32,
   "roi": -0.1213,
-  "clv": 0.0082,
-  "clv_n": 212,
+  "clv": 0.0083,
+  "clv_n": 213,
   "clv_no_close": 15,
   "close_mins_median": 14,
-  "open": 7,
+  "open": 8,
   "equity": 107.67
  },
  "weights": {
@@ -47894,7 +47937,7 @@
     "profit": 21.0,
     "roi": 0.14,
     "clv": 0.0113,
-    "open": 4,
+    "open": 5,
     "paused": false
    },
    "value_fav": {
@@ -47968,7 +48011,7 @@
     "profit": -14.1,
     "roi": -0.0671,
     "clv": 0.0056,
-    "open": 4,
+    "open": 5,
     "paused": false
    },
    "value_fav": {
