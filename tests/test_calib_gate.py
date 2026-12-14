@@ -5,15 +5,21 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from agent import calib as C
 
 
-def out(spread, total, games=50, w=None):
-    return {"w": w or {"spread": 0.31, "total": 0.36, "ml": 0.68},
-            "recent": {"spread": {"games": games, "cal": spread[0], "market": spread[1], "sim": 0.71},
-                       "total": {"games": games, "cal": total[0], "market": total[1], "sim": 0.66}}}
+def out(spread, total, games=50, w=None, ml=None):
+    r = {"spread": {"games": games, "cal": spread[0], "market": spread[1], "sim": 0.71},
+         "total": {"games": games, "cal": total[0], "market": total[1], "sim": 0.66}}
+    if ml:
+        r["ml"] = {"games": games, "cal": ml[0], "market": ml[1], "sim": 0.5758}
+    return {"w": w or {"spread": 0.31, "total": 0.36, "ml": 0.68}, "recent": r}
 
 
-def test_only_spread_and_total_are_gated_moneyline_stays_shadow():
-    assert C.LIVE == ("spread", "total") and C.ROLLBACK_GAMES == 50
-    assert "ml" not in C.live_state(None, out((.69, .70), (.69, .70)), "2026-12-10")
+def test_spread_total_and_moneyline_are_gated():
+    assert C.LIVE == ("spread", "total", "ml") and C.ROLLBACK_GAMES == 50
+    L = C.live_state(None, out((.69, .70), (.69, .70), ml=(.5648, .5649)), "2026-12-14")
+    assert L["ml"]["on"] is True and L["ml"]["w"] == 0.68
+    L = C.live_state(L, out((.69, .70), (.69, .70), ml=(.5660, .5649)), "2026-12-15")
+    assert L["ml"]["on"] is False and L["ml"]["w"] is None and L["ml"]["switches"][-1]["day"] == "2026-12-15"
+    assert C.live_state(None, out((.69, .70), (.69, .70)), "d")["ml"]["on"] is False     # no moneyline record yet: raw sim
 
 
 def test_on_when_calibrated_beats_or_ties_dk_off_when_behind():

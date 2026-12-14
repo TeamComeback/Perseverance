@@ -6,8 +6,8 @@ happened) and learns how much to trust the sim against the market's own no-vig n
     calibrated chance = w * sim + (1 - w) * market      (w between 0 and 1, learned per market, shrunk to the overall w)
 
 This is the same blend the prop scoreboard already does for props, now for live spread / total / moneyline bets.
-Moneyline: SHADOW only. Spread and total (Dec 10 2026): behind a LIVE GATE (see LIVE below), so the live screen's verdict
-and EV use the calibrated chance only while it beats DraftKings over the last 50 graded games. Nothing here places a bet
+Spread and total (Dec 10 2026) and moneyline (Dec 14 2026): behind a LIVE GATE (see LIVE below), so the live screen's
+verdict and EV use the calibrated chance only while it beats DraftKings over the last 50 graded games. Nothing here places a bet
 or changes a setting. It is graded two ways and shown in the live
 tracker, so the owner can see whether the calibrated numbers would have done better before anything is promoted.
 The honest part: every day's rows are scored with a weight learned from the OTHER days (leave-one-day-out), so the
@@ -33,8 +33,10 @@ EDGE = 0.05                   # what counts as "a bet" in the shadow record: 5%+
 # calibrated chance (raw sim shown beside it) ONLY while it earns it: each night, over the last ROLLBACK_GAMES graded
 # games, the calibrated chance (out-of-sample, leave-one-day-out) must have a log loss no worse than DraftKings' own
 # no-vig number. Pass -> on; fall behind -> back to the raw sim automatically; it switches on again by itself once it
-# pulls ahead. Every switch is logged in "switches". Moneyline stays shadow only.
-LIVE = ("spread", "total")
+# pulls ahead. Every switch is logged in "switches".
+# Moneyline joined Dec 14 2026 (owner approved review-approve-calibration-shadow, then "please build"): full sample
+# 3,232 snapshots calibrated 0.550 vs DraftKings 0.557 vs raw sim 0.553; last 50 games 0.5648 vs 0.5649 (on, by a hair).
+LIVE = ("spread", "total", "ml")
 ROLLBACK_GAMES = 50
 
 

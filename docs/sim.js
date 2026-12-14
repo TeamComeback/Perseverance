@@ -1387,10 +1387,10 @@ const am_ = d => d == null ? "—" : d >= 2 ? "+" + Math.round((d - 1) * 100) : 
 const spS = v => v == null ? "—" : (v > 0 ? "+" : "") + f1(v);
 const pcS = p => p == null ? "—" : Math.round(p * 100) + "%";
 // The "is this live number worth it?" box: close vs live, pace, the sim's chance vs what the price needs.
-// Live calibration gate (agent/calib.py, owner approved Dec 10 2026): for spread and total, while the gate is on, the
+// Live calibration gate (agent/calib.py, owner approved Dec 10 2026; moneyline Dec 14): for spread, total and moneyline, while the gate is on, the
 // chance used for EV and the verdict is w x sim + (1 - w) x DraftKings' no-vig chance; the raw sim is shown beside it.
 // The gate is on only while the calibrated chance beats DraftKings over the last 50 graded games (checked nightly).
-const CALK = {sp: "spread", tot: "total"};
+const CALK = {sp: "spread", tot: "total", ml: "ml"};   // moneyline added Dec 14 2026 (owner approved)
 function calGate(kind) { const C = S.calib && S.calib.live && S.calib.live[CALK[kind]]; return C && C.on && C.w != null ? C : null; }
 function calP(kind, p, mp) { const C = calGate(kind); return C && p != null && mp != null ? C.w * p + (1 - C.w) * mp : null; }
 const nv2 = (a, b) => a && b ? (1 / a) / (1 / a + 1 / b) : null;
@@ -1409,7 +1409,7 @@ function liveValueHtml(n, c, A, H) {
   add(`${A} ${spS(L.sp == null ? null : -L.sp)}`, has("sp") ? c.sp - L.sp : null, m && m.p_home_cover != null ? 1 - m.p_home_cover : null, L.sp_a, "sp", "away", L.sp == null ? null : -L.sp);
   add(`${H} ML`, null, m && m.p_home_win, L.ml_h, "ml", "home", null);
   add(`${A} ML`, null, m && m.p_home_win != null ? 1 - m.p_home_win : null, L.ml_a, "ml", "away", null);
-  const mpH = {sp: nv2(L.sp_h, L.sp_a), tot: nv2(L.ov, L.un)};
+  const mpH = {sp: nv2(L.sp_h, L.sp_a), tot: nv2(L.ov, L.un), ml: nv2(L.ml_h, L.ml_a)};
   rows.forEach(r => { if (!CALK[r.kind] || r.p == null || mpH[r.kind] == null) return;
     const q = calP(r.kind, r.p, r.side === "home" || r.side === "over" ? mpH[r.kind] : 1 - mpH[r.kind]);
     if (q != null) { r.raw = r.p; r.p = q; r.cal = true; r.ev = r.price ? q * r.price - 1 : null; } });
@@ -1441,7 +1441,7 @@ function liveValueHtml(n, c, A, H) {
     <div class="scroll"><table class="tbl"><tr><th>Live bet${stale ? ' <span class="m">(stale)</span>' : ""}</th><th>DK</th><th>Move vs pregame</th><th>Sim</th>${sf ? "<th>Script</th>" : ""}<th>Need</th><th>EV</th><th></th></tr>
       ${rows.map(r => `<tr${r.ev != null && r.ev >= 0.05 ? ' class="hl"' : ""}><td class="t">${esc(r.label)}${r.ev != null && r.ev >= 0.02 ? " " + verdict(r.ev) : ""}</td><td>${am_(r.price)}</td><td class="${r.vs == null || r.vs === 0 ? "dim" : r.vs > 0 ? "h" : "m"}">${r.vs == null ? "—" : (r.vs > 0 ? "+" : "") + f1(r.vs)}</td>
         <td><b>${pcS(r.p)}</b>${r.cal ? `<div class="dim" style="font-size:12.5px">raw ${pcS(r.raw)}</div>` : ""}</td>${sf ? `<td class="${r.sc != null && r.need != null && r.sc - r.need >= 0.03 ? "gold" : "dim"}">${pcS(r.sc)}</td>` : ""}<td class="dim">${pcS(r.need)}</td><td class="${r.ev == null ? "dim" : r.ev >= 0.05 ? "gold" : r.ev > 0 ? "h" : "dim"}">${r.ev == null ? "—" : (r.ev > 0 ? "+" : "") + Math.round(r.ev * 100) + "%"}</td><td>${r.price ? `<button class="lbtn sm" data-lbet="${esc(lbetKey(r.kind, r.side, r.point, r.price, true))}" aria-label="Log this bet">+</button>` : ""}</td></tr>`).join("")}</table></div>
-    ${anyCal ? `<div class="desc" style="margin-top:4px"><b class="gold">Calibrated</b> ${["sp", "tot"].filter(calGate).map(k => k === "sp" ? "spread" : "total").join(" and ")}: the Sim column blends the sim with DraftKings' own number (sim weight ${["sp", "tot"].filter(calGate).map(k => Math.round(calGate(k).w * 100) + "%").join(" / ")}), learned nightly; the raw sim is under it. It stays on only while it beats DraftKings over the last 50 graded games.</div>` : ""}
+    ${anyCal ? `<div class="desc" style="margin-top:4px"><b class="gold">Calibrated</b> ${["sp", "tot", "ml"].filter(calGate).map(k => ({sp: "spread", tot: "total", ml: "moneyline"})[k]).join(", ").replace(/, ([^,]*)$/, " and $1")}: the Sim column blends the sim with DraftKings' own number (sim weight ${["sp", "tot"].filter(calGate).map(k => Math.round(calGate(k).w * 100) + "%").join(" / ")}), learned nightly; the raw sim is under it. It stays on only while it beats DraftKings over the last 50 graded games.</div>` : ""}
     ${m && m.mg ? priceForm(H, A) : ""}
     ${useLineForm(H, A, L)}
     <div class="desc" style="margin-top:6px"><b>+</b> logs the bet in your book at DraftKings' live price. <b>Move vs pregame</b>: how many points the number for that side has moved since pregame (+ = better for that side). It is not value: the score changed too, so judge a bet by the Sim and EV columns. <b>Confident</b> means the sim's chance from this exact score and clock beats what DraftKings' price needs by 5%+ EV; <b>Consider</b> is 2-5%; <b>Pass</b> is below that. The sim knows the score, clock and each player's rates but not foul trouble or in-game injuries, so trust your read of the flow on those. Its live calls are graded every morning in Trends.</div>

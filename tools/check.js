@@ -190,8 +190,8 @@ catch (e) { bad("city map: " + ((e.stderr || "") + (e.stdout || "")).trim().repl
       } catch (e) { bad("edge table: " + e.message); }
       console.log("5g. calibration shadow card");
       try {
-        const r = await p.evaluate(async () => { D.calib = await get("calibration.json", null); const h = calibHtml(); return {has: !!D.calib && /Calibration shadow/.test(h), mk: (h.match(/<tr><td class="t">(Spread|Total|Moneyline)/g) || []).length, shadowOnly: /Moneyline is shadow only/.test(h), gate: !D.calib.live || /Live gate/.test(h)}; });
-        r.has && r.mk >= 1 && r.shadowOnly && r.gate ? ok(`calibration card renders (${r.mk} markets, moneyline shadow only, live gate shown)`) : bad("calibration card: " + JSON.stringify(r));
+        const r = await p.evaluate(async () => { D.calib = await get("calibration.json", null); const h = calibHtml(); return {has: !!D.calib && /Calibration shadow/.test(h), mk: (h.match(/<tr><td class="t">(Spread|Total|Moneyline)/g) || []).length, shadowOnly: /Spread, total and moneyline are behind a live gate/.test(h), gate: !D.calib.live || /Live gate/.test(h)}; });
+        r.has && r.mk >= 1 && r.shadowOnly && r.gate ? ok(`calibration card renders (${r.mk} markets, moneyline gated with spread and total, live gate shown)`) : bad("calibration card: " + JSON.stringify(r));
       } catch (e) { bad("calibration card: " + e.message); }
       try {
         const r = await p.evaluate(() => { const S0 = window.SIMV; const C = {live: {spread: {on: false, w: null}, total: {on: true, w: 0.4}}};
