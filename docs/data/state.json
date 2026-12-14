@@ -2,7 +2,7 @@
  "book": {
   "name": "Perseverance",
   "run": 3,
-  "cash": 62.67,
+  "cash": 57.67,
   "start": 100.0,
   "goal": 1000.0,
   "peak": 207.69,
@@ -45190,14 +45190,18 @@
       "book": "kalshi",
       "fair_p": 0.255,
       "close_p": 0.2438,
-      "result": null,
+      "result": "loss",
       "shop": {
        "median": 3.75,
        "gain": 0.0558,
        "n": 5
       },
       "close_at": "2026-12-14T16:45:41Z",
-      "close_mins": 14
+      "close_mins": 14,
+      "final": {
+       "home": 2.0,
+       "away": 2.0
+      }
      }
     ],
     "dec": 3.959,
@@ -45207,10 +45211,10 @@
     "note": "1.0% edge vs 5-book consensus",
     "group": null,
     "issue": null,
-    "status": "open",
-    "payout": null,
-    "profit": null,
-    "settled": null,
+    "status": "lost",
+    "payout": 0.0,
+    "profit": -5.0,
+    "settled": "2026-12-14T22:00:46Z",
     "shadow": {
      "newsroom": {
       "hold": false,
@@ -45220,7 +45224,31 @@
       "hold": false,
       "final": true
      }
-    }
+    },
+    "review": {
+     "headline": "LOST: OFI Crete tied by 0",
+     "final": "OFI Crete 2 \u2013 AE Kifisia FC 2",
+     "legs": [
+      {
+       "outcome": "OFI Crete",
+       "result": "loss",
+       "headline": "OFI Crete tied by 0",
+       "final": "OFI Crete 2 \u2013 AE Kifisia FC 2",
+       "why": [
+        "OFI Crete tied by 0.",
+        "We priced it at 26% to hit vs 25% needed to break even at 3.959x (+1.0% expected edge).",
+        "Closing consensus 24% vs 25% implied by our price: the market moved against us before the game."
+       ],
+       "tags": [
+        "lost-closing-line"
+       ]
+      }
+     ],
+     "tags": [
+      "lost-closing-line"
+     ]
+    },
+    "recap_tried": 1
    },
    {
     "id": "a1c3e7f9",
@@ -45524,8 +45552,8 @@
        "gain": 0.05,
        "n": 10
       },
-      "close_at": "2026-12-14T21:45:28Z",
-      "close_mins": 204
+      "close_at": "2026-12-14T22:00:31Z",
+      "close_mins": 189
      }
     ],
     "dec": 2.1,
@@ -45576,6 +45604,83 @@
     "ev": 0.0622,
     "p": 0.3268,
     "note": "6.2% edge vs 3-book consensus",
+    "group": null,
+    "issue": null,
+    "status": "open",
+    "payout": null,
+    "profit": null,
+    "settled": null,
+    "shadow": {}
+   },
+   {
+    "id": "4f4fe512",
+    "placed": "2026-12-14T22:00:55Z",
+    "run": 3,
+    "source": "agent",
+    "playbook": "matchup_over",
+    "legs": [
+     {
+      "event_id": "f4d948ed327d7ce30cc713731b47fee0",
+      "sport": "basketball_nba",
+      "commence": "2026-12-15T00:10:00Z",
+      "home": "Detroit Pistons",
+      "away": "Brooklyn Nets",
+      "market": "player_threes",
+      "outcome": "Danny Wolf Over",
+      "side": "Over",
+      "player": "Danny Wolf",
+      "player_id": "5107173",
+      "stat": "tpm",
+      "espn_id": "401910105",
+      "point": 1.5,
+      "price": 1.78,
+      "book": "fanduel",
+      "fair_p": 0.5579,
+      "close_p": null,
+      "result": null,
+      "shop": {
+       "median": 1.7,
+       "gain": 0.0471,
+       "n": 7
+      },
+      "model": {
+       "proj": 2.76,
+       "base": 2.88,
+       "minutes": 31.9,
+       "mult": 0.959,
+       "sd": 1.56,
+       "p_model": 0.6841,
+       "p_mkt": 0.5579,
+       "signals": [
+        {
+         "k": "dvp",
+         "v": 0.916,
+         "txt": "DET gives small forwards -8% threes vs their norm (#3 toughest of 30)"
+        },
+        {
+         "k": "sim",
+         "v": 0.988,
+         "txt": "Players with his profile: -1% threes vs DET (24 close comps)"
+        },
+        {
+         "k": "h2h",
+         "v": 0.962,
+         "txt": "His history vs DET: 1.2 threes/g in 4 games (-4%)"
+        },
+        {
+         "k": "chances",
+         "v": 0.988,
+         "txt": "DET games have -1% rebounds up for grabs vs the league (missed shots and extra possessions)"
+        }
+       ]
+      }
+     }
+    ],
+    "dec": 1.78,
+    "stake": 5.0,
+    "ev": 0.0341,
+    "p": 0.581,
+    "note": "Proj 2.8 vs line 1.5 (norm 2.9, 32 min). Model 68% vs market 56%. DET gives small forwards -8% threes vs their norm (#3 toughest of 30) \u00b7 Players with his profile: -1% threes vs DET (24 close comps) \u00b7 His history vs DET: 1.2 threes/g in 4 games (-4%)",
     "group": null,
     "issue": null,
     "status": "open",
@@ -45678,11 +45783,11 @@
    "clv_gate": false
   },
   "value_dog": {
-   "bets": 43,
-   "staked": 215.0,
-   "profit": -14.100000000000001,
-   "clv_n": 43,
-   "clv_sum": 0.26819429999999933,
+   "bets": 44,
+   "staked": 220.0,
+   "profit": -19.1,
+   "clv_n": 44,
+   "clv_sum": 0.2333984999999993,
    "tags": {
     "blowout": {
      "n": 6,
@@ -45690,9 +45795,9 @@
      "lost": 6
     },
     "lost-closing-line": {
-     "n": 18,
+     "n": 19,
      "won": 5,
-     "lost": 9
+     "lost": 10
     },
     "underdog-lost": {
      "n": 21,
@@ -45965,7 +46070,7 @@
  },
  "sports": {
   "basketball_nba": {
-   "last_scanned": "2026-12-14T21:45:28Z",
+   "last_scanned": "2026-12-14T22:00:31Z",
    "bets": 92.0,
    "staked": 481.16999999999996,
    "profit": -61.12
@@ -46193,7 +46298,10 @@
    "last_scanned": "2026-12-14T21:30:38Z"
   },
   "soccer_greece_super_league": {
-   "last_scanned": "2026-12-14T16:45:41Z"
+   "last_scanned": "2026-12-14T16:45:41Z",
+   "bets": 1.0,
+   "staked": 5.0,
+   "profit": -5.0
   },
   "soccer_korea_kleague1": {
    "last_scanned": "2026-12-11T21:30:39Z"
@@ -46274,23 +46382,13 @@
    "last_scanned": "2026-12-13T05:23:02Z"
   },
   "cricket_big_bash": {
-   "last_scanned": "2026-12-14T20:15:28Z"
+   "last_scanned": "2026-12-14T22:00:31Z"
   },
   "soccer_england_efl_cup": {
    "last_scanned": "2026-12-14T17:47:14Z"
   }
  },
  "journal": [
-  {
-   "ts": "2026-12-07T17:30:36Z",
-   "kind": "research",
-   "text": "Research refresh for Mon Dec 7: 4 games, 94 players projected, lineups for 4 games."
-  },
-  {
-   "ts": "2026-12-07T18:00:49Z",
-   "kind": "props",
-   "text": "NBA matchups: 4 games, strongest spots: Andrew Nembhard ast +13% vs MIA; Allen Graves ra -12% vs CHA; Gui Santos ra +11% vs NO. Bought prop odds for MIA@IND (ast, ra, team totals), CHA@TOR (ra, pra, team totals), GS@NO (ra, ast, team totals), BKN@CHI (ast, pra, ra, team totals) (17 credits). Nothing cleared the bar."
-  },
   {
    "ts": "2026-12-07T18:30:39Z",
    "kind": "research",
@@ -47780,6 +47878,16 @@
    "ts": "2026-12-14T21:31:00Z",
    "kind": "research",
    "text": "Research refresh for Mon Dec 14: 11 games, 258 players projected, lineups for 11 games."
+  },
+  {
+   "ts": "2026-12-14T22:00:46Z",
+   "kind": "result",
+   "text": "LOST -$5.00: OFI Crete @ +296 (Kalshi) \u2014 LOST: OFI Crete tied by 0 [lost-closing-line]"
+  },
+  {
+   "ts": "2026-12-14T22:00:55Z",
+   "kind": "props",
+   "text": "NBA matchups: 11 games, strongest spots: Neemias Queta pra +16% vs WSH; Neemias Queta ra +16% vs WSH; Davion Mitchell ast +15% vs CHI. Bought prop odds for WSH@BOS (pra, ra, ast, team totals), NY@HOU (ra, ast, pra, team totals), MIA@CHI (ast, ra, pra, team totals), TOR@CHA (ra, pra, ast, team totals), MIL@DAL (ra, ast, pra, team totals), MIN@UTAH (pra, ast, tpm, ra, team totals), BKN@DET (ra, ast, tpm, pra, team totals), NO@LAL (ra, pra, ast, team totals), ATL@PHX (ra, ast, pra, tpm, team totals), PHI@ORL (ra, pra, team totals), GS@MEM (ast, ra, tpm, team totals) (50 credits). Placed 1: Danny Wolf Over 1.5 @ -128 (FanDuel)"
   }
  ],
  "learned_ids": [
@@ -48005,30 +48113,31 @@
   "857e0394",
   "b94c4bf3",
   "4d422653",
-  "51ec6932"
+  "51ec6932",
+  "4bf93c13"
  ],
  "strategist": null,
- "updated": "2026-12-14T21:45:28Z",
+ "updated": "2026-12-14T22:01:52Z",
  "stats": {
-  "bets": 223,
+  "bets": 224,
   "won": 66,
-  "lost": 143,
-  "shop_n": 171,
-  "shop_avg": 0.0762,
+  "lost": 144,
+  "shop_n": 172,
+  "shop_avg": 0.076,
   "push": 14,
-  "staked": 1227.6,
-  "profit": -148.32,
-  "roi": -0.1208,
+  "staked": 1232.6,
+  "profit": -153.32,
+  "roi": -0.1244,
   "clv": 0.0082,
   "clv_n": 217,
   "clv_no_close": 15,
   "close_mins_median": 14,
   "open": 9,
-  "equity": 107.67
+  "equity": 102.67
  },
  "weights": {
   "value_fav": 1.128,
-  "value_dog": 0.916,
+  "value_dog": 0.879,
   "longshot": 0.886,
   "arb": 1.098,
   "parlay_ev": 1.0,
@@ -48038,7 +48147,7 @@
  "paused": [
   "matchup_under"
  ],
- "dry_scans": 13,
+ "dry_scans": 14,
  "scorecard": {
   "run": 3,
   "current": {
@@ -48075,19 +48184,19 @@
     "profit": -23.5,
     "roi": -0.3917,
     "clv": -0.0055,
-    "open": 0,
+    "open": 1,
     "paused": false
    },
    "value_dog": {
-    "bets": 31,
+    "bets": 32,
     "won": 9,
-    "lost": 16,
+    "lost": 17,
     "push": 6,
-    "staked": 155.0,
-    "profit": 21.0,
-    "roi": 0.1355,
+    "staked": 160.0,
+    "profit": 16.0,
+    "roi": 0.1,
     "clv": 0.0136,
-    "open": 6,
+    "open": 5,
     "paused": false
    },
    "value_fav": {
@@ -48137,7 +48246,7 @@
     "profit": -4.3,
     "roi": -0.0374,
     "clv": -0.0111,
-    "open": 0,
+    "open": 1,
     "paused": false
    },
    "matchup_under": {
@@ -48153,15 +48262,15 @@
     "paused": true
    },
    "value_dog": {
-    "bets": 43,
+    "bets": 44,
     "won": 11,
-    "lost": 26,
+    "lost": 27,
     "push": 6,
-    "staked": 215.0,
-    "profit": -14.1,
-    "roi": -0.0656,
+    "staked": 220.0,
+    "profit": -19.1,
+    "roi": -0.0868,
     "clv": 0.0077,
-    "open": 6,
+    "open": 5,
     "paused": false
    },
    "value_fav": {
