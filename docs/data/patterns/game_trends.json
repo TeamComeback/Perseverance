@@ -100,7 +100,7 @@
      "fam": "h2h",
      "x": "Under is 3-1 in the last 4 lined TOR-CHA meetings (avg -13.8 vs the total)",
      "label": "Under hit 3 of 4 or more in the last meetings (continuation)",
-     "pick": "Under 211.5",
+     "pick": "Under 210.5",
      "proof": {
       "label": "No edge yet",
       "cls": "dim",
@@ -159,26 +159,26 @@
      "score": 0.29
     },
     {
-     "id": "side:h2h_cover_run",
-     "mkt": "side",
-     "bet": "team",
-     "team": "CHA",
-     "fam": "h2h",
-     "x": "CHA is 3-1 against the spread in the last 4 lined meetings",
-     "label": "Team that covered 3 of 4 or better in the last meetings (continuation)",
-     "pick": "CHA -1.5",
+     "id": "total:over_low_gap",
+     "mkt": "total",
+     "bet": "over",
+     "team": null,
+     "fam": "pace",
+     "x": "the total is 10.2 below their recent scoring",
+     "label": "Total 6+ below the two teams' recent scoring",
+     "pick": "Over 210.5",
      "proof": {
       "label": "No edge yet",
       "cls": "dim",
-      "txt": "55-64 (46%) in 119 past games, 9 since it was registered. Head-to-head records tested on 275 games: no sign it predicts anything the line misses",
-      "n": 119,
-      "hit": 0.46218487394957986
+      "txt": "85-95 (47%) in 180 past games, 12 since it was registered",
+      "n": 180,
+      "hit": 0.4722222222222222
      },
      "model": {
-      "txt": "model has CHA by 0.8: right on the number",
+      "txt": "model total 211.2: no lean",
       "agree": null
      },
-     "score": -0.05
+     "score": -0.04
     }
    ],
    "n": 13,
@@ -226,10 +226,10 @@
       "hit": 0.5378151260504201
      },
      "model": {
-      "txt": "model has BKN losing by 7.5 vs a +8.5 line",
-      "agree": true
+      "txt": "model has BKN by -8.4: right on the number",
+      "agree": null
      },
-     "score": 1.55
+     "score": 1.25
     },
     {
      "id": "side:opp_ats_hot",
@@ -248,8 +248,8 @@
       "hit": 0.5149051490514905
      },
      "model": {
-      "txt": "model has DET by 7.5 vs a -8.5 line",
-      "agree": false
+      "txt": "model has DET by 8.4: right on the number",
+      "agree": null
      },
      "score": 0.97
     },
@@ -270,7 +270,7 @@
       "hit": 0.5384615384615384
      },
      "model": {
-      "txt": "model total 211.7: no lean",
+      "txt": "model total 212.3: no lean",
       "agree": null
      },
      "score": 0.87
@@ -292,54 +292,10 @@
       "hit": 0.5066765578635015
      },
      "model": {
-      "txt": "model has BKN losing by 7.5 vs a +8.5 line",
-      "agree": true
+      "txt": "model has BKN by -8.4: right on the number",
+      "agree": null
      },
-     "score": 0.59
-    },
-    {
-     "id": "side:lead:road_dog",
-     "mkt": "side",
-     "bet": "team",
-     "team": "BKN",
-     "fam": "lead",
-     "x": "BKN is a 8.5-point underdog tonight",
-     "label": "Road underdog (fading the home favorite)",
-     "pick": "BKN +8.5",
-     "proof": {
-      "label": "No edge yet",
-      "cls": "dim",
-      "txt": "402-384 (51%) in 786 past games, 25 since it was registered",
-      "n": 786,
-      "hit": 0.5114503816793893
-     },
-     "model": {
-      "txt": "model has BKN losing by 7.5 vs a +8.5 line",
-      "agree": true
-     },
-     "score": 0.14
-    },
-    {
-     "id": "side:ats_hot",
-     "mkt": "side",
-     "bet": "team",
-     "team": "BKN",
-     "fam": "streak",
-     "x": "BKN covered 7 of its last 10",
-     "label": "Team that covered 70%+ of its last 10",
-     "pick": "BKN +8.5",
-     "proof": {
-      "label": "No edge yet",
-      "cls": "dim",
-      "txt": "179-190 (49%) in 369 past games, 21 since it was registered",
-      "n": 369,
-      "hit": 0.48509485094850946
-     },
-     "model": {
-      "txt": "model has BKN losing by 7.5 vs a +8.5 line",
-      "agree": true
-     },
-     "score": 0.13
+     "score": 0.29
     },
     {
      "id": "side:h2h_cover_run",
@@ -358,8 +314,8 @@
       "hit": 0.46218487394957986
      },
      "model": {
-      "txt": "model has DET by 7.5 vs a -8.5 line",
-      "agree": false
+      "txt": "model has DET by 8.4: right on the number",
+      "agree": null
      },
      "score": -0.05
     },
@@ -380,10 +336,54 @@
       "hit": 0.4520547945205479
      },
      "model": {
-      "txt": "model total 211.7: no lean",
+      "txt": "model total 212.3: no lean",
       "agree": null
      },
      "score": -0.1
+    },
+    {
+     "id": "side:lead:road_dog",
+     "mkt": "side",
+     "bet": "team",
+     "team": "BKN",
+     "fam": "lead",
+     "x": "BKN is a 8.5-point underdog tonight",
+     "label": "Road underdog (fading the home favorite)",
+     "pick": "BKN +8.5",
+     "proof": {
+      "label": "No edge yet",
+      "cls": "dim",
+      "txt": "402-384 (51%) in 786 past games, 25 since it was registered",
+      "n": 786,
+      "hit": 0.5114503816793893
+     },
+     "model": {
+      "txt": "model has BKN by -8.4: right on the number",
+      "agree": null
+     },
+     "score": -0.16
+    },
+    {
+     "id": "side:ats_hot",
+     "mkt": "side",
+     "bet": "team",
+     "team": "BKN",
+     "fam": "streak",
+     "x": "BKN covered 7 of its last 10",
+     "label": "Team that covered 70%+ of its last 10",
+     "pick": "BKN +8.5",
+     "proof": {
+      "label": "No edge yet",
+      "cls": "dim",
+      "txt": "179-190 (49%) in 369 past games, 21 since it was registered",
+      "n": 369,
+      "hit": 0.48509485094850946
+     },
+     "model": {
+      "txt": "model has BKN by -8.4: right on the number",
+      "agree": null
+     },
+     "score": -0.17
     }
    ],
    "n": 9,
@@ -405,10 +405,10 @@
      "hit": 0.5378151260504201
     },
     "model": {
-     "txt": "model has BKN losing by 7.5 vs a +8.5 line",
-     "agree": true
+     "txt": "model has BKN by -8.4: right on the number",
+     "agree": null
     },
-    "score": 1.55
+    "score": 1.25
    }
   },
   "401910106": {
@@ -699,7 +699,7 @@
      "fam": "market",
      "x": "Total of 216 or less",
      "label": "Total of 216 or less",
-     "pick": "Under 213.5",
+     "pick": "Under 212.5",
      "proof": {
       "label": "No edge yet",
       "cls": "dim",
@@ -743,7 +743,7 @@
      "fam": "schedule",
      "x": "At least one team on the second night of a back-to-back",
      "label": "At least one team on the second night of a back-to-back",
-     "pick": "Under 213.5",
+     "pick": "Under 212.5",
      "proof": {
       "label": "No edge yet",
       "cls": "dim",
@@ -1048,6 +1048,28 @@
      "score": 0.9
     },
     {
+     "id": "total:tot_steam_over",
+     "mkt": "total",
+     "bet": "over",
+     "team": null,
+     "fam": "market",
+     "x": "Total moved up 2 since the open (230.5 \u2192 232.5)",
+     "label": "Total moved up 1.5+ since the open",
+     "pick": "Over 232.5",
+     "proof": {
+      "label": "Watching \u00b7 small sample",
+      "cls": "gold",
+      "txt": "10-4 (71%) in 14 past games, 9 since it was registered",
+      "n": 14,
+      "hit": 0.7142857142857143
+     },
+     "model": {
+      "txt": "model total 233.3: no lean",
+      "agree": null
+     },
+     "score": 0.58
+    },
+    {
      "id": "side:steam_with",
      "mkt": "side",
      "bet": "team",
@@ -1164,7 +1186,7 @@
      ]
     }
    ],
-   "n": 7,
+   "n": 9,
    "conflict": "Trends split on the side: DAL vs MIL",
    "head": {
     "id": "side:bounce_back",
