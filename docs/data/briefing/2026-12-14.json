@@ -328,15 +328,15 @@
    "start": "2026-12-15T00:00Z",
    "side": "Under",
    "point": 2.5,
-   "dec": 1.69,
-   "am": -145,
-   "conv": 38,
+   "dec": 1.7,
+   "am": -143,
+   "conv": 36,
    "tier": "Pass",
-   "p": 0.588,
-   "p_sim": 0.725,
-   "p_mkt": 0.553,
-   "p_kalshi": 0.531,
-   "ev": -0.007,
+   "p": 0.582,
+   "p_sim": 0.647,
+   "p_mkt": 0.549,
+   "p_kalshi": 0.528,
+   "ev": -0.01,
    "verdict": "Pass \u00b7 Form story: recent form and vs his lines line up; main risk: tonight's spot.",
    "home": "DET",
    "away": "BKN",
@@ -345,11 +345,11 @@
    "team": "DET",
    "opp": "BKN",
    "stat": "reb",
-   "proj": 1.8,
-   "sim": 1.9,
+   "proj": 1.9,
+   "sim": 2.2,
    "ob_ind": 1.5,
    "avg10": 1.7,
-   "minutes": 28.7,
+   "minutes": 29.6,
    "for": [
     {
      "tag": "recent form",
@@ -377,14 +377,14 @@
     },
     {
      "tag": "the numbers",
-     "t": "Sim average 1.9, projection 1.8, last-10 average 1.7 against a line of 2.5; under in 73% of 10,000 simulated games.",
+     "t": "Sim average 2.2, projection 1.9, last-10 average 1.7 against a line of 2.5; under in 65% of 10,000 simulated games.",
      "rec": null
     }
    ],
    "against": [
     {
      "tag": "minutes",
-     "t": "It misses when he plays long: 33 minutes in the games he went over vs 27.5 otherwise. He's projected for 28.7 tonight.",
+     "t": "It misses when he plays long: 33 minutes in the games he went over vs 27.5 otherwise. He's projected for 29.6 tonight.",
      "rec": [
       3069,
       2881
@@ -413,8 +413,8 @@
     "risk": "Against BKN: 4 of 8 under 2.5 (50% vs 75% lately)."
    },
    "play_to": {
-    "floor_dec": 1.701,
-    "floor_am": -143,
+    "floor_dec": 1.718,
+    "floor_am": -139,
     "line": 2.5,
     "next": 1.5
    },
@@ -439,21 +439,20 @@
      "pid": "4278562",
      "name": "Paul Reed",
      "team": "DET",
-     "status": "Day-To-Day",
+     "status": "Out",
      "self": false,
-     "min": 20.8
+     "min": 21.4
     }
    ],
    "kill": [
     "The line reaching 1.5",
-    "The price at 2.5 going past \u2212143",
-    "A change in Paul Reed (day-to-day): the model re-prices on the next run",
+    "The price at 2.5 going past \u2212139",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 2.5,
     "now": 2.5,
-    "kalshi": 0.531
+    "kalshi": 0.528
    },
    "started": false,
    "published": {
@@ -823,7 +822,7 @@
    "p": 0.546,
    "p_sim": 0.666,
    "p_mkt": 0.52,
-   "p_kalshi": 0.515,
+   "p_kalshi": 0.523,
    "ev": -0.012,
    "verdict": "Pass \u00b7 Spot story: tonight's spot and recent form line up; main risk: shot volume.",
    "home": "LAL",
@@ -879,6 +878,14 @@
    ],
    "against": [
     {
+     "tag": "model record",
+     "t": "The market has out-predicted the model on points this season, so lean on the price here.",
+     "rec": [
+      1622,
+      1554
+     ]
+    },
+    {
      "tag": "shot volume",
      "t": "Depends on shot volume: 7.4 shots in the misses vs 4.4 in the hits.",
      "rec": [
@@ -916,7 +923,7 @@
    "market": {
     "open": 7.5,
     "now": 7.5,
-    "kalshi": 0.515
+    "kalshi": 0.523
    },
    "started": false,
    "published": {
@@ -936,11 +943,8 @@
     }
    },
    "first_seen": "2026-12-14T14:17:14Z",
-   "removed": {
-    "at": "2026-12-14T17:47:15Z",
-    "why": "no longer +EV at tonight's line (7.5 at -123)"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "New"
   },
   "p|4594326|pts|Under": {
    "key": "p|4594326|pts|Under",
@@ -1431,9 +1435,9 @@
    "conv": 37,
    "tier": "Pass",
    "p": 0.538,
-   "p_sim": 0.528,
+   "p_sim": 0.527,
    "p_mkt": 0.512,
-   "p_kalshi": 0.491,
+   "p_kalshi": 0.476,
    "ev": -0.009,
    "verdict": "Pass \u00b7 Spot story: tonight's spot and recent form line up; main risk: trend.",
    "home": "DET",
@@ -1443,11 +1447,11 @@
    "team": "DET",
    "opp": "BKN",
    "stat": "pts",
-   "proj": 14.8,
+   "proj": 15.1,
    "sim": 15.2,
    "ob_ind": 15.5,
    "avg10": 15.5,
-   "minutes": 31.9,
+   "minutes": 32.6,
    "for": [
     {
      "tag": "recent form",
@@ -1459,7 +1463,7 @@
     },
     {
      "tag": "tonight's spot",
-     "t": "Against BKN: 5 of 6 under 15.5 (83% vs 55% lately).",
+     "t": "Without Paul Reed: 12 of 15 under 15.5 (80% vs 55% lately).",
      "rec": [
       1372,
       1269
@@ -1509,13 +1513,13 @@
     },
     {
      "tag": "game script",
-     "t": "Game script: the sim has DET winning by 7.5 on average. He goes under in 66% of sims where DET loses by 10+ (15% of games) but 49% when DET wins by 10+ (46%).",
+     "t": "Game script: the sim has DET winning by 8.4 on average. He goes under in 69% of sims where DET loses by 10+ (13% of games) but 50% when DET wins by 10+ (48%).",
      "rec": null
     }
    ],
    "story": {
     "angle": "Spot",
-    "lead": "Against BKN: 5 of 6 under 15.5 (83% vs 55% lately).",
+    "lead": "Without Paul Reed: 12 of 15 under 15.5 (80% vs 55% lately).",
     "risk": "Cooling off: only 1 of his last 5 after a better run before that."
    },
    "play_to": {
@@ -1545,21 +1549,20 @@
      "pid": "4278562",
      "name": "Paul Reed",
      "team": "DET",
-     "status": "Day-To-Day",
+     "status": "Out",
      "self": false,
-     "min": 20.8
+     "min": 21.4
     }
    ],
    "kill": [
     "The line reaching 14.5",
     "The price at 15.5 going past \u2212116",
-    "A change in Paul Reed (day-to-day): the model re-prices on the next run",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 15.5,
     "now": 15.5,
-    "kalshi": 0.491
+    "kalshi": 0.476
    },
    "started": false,
    "published": {
@@ -1704,8 +1707,11 @@
     }
    },
    "first_seen": "2026-12-14T17:16:46Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-12-14T18:17:11Z",
+    "why": "no longer +EV at tonight's line (3.5 at -169)"
+   },
+   "status": "Removed"
   }
  },
  "leans": {
@@ -3380,6 +3386,41 @@
    "kind": "removed",
    "text": "Removed: WSH @ BOS Over 212.5 \u2014 confidence fell 29 \u2192 27",
    "alert": false
+  },
+  {
+   "at": "2026-12-14T18:17:11Z",
+   "key": "p|5107199|pts|Under",
+   "kind": "injury",
+   "text": "Paul Reed day-to-day \u2192 out (Daniss Jenkins Under 15.5 points re-priced: 15.5 at \u2212119, conviction 37)",
+   "alert": false
+  },
+  {
+   "at": "2026-12-14T18:17:11Z",
+   "key": "p|3157465|reb|Under",
+   "kind": "line",
+   "text": "Duncan Robinson: line 2.5 at \u2212145 \u2192 2.5 at \u2212143",
+   "alert": false
+  },
+  {
+   "at": "2026-12-14T18:17:11Z",
+   "key": "p|3157465|reb|Under",
+   "kind": "injury",
+   "text": "Paul Reed day-to-day \u2192 out (Duncan Robinson Under 2.5 rebounds re-priced: 2.5 at \u2212143, conviction 36)",
+   "alert": false
+  },
+  {
+   "at": "2026-12-14T18:17:11Z",
+   "key": "p|4592691|pts|Under",
+   "kind": "back",
+   "text": "Back on the board: Jake LaRavia Under 7.5 points at \u2212123",
+   "alert": false
+  },
+  {
+   "at": "2026-12-14T18:17:11Z",
+   "key": "p|3136193|reb|Under",
+   "kind": "removed",
+   "text": "Removed: Devin Booker Under 3.5 rebounds \u2014 no longer +EV at tonight's line (3.5 at -169)",
+   "alert": true
   }
  ],
  "narratives": [
@@ -3460,7 +3501,7 @@
  },
  "patterns_agent": {
   "day": "2026-12-14",
-  "updated": "2026-12-14T18:00:53Z",
+  "updated": "2026-12-14T18:15:51Z",
   "counts": {
    "Confident": 0,
    "Consider": 0,
@@ -3556,5 +3597,5 @@
   ]
  },
  "patterns_n": 11611,
- "updated": "2026-12-14T18:04:03Z"
+ "updated": "2026-12-14T18:17:11Z"
 }
