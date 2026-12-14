@@ -1881,8 +1881,11 @@
     }
    },
    "first_seen": "2026-12-14T19:04:11Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-12-14T22:46:49Z",
+    "why": "no longer +EV at tonight's line (17.5 at -109)"
+   },
+   "status": "Removed"
   },
   "p|4711272|reb|Under": {
    "key": "p|4711272|reb|Under",
@@ -2245,15 +2248,15 @@
    "start": "2026-12-15T01:30Z",
    "side": "Under",
    "point": 21.5,
-   "dec": 1.79,
-   "am": -127,
+   "dec": 1.8,
+   "am": -125,
    "conv": 37,
    "tier": "Pass",
-   "p": 0.554,
-   "p_sim": 0.484,
-   "p_mkt": 0.526,
-   "p_kalshi": 0.511,
-   "ev": -0.008,
+   "p": 0.55,
+   "p_sim": 0.49,
+   "p_mkt": 0.522,
+   "p_kalshi": 0.494,
+   "ev": -0.01,
    "verdict": "Pass \u00b7 Matchup story: matchup and recent form line up; main risk: tonight's spot.",
    "home": "HOU",
    "away": "NY",
@@ -2263,10 +2266,10 @@
    "opp": "NY",
    "stat": "pts",
    "proj": 21.4,
-   "sim": 21.8,
+   "sim": 21.6,
    "ob_ind": 22.5,
    "avg10": 21.7,
-   "minutes": 33.7,
+   "minutes": 33.8,
    "for": [
     {
      "tag": "recent form",
@@ -2278,7 +2281,7 @@
     },
     {
      "tag": "Vegas",
-     "t": "Vegas team total -5 vs model.",
+     "t": "Vegas team total -6 vs model.",
      "rec": [
       570,
       551
@@ -2320,7 +2323,7 @@
     },
     {
      "tag": "game script",
-     "t": "Game script: the sim has HOU winning by 2.9 on average. He goes under in 62% of sims where HOU loses by 10+ (22% of games) but 42% when HOU wins by 10+ (34%).",
+     "t": "Game script: the sim has HOU winning by 3.1 on average. He goes under in 64% of sims where HOU loses by 10+ (21% of games) but 42% when HOU wins by 10+ (35%).",
      "rec": null
     }
    ],
@@ -2330,8 +2333,8 @@
     "risk": "Without Fred VanVleet: 16 of 58 under 21.5 (28% vs 55% lately)."
    },
    "play_to": {
-    "floor_dec": 1.805,
-    "floor_am": -124,
+    "floor_dec": 1.818,
+    "floor_am": -122,
     "line": 21.5,
     "next": 20.5
    },
@@ -2350,7 +2353,7 @@
      "team": "HOU",
      "status": "Questionable",
      "self": false,
-     "min": 33.8
+     "min": 33.9
     },
     {
      "pid": "2991230",
@@ -2363,14 +2366,14 @@
    ],
    "kill": [
     "The line reaching 20.5",
-    "The price at 21.5 going past \u2212124",
+    "The price at 21.5 going past \u2212122",
     "A change in Jalen Brunson (questionable), Alperen Sengun (questionable): the model re-prices on the next run",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 19.5,
     "now": 21.5,
-    "kalshi": 0.511
+    "kalshi": 0.494
    },
    "started": false,
    "published": {
@@ -2390,11 +2393,8 @@
     }
    },
    "first_seen": "2026-12-14T20:32:08Z",
-   "removed": {
-    "at": "2026-12-14T21:02:09Z",
-    "why": "no longer +EV at tonight's line (20.5 at -104)"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "Past play-to"
   },
   "p|4600663|pts|Under": {
    "key": "p|4600663|pts|Under",
@@ -2565,7 +2565,7 @@
    "p": 0.541,
    "p_sim": 0.47,
    "p_mkt": 0.515,
-   "p_kalshi": 0.487,
+   "p_kalshi": 0.488,
    "ev": -0.01,
    "verdict": "Pass \u00b7 Matchup story: matchup and recent form line up; main risk: simulation.",
    "home": "ORL",
@@ -2691,7 +2691,7 @@
    "market": {
     "open": 20.5,
     "now": 20.5,
-    "kalshi": 0.487
+    "kalshi": 0.488
    },
    "started": false,
    "published": {
@@ -3417,15 +3417,15 @@
    "am": -101,
    "conv": 29,
    "tier": "Pass",
-   "p": 0.484,
-   "p_sim": 0.525,
+   "p": 0.483,
+   "p_sim": 0.523,
    "p_mkt": 0.479,
    "p_kalshi": null,
    "ev": -0.038,
    "verdict": "Pass \u00b7 Price story: the numbers are the case; main risk: schedule.",
    "home": "CHA",
    "away": "TOR",
-   "why": "Sim: TOR by 2.2 on average (TOR 107.2, CHA 105.0) \u00b7 TOR -1.5 covers in 52% of sims vs 48% DraftKings",
+   "why": "Sim: TOR by 2.0 on average (TOR 107.5, CHA 105.5) \u00b7 TOR -1.5 covers in 52% of sims vs 48% DraftKings",
    "for": [],
    "against": [
     {
@@ -3440,7 +3440,7 @@
     "risk": "Schedule spot favors CHA by 1.8 (rest and travel)."
    },
    "play_to": {
-    "floor_dec": 2.066,
+    "floor_dec": 2.07,
     "floor_am": 107,
     "line": null,
     "next": -2.5
@@ -3453,6 +3453,14 @@
      "status": "Out",
      "self": false,
      "min": 31.7
+    },
+    {
+     "pid": "5093267",
+     "name": "Collin Murray-Boyles",
+     "team": "TOR",
+     "status": "Out",
+     "self": false,
+     "min": 22.2
     }
    ],
    "kill": [
@@ -5218,6 +5226,34 @@
    "kind": "line",
    "text": "PHI -1.5 (PHI @ ORL): line -2.5 at \u2212104 \u2192 -1.5 at \u2212115",
    "alert": false
+  },
+  {
+   "at": "2026-12-14T22:46:49Z",
+   "key": "p|3202|pts|Under",
+   "kind": "back",
+   "text": "Back on the board: Kevin Durant Under 21.5 points at \u2212125",
+   "alert": false
+  },
+  {
+   "at": "2026-12-14T22:46:49Z",
+   "key": "p|3202|pts|Under",
+   "kind": "line",
+   "text": "Kevin Durant: line 21.5 at \u2212127 \u2192 21.5 at \u2212125",
+   "alert": false
+  },
+  {
+   "at": "2026-12-14T22:46:49Z",
+   "key": "p|4433083|pts|Under",
+   "kind": "removed",
+   "text": "Removed: Cam Spencer Under 16.5 points \u2014 no longer +EV at tonight's line (17.5 at -109)",
+   "alert": true
+  },
+  {
+   "at": "2026-12-14T22:46:49Z",
+   "key": "g|401910104|spread|away",
+   "kind": "injury",
+   "text": "Collin Murray-Boyles ruled out (TOR -1.5 (TOR @ CHA) re-priced: -1.5 at \u2212101, conviction 29)",
+   "alert": false
   }
  ],
  "narratives": [
@@ -5316,7 +5352,7 @@
  },
  "patterns_agent": {
   "day": "2026-12-14",
-  "updated": "2026-12-14T22:30:50Z",
+  "updated": "2026-12-14T22:45:47Z",
   "counts": {
    "Confident": 0,
    "Consider": 0,
@@ -5412,5 +5448,5 @@
   ]
  },
  "patterns_n": 11611,
- "updated": "2026-12-14T22:31:47Z"
+ "updated": "2026-12-14T22:46:49Z"
 }
