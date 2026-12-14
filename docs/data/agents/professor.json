@@ -1,35 +1,10 @@
 {
- "updated": "2026-12-13T19:10:00Z",
+ "updated": "2026-12-14T10:35:39Z",
  "by": "professor",
- "summary": "Nothing stuck: 6 of 7 lab cards are rejected, and live-total-stack is the only one alive (gain +0.0071, z 1.17 vs bar 2.333, retest about Dec 20). Counter-check: in my re-score of live rows, sim edges made +41.0 units on 828 bets over 32 days, but 27.9 came from the best 3 days (day z 1.35), so the live edge is unproven. No new card (weekly cap used, no dry runs). Next week: Q4 close-game late fouling on overs; moneyline sim gap weighted by time left; the total-stack retest. Calibrated sim 0.6456 vs market 0.6497, but agent ROI -12.2% and bankroll $112.35 (from $187.92).",
+ "summary": "Nothing stuck and nothing new was tested: 6 of 7 lab cards are rejected, live-stack-total waits for its Dec 20 retest, and the weekly card cap is full (no dry runs). Bankroll is $107.67 against $187.41 seven days ago and agent ROI is -12.1%, while closing-line value holds at +0.87% and the prop model gap improved from 0.0311 to 0.0290. Needs your OK: the Overseer ledger re-logs old commits (294 code entries, 79 unique), so its 300 slots cover only about 2 days and changes drop off long before their 7 or 14-day review; the fix is to keep seen_commits in time order, not sorted by hash (agent/overlearn.py). Next card once the cap frees on Dec 17: close Q4 games go over more than priced because of late fouling; a prop dataset for the lab is also a build request.",
  "cards": [],
  "retire": [],
- "strategist_notes": "Do not size up on live edges: +9.3% sim / +9.9% script headline, but my re-score (3% edge, one bet per game side) gives about +5% with day z 1.35 / 1.76 and most units from 3 days. No setting has new lab support. Overseer says Skeptic is not ready (15 of 40 holds, all made after placement). For prop_max_bets 3, state what new evidence would change it. prop-market-shrink backtest is the props item to watch.",
- "patterns_notes": "Top cards are one trend (RA under, total 216 or less; n 259, hit 55.6%, ROI +3.7%, not past correction) in one game, BOS@BKN: one lead, and lines may already price it. White shows under 7.5 but the line is now 8.5 (my last note wrongly named Wolf). TOR@OKC lists both sides of one over/under trend (n 75, 60% vs 40%, no edge). Total-moved-up 75% is n 12: noise. Trend hot/cold and ATS records are not priced against lines.",
- "hall_notes": [
-  {
-   "id": "live-stack-ml",
-   "lesson": "Blending sim and script did not beat the live moneyline price (gain -0.0015, z -0.03). Positive bet ROI (+10.3%, z 1.05) without log-loss gain is not evidence."
-  },
-  {
-   "id": "live-stack-spread",
-   "lesson": "The blend did not fix sim overconfidence on spreads (gain -0.0024, ROI 0.0% on 119 bets). Treat live spread disagreement as noise."
-  },
-  {
-   "id": "live-ml-dogs",
-   "lesson": "An odds band found by looking back gave only 26 out-of-sample bets (z 0.34). Narrow slices starve the test."
-  },
-  {
-   "id": "live-total-pace-gap",
-   "lesson": "Pace versus the pregame total added nothing over the live over price (gain -0.0218, z -1.95). Early pace looks priced."
-  },
-  {
-   "id": "live-spread-surprise-gap",
-   "lesson": "Score surprise versus the pregame spread added nothing (gain -0.0099, z -1.99). Do not flip the sign and retry on the same rows."
-  },
-  {
-   "id": "live-total-blowout-bench",
-   "lesson": "Lead size in Q3-Q4 added nothing over the live over price (gain -0.0070, z -0.98). Do not retune the 12-point cutoff on the same rows."
-  }
- ]
+ "strategist_notes": "No new lab support for any setting; live-stack-total retests Dec 20. 7d: equity 187.41 to 107.67, ROI -7.2% to -12.1%, CLV +1.17% to +0.87% (inside tolerance), prop gap 0.0311 to 0.0290 but still behind the market. Do not size up. prop-market-shrink is still untested. Do not cite Overseer ledger verdicts: duplicate commit entries push changes out before review. Skeptic holds are 15 of 40.",
+ "patterns_notes": "All 8 top cards are one trend (RA under, total 216 or less: n 267, hit 55.4%, ROI +3.4%, not past correction, Building): treat as one lead, and lines may already price it. Current lines differ from the card on some (LeBron 11.5 to 12.5, Bane 7.5 to 8.5): re-check price before reading edge. 0 Confident cards today.",
+ "hall_notes": []
 }
