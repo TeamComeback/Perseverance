@@ -18,8 +18,13 @@ A live prop is worth taking only when all hold (owner, Dec 14):
   5. the player has played 6+ minutes or it is past the 1st quarter (the 6-12 minute calls were Orion's worst);
   6. it qualified on two looks in a row (not a stale or thin quote).
 
-Phone alerts (owner, Dec 14): when a pick first qualifies, an update when its chance moves 10+ points, and a
+Phone alerts (owner, Dec 14-15): when a pick first qualifies, an update when its chance moves 10+ points, and a
 halftime and end-of-Q3 roundup per game with every pick's chance now. Nightly cap on new picks.
+Any prop on the board can qualify, in three kinds: "Your bet" (a leg he holds), "Pregame pick" (on tonight's pregame
+list, same side) and "Orion's find" (anything else). A find needs 60%+ to hit, the pregame sims at 50%+ on that side
+AND the live game script backing it (the other kinds keep the 55% bar). Just a few alerts a game, spread through it:
+1 by the end of Q1, 2 by the end of Q2, 3 after, 6+ game minutes apart, at most 2 chance-moved updates a game; his own
+bets and pregame picks take a slot before a find does. Cards are laid out like the 2H-Comeback halftime alerts.
 
 The live re-sim (tools/orion_resim.js, the dashboard's possession engine run from the live score, clock and each
 player's minutes so far) is scored in SHADOW next to the calibrated chance; it does not move a pick until it beats it.
@@ -44,6 +49,48 @@ W_NO_KALSHI = 0.25        # weight vs the book's own no-vig price where Kalshi h
 BUCKETS = ((0, 6, "0-6"), (6, 12, "6-12"), (12, 24, "12-24"), (24, 99, "24+"))
 ARCH_MAX = 20000
 MOVE_ALERT = 0.10
+FIND_MIN = 0.60            # owner, Dec 15: a prop he has NOT bet or been told about is an "Orion's find" and needs 60%+
+FIND_PRE_MIN = 0.50        # ... with the pregame sims at 50%+ on that side, and tonight's game script backing it
+GAME_ALERTS = 3            # owner, Dec 15: just a few phone alerts a game
+PACE = {1: 1, 2: 2}        # new-pick alerts allowed by the end of each quarter (3 from the 3rd on): never all three in the 1st
+PACE_GAP = 6.0             # and at least 6 game minutes between two of them
+MOVE_CAP = 2               # chance-moved updates a game
+KIND_NAME = {"bet": "Your bet", "pregame": "Pregame pick", "find": "Orion's find"}
+BOOK_SHORT = {"draftkings": "DK", "fanduel": "FD", "williamhill_us": "Caesars", "betmgm": "MGM", "kalshi": "Kalshi"}
+
+
+def elapsed(period, clock):
+    """Game minutes played, from the period and the clock (seconds left in it)."""
+    period = int(period or 1)
+    if period <= 4:
+        return (period - 1) * 12 + (12 - (clock or 0) / 60.0)
+    return 48 + (period - 5) * 5 + (5 - (clock or 0) / 60.0)
+
+
+def held_keys():
+    """The owner's open legs as (player id or name, stat, side)."""
+    from . import orion as O
+    ks = set()
+    try:
+        for h in O.held_bets():
+            sd = str(h.get("side") or "").lower()
+            if h.get("stat") in OWNER_STATS and sd in ("over", "under"):
+                for x in (h.get("player_id"), h.get("player")):
+                    if x:
+                        ks.add((str(x).lower(), h["stat"], sd))
+    except Exception:
+        pass
+    return ks
+
+
+def kind_of(r, WL, HK):
+    """bet = a leg he holds; pregame = on tonight's pregame list on this side; find = Orion's own."""
+    if (str(r["pid"]).lower(), r["stat"], r["side"]) in HK or (str(r.get("name") or "").lower(), r["stat"], r["side"]) in HK:
+        return "bet"
+    wl = WL.get(f"{r['pid']}|{r['stat']}")
+    if wl and not wl.get("conflict") and wl["side"] == r["side"]:
+        return "pregame"
+    return "find"
 
 
 def _L(p):
@@ -104,7 +151,7 @@ def fit(arch):
 
 
 # ----------------------------------------------------------------------------------------------- graded archive
-# Compact rows, all nights: [day, stat, side, p_model, p_price, min, period, won, p_resim, src, p_cal, units, label]
+# Compact rows, all nights: [day, stat, side, p_model, p_price, min, period, won, p_resim, src, p_cal, units, label, kind]
 #   src: "k" Kalshi shadow call, "pick" a worth-taking pick (p_price = the book's implied chance at the price taken)
 def archive_add(rows):
     db = store.load(ARCH, None) or {"rows": [], "ids": []}
@@ -128,7 +175,7 @@ def call_row(c):
 def pick_row(k):
     won = k.get("graded") == "won"
     return ("pick:" + k["id"], [k["id"][:10], k["stat"], k["side"], k.get("p_model"), round(1 / k["dec"], 4), k.get("min"), k.get("period"),
-                                won, k.get("p_rs"), "pick", k.get("p"), k.get("units"), k.get("label")])
+                                won, k.get("p_rs"), "pick", k.get("p"), k.get("units"), k.get("label"), k.get("kind") or "pregame"])
 
 
 def _agg(rows, price_i=4, units_i=11):
@@ -162,6 +209,7 @@ def records(db):
            "nights": len({r[0] for r in kk})}
     for lab in ("Confident", "Consider"):
         out["by_label"][lab] = _agg([r for r in P if (r[12] or "").startswith(lab)])
+    out["by_kind"] = {kd: _agg([r for r in P if (r[13] if len(r) > 13 else "pregame") == kd]) for kd in ("bet", "pregame", "find")}
     for q in (1, 2, 3, 4):
         out["by_period"][f"q{q}"] = _agg([r for r in kk if min(r[6] or 4, 4) == q])
     for st_ in KALSHI_STATS:
@@ -494,7 +542,9 @@ def run(live, K, st, P, client, budget, now, day_key, D, log=print):
                           "game": L["lbl"], "ratio": round(X["ratio"], 2)})
     # judge every priced line
     ok_rows = []
+    HK = held_keys()
     for r in board:
+        r["kind"] = kind_of(r, WL, HK)
         why, fail = judge(r, WL, live, states, P)
         r["why"], r["fail"] = why, fail
         if not fail:
@@ -507,9 +557,11 @@ def run(live, K, st, P, client, budget, now, day_key, D, log=print):
             best[k] = r
     picks = st.setdefault("picks", {})
     pend = st.setdefault("pend", {})
-    new_alerts, made = [], 0
+    new_alerts, made = [], 0                              # alerts: (key, title, body lines, priority), like the 2H cards
     today_n = sum(1 for k in picks if k.startswith(day_key))
-    for k, r in best.items():
+    slots = st.setdefault("slots", {})
+    # his own bets and pregame picks first, then Orion's finds, each by edge
+    for k, r in sorted(best.items(), key=lambda kv: (kv[1]["kind"] == "find", -kv[1]["edge"])):
         if k in picks:
             continue
         first = pend.get(k)
@@ -519,11 +571,21 @@ def run(live, K, st, P, client, budget, now, day_key, D, log=print):
             continue
         if today_n + made >= P.get("pick_cap", 20):
             continue
+        # a few alerts a game, spread through it: 1 by the end of Q1, 2 by the end of Q2, 3 after, 6+ game minutes apart
+        S = slots.setdefault(f"{day_key}|{r['eid']}", {"n": 0, "last": None, "moves": 0})
+        el = elapsed(r["period"], r["clock"])
+        if S["n"] >= min(GAME_ALERTS, PACE.get(r["period"], GAME_ALERTS)):
+            continue
+        if S["last"] is not None and el - S["last"] < PACE_GAP:
+            continue
         r["label"] = label(r)
         pk_ = dict(r, id=k, at=store.iso(now), at_first=first, p_alerted=r["p"], p_now=r["p"], am=O.am(r["dec"]))
         picks[k] = pk_; made += 1
-        new_alerts.append((f"orion-pick-{k}", pick_text(pk_, live)))
+        S["n"] += 1; S["last"] = round(el, 2)
+        new_alerts.append((f"orion-pick-{k}",) + pick_card(pk_, live))
     st["pend"] = {k: v for k, v in pend.items() if k in best and k not in picks}
+    cut_ = (now - timedelta(days=3)).strftime("%Y-%m-%d")
+    st["slots"] = {k: v for k, v in slots.items() if k[:10] >= cut_}
     # open picks: chance now, 10+ point moves, roundups
     for k, pk_ in picks.items():
         if pk_.get("graded") or pk_["eid"] not in live:
@@ -546,20 +608,26 @@ def run(live, K, st, P, client, budget, now, day_key, D, log=print):
         H.append([store.iso(now)[:16], round(p_now, 3), X["cur"]])
         pk_["trail"] = H[-60:]
         if abs(p_now - pk_["p_alerted"]) >= MOVE_ALERT:
+            S = slots.setdefault(f"{day_key}|{pk_['eid']}", {"n": 0, "last": None, "moves": 0})
+            if S.get("moves", 0) >= MOVE_CAP:
+                continue                                    # a few alerts a game: the board still shows the chance
+            S["moves"] = S.get("moves", 0) + 1
             arrow = "▲" if p_now > pk_["p_alerted"] else "▼"
-            new_alerts.append((f"orion-move-{k}-{round(p_now * 20)}", f"{arrow} {pk_['name']} {pk_['side'].title()} {pk_['line']:g} {STAT_NAME[pk_['stat']]}: "
-                              f"{round(p_now * 100)}% to hit now (was {round(pk_['p_alerted'] * 100)}%) · {X['cur']:g} so far · {live[pk_['eid']]['box']['detail']}"))
+            bx = live[pk_["eid"]]["box"]
+            new_alerts.append((f"orion-move-{k}-{round(p_now * 20)}", f"{arrow} {pk_['name']} {pk_['side'].title()} {pk_['line']:g} {STAT_NAME[pk_['stat']]}: {round(p_now * 100)}% now",
+                               [f"{bx['away']} {bx['as']} @ {bx['home']} {bx['hs']} · {bx['detail']}",
+                                f"{round(p_now * 100)}% to hit now (was {round(pk_['p_alerted'] * 100)}%) · {X['cur']:g} so far"], 3))
             pk_["p_alerted"] = round(p_now, 4)
     new_alerts += roundups(live, picks, st, day_key)
     sent = 0
     if new_alerts:
         try:
             from . import alerts as AL
-            sent = AL.send(new_alerts, title="Orion · live props")
+            sent = AL.send_cards(new_alerts)
         except Exception as e:
             log(f"[orion] alert failed: {e}")
         seen = {x.get("key") for x in st.get("alerts") or []}
-        st["alerts"] = ((st.get("alerts") or []) + [{"at": store.iso(now), "key": a, "text": t, "kind": "board"} for a, t in new_alerts if a not in seen])[-80:]
+        st["alerts"] = ((st.get("alerts") or []) + [{"at": store.iso(now), "key": a, "text": f"{t} · " + " · ".join(b), "kind": "board"} for a, t, b, _ in new_alerts if a not in seen])[-80:]
     # the board shown on the tab: every line that passes, then the closest misses at 55%+
     ok_sorted = sorted(best.values(), key=lambda r: -r["edge"])
     near = sorted([r for r in board if r["fail"] and r["p"] >= MIN_PCT and r["edge"] > 0], key=lambda r: -r["edge"])[:10]
@@ -581,7 +649,7 @@ def _nv_now(st, pk_):
 
 def _slim(r):
     return {k: r.get(k) for k in ("eid", "pid", "name", "team", "stat", "side", "line", "book", "dec", "p", "p_model", "p_kalshi", "p_rs", "ref",
-                                   "edge", "cur", "min", "period", "clock", "game", "why", "fail")}
+                                   "edge", "cur", "min", "period", "clock", "game", "why", "fail", "kind")}
 
 
 def judge(r, WL, live, states, P):
@@ -594,8 +662,11 @@ def judge(r, WL, live, states, P):
         return why, "not an allowed book"
     long_ = r["p"] < MIN_PCT
     bar = P.get("pick_edge", 0.04) + (0.03 if long_ else 0)
+    kind = r.get("kind") or "pregame"
     if r["p"] < LONG_MIN:
         return why, f"only {round(r['p'] * 100)}% to hit"
+    if kind == "find" and r["p"] < FIND_MIN:
+        return why, f"a find needs {round(FIND_MIN * 100)}%+ (has {round(r['p'] * 100)}%)"
     if r["edge"] < bar:
         return why, f"edge {r['edge'] * 100:+.0f} pts, needs {bar * 100:.0f}"
     why.append(f"{round(r['p'] * 100)}% to hit vs {round(100 / r['dec'])}% in the price")
@@ -607,17 +678,19 @@ def judge(r, WL, live, states, P):
             return why, f"pregame says {wl['side']} ({', '.join(wl['src'])})"
         why.append(f"pregame {side} ({', '.join(wl['src'])}{' · ' + wl['tier'] if wl.get('tier') else ''})")
     elif pc is not None:
-        if pc < 0.45:
+        if pc < (FIND_PRE_MIN if kind == "find" else 0.45):
             return why, f"pregame sims {round(pc * 100)}% on this side"
         why.append(f"pregame sims {round(pc * 100)}% on this side")
+    elif kind == "find":
+        return why, "no pregame read on this prop"
     if r["min"] < 6 and r["period"] <= 1:
         return why, "too early (under 6 minutes played)"
-    if long_:
+    if long_ or kind == "find":
         L = live[r["eid"]]
         ok, sw = script_fits(side, L["gl"], L["pre_tot"], r.get("ratio", 1.0))
         if not ok:
-            return why, "longshot, game script doesn't back it"
-        why.append("longshot that fits the script: " + sw)
+            return why, ("longshot, game script doesn't back it" if long_ else "game script doesn't back it")
+        why.append(("longshot that fits the script: " if long_ else "game script backs it: ") + sw)
     if r["ref"] == "book":
         why.append("no Kalshi market: checked against the book's own fair price")
     elif r.get("p_kalshi") is not None:
@@ -634,10 +707,23 @@ def label(r):
 
 def pick_text(k, live):
     bx = live[k["eid"]]["box"]
-    bk = {"draftkings": "DK", "fanduel": "FD", "williamhill_us": "Caesars", "betmgm": "MGM", "kalshi": "Kalshi"}.get(k["book"], k["book"])
+    bk = BOOK_SHORT.get(k["book"], k["book"])
     pre = next((w for w in k["why"] if w.startswith("pregame")), "")
     return (f"{k['label']} · {bx['away']} @ {bx['home']} {bx['detail']} · {k['name']} {k['side'].title()} {k['line']:g} {STAT_NAME[k['stat']]} · "
             f"{round(k['p'] * 100)}% to hit · {bk} {k['am']} ({round(100 / k['dec'])}%) · {k['cur']:g} so far" + (f" · {pre}" if pre else ""))
+
+
+def pick_card(k, live):
+    """The phone card, laid out like the 2H halftime alerts: a short headline, then one fact per line."""
+    bx = live[k["eid"]]["box"]
+    bk = BOOK_SHORT.get(k["book"], k["book"])
+    kn = KIND_NAME.get(k.get("kind") or "pregame", "Pick")
+    title = f"{kn}: {k['name']} {k['side'].title()} {k['line']:g} {STAT_NAME[k['stat']]}"
+    lines = [f"{bx['away']} {bx['as']} @ {bx['home']} {bx['hs']} · {bx['detail']}",
+             f"{round(k['p'] * 100)}% to hit · {bk} {k['am']} ({round(100 / k['dec'])}% in the price) · edge +{k['edge'] * 100:.0f} pts · {k['label']}",
+             f"{k['cur']:g} so far in {round(k['min'])} min"]
+    lines += [w[0].upper() + w[1:] for w in k["why"] if w.startswith(("pregame", "game script", "longshot"))]
+    return title, lines, 4
 
 
 def roundups(live, picks, st, day_key):
@@ -660,8 +746,8 @@ def roundups(live, picks, st, day_key):
             continue
         lines = [f"{k['name']} {k['side'].title()} {k['line']:g} {STAT_NAME[k['stat']]}: {round(k['p_now'] * 100)}% now "
                  f"({k.get('cur_now', k['cur']):g} so far, was {round(k['p'] * 100)}%)" for k in mine]
-        out.append((f"orion-roundup-{day_key}-{eid}-{stage}", f"{'Halftime' if stage == 'half' else 'End of Q3'} · {bx['away']} {bx['as']} @ {bx['home']} {bx['hs']} · "
-                    + " | ".join(lines)))
+        out.append((f"orion-roundup-{day_key}-{eid}-{stage}", f"{'Halftime' if stage == 'half' else 'End of Q3'} · {bx['away']} {bx['as']} @ {bx['home']} {bx['hs']}",
+                    lines, 3))
     st["roundups"] = {k: v for k, v in R.items() if k[:10] >= (store.now() - timedelta(days=3)).strftime("%Y-%m-%d")}
     return out
 
