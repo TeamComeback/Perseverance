@@ -46,7 +46,8 @@ PROTECTED_FILES = ["agent/nba_model.py", "agent/props.py", "agent/market.py", "a
                    "agent/brain.py", "agent/learn.py", "agent/conviction.py", "agent/convmodel.py", "agent/team_model.py",
                    "agent/research.py", "agent/edgelab.py", "agent/orion.py", "agent/sentinel.py", "agent/promotions.py",
                    "docs/sim.js", "tools/sim_all.js"]
-PROTECTED_WORDS = re.compile(r"ALLOWED_BOOKS|MIN_STAKE|min_stake|kelly|bankroll|sharp.*bettable|paper.?money|K_INC|FDR_Q|place_bet|"
+PROTECTED_WORDS = re.compile(r"RESERVE_CREDITS|RUN_CAP|BACKTEST_MONTHLY|SHARP_MONTHLY|SHARP_DAILY|MONTHLY_CREDITS|SHADOW_MK_DAILY|RANGES|SURPLUS_MIN|"
+                             r"ALLOWED_BOOKS|MIN_STAKE|min_stake|kelly|bankroll|sharp.*bettable|paper.?money|K_INC|FDR_Q|place_bet|"
                              r"def stake|stake_for|w_dvp|w_sim|w_h2h", re.I)
 
 
@@ -69,8 +70,8 @@ def _run(cmd, timeout=900, cwd=None):
 def eligible(issue):
     """Code-fixable pipeline or data-integrity problems. Not performance (C), credits (D), holds (the guard working) or learning."""
     iid = issue.get("id", "")
-    return (issue.get("family") in ("A", "B") and not iid.startswith(("hold-", "credit-", "gh-failures", "books-changed"))
-            and not issue.get("fix"))
+    return ((issue.get("family") in ("A", "B") or iid.startswith("credit-waste-"))        # buying the same odds twice is a code bug
+            and not iid.startswith(("hold-", "credit-spike", "credits-", "gh-failures", "books-changed")) and not issue.get("fix"))
 
 
 def queue(st=None):

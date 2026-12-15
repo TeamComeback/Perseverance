@@ -710,6 +710,10 @@
   "engineer_log.json": {
    "name": "Overseer's Engineer: fixes, merges and sample-test results",
    "fresh_h": 72
+  },
+  "credit_plan.json": {
+   "name": "Credit plan: caps, return per credit, waste, cycle end",
+   "fresh_h": 3
   }
  },
  "desks": [
@@ -2250,6 +2254,24 @@
    ],
    "writes": [
     "engineer_log.json"
+   ]
+  },
+  {
+   "id": "credits",
+   "company": "ops",
+   "title": "Credit Planner",
+   "code": [
+    "agent/credits.py"
+   ],
+   "job": "Makes sure the Odds API credits are used well, every pulse and for free. Plans the cycle (what the bet jobs normally need, what is spare), steers only the research and shadow jobs (Orion, steals/blocks lines, the sharp reference) inside fixed daily ranges, tracks what each sport's board cost against the bets and closing-line value it bought, flags the same game's odds being bought twice, and opens Orion's ceiling when credits would otherwise expire at cycle end. Never touches the bet-placing jobs, the reserve or your caps.",
+   "reads": [
+    "budget.json",
+    "state.json",
+    "synapse.json",
+    "orion.json"
+   ],
+   "writes": [
+    "credit_plan.json"
    ]
   }
  ],

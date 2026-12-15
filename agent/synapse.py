@@ -679,7 +679,11 @@ def shadow_pull(ctx, log=print):
     if budget.locked():
         return 0
     used = (budget.b.get("jobs_day") or {}).get("shadowmk", 0)
-    room = SHADOW_MK_DAILY - used
+    try:                                                        # the credit planner may trim this (fixed range 30-120 a day)
+        from . import credits as CR
+        room = CR.cap("shadowmk", SHADOW_MK_DAILY) - used
+    except Exception:
+        room = SHADOW_MK_DAILY - used
     if room < 2:
         return 0
     budget.allowance = min(budget.allowance, room)
