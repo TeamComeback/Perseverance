@@ -297,7 +297,8 @@ def scoreboard(db):
     """Per link: does the shadow number beat the live one? (mean absolute miss, how often closer, market log loss)."""
     out = {}
     acc = defaultdict(lambda: {"n": 0, "ae_b": 0.0, "ae_s": 0.0, "closer": 0, "dir_n": 0, "dir_ok": 0,
-                               "ln": 0, "ll_mkt": 0.0, "ll_model": 0.0, "ll_blend": 0.0, "bets": 0, "won": 0, "pl": 0.0})
+                               "ln": 0, "ll_mkt": 0.0, "ll_model": 0.0, "ll_blend": 0.0, "bets": 0, "won": 0, "pl": 0.0,
+                               "dn": 0, "d1": 0.0, "d2": 0.0})      # paired gains (live miss - shadow miss) for the test
     for day, v in (db.get("days") or {}).items():
         for r in v.get("rows", []):
             if "actual" not in r:
@@ -305,19 +306,28 @@ def scoreboard(db):
             a = acc[r["kind"]]; y = r["actual"]
             a["n"] += 1; a["ae_b"] += abs(r["base"] - y); a["ae_s"] += abs(r["shadow"] - y)
             if r["shadow"] != r["base"]:
+                g_ = abs(r["base"] - y) - abs(r["shadow"] - y)
+                a["dn"] += 1; a["d1"] += g_; a["d2"] += g_ * g_
                 a["dir_n"] += 1
                 a["dir_ok"] += (y - r["base"]) * (r["shadow"] - r["base"]) > 0
                 a["closer"] += abs(r["shadow"] - y) < abs(r["base"] - y)
             if r.get("line") is not None and r.get("p_model") is not None and y != r["line"]:
                 yo = 1 if y > r["line"] else 0
                 a["ln"] += 1; a["ll_mkt"] += _ll(r["p_mkt"], yo); a["ll_model"] += _ll(r["p_model"], yo)
-                a["ll_blend"] += _ll(0.5 * r["p_mkt"] + 0.5 * r["p_model"], yo)
+                lb = _ll(0.5 * r["p_mkt"] + 0.5 * r["p_model"], yo)
+                a["ll_blend"] += lb
+                g_ = _ll(r["p_mkt"], yo) - lb                            # blend beats the market by this much
+                a["dn"] += 1; a["d1"] += g_; a["d2"] += g_ * g_
                 for side, pm, price in (("o", r["p_model"], r.get("best_over")), ("u", 1 - r["p_model"], r.get("best_under"))):
                     if price and pm * price - 1 >= 0.05:
                         win = yo if side == "o" else 1 - yo
                         a["bets"] += 1; a["won"] += win; a["pl"] += (price - 1) if win else -1
+    pv = {}
     for k, a in acc.items():
-        o = {"n": a["n"], "miss_live": round(a["ae_b"] / a["n"], 3) if a["n"] else None,
+        pv[k] = _p_gain(a["dn"], a["d1"], a["d2"])
+    passed = _bh([(k, p) for k, p in pv.items() if p is not None and k != "tov"], FDR_Q)
+    for k, a in acc.items():
+        o = {"n": a["n"], "p": None if pv[k] is None else round(pv[k], 4), "fdr_pass": k in passed, "miss_live": round(a["ae_b"] / a["n"], 3) if a["n"] else None,
              "miss_shadow": round(a["ae_s"] / a["n"], 3) if a["n"] else None,
              "moved": a["dir_n"], "right_way": round(a["dir_ok"] / a["dir_n"], 3) if a["dir_n"] else None}
         if a["ln"]:
@@ -329,16 +339,42 @@ def scoreboard(db):
     return out
 
 
+FDR_Q = 0.10     # Dec 14 2026 (owner, "game and probability theory"): the links are tested together, Benjamini-Hochberg
+
+
+def _p_gain(n, s1, s2):
+    """One-sided p-value that the shadow's mean gain over the live number is above zero (paired, normal approximation)."""
+    if n < 20:
+        return None
+    m = s1 / n
+    var = max(s2 / n - m * m, 1e-12) * n / (n - 1)
+    z = m / math.sqrt(var / n)
+    return 0.5 * math.erfc(z / math.sqrt(2))
+
+
+def _bh(ps, q):
+    s = sorted(ps, key=lambda t: t[1])
+    m, k = len(s), 0
+    for i, (_, p) in enumerate(s, 1):
+        if p <= q * i / m:
+            k = i
+    return {x for x, _ in s[:k]}
+
+
 def _verdict(k, o):
+    """A link 'helps' only when its own record is good AND it survives the correction for testing every link at once:
+    with seven or more links running, one would look good by luck alone."""
     if k in ("stl", "blk"):
         if (o.get("lines") or 0) < 300:
             return f"collecting ({o.get('lines') or 0} graded lines of 300 needed)"
-        return "beats the market" if o["ll_blend"] < o["ll_market"] - 0.002 else "market still better"
+        good = o["ll_blend"] < o["ll_market"] - 0.002
+        return "beats the market" if good and o.get("fdr_pass") else "market still better" if not good else "promising, not yet beyond luck"
     if k == "tov":
         return "context only"
     if (o.get("moved") or 0) < 150:
         return f"collecting ({o.get('moved') or 0} of 150 moved projections)"
-    return "helps" if (o["miss_shadow"] < o["miss_live"] and (o["right_way"] or 0) > 0.52) else "no help yet"
+    good = o["miss_shadow"] < o["miss_live"] and (o["right_way"] or 0) > 0.52
+    return "helps" if good and o.get("fdr_pass") else "promising, not yet beyond luck" if good else "no help yet"
 
 
 # ---------------------------------------------------------------------------------------------- second halves
@@ -443,11 +479,17 @@ def h2_live_shadow():
             adj = ((P.get(g["home"]) or {}).get("h2", 0) - (P.get(g["away"]) or {}).get("h2", 0)) * (fr / 0.5)
             p_sh = script.phi((base["mu"] + adj) / (script.SD_MARGIN * math.sqrt(fr)))
             y = 1 if fin[1] > fin[0] else 0
-            acc["n"] += 1; acc["ll_base"] += _ll(base["win"], y); acc["ll_shadow"] += _ll(p_sh, y)
+            lb_, ls_ = _ll(base["win"], y), _ll(p_sh, y)
+            acc["n"] += 1; acc["ll_base"] += lb_; acc["ll_shadow"] += ls_
+            acc["d1"] = acc.get("d1", 0.0) + (lb_ - ls_); acc["d2"] = acc.get("d2", 0.0) + (lb_ - ls_) ** 2
     if acc["n"]:
         acc["ll_base"] = round(acc["ll_base"] / acc["n"], 4); acc["ll_shadow"] = round(acc["ll_shadow"] / acc["n"], 4)
+        p_ = _p_gain(acc["n"], acc.pop("d1", 0.0), acc.pop("d2", 0.0))
+        acc["p"] = None if p_ is None else round(p_, 4)
+        good = acc["ll_shadow"] < acc["ll_base"] - 0.002
         acc["verdict"] = ("collecting" if acc["n"] < 150 else
-                          "helps" if acc["ll_shadow"] < acc["ll_base"] - 0.002 else "no help yet")
+                          ("helps" if p_ is not None and p_ <= FDR_Q / 8 else "promising, not yet beyond luck") if good
+                          else "no help yet")   # tested alongside the other links: the strictest step of the correction
     return acc, _h2_profile(rows)
 
 
