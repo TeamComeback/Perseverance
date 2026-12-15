@@ -359,6 +359,8 @@ def book_scan(client, budget, live, wants, st, P, D, now, log=print):
         ev = next((e for e in evs if {nick(e["home_team"]), nick(e["away_team"])} == {g["home_nick"].lower(), g["away_nick"].lower()}), None)
         if not ev:
             continue
+        if not budget.can(1):
+            break                                       # the budget says no (reserve floor, today's allowance): stop buying
         try:
             before = budget.spent_this_run
             data = client.event_odds("basketball_nba", ev["id"], [nm.ODDS_KEY[s]])

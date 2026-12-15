@@ -105,3 +105,44 @@ def test_live_box_keeps_steals_and_blocks_and_records_use_every_night():
     ids = [f"{r[0]}|p{i % 50}|pts|{20 + i % 3}.5|over" for i, r in enumerate(rows)]
     R = OB.records({"rows": rows, "ids": ids})
     assert R["all"]["n"] == 900 and R["nights"] == 3 and R["first"]["n"] == 150
+
+
+def test_orion_never_goes_over_budget_and_the_model_keeps_credits(tmp_path, monkeypatch):
+    """Owner, Dec 14: the model should always have credits and never go over budget, even with Orion's bigger share."""
+    from agent import config, odds
+    monkeypatch.setattr(config, "DATA", tmp_path)
+    cap = 247
+    monkeypatch.setattr(orion, "params", lambda: dict(orion.DEFAULTS, credits_day=cap))
+    b = odds.Budget()
+    b.b["remaining"] = 2282
+    day = b._day()
+    # Orion: never more than its share, today's budget or the run cap, and never into the 300-credit floor
+    b.start_run(job="orion")
+    assert b.allowance <= min(cap, day["day_budget"] - day["spent_today"], config.RUN_CAP, 2282 - config.RESERVE_CREDITS)
+    # the evening scan can't eat Orion's share: it is held back from the paced scan
+    b2 = odds.Budget(); b2.b["remaining"] = 2282; b2._day()
+    b2.b["spent_today"] = b2.b["day_budget"] - 100
+    b2.start_run(job="scan")
+    assert b2.allowance == 0
+    # near the floor nothing spends at all, Orion included
+    b3 = odds.Budget(); b3.b["remaining"] = config.RESERVE_CREDITS + 2; b3._day(); b3.start_run(job="orion")
+    assert not b3.can(3) and b3.allowance <= 2
+    # and the Overseer gives Orion nothing when the cycle is short
+    from agent import overseer as OV
+    monkeypatch.setattr(OV, "_load", lambda n, d=None: {"remaining": 1100, "day_budget": 300} if n == "budget.json" else d)
+    monkeypatch.setattr(OV, "credit_held", lambda j: False)
+    assert OV.orion_params(store.now())["credits_day"] == 0
+
+
+def test_book_scan_stops_when_the_budget_says_no(monkeypatch):
+    class B:
+        spent_this_run = 0
+        def can(self, c, essential=False): return False
+    class Cl:
+        calls = 0
+        def events(self, s): return [{"id": "e", "home_team": "Detroit Pistons", "away_team": "Brooklyn Nets"}]
+        def event_odds(self, *a): Cl.calls += 1; return {}
+    monkeypatch.setattr(orion, "live_slate", lambda log=print: [{"espn_id": "401", "home_nick": "Pistons", "away_nick": "Nets"}])
+    st, D = {}, {"credits": 0, "dk_checks": 0}
+    used = OB.book_scan(Cl(), B(), _live(), {("401", "pts"): 5}, st, dict(orion.DEFAULTS, credits_day=200), D, store.now())
+    assert used == 0 and Cl.calls == 0
