@@ -19,12 +19,18 @@ Links (kinds in synapse_log.json):
   sharp_tt  the sharp books' (Pinnacle, Circa...) consensus team total vs the model's: points and PRA scaled toward it.
             Sharp books stay unbettable; this only reads their number (before Dec 9 nothing in the model read sharp.json).
   team_tt   the team model's roster-adjusted points (team_model.json, display only until now) vs the matchup model's.
-  natl_tv   (Dec 14) national TV games (ESPN, ABC, TNT, Prime Video; NBA TV alone doesn't count): how starters' points
-            and PRA ran against their usual level in past national games, applied to tonight's national games.
-  dd_chase  (Dec 14) players a few rebounds or assists short of a double-double on a normal night (10+ points and 7.5 to
-            10.5 in the other stat): do they finish above their usual level in that stat (late-game chasing)?
+  game_qual (Dec 14, replaces natl_tv) both teams in the top half by net rating: how starters' points and PRA ran against
+            their usual level in those games, compared within the same opponent-defense tier so it measures game quality
+            and not just who the opponent is. National TV was retired: it was a proxy (51% of national games are against
+            top-10 defenses), and minutes did not change.
+  dd_chase  (Dec 14) assists only: players 7.5 to 10.5 assists short of a double-double. The rebound side was retired
+            (games ending at exactly 10 rebounds run 3% under the curve, no chasing).
   h2_live   second-half profiles (from our own quarter scores, plus the 2H-Comeback repo's alerts and player halves):
             the halftime live price with each team's 2H tendency added vs without, graded on the final.
+
+Vetting standard (Dec 14): no idea gets a shadow link until it passes three checks: (1) the raw box-score distribution
+shows the effect (revenge games vs a former team: 285 games, per-minute scoring 0.0%, minutes -0.9%, so no link),
+(2) it survives once opponent quality is accounted for, (3) DraftKings lines do not already price it in.
 
 Also writes the contribution map: every agent's data file, who reads it (bets, learning, display) and what reads nothing.
 
@@ -142,14 +148,28 @@ def _national(names):
     return any(n.replace(" ", "").upper() not in {x.replace(" ", "") for x in NAT_SKIP} for n in names or [])
 
 
+def _net_rank(model):
+    """team -> rank by net rating (1 = best); empty if the model has no team table."""
+    T = getattr(model, "teams", None) or {}
+    order = sorted(T, key=lambda t: T[t]["ortg"] - T[t]["drtg"], reverse=True)
+    return {t: i + 1 for i, t in enumerate(order)}
+
+
+def _both_top_half(rank, team, opp):
+    n = len(rank)
+    return bool(n) and rank.get(team, n + 1) <= n / 2 and rank.get(opp, n + 1) <= n / 2
+
+
+def _opp_tier(model, opp):
+    r = (getattr(model, "teams", {}).get(opp) or {}).get("drtg_rank", 15)
+    return 0 if r <= 10 else (1 if r <= 20 else 2)
+
+
 def incentive_effects(model, tv=None):
     """Shrunk log effects from history (rate x usual minutes vs what happened, so minutes count too):
-    natl_tv[stat] for starters (28+ min) in national games; dd_chase[stat] for near double-double players."""
-    if tv is None:
-        try:
-            tv = json.load(open(TV_FILE))
-        except Exception:
-            tv = {}
+    game_qual[stat] for starters (28+ min) when both teams are top half, measured inside each opponent-defense tier;
+    dd_chase["ast"] for players near an assist double-double."""
+    rank = _net_rank(model)
     avg = {}
     for r in model.rows:
         a = avg.setdefault((r["pid"], r["season"]), [0, 0.0, 0.0, 0.0, 0.0])
@@ -159,25 +179,30 @@ def incentive_effects(model, tv=None):
         a = avg.get((r["pid"], r["season"]))
         if not a or a[0] < 8 or r["pid"] not in model.players or r["min"] < 6:
             continue
-        mm, pts, reb, ast = a[1] / a[0], a[2] / a[0], a[3] / a[0], a[4] / a[0]
-        nat = _national((tv.get(r["d"]) or {}).get(r["team"]))
-        for s in ("pts", "pra", "reb", "ast"):
+        mm, pts, ast = a[1] / a[0], a[2] / a[0], a[4] / a[0]
+        good = _both_top_half(rank, r["team"], r["opp"])
+        tier = _opp_tier(model, r["opp"])
+        for s in ("pts", "pra", "ast"):
             e = model.rate(r["pid"], s, r["season"]) * mm
             lr = math.log((r[s] + 0.5) / (e + 0.5))
-            if mm >= 28 and s in ("pts", "pra") and r["d"] in tv:
-                k = acc[("natl_tv", s, nat)]; k[0] += 1; k[1] += lr
-            if pts >= 10 and s in ("reb", "ast"):
-                near = 7.5 <= (reb if s == "reb" else ast) < 10.5
-                k = acc[("dd_chase", s, near)]; k[0] += 1; k[1] += lr
+            if mm >= 28 and s in ("pts", "pra"):
+                k = acc[("game_qual", s, tier, good)]; k[0] += 1; k[1] += lr
+            if pts >= 10 and s == "ast":
+                k = acc[("dd_chase", s, 0, 7.5 <= ast < 10.5)]; k[0] += 1; k[1] += lr
     out = {}
-    for kind in ("natl_tv", "dd_chase"):
-        for s in ("pts", "pra", "reb", "ast"):
-            on, off = acc.get((kind, s, True)), acc.get((kind, s, False))
-            if not on or not off or on[0] < 30 or off[0] < 30:
+    for kind, stats in (("game_qual", ("pts", "pra")), ("dd_chase", ("ast",))):
+        for s in stats:
+            num = n_on = 0.0
+            for tier in (0, 1, 2):
+                on, off = acc.get((kind, s, tier, True)), acc.get((kind, s, tier, False))
+                if not on or not off or on[0] < 10 or off[0] < 10:
+                    continue
+                num += on[0] * (on[1] / on[0] - off[1] / off[0]); n_on += on[0]
+            if n_on < 30:
                 continue
-            gap = on[1] / on[0] - off[1] / off[0]                # against the same group's other games
-            out.setdefault(kind, {})[s] = {"effect": round(max(-INC_CAP, min(INC_CAP, gap * on[0] / (on[0] + K_INC))), 4),
-                                           "raw": round(gap, 4), "n": int(on[0])}
+            gap = num / n_on                                      # gap inside each opponent tier, weighted by games
+            out.setdefault(kind, {})[s] = {"effect": round(max(-INC_CAP, min(INC_CAP, gap * n_on / (n_on + K_INC))), 4),
+                                           "raw": round(gap, 4), "n": int(n_on)}
     return out
 
 
@@ -226,7 +251,7 @@ def record(ctx, log=print):
         tv = tv_update([ctx["day"]])
     except Exception:
         tv = {}
-    tv_today = tv.get(day) or {}
+    NET = _net_rank(model)
     syn0 = store.load(FILE, {}) or {}
     INC = syn0.get("incentives") or {}
     from .research import team_projection
@@ -304,9 +329,9 @@ def record(ctx, log=print):
             if pr and abs(f - 1) >= 0.005:
                 rows.append({**base, "kind": "team_tt", "stat": "pts", "base": pr["proj"], "shadow": round(pr["proj"] * f, 2),
                              "why": f"team model has {e['team']} at {tt[0]:.1f}, the matchup model {tt[1]:.1f}"})
-        # national TV and double-double chases
-        nat = _national(tv_today.get(e["team"]))
-        for kind, stats, on in (("natl_tv", ("pts", "pra"), nat and e.get("min_base", 0) >= 28), ("dd_chase", ("reb", "ast"), True)):
+        # game quality (both teams top half) and assist double-double chases
+        qual = _both_top_half(NET, e["team"], opp) and e.get("min_base", 0) >= 28
+        for kind, stats, on in (("game_qual", ("pts", "pra"), qual), ("dd_chase", ("ast",), True)):
             if not on:
                 continue
             for s in stats:
@@ -319,8 +344,8 @@ def record(ctx, log=print):
                     if pts_ < 10 or not (7.5 <= pr["proj"] < 10.5):
                         continue
                 rows.append({**base, "kind": kind, "stat": s, "base": pr["proj"], "shadow": round(pr["proj"] * math.exp(ef["effect"]), 2),
-                             "why": (f"national TV ({', '.join(tv_today.get(e['team']) or [])})" if kind == "natl_tv"
-                                     else f"{pr['proj']:.1f} projected, a double-double within reach") +
+                             "why": ("both teams top half by net rating" if kind == "game_qual"
+                                     else f"{pr['proj']:.1f} projected assists, a double-double within reach") +
                                     f": history {ef['effect'] * 100:+.1f}% over {ef['n']} games"})
         # NBA Cup knockout minutes
         if g.get("knockout") and e.get("min_base", 0) >= KO_MIN:

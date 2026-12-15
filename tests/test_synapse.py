@@ -74,3 +74,13 @@ def test_timing_study(tmp_path):
 def test_national_flag_ignores_nba_tv_alone():
     assert synapse._national(["ESPN"]) and synapse._national(["NBA TV", "Prime Video"])
     assert not synapse._national(["NBA TV"]) and not synapse._national([])
+
+
+def test_game_quality_flag_needs_both_teams_in_top_half():
+    class M:
+        teams = {t: {"ortg": 100 + i, "drtg": 100, "pace": 100} for i, t in enumerate("ABCDEFGHIJKL")}
+    rank = synapse._net_rank(M)
+    assert rank["L"] == 1 and rank["A"] == 12
+    assert synapse._both_top_half(rank, "L", "K")
+    assert not synapse._both_top_half(rank, "L", "A")
+    assert not synapse._both_top_half({}, "L", "K")
