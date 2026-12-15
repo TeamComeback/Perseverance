@@ -18,6 +18,7 @@ The hard limits (paper money, $5 minimum, ten books, sharp never bettable) are n
 """
 import fnmatch
 import json
+from datetime import timedelta
 import re
 import subprocess
 import sys
@@ -82,8 +83,13 @@ def queue(st=None):
         if e.get("issue") and e.get("kind") == "fix":
             tries[e["issue"]] = tries.get(e["issue"], 0) + 1
     out = []
+    quiet = {}                                  # judged "not a bug / already fixed" within a day: leave it alone, it clears by itself
+    cut = store.iso(store.now() - timedelta(hours=24))
+    for e in log.get("events", []):
+        if e.get("kind") == "fix" and e.get("status") == "no_fix_needed" and e.get("at", "") >= cut:
+            quiet[e.get("issue")] = True
     for i in st.get("issues") or []:
-        if eligible(i) and i.get("streak", 0) >= QUEUE_MIN_STREAK:
+        if eligible(i) and i.get("streak", 0) >= QUEUE_MIN_STREAK and not quiet.get(i["id"]):
             n = tries.get(i["id"], 0)
             out.append({"id": i["id"], "title": i["title"], "detail": i["detail"], "sev": i["sev"], "first_seen": i.get("first_seen"),
                         "streak": i["streak"], "tries": n, "escalate": n >= MAX_TRIES})
@@ -148,13 +154,21 @@ def record(entry):
     return entry
 
 
-def pending_approvals():
-    """Engineer PRs waiting for the owner (scope said 'approval', or an issue it could not fix in MAX_TRIES)."""
+def pending_approvals(open_ids=None):
+    """Engineer PRs waiting for the owner (scope said 'approval', or an issue it could not fix in MAX_TRIES).
+    Dec 15: one card per issue (the latest event), and none once the issue has closed by itself, was judged not a bug
+    ('no_fix_needed') or was merged; before this the same stale 'could not fix' card appeared three times."""
     out = []
     evs = (_load(LOG, {"events": []}) or {}).get("events", [])
     done = {e.get("pr") for e in evs if e.get("kind") == "decided" and e.get("pr")}        # owner merged or closed it
+    last = {}
     for e in evs[-60:]:
-        if e.get("kind") == "fix" and e.get("status") in ("needs_approval", "escalated") and not e.get("decided") and e.get("pr") not in done:
+        if e.get("kind") == "fix" and e.get("issue"):
+            last[e["issue"]] = e
+    for e in last.values():
+        if open_ids is not None and e.get("issue") not in open_ids:
+            continue
+        if e.get("status") in ("needs_approval", "escalated") and not e.get("decided") and e.get("pr") not in done:
             out.append({"id": f"eng-{e.get('pr') or e.get('issue')}", "title": ("Fix waiting for your merge: " if e["status"] == "needs_approval"
                                                                                   else "Engineer could not fix: ") + str(e.get("title") or e.get("issue"))[:120],
                         "detail": (e.get("why") or "")[:300] + (f" PR #{e['pr']}." if e.get("pr") else ""), "by": "engineer"})

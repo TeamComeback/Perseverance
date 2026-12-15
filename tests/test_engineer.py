@@ -67,3 +67,28 @@ def test_store_save_creates_subfolders(tmp_path, monkeypatch):
     monkeypatch.setattr(config, "DATA", tmp_path)
     store.save("shadowmk/2026-12-15.json", {"a": 1})
     assert (tmp_path / "shadowmk" / "2026-12-15.json").exists()
+
+
+# ---- Dec 15: stale "could not fix" cards
+def _evs(monkeypatch, evs):
+    from agent import engineer as E
+    monkeypatch.setattr(E, "_load", lambda n, d=None: {"events": evs} if n == E.LOG else d)
+    return E
+
+
+def test_one_card_per_issue_and_none_after_it_closes(monkeypatch):
+    evs = [{"kind": "fix", "issue": "errors-synapse", "title": "Synapse: repeated errors", "status": "escalated", "why": "a", "at": "2026-12-15T05:00:00Z"},
+           {"kind": "fix", "issue": "errors-synapse", "title": "Synapse: repeated errors", "status": "escalated", "why": "b", "at": "2026-12-15T07:00:00Z"}]
+    E = _evs(monkeypatch, evs)
+    assert len(E.pending_approvals({"errors-synapse"})) == 1          # duplicates collapse
+    assert E.pending_approvals(set()) == []                            # the issue cleared on its own: the card goes away
+
+
+def test_not_a_bug_is_silent_and_left_alone(monkeypatch):
+    from agent import store
+    evs = [{"kind": "fix", "issue": "stale-scan", "title": "t", "status": "no_fix_needed", "why": "paced cap",
+            "at": store.iso(store.now())}]
+    E = _evs(monkeypatch, evs)
+    assert E.pending_approvals({"stale-scan"}) == []
+    st = {"issues": [{"id": "stale-scan", "family": "A", "sev": "warn", "title": "t", "detail": "d", "streak": 99}]}
+    assert E.queue(st) == []                                           # not re-queued for 24h

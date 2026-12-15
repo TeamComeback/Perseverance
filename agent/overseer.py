@@ -286,12 +286,15 @@ def check_pipeline(c, st):
     n = (st.get("gh") or {}).get("failed_6h", 0)
     if n >= 2:
         c.issue("gh-failures", "A", "dispatcher", "red" if n >= 5 else "warn", "GitHub runs are failing", f"{n} failed runs in the last 6 hours")
-    seen = {}
+    seen, latest = {}, {}
     for e in (_load(LOG, {}) or {}).get("events", [])[-400:]:
         if e.get("kind") == "error" and e.get("at", "") >= store.iso(c.now - timedelta(hours=24)):
             seen[e["component"]] = seen.get(e["component"], 0) + 1
+            latest[e["component"]] = max(latest.get(e["component"], ""), e.get("at", ""))
     for comp, n in seen.items():
-        if n >= 6 and comp in c.comp:
+        # Dec 15: still erroring, not just erroring somewhere in the last day. A fixed bug used to keep its issue open for 24h
+        # on old lines, which sent the engineer chasing it and put "could not fix" cards on the owner's phone.
+        if n >= 6 and comp in c.comp and latest[comp] >= store.iso(c.now - timedelta(hours=3)):
             c.issue(f"errors-{comp}", "A", comp, "warn", f"{c.comp[comp]['name']}: repeated errors", f"{n} error lines in 24 hours")
 
 
@@ -505,11 +508,22 @@ def check_engineer(c, apps, st):
     for i in E.hunt_issues(c.now):
         c.issue(i["id"], i["family"], i["component"], i["sev"], i["title"], i["detail"])
     have = {a["id"] for a in apps}
-    for a in E.pending_approvals():
+    open_ids = {i["id"] for i in c.issues}
+    pend = E.pending_approvals(open_ids)
+    for a in pend:
         if a["id"] not in have and not _declined(st, a["id"], c.now):
             apps.append({**a, "since": store.iso(c.now), "kind": "approval"})
-    live = {a["id"] for a in E.pending_approvals()}
+    live = {a["id"] for a in pend}
     apps[:] = [a for a in apps if not a["id"].startswith("eng-") or a["id"] in live]
+    try:                                # an approved engineer item whose issue has since cleared is no longer "waiting for a build"
+        from . import promotions as PM
+        P = PM.load()
+        keep = [w for w in P["waiting"] if not str(w.get("id", "")).startswith("eng-") or w["id"] in live]
+        if len(keep) != len(P["waiting"]):
+            P["waiting"] = keep
+            store.save(PM.FILE, P)
+    except Exception as e:
+        print(f"[overseer] waiting prune failed: {e}")
     E.grade({i["id"] for i in c.issues}, c.now)
 
 
