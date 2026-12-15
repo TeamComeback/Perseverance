@@ -45291,7 +45291,16 @@
     "payout": null,
     "profit": null,
     "settled": null,
-    "shadow": {}
+    "shadow": {
+     "newsroom": {
+      "hold": false,
+      "final": true
+     },
+     "skeptic": {
+      "hold": false,
+      "final": true
+     }
+    }
    },
    {
     "id": "6b384bcd",
@@ -45399,14 +45408,18 @@
       "book": "fanduel",
       "fair_p": 0.1518,
       "close_p": 0.1263,
-      "result": null,
+      "result": "loss",
       "shop": {
        "median": 6.05,
        "gain": 0.157,
        "n": 6
       },
       "close_at": "2026-12-14T20:00:40Z",
-      "close_mins": 14
+      "close_mins": 14,
+      "final": {
+       "home": 3.0,
+       "away": 2.0
+      }
      }
     ],
     "dec": 7.0,
@@ -45416,10 +45429,10 @@
     "note": "6.3% edge vs 6-book consensus",
     "group": null,
     "issue": null,
-    "status": "open",
-    "payout": null,
-    "profit": null,
-    "settled": null,
+    "status": "lost",
+    "payout": 0.0,
+    "profit": -5.0,
+    "settled": "2026-12-15T00:01:00Z",
     "shadow": {
      "newsroom": {
       "hold": false,
@@ -45429,7 +45442,35 @@
       "hold": false,
       "final": true
      }
-    }
+    },
+    "review": {
+     "headline": "LOST: Braga lost by 1",
+     "final": "Braga 2 \u2013 Benfica 3",
+     "legs": [
+      {
+       "outcome": "Braga",
+       "result": "loss",
+       "headline": "Braga lost by 1",
+       "final": "Braga 2 \u2013 Benfica 3",
+       "why": [
+        "Braga lost by 1.",
+        "We priced it at 15% to hit vs 14% needed to break even at 7x (+6.3% expected edge).",
+        "Closing consensus 13% vs 14% implied by our price: the market moved against us before the game."
+       ],
+       "tags": [
+        "underdog-lost",
+        "near-miss",
+        "lost-closing-line"
+       ]
+      }
+     ],
+     "tags": [
+      "lost-closing-line",
+      "near-miss",
+      "underdog-lost"
+     ]
+    },
+    "recap_tried": 1
    },
    {
     "id": "3f674a33",
@@ -45841,26 +45882,26 @@
    "bench_noted": false
   },
   "longshot": {
-   "bets": 62,
-   "staked": 310.0,
-   "profit": -38.780000000000015,
-   "clv_n": 62,
-   "clv_sum": 1.9774266000000016,
+   "bets": 63,
+   "staked": 315.0,
+   "profit": -43.780000000000015,
+   "clv_n": 63,
+   "clv_sum": 1.8615266000000017,
    "tags": {
     "lost-closing-line": {
-     "n": 20,
+     "n": 21,
      "won": 1,
-     "lost": 18
+     "lost": 19
     },
     "near-miss": {
-     "n": 9,
+     "n": 10,
      "won": 0,
-     "lost": 9
+     "lost": 10
     },
     "underdog-lost": {
-     "n": 44,
+     "n": 45,
      "won": 0,
-     "lost": 44
+     "lost": 45
     },
     "beat-closing-line": {
      "n": 40,
@@ -46368,7 +46409,10 @@
    "last_scanned": "2026-12-14T23:00:39Z"
   },
   "soccer_portugal_primeira_liga": {
-   "last_scanned": "2026-12-14T20:00:40Z"
+   "last_scanned": "2026-12-14T20:00:40Z",
+   "bets": 1.0,
+   "staked": 5.0,
+   "profit": -5.0
   },
   "soccer_conmebol_copa_libertadores": {
    "last_scanned": "2026-11-28T07:45:29Z"
@@ -46396,16 +46440,6 @@
   }
  },
  "journal": [
-  {
-   "ts": "2026-12-07T22:00:47Z",
-   "kind": "result",
-   "text": "WON +$5.27: Under 2.5 @ +105 (Kalshi) \u2014 WON: Total 2 vs Under 2.5 [lost-closing-line, narrow-win]"
-  },
-  {
-   "ts": "2026-12-07T22:00:54Z",
-   "kind": "props",
-   "text": "NBA matchups: 4 games, strongest spots: Andrew Nembhard ast +13% vs MIA; Allen Graves ra -12% vs CHA; Gui Santos ra +11% vs NO. Bought prop odds for MIA@IND (ast, ra, team totals), CHA@TOR (ra, pra, team totals), GS@NO (ra, ast, team totals), BKN@CHI (ast, pra, ra, team totals) (19 credits). Nothing cleared the bar."
-  },
   {
    "ts": "2026-12-07T22:30:55Z",
    "kind": "research",
@@ -47895,6 +47929,16 @@
    "ts": "2026-12-14T23:31:08Z",
    "kind": "props",
    "text": "NBA matchups: 11 games, strongest spots: Neemias Queta pra +16% vs WSH; Neemias Queta ra +16% vs WSH; Davion Mitchell ast +15% vs CHI. Bought prop odds for WSH@BOS (pra, ra, ast, team totals), NY@HOU (ra, ast, pra, team totals), MIA@CHI (ast, ra, pra, team totals), TOR@CHA (ra, pra, ast, team totals), MIL@DAL (ra, ast, pra, team totals), MIN@UTAH (pra, ast, tpm, ra, team totals), BKN@DET (ra, ast, tpm, pra, team totals), NO@LAL (ra, pra, ast, team totals), ATL@PHX (ra, ast, pra, tpm, team totals), PHI@ORL (ra, pra, team totals), GS@MEM (ast, ra, tpm, team totals) (48 credits). Nothing cleared the bar."
+  },
+  {
+   "ts": "2026-12-15T00:01:00Z",
+   "kind": "result",
+   "text": "LOST -$5.00: Braga @ +600 (FanDuel) \u2014 LOST: Braga lost by 1 [lost-closing-line, near-miss, underdog-lost]"
+  },
+  {
+   "ts": "2026-12-15T00:01:10Z",
+   "kind": "props",
+   "text": "NBA matchups: 8 games, strongest spots: Neemias Queta pra +16% vs WSH; Neemias Queta ra +16% vs WSH; Davion Mitchell ast +15% vs CHI. Bought prop odds for WSH@BOS (pra, ra, ast, team totals), NY@HOU (ra, ast, pra, team totals), MIA@CHI (ast, ra, pra, team totals), MIL@DAL (ra, ast, pra, team totals), MIN@UTAH (pra, ast, tpm, ra, team totals), NO@LAL (ra, pra, ast, team totals), ATL@PHX (ra, ast, pra, tpm, team totals), GS@MEM (ast, ra, tpm, team totals) (38 credits). Nothing cleared the bar."
   }
  ],
  "learned_ids": [
@@ -48121,31 +48165,32 @@
   "b94c4bf3",
   "4d422653",
   "51ec6932",
-  "4bf93c13"
+  "4bf93c13",
+  "e139ae3d"
  ],
  "strategist": null,
- "updated": "2026-12-14T23:45:29Z",
+ "updated": "2026-12-15T00:02:09Z",
  "stats": {
-  "bets": 224,
+  "bets": 225,
   "won": 66,
-  "lost": 144,
+  "lost": 145,
   "shop_n": 172,
   "shop_avg": 0.076,
   "push": 14,
-  "staked": 1232.6,
-  "profit": -153.32,
-  "roi": -0.1244,
+  "staked": 1237.6,
+  "profit": -158.32,
+  "roi": -0.1279,
   "clv": 0.0082,
   "clv_n": 217,
   "clv_no_close": 15,
   "close_mins_median": 14,
-  "open": 9,
-  "equity": 102.67
+  "open": 8,
+  "equity": 97.67
  },
  "weights": {
   "value_fav": 1.128,
   "value_dog": 0.879,
-  "longshot": 0.886,
+  "longshot": 0.855,
   "arb": 1.098,
   "parlay_ev": 1.0,
   "matchup_over": 0.921,
@@ -48171,15 +48216,15 @@
     "paused": false
    },
    "longshot": {
-    "bets": 56,
+    "bets": 57,
     "won": 8,
-    "lost": 46,
+    "lost": 47,
     "push": 2,
-    "staked": 280.0,
-    "profit": -8.78,
-    "roi": -0.0314,
+    "staked": 285.0,
+    "profit": -13.78,
+    "roi": -0.0484,
     "clv": 0.0293,
-    "open": 1,
+    "open": 0,
     "paused": false
    },
    "matchup_over": {
@@ -48233,15 +48278,15 @@
     "paused": false
    },
    "longshot": {
-    "bets": 62,
+    "bets": 63,
     "won": 8,
-    "lost": 52,
+    "lost": 53,
     "push": 2,
-    "staked": 310.0,
-    "profit": -38.78,
-    "roi": -0.1251,
+    "staked": 315.0,
+    "profit": -43.78,
+    "roi": -0.139,
     "clv": 0.0295,
-    "open": 1,
+    "open": 0,
     "paused": false
    },
    "matchup_over": {
