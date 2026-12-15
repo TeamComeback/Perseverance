@@ -245,7 +245,7 @@
      "fam": "streak",
      "x": "POR covered 3 of its last 10",
      "label": "Team that covered 30% or less of its last 10",
-     "pick": "POR +2.5",
+     "pick": "POR +1.5",
      "proof": {
       "label": "No edge yet",
       "cls": "dim",
@@ -267,7 +267,7 @@
      "fam": "streak",
      "x": "DEN covered 3 of its last 10",
      "label": "Team that covered 30% or less of its last 10",
-     "pick": "DEN -2.5",
+     "pick": "DEN -1.5",
      "proof": {
       "label": "No edge yet",
       "cls": "dim",
@@ -280,28 +280,6 @@
       "agree": null
      },
      "score": 0.93
-    },
-    {
-     "id": "side:steam_with",
-     "mkt": "side",
-     "bet": "team",
-     "team": "DEN",
-     "fam": "market",
-     "x": "Line moved 1 toward DEN since the open",
-     "label": "Team the line moved toward by 1+ point since the open (steam)",
-     "pick": "DEN -2.5",
-     "proof": {
-      "label": "No edge yet",
-      "cls": "dim",
-      "txt": "30-21 (59%) in 51 past games, 31 since it was registered",
-      "n": 51,
-      "hit": 0.5882352941176471
-     },
-     "model": {
-      "txt": "model has DEN by 1.6: right on the number",
-      "agree": null
-     },
-     "score": 0.73
     },
     {
      "id": "total:h2h_over_run",
@@ -333,7 +311,7 @@
      "fam": "h2h",
      "x": "DEN lost the last meeting 110-118 (2026-11-03)",
      "label": "Team that lost the last meeting (revenge spot)",
-     "pick": "DEN -2.5",
+     "pick": "DEN -1.5",
      "proof": {
       "label": "No edge yet",
       "cls": "dim",
@@ -346,28 +324,6 @@
       "agree": null
      },
      "score": 0.37
-    },
-    {
-     "id": "side:steam_against",
-     "mkt": "side",
-     "bet": "team",
-     "team": "POR",
-     "fam": "market",
-     "x": "Line moved 1 away from POR since the open",
-     "label": "Team the line moved against by 1+ point since the open (contrarian)",
-     "pick": "POR +2.5",
-     "proof": {
-      "label": "No edge yet",
-      "cls": "dim",
-      "txt": "21-30 (41%) in 51 past games, 31 since it was registered",
-      "n": 51,
-      "hit": 0.4117647058823529
-     },
-     "model": {
-      "txt": "model has POR by -1.6: right on the number",
-      "agree": null
-     },
-     "score": -0.04
     },
     {
      "id": "total:over_high_total",
@@ -390,9 +346,31 @@
       "agree": null
      },
      "score": -0.14
+    },
+    {
+     "id": "total:over_rested",
+     "mkt": "total",
+     "bet": "over",
+     "team": null,
+     "fam": "schedule",
+     "x": "Both teams rested 3+ days",
+     "label": "Both teams rested 3+ days",
+     "pick": "Over 234.5",
+     "proof": {
+      "label": "No edge yet",
+      "cls": "dim",
+      "txt": "87-94 (48%) in 181 past games, 26 since it was registered",
+      "n": 181,
+      "hit": 0.48066298342541436
+     },
+     "model": {
+      "txt": "model total 234.1: no lean",
+      "agree": null
+     },
+     "score": -0.22
     }
    ],
-   "n": 9,
+   "n": 7,
    "conflict": "Trends split on the side: DEN vs POR",
    "head": {
     "id": "total:tot_steam_over",
