@@ -1125,6 +1125,17 @@ function importBets(imp) {
 const lid = () => Math.random().toString(36).slice(2, 10);
 const curOpen = book => book.bets.filter(b => b.status === "open" && (b.run ?? book.run) === book.run);
 const equityOf = book => Math.round((book.cash + curOpen(book).reduce((s, b) => s + b.stake, 0)) * 100) / 100;
+// Suggested stake for YOUR book (Dec 14 2026, owner approved): a quarter of the Kelly stake from the model's chance and the
+// price, off your book's value, never under the $5 minimum and never over 5% of the book. Display only; you choose.
+const KELLY_FRAC = 0.25, KELLY_CAP = 0.05;
+function kellyStake(p, dec) {
+  if (!L || !L.book || p == null || !dec || dec <= 1) return null;
+  const f = (p * dec - 1) / (dec - 1);
+  if (!(f > 0)) return null;
+  const eq = equityOf(L.book), raw = KELLY_FRAC * f * eq;
+  return {stake: Math.max(MIN_STAKE, Math.min(raw, KELLY_CAP * eq)), raw, f, eq};
+}
+const kellyChip = (p, dec) => { const k = kellyStake(p, dec); return k ? `<span data-why="kelly" data-p="${p}" data-dec="${dec}" title="Suggested stake">stake ~$${k.stake.toFixed(2)}</span>` : ""; };
 function statsOf(book) {
   const st = book.bets.filter(b => ["won", "lost", "push"].includes(b.status));
   const staked = st.reduce((s, b) => s + b.stake, 0), profit = st.reduce((s, b) => s + b.profit, 0);
@@ -2426,6 +2437,9 @@ function whyOpen(k, d) {
         <div class="desc" style="margin-top:10px">Edge is the model's hit chance times the payout, minus 1. A +${Math.abs(ev * 100).toFixed(1)}% edge means that on average $100 staked at this price returns about $${(100 + ev * 100).toFixed(0)}. The model has to beat the price by 3% or more before a pick counts as a bet, because its chances carry some error.</div>`]; },
     hit: () => ["What the hit chance means", `<div class="whyrow"><span>Model hit chance</span><b>${pc(d.p)}</b></div><div class="desc" style="margin-top:10px">Out of 100 nights like this one, the model expects the bet to win about ${Math.round(Number(d.p) * 100)}. It comes from 10,000 simulated games using minutes, recent form, matchup and the line. It is an estimate, not a promise, and gets checked against results on the Model tab.</div>`],
     price: () => ["What the price implies", `<div class="whyrow"><span>Chance the price implies</span><b>${pc(d.mk)}</b></div><div class="desc" style="margin-top:10px">Every price carries a hit chance the book is asking you to believe. The bigger the gap between that and the model's chance, the bigger the edge. Prices include the book's margin, so the true chance is slightly lower.</div>`],
+    kelly: () => { const p = +d.p, dec = +d.dec, k = kellyStake(p, dec) || {};
+      return ["How the suggested stake is worked out", `<div class="whyrow"><span>Model chance</span><b>${pc(p)}</b></div><div class="whyrow"><span>Price (decimal)</span><b>${dec ? dec.toFixed(3) : "—"}</b></div><div class="whyrow"><span>Full Kelly share of your book</span><b>${k.f != null ? (k.f * 100).toFixed(1) + "%" : "—"}</b></div><div class="whyrow"><span>Your book's value</span><b>${k.eq != null ? money(k.eq) : "—"}</b></div><div class="whyrow"><span>Suggested stake</span><b>${k.stake != null ? money(k.stake) : "—"}</b></div>
+        <div class="desc" style="margin-top:10px">The Kelly stake grows with the edge and shrinks with the risk. Full Kelly swings too hard when the chance itself is an estimate, so this uses a quarter of it, never less than the $5 minimum and never more than 5% of your book. It's a suggestion: your book tracks whatever you actually stake, so over time it shows whether bigger edges deserved bigger bets.</div>`]; },
     book: () => [d.title || "Your paper book", `<div class="whyrow"><span>Value now</span><b>${esc(d.eq || "—")}</b></div><div class="whyrow"><span>Record (won-lost-push)</span><b>${esc(d.rec || "—")}</b></div><div class="whyrow"><span>Profit</span><b>${esc(d.profit || "—")}</b></div><div class="whyrow"><span>Open bets</span><b>${esc(d.open || "0")}</b></div>
       <div class="desc" style="margin-top:10px">Value is cash plus the money riding on open bets. Paper money only, with a $5 minimum stake. Over a couple of hundred bets luck swings the result by 15 points or more either way, so beating the closing line (Model tab) is the better early sign.</div>`],
   };
@@ -2441,6 +2455,7 @@ function callCardHtml(x) {
   return `<div class="callcard"><div class="top"><span class="kick">TONIGHT'S BEST CALL</span>${x.conv != null ? `<span class="chipc">conviction ${x.conv}${x.tier ? " · " + esc(x.tier) : ""}</span>` : ""}</div>
     <div class="big2">${bet}</div><div class="sub">${esc(x.team)} ${x.home ? "vs" : "@"} ${esc(x.opp)} · ${x.state === "in" ? "live" : tod(x.start)} · ${amS(x.am)} · tap a number to see how it's worked out</div>
     <div class="stats">${st("model", pc1(x.p_win), "hit")}${st("price implies", pc1(mk), "price")}${st("edge", x.ev != null ? (x.ev > 0 ? "+" : "") + (x.ev * 100).toFixed(1) + "%" : "—", "edge")}</div>
+    ${(() => { const k = x.p_win != null && x.ev > 0 ? kellyStake(x.p_win, (1 + x.ev) / x.p_win) : null; return k ? `<div class="sub" data-why="kelly" data-p="${x.p_win}" data-dec="${(1 + x.ev) / x.p_win}">Suggested stake for your book: <b>$${k.stake.toFixed(2)}</b> (a quarter of the Kelly stake)</div>` : ""; })()}
     <button class="go" data-pid="${x.pid}" data-stat="${x.stat}" data-side="${esc(sideOf(x) || "")}" data-line="${x.line ?? ""}">Why the model likes it</button></div>`;
 }
 const pc1 = v => v == null ? "—" : Math.round(v * 100) + "%";
@@ -2981,6 +2996,7 @@ function uRow(x) {
   if (priced) {
     if (x.ev != null) bits.push(`<span data-why="edge" data-ev="${x.ev}" data-p="${x.p_win ?? ""}" class="${x.ev >= WIN_EDGE ? "pos" : x.ev > 0 ? "" : "neg"}">edge ${x.ev > 0 ? "+" : ""}${(x.ev * 100).toFixed(1)}%</span>`);
     if (x.p_win != null) bits.push(`<span data-why="hit" data-p="${x.p_win}">hit ${Math.round(x.p_win * 100)}%</span>`);
+    if (x.p_win != null && x.ev != null && x.ev > 0) { const kc = kellyChip(x.p_win, x.dec || (1 + x.ev) / x.p_win); if (kc) bits.push(kc); }
     if (x.conv != null) bits.push(`conv ${x.conv}`);
   } else bits.push(`proj ${f1(x.proj)}`);
   bits.push(`<span class="dots">${dots(ms.n)}</span> ${mArrow(x)}${ag === false ? ' <span class="gold">opposed</span>' : ""}`);
