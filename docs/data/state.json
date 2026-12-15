@@ -46621,13 +46621,15 @@
       "price": 3.8,
       "book": "polymarket_us",
       "fair_p": 0.2768,
-      "close_p": null,
+      "close_p": 0.2519,
       "result": null,
       "shop": {
        "median": 3.45,
        "gain": 0.1016,
        "n": 9
-      }
+      },
+      "close_at": "2026-12-15T15:45:30Z",
+      "close_mins": 494
      }
     ],
     "dec": 3.8,
@@ -46703,13 +46705,15 @@
       "price": 2.0,
       "book": "espnbet",
       "fair_p": 0.5105,
-      "close_p": null,
+      "close_p": 0.4991,
       "result": null,
       "shop": {
        "median": 1.935,
        "gain": 0.0336,
        "n": 2
-      }
+      },
+      "close_at": "2026-12-15T15:45:30Z",
+      "close_mins": 554
      }
     ],
     "dec": 2.0,
@@ -46759,7 +46763,7 @@
   ]
  },
  "params": {
-  "min_edge": 0.01,
+  "min_edge": 0.0075,
   "kelly_mult": 0.05,
   "max_bet_pct": 0.08,
   "max_exposure_pct": 0.45,
@@ -47106,7 +47110,7 @@
  },
  "sports": {
   "basketball_nba": {
-   "last_scanned": "2026-12-15T07:15:23Z",
+   "last_scanned": "2026-12-15T15:45:30Z",
    "bets": 94.0,
    "staked": 491.16999999999996,
    "profit": -60.620000000000005
@@ -47214,7 +47218,7 @@
    "profit": -8.0
   },
   "basketball_ncaab": {
-   "last_scanned": "2026-12-15T07:15:23Z",
+   "last_scanned": "2026-12-15T15:45:30Z",
    "bets": 73.0,
    "staked": 422.69000000000005,
    "profit": -12.27
@@ -47428,11 +47432,6 @@
   }
  },
  "journal": [
-  {
-   "ts": "2026-12-08T06:22:14Z",
-   "kind": "result",
-   "text": "LOST -$5.00: Trey Murphy III Over 2.5 @ -130 (BetMGM) \u2014 LOST: 2 assists vs Over 2.5 [lost-closing-line, matchup-read-wrong, near-miss, ordinary-variance]"
-  },
   {
    "ts": "2026-12-08T06:22:22Z",
    "kind": "props",
@@ -48927,6 +48926,11 @@
    "ts": "2026-12-15T15:08:50Z",
    "kind": "research",
    "text": "Research refresh for Tue Dec 15: 2 games, 49 players projected, lineups for 2 games."
+  },
+  {
+   "ts": "2026-12-15T15:45:30Z",
+   "kind": "adapt",
+   "text": "Three scans in a row with nothing worth betting. Easing the minimum edge to 0.75% so I get enough bets to learn from."
   }
  ],
  "learned_ids": [
@@ -49163,7 +49167,7 @@
   "3f674a33"
  ],
  "strategist": null,
- "updated": "2026-12-15T15:30:32Z",
+ "updated": "2026-12-15T15:45:30Z",
  "stats": {
   "bets": 231,
   "won": 69,
@@ -49174,8 +49178,8 @@
   "staked": 1267.6,
   "profit": -142.47,
   "roi": -0.1124,
-  "clv": 0.0081,
-  "clv_n": 217,
+  "clv": 0.0079,
+  "clv_n": 219,
   "clv_no_close": 16,
   "close_mins_median": 14,
   "open": 7,
@@ -49193,7 +49197,7 @@
  "paused": [
   "matchup_under"
  ],
- "dry_scans": 2,
+ "dry_scans": 0,
  "scorecard": {
   "run": 3,
   "current": {
@@ -49241,7 +49245,7 @@
     "staked": 175.0,
     "profit": 36.39,
     "roi": 0.2079,
-    "clv": 0.013,
+    "clv": 0.0116,
     "open": 4,
     "paused": false
    },
@@ -49253,7 +49257,7 @@
     "staked": 110.0,
     "profit": 18.51,
     "roi": 0.1683,
-    "clv": -0.007,
+    "clv": -0.0067,
     "open": 1,
     "paused": false
    }
@@ -49315,7 +49319,7 @@
     "staked": 235.0,
     "profit": 1.29,
     "roi": 0.0055,
-    "clv": 0.0072,
+    "clv": 0.0062,
     "open": 4,
     "paused": false
    },
@@ -49327,7 +49331,7 @@
     "staked": 115.0,
     "profit": 13.51,
     "roi": 0.1175,
-    "clv": -0.0082,
+    "clv": -0.0079,
     "open": 1,
     "paused": false
    }
