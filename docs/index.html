@@ -4715,10 +4715,12 @@ function renderAgent() {
       const pc = v => v == null ? "—" : (v > 0 ? "+" : "") + (v * 100).toFixed(1) + "%", SN = k => esc(String(k).replace(/_/g, " "));
       const jobs = p.jobs.map(j => `<div class="ti"><span><b style="font-family:inherit">${esc(j.name)}</b> <span class="dim">· ${j.today} today · ${(j.cycle || 0).toLocaleString()} this cycle${j.steered ? ` · range ${j.range[0]}–${j.range[1]} a day` : ""}</span><br><span class="dim" style="font-size:12px">${esc(j.earns)}${j.why ? " · " + esc(j.why) : ""}</span></span></div>`).join("");
       const sp = (p.sports || []).filter(r => r.credits || r.bets).map(r => `<div class="ti"><span>${SN(r.sport)}</span><span class="dim">${r.credits} credits · ${r.bets} bets${r.per100 != null ? ` · ${r.per100} per 100` : ""} · CLV <b class="${r.clv > 0 ? "good" : r.clv < 0 ? "bad" : ""}">${pc(r.clv)}</b></span></div>`).join("");
+      const lk = (p.looks || []).map(r => `<div class="ti"><span>${esc(({day: "10am / 1pm look", inj: "After the injury report", late: "Last look before tip", "inj+late": "Injury + last look"})[r.look] || r.look)}</span><span class="dim">${r.bets} prop bets · CLV <b class="${r.clv > 0 ? "good" : r.clv < 0 ? "bad" : ""}">${pc(r.clv)}</b> · ROI <b class="${r.roi > 0 ? "good" : r.roi < 0 ? "bad" : ""}">${pc(r.roi)}</b></span></div>`).join("");
       const wa = Object.entries(p.waste || {}).map(([j, v]) => `<div class="ti"><span>${esc((p.jobs.find(x => x.job === j) || {}).name || j)}</span><b class="bad">${v.credits} credits bought twice</b></div>`).join("");
       const su = (p.suggest || []).map(t => `<div class="desc" style="margin-top:6px">${esc(t)}</div>`).join("");
       return `<div class="desc" style="margin-bottom:6px">Credits don't carry over, so the Overseer plans the cycle: only the research jobs are steered, inside fixed ranges; Scout, Prop Pricer and Closer keep their paced budget, and your caps never move.</div>${jobs}
         ${sp ? `<h3 style="margin:10px 0 4px">What each board bought (since ${esc(((p.ledger || {}).since || "").slice(0, 10))})</h3>${sp}` : ""}
+        ${lk ? `<h3 style="margin:10px 0 4px">Which prop look placed the bets</h3>${lk}` : ""}
         ${wa ? `<h3 style="margin:10px 0 4px">Waste</h3>${wa}` : `<div class="desc" style="margin-top:8px"><b class="good" style="font-family:inherit">No repeat purchases found.</b></div>`}${su}`;
     })(), false) +
     sec("a-runs", "Past runs", runsMeta(), runsHtml(), false);

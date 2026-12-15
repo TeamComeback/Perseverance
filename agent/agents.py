@@ -226,7 +226,7 @@ def scorecard(state, budget=None):
     A = [
         {"name": "Scout", "kind": "program", "status": "off" if locked else "live", "when": "every 15 min (NBA every run 4h before tip, others hourly)",
          "detail": f"{jd.get('scan', 0)} credits today · {jc.get('scan', 0):,} this cycle"},
-        {"name": "Prop Pricer", "kind": "program", "status": "off" if locked else "live", "when": "11am, 2pm, 5pm ET + ~1h before first tip",
+        {"name": "Prop Pricer", "kind": "program", "status": "off" if locked else "live", "when": "10am, 1pm ET, then each game's own looks: after the injury report (~45 min) and at ~20 min before its tip",
          "detail": f"slots done today: {', '.join(f'{x:g}h' for x in pr.get('slots', [])) or 'none'} · {jd.get('props', 0)} credits today"},
         {"name": "Closer", "kind": "program", "status": "off" if locked else "live", "when": "every run, at tip",
          "detail": f"{closed} of {len(legs)} settled legs have a closing price · {jd.get('closer', 0)} credits today"},

@@ -134,7 +134,7 @@ def only_market(ev, key):
 SB, FOCUS = {}, {}
 
 
-def run(state, manual, client, budget, ctx=None):
+def run(state, manual, client, budget, ctx=None, only=None, look=None):
     from . import research
     p = state["params"]
     global SB, FOCUS
@@ -144,7 +144,8 @@ def run(state, manual, client, budget, ctx=None):
         ctx = research.context()
         research.build_players(ctx)          # sets conviction (ctx["cv"]) and slate flags
     today, model = ctx["day"], ctx["model"]
-    games = [g for g in ctx["games"] if g["state"] == "pre" and store.parse(g["start"]) > store.now() + timedelta(minutes=15)]
+    games = [g for g in ctx["games"] if g["state"] == "pre" and store.parse(g["start"]) > store.now() + timedelta(minutes=15)
+             and (only is None or g["espn_id"] in only)]          # `only`: a per-game look prices just those games (run.prop_waves_due)
     if not games:
         write_board(ctx, {}, [], {}, [])
         return {"games": [], "spots": [], "note": "No NBA games left to bet today."}
@@ -341,7 +342,7 @@ def run(state, manual, client, budget, ctx=None):
                "outcome": f"{pr['name']} {c['side']}", "side": c["side"], "player": pr["name"],
                "player_id": pr["pid"], "stat": pr["stat"], "espn_id": c["g"]["espn_id"], "point": c["point"],
                "price": round(c["price"], 3), "book": c["book"], "fair_p": round(c["p_mkt"], 4),
-               "close_p": None, "result": None, "shop": c.get("shop"),
+               "close_p": None, "result": None, "shop": c.get("shop"), "look": look,
                "model": {"proj": pr["proj"], "base": pr["base"], "minutes": pr["minutes"], "mult": pr["mult"],
                          "sd": round(math.sqrt(max(pr.get("var") or 0, 0)), 2), "p_model": round(c["p_model"], 4),
                          "p_mkt": round(c["p_mkt"], 4),
