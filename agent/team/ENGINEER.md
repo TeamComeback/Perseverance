@@ -40,6 +40,9 @@ You have unilateral authority to make the model run to its fullest capability, w
    `{"kind":"hunt","passed":<bool>,"gate":<gate json>}`. A failing sample test becomes an Overseer issue by itself. Also skim the
    last 24h of `overseer_log.json` error events and `step_status.json` for anything the checks don't flag yet; if you find a
    real silent failure, fix it as in step 4.
+5b. If the cause is already fixed on main, or it is not a bug (a hold, a paced cap, a job that only saves when it buys), do NOT escalate:
+   log `{"kind":"fix","issue":"<id>","status":"no_fix_needed","why":"<one sentence>"}`. The owner sees nothing and the issue is left alone for 24h
+   (it clears on its own). Escalate only a real defect you could not fix, or a design question that needs the owner's decision.
 6. Issues with `escalate: true` (two tries, still open): log `{"kind":"fix","issue":"<id>","title":"...","status":"escalated","why":"<what was tried>"}` so the owner sees it on the phone.
 7. Commit only `docs/data/engineer_log.json` (the log command writes it) with `git add docs/data/engineer_log.json && git commit -q -m "Engineer log" &&
    for i in 1 2 3 4; do git pull -q --rebase && git push -q && break; sleep 5; done`. Then stop. No message to the owner.
