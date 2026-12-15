@@ -414,16 +414,32 @@ catch (e) { bad("city map: " + ((e.stderr || "") + (e.stdout || "")).trim().repl
         for (const m of ["health", "book", "trends", "edge", "patterns", "professor", "sentinel", "orion", "synapse", "agent"]) {
           await p.evaluate(m => { store.set("msub", m); go("model"); renderModel(); }, m); await p.waitForTimeout(900);
           await p.evaluate(() => document.querySelectorAll("#v-model details").forEach(d => d.open = true)); await p.waitForTimeout(300);
-          const o = await p.evaluate(() => [...document.querySelectorAll("#app *")].filter(e => e.offsetParent && !e.closest("svg,canvas,.seg,.chips") && e.getBoundingClientRect().width && (e.getBoundingClientRect().right > innerWidth + 1 || e.getBoundingClientRect().left < -1)).map(e => e.tagName + "." + e.className + "«" + e.textContent.trim().slice(0, 30) + "»").slice(0, 3));
+          const o = await p.evaluate(() => [...document.querySelectorAll("#app *")].filter(e => e.offsetParent && !e.closest("svg,canvas,.seg,.chips,.tscroll") && e.getBoundingClientRect().width && (e.getBoundingClientRect().right > innerWidth + 1 || e.getBoundingClientRect().left < -1)).map(e => e.tagName + "." + e.className + "«" + e.textContent.trim().slice(0, 30) + "»").slice(0, 3));
           if (o.length) bad5v.push(m + ": " + o.join(" | "));
         }
         for (const v of ["today", "games", "players", "bets"]) {
           await p.evaluate(v => go(v), v); await p.waitForTimeout(800);
-          const o = await p.evaluate(() => [...document.querySelectorAll("#app *")].filter(e => e.offsetParent && !e.closest("svg,canvas,.seg,.chips") && e.getBoundingClientRect().width && e.getBoundingClientRect().right > innerWidth + 1).map(e => e.className + "«" + e.textContent.trim().slice(0, 30) + "»").slice(0, 3));
+          const o = await p.evaluate(() => [...document.querySelectorAll("#app *")].filter(e => e.offsetParent && !e.closest("svg,canvas,.seg,.chips,.tscroll") && e.getBoundingClientRect().width && e.getBoundingClientRect().right > innerWidth + 1).map(e => e.className + "«" + e.textContent.trim().slice(0, 30) + "»").slice(0, 3));
           if (o.length) bad5v.push(v + ": " + o.join(" | "));
         }
         bad5v.length ? bad("text off screen: " + bad5v.join("; ")) : ok("no text runs off screen on Model (10 tabs), Tonight, Games, Players, My bets");
       } catch (e) { bad("5v: " + e.message); }
+console.log("5w. whole words: no number, score, date, time or word splits across two lines on any Model tab, Tonight, Games, Players, My bets");
+      try {
+        const split = () => p.evaluate(() => { const out = new Set(); const roots = [document.querySelector("#app"), document.querySelector(".sheet")].filter(Boolean);
+          for (const root of roots) { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { const el = n.parentElement; if (!el || !el.offsetParent || el.closest("svg,canvas,script,style")) continue;
+            const re = /\S+/g; let m; while ((m = re.exec(n.textContent))) { if (m[0].length < 2 || m[0].length > 22) continue; const r = document.createRange(); r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length);
+              const rs = [...r.getClientRects()].filter(x => x.width > 0), tops = new Set(rs.map(x => Math.round(x.top / 3))); if (tops.size > 1 && rs.length > 1) out.add(el.tagName + "«" + m[0] + "»"); } } }
+          return [...out].slice(0, 4); });
+        const bad5w = [];
+        for (const m of ["health", "book", "trends", "edge", "patterns", "professor", "sentinel", "orion", "synapse", "agent"]) {
+          await p.evaluate(m => { store.set("msub", m); go("model"); renderModel(); }, m); await p.waitForTimeout(900);
+          await p.evaluate(() => document.querySelectorAll("#v-model details").forEach(d => d.open = true)); await p.waitForTimeout(500);
+          const o = await split(); if (o.length) bad5w.push(m + ": " + o.join(" "));
+        }
+        for (const v of ["today", "games", "players", "bets"]) { await p.evaluate(v => go(v), v); await p.waitForTimeout(900); const o = await split(); if (o.length) bad5w.push(v + ": " + o.join(" ")); }
+        bad5w.length ? bad("words split across lines: " + bad5w.join("; ")) : ok("no word or number is split across two lines");
+      } catch (e) { bad("5w: " + e.message); }
 console.log("5d. color rules and line history");
       try {
         const cr = await p.evaluate(async () => { const cs = getComputedStyle(document.documentElement), v = k => cs.getPropertyValue(k).trim().toLowerCase();

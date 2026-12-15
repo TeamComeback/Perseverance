@@ -799,13 +799,24 @@ details.sec>summary{font-size:16px}details.sec>summary .meta,details.sec>summary
 a{color:#EE8AA8}
 small{font-size:max(12px,.85em)}
 /* FIT EVERYTHING (Dec 14): no text runs off the screen or hides behind an ellipsis. Titles wrap, tables squeeze, nothing is clipped. */
-#app,.sheet{overflow-wrap:break-word}
+#app,.sheet{overflow-wrap:break-word;word-break:normal}
 .ti{align-items:flex-start}
 .ti>span{min-width:0;flex:1 1 auto;overflow-wrap:anywhere}
 .ti b{white-space:normal;overflow-wrap:anywhere}
 .ti>b{white-space:nowrap;flex:none;overflow-wrap:normal}
 .tbl{table-layout:auto}
-.tbl th,.tbl td{white-space:normal;overflow-wrap:anywhere;padding:6px 4px;vertical-align:top}
+/* headers and numbers stay whole words: only text with spaces wraps, and only at the spaces */
+.tbl th{white-space:normal;overflow-wrap:normal;word-break:normal;padding:6px 4px;vertical-align:bottom}
+.nw,nw-t{display:inline;white-space:nowrap}
+.desc,.dim,.ti,.card{overflow-wrap:break-word}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -2px;padding-bottom:2px}.tscroll .tbl{width:max-content;min-width:100%}
+@media(max-width:400px){.tbl{font-size:12px}.tbl th,.tbl td{padding:6px 2px}}
+b.pos,b.neg,td.pos,td.neg,.cvb,.tag,.pwtag,.spt,.bst{white-space:nowrap}
+.ti>span:last-child:not(:first-child){flex:0 0 auto;white-space:nowrap;overflow-wrap:normal;text-align:right}
+details>summary>span:first-child{flex:1 1 45%;min-width:0}
+details>summary>.meta{flex:0 1 auto;min-width:0;text-align:right}
+.tbl{font-size:12.5px}.tbl th,.tbl td{padding:6px 3px}
+.tbl td{white-space:normal;overflow-wrap:normal;word-break:normal;padding:6px 4px;vertical-align:top}
 .tbl td .cvb{white-space:normal}
 a.opt .n,.cr .why,.ur .nm,.ur .l2,.bt td.t,.bxt td.t,.tl .v,.tl .r{white-space:normal;overflow:visible;text-overflow:clip;max-width:none;overflow-wrap:anywhere}
 header .tag{max-width:none;overflow:visible;flex:none}
@@ -5602,6 +5613,7 @@ async function softRefresh(manualTap) {
 })();
 </script>
 <script src="teamcolors.js"></script>
+<script src="fitwords.js"></script>
 <script src="livewave.js"></script>
 <script src="propwave.js"></script>
 <script src="legstory.js"></script>
