@@ -43,3 +43,13 @@ def test_links_must_survive_the_multiple_testing_correction():
     sb = synapse.scoreboard({"days": {"d": {"rows": rows}}})
     assert sb["opp_def"]["fdr_pass"] and sb["opp_def"]["verdict"] == "helps"
     assert not sb["refs_ft"]["fdr_pass"] and sb["refs_ft"]["verdict"] != "helps"
+
+
+def test_outlier_study_buckets():
+    from agent import studies
+    mk = lambda gain, st, price, cp: {"status": st, "stake": 5, "profit": 5 * (price - 1) if st == "won" else -5,
+        "legs": [{"sport": "basketball_nba", "price": price, "close_p": cp, "shop": {"gain": gain, "n": 6}}]}
+    bets = [mk(0.01, "lost", 1.9, 0.5)] * 5 + [mk(0.12, "won", 2.2, 0.5)] * 40
+    o = studies.outlier(bets)
+    big = [r for r in o["rows"] if r["bucket"].startswith("over")][0]
+    assert big["bets"] == 40 and big["clv_avg"] == 0.1 and big["beat_close"] == 1.0 and "look real" in o["read"]
