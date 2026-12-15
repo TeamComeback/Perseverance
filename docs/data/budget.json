@@ -1,51 +1,9 @@
 {
  "month": "2026-11-17",
- "remaining": 2130,
- "used": 17870,
- "runs": 3393,
+ "remaining": 2122,
+ "used": 17878,
+ "runs": 3395,
  "log": [
-  {
-   "ts": "2026-12-15T14:00:35Z",
-   "ep": "/sports/icehockey_pwhl/events",
-   "cost": 0,
-   "rem": 2130,
-   "job": "scan"
-  },
-  {
-   "ts": "2026-12-15T14:00:35Z",
-   "ep": "/sports/icehockey_sweden_hockey_league/events",
-   "cost": 0,
-   "rem": 2130,
-   "job": "scan"
-  },
-  {
-   "ts": "2026-12-15T14:00:35Z",
-   "ep": "/sports/mma_mixed_martial_arts/events",
-   "cost": 0,
-   "rem": 2130,
-   "job": "scan"
-  },
-  {
-   "ts": "2026-12-15T14:00:36Z",
-   "ep": "/sports/rugbyunion_six_nations/events",
-   "cost": 0,
-   "rem": 2130,
-   "job": "scan"
-  },
-  {
-   "ts": "2026-12-15T14:00:36Z",
-   "ep": "/sports/soccer_epl/events",
-   "cost": 0,
-   "rem": 2130,
-   "job": "scan"
-  },
-  {
-   "ts": "2026-12-15T14:00:36Z",
-   "ep": "/sports/soccer_germany_bundesliga/events",
-   "cost": 0,
-   "rem": 2130,
-   "job": "scan"
-  },
   {
    "ts": "2026-12-15T14:00:36Z",
    "ep": "/sports/soccer_greece_super_league/events",
@@ -423,30 +381,51 @@
    "cost": 0,
    "rem": 2130,
    "job": "scan"
+  },
+  {
+   "ts": "2026-12-15T14:34:51Z",
+   "ep": "/sports",
+   "cost": 0,
+   "rem": 2130,
+   "job": "scan"
+  },
+  {
+   "ts": "2026-12-15T14:35:16Z",
+   "ep": "/sports/icehockey_liiga/scores",
+   "cost": 2,
+   "rem": 2128,
+   "job": "props"
+  },
+  {
+   "ts": "2026-12-15T14:35:22Z",
+   "ep": "/sports/basketball_nba/events",
+   "cost": 0,
+   "rem": 2128,
+   "job": "props"
+  },
+  {
+   "ts": "2026-12-15T14:35:22Z",
+   "ep": "/sports/basketball_nba/events/e57194a2289b9f9bbc6466242a468a0b/odds",
+   "cost": 4,
+   "rem": 2124,
+   "job": "props"
+  },
+  {
+   "ts": "2026-12-15T14:35:39Z",
+   "ep": "/sports/basketball_nba/events",
+   "cost": 0,
+   "rem": 2124,
+   "job": "shadowmk"
+  },
+  {
+   "ts": "2026-12-15T14:35:39Z",
+   "ep": "/sports/basketball_nba/events/e57194a2289b9f9bbc6466242a468a0b/odds",
+   "cost": 2,
+   "rem": 2122,
+   "job": "shadowmk"
   }
  ],
  "paid": [
-  {
-   "ts": "2026-12-11T20:15:29Z",
-   "ep": "/sports/soccer_poland_ekstraklasa/odds",
-   "cost": 2,
-   "rem": 5900,
-   "job": "scan"
-  },
-  {
-   "ts": "2026-12-11T20:15:29Z",
-   "ep": "/sports/basketball_nbl/odds",
-   "cost": 3,
-   "rem": 5897,
-   "job": "scan"
-  },
-  {
-   "ts": "2026-12-11T20:15:29Z",
-   "ep": "/sports/cricket_test_match/odds",
-   "cost": 3,
-   "rem": 5894,
-   "job": "scan"
-  },
   {
    "ts": "2026-12-11T20:15:29Z",
    "ep": "/sports/soccer_netherlands_eredivisie/odds",
@@ -10925,6 +10904,27 @@
    "cost": 3,
    "rem": 2130,
    "job": "sharp"
+  },
+  {
+   "ts": "2026-12-15T14:35:16Z",
+   "ep": "/sports/icehockey_liiga/scores",
+   "cost": 2,
+   "rem": 2128,
+   "job": "props"
+  },
+  {
+   "ts": "2026-12-15T14:35:22Z",
+   "ep": "/sports/basketball_nba/events/e57194a2289b9f9bbc6466242a468a0b/odds",
+   "cost": 4,
+   "rem": 2124,
+   "job": "props"
+  },
+  {
+   "ts": "2026-12-15T14:35:39Z",
+   "ep": "/sports/basketball_nba/events/e57194a2289b9f9bbc6466242a468a0b/odds",
+   "cost": 2,
+   "rem": 2122,
+   "job": "shadowmk"
   }
  ],
  "ext": [
@@ -11139,17 +11139,18 @@
    "rem": 2305
   }
  ],
- "own_month": 25677,
+ "own_month": 25685,
  "external_month": 3172,
  "monthly": 20000,
  "reserve": 300,
  "jobs_cycle": {
   "scan": 13040,
-  "props": 4560,
+  "props": 4566,
   "closer": 8,
   "backtest": 6632,
   "sharp": 907,
-  "orion": 530
+  "orion": 530,
+  "shadowmk": 2
  },
  "backtest_used": 7597,
  "ext_days": {
@@ -11181,18 +11182,20 @@
  "jobs_day": {
   "orion": 8,
   "scan": 106,
-  "sharp": 9
+  "sharp": 9,
+  "props": 6,
+  "shadowmk": 2
  },
  "days_left": 2,
  "day_budget": 746,
- "spent_today": 114,
- "units_today": 45,
+ "spent_today": 122,
+ "units_today": 49,
  "set_aside": 155,
  "ext_rate": 77.3,
  "plan": 20000,
- "allowance": 0,
+ "allowance": 150,
  "locked": false,
- "updated": "2026-12-15T14:30:28Z",
+ "updated": "2026-12-15T14:35:39Z",
  "day": "2026-12-15",
  "sharp_used": 907,
  "sharp_cap": 1200
