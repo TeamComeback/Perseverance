@@ -2505,6 +2505,7 @@ new MutationObserver(() => { clearTimeout(_tidyT); _tidyT = setTimeout(tidyLists
 get("designer.json", null).then(x => { D.designer = x; tidyLists(); });
 get("professor_lab.json", null).then(x => { D.profLab = x; });
 get("overseer.json", null).then(x => { D.ovrDoc = x; });
+get("credit_plan.json", null).then(x => { D.credPlan = x; });     // credit planner (agent/credits.py, Dec 15 2026)
 // When one of Tonight's lazily loaded lists arrives: redraw Tonight, or, if a player card is open on top of it, fill just
 // those sections in place. (Dec 10 fix: Sim top 5 and the matchup top 5s kept their "loading" flag after a data refresh
 // reset them, so they were never fetched again and sat on "Loading…".)
@@ -4709,6 +4710,17 @@ function renderAgent() {
       })() +
       `${budget.unconfirmed ? `<div class="desc" style="margin-top:8px;color:var(--warn,#FBBF24)">The last balance check was refused (too many requests); this is the last real reading, and the next run checks again.</div>` : ""}
        <div class="desc" style="margin-top:8px">Paid plan: ${mon.toLocaleString()} credits a billing cycle, renewing on the billing date. What's left above the floor and the Backtester's untouched allotment is divided by the days left in the cycle; within the day the Scout keeps to an even pace from 9am to 1am ET, prop refreshes and closing prices only to the day's budget, and no run can spend more than 150. The old free key is the 2H-Comeback tracker's: the agent never spends on it.</div>`, false) +
+    sec("a-plan", "Credit plan", D.credPlan && D.credPlan.headline ? D.credPlan.headline : "", (() => {
+      const p = D.credPlan; if (!p || !p.jobs) return `<div class="desc">The plan appears after the next Overseer pulse.</div>`;
+      const pc = v => v == null ? "—" : (v > 0 ? "+" : "") + (v * 100).toFixed(1) + "%", SN = k => esc(String(k).replace(/_/g, " "));
+      const jobs = p.jobs.map(j => `<div class="ti"><span><b style="font-family:inherit">${esc(j.name)}</b> <span class="dim">· ${j.today} today · ${(j.cycle || 0).toLocaleString()} this cycle${j.steered ? ` · range ${j.range[0]}–${j.range[1]} a day` : ""}</span><br><span class="dim" style="font-size:12px">${esc(j.earns)}${j.why ? " · " + esc(j.why) : ""}</span></span></div>`).join("");
+      const sp = (p.sports || []).filter(r => r.credits || r.bets).map(r => `<div class="ti"><span>${SN(r.sport)}</span><span class="dim">${r.credits} credits · ${r.bets} bets${r.per100 != null ? ` · ${r.per100} per 100` : ""} · CLV <b class="${r.clv > 0 ? "good" : r.clv < 0 ? "bad" : ""}">${pc(r.clv)}</b></span></div>`).join("");
+      const wa = Object.entries(p.waste || {}).map(([j, v]) => `<div class="ti"><span>${esc((p.jobs.find(x => x.job === j) || {}).name || j)}</span><b class="bad">${v.credits} credits bought twice</b></div>`).join("");
+      const su = (p.suggest || []).map(t => `<div class="desc" style="margin-top:6px">${esc(t)}</div>`).join("");
+      return `<div class="desc" style="margin-bottom:6px">Credits don't carry over, so the Overseer plans the cycle: only the research jobs are steered, inside fixed ranges; Scout, Prop Pricer and Closer keep their paced budget, and your caps never move.</div>${jobs}
+        ${sp ? `<h3 style="margin:10px 0 4px">What each board bought (since ${esc(((p.ledger || {}).since || "").slice(0, 10))})</h3>${sp}` : ""}
+        ${wa ? `<h3 style="margin:10px 0 4px">Waste</h3>${wa}` : `<div class="desc" style="margin-top:8px"><b class="good" style="font-family:inherit">No repeat purchases found.</b></div>`}${su}`;
+    })(), false) +
     sec("a-runs", "Past runs", runsMeta(), runsHtml(), false);
   journal(state);
   fillLearn();

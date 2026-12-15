@@ -473,6 +473,19 @@ def check_approvals(c, apps, st=None):
     apps[:] = keep
 
 
+def check_credit_plan(c, st, holds):
+    """D: the credit planner (agent/credits.py): plan, return per credit, waste, cycle end. Spends nothing; steers only the research
+    and shadow jobs inside fixed ranges; the bet-placing jobs and the owner's caps are never touched."""
+    try:
+        from . import credits as CR
+        p = CR.plan(c.now, holds)
+        for iid, sev, title, detail in p.get("issues") or []:
+            c.issue(iid, "D", "scout", sev, title, detail)
+        st["credit_plan"] = {"headline": p.get("headline"), "caps": p.get("caps"), "suggest": p.get("suggest")}
+    except Exception as e:
+        print(f"[overseer] credit plan failed: {type(e).__name__}: {e}")
+
+
 def check_steps(c):
     """B: workflow steps set to 'continue on error' report here (tools/stepstat.py), so a silent failure is an issue, not a mystery.
     The city-map step crashed for 72 hours on Dec 12-15 with nobody told."""
@@ -530,6 +543,11 @@ def orion_params(now, prev=None):
     # Dec 14 (owner: "budget credits if it requires more for Orion to run live"): 30% of today's budget, at most 250,
     # held back from the paced scan so the evening still has them (odds.Budget.start_run); none when the cycle is short.
     credits = int(min(250, 0.30 * day)) if (rem or 0) > 1200 and not credit_held("orion") else 0
+    try:                                             # Dec 15: the credit planner may trim this, or open it at cycle end with spare credits
+        from . import credits as CR
+        credits = CR.cap("orion", credits, held=credit_held("orion"))
+    except Exception:
+        pass
     o = _load("orion.json", {}) or {}
     r = ((o.get("record") or {}).get("all")) or {}
     pr = ((o.get("record") or {}).get("picks")) or {}
@@ -656,6 +674,7 @@ def run_pass(now=None, mode="manual"):
     holds = st.get("holds") or {}
     check_sharp_guard(c, holds)
     check_credits(c, st, holds)
+    check_credit_plan(c, st, holds)
     m = check_performance(c, st)
     apps = st.get("approvals") or []
     check_approvals(c, apps, st)

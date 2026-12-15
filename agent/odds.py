@@ -105,7 +105,13 @@ class Budget:
 
     def sharp_day_left(self):
         mine = self.spent_this_run if self.job == "sharp" else 0
-        return max(0, config.SHARP_DAILY - self.sh_day_before - mine)
+        daily = config.SHARP_DAILY
+        try:                                                    # the credit planner may trim this (fixed range 60-150 a day)
+            from . import credits
+            daily = credits.cap("sharp", daily)
+        except Exception:
+            pass
+        return max(0, daily - self.sh_day_before - mine)
 
     def _day(self):
         n = _et()

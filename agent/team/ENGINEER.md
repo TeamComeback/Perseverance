@@ -45,3 +45,13 @@ You have unilateral authority to make the model run to its fullest capability, w
    for i in 1 2 3 4; do git pull -q --rebase && git push -q && break; sleep 5; done`. Then stop. No message to the owner.
 
 Commit trailers: `Co-Authored-By: Claude <noreply@anthropic.com>`. PR body: the issue, the root cause, the test you ran, the scope result.
+
+## Credits (Dec 15 2026)
+The Overseer's credit planner (`agent/credits.py`, `docs/data/credit_plan.json`) is always on. You may fix **bugs that waste credits**
+(`credit-waste-*` issues: a save that fails so the same odds are bought every run, a loop that re-fetches, a missing cap record).
+Before touching anything, tell a bug from a design: the Prop Pricer's refresh slots, Orion's live loop and the Scout's paced board
+scans buy repeatedly on purpose. If the repeats are by design, do not change them: log `escalated` with the numbers (credits a day,
+how many repeat buys per game) so the owner decides. Never edit RESERVE_CREDITS, RUN_CAP, BACKTEST_MONTHLY, SHARP_MONTHLY,
+MONTHLY_CREDITS, SHARP_DAILY, SHADOW_MK_DAILY or the planner's ranges; `scope` sends those to the owner. Never raise a cap, and never make a
+bet-placing job (Scout, Prop Pricer, Closer) buy less or more without the owner.
+
