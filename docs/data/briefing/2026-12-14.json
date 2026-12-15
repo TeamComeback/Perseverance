@@ -458,7 +458,7 @@
     "now": 2.5,
     "kalshi": null
    },
-   "started": false,
+   "started": true,
    "published": {
     "at": "2026-12-14T11:45:36Z",
     "edition": "morning",
@@ -477,7 +477,7 @@
    },
    "first_seen": "2026-12-14T11:45:36Z",
    "removed": null,
-   "status": "Past play-to"
+   "status": "Started"
   },
   "p|5149077|pts|Under": {
    "key": "p|5149077|pts|Under",
@@ -933,8 +933,11 @@
     }
    },
    "first_seen": "2026-12-14T14:17:14Z",
-   "removed": null,
-   "status": "New"
+   "removed": {
+    "at": "2026-12-15T00:40:35Z",
+    "why": "no longer +EV at tonight's line (7.5 at -123)"
+   },
+   "status": "Removed"
   },
   "p|4594326|pts|Under": {
    "key": "p|4594326|pts|Under",
@@ -1587,16 +1590,16 @@
    "start": "2026-12-15T02:00Z",
    "side": "Under",
    "point": 3.5,
-   "dec": 1.67,
-   "am": -149,
+   "dec": 1.69,
+   "am": -145,
    "conv": 36,
    "tier": "Pass",
-   "p": 0.593,
-   "p_sim": 0.639,
-   "p_mkt": 0.559,
+   "p": 0.586,
+   "p_sim": 0.675,
+   "p_mkt": 0.553,
    "p_kalshi": 0.585,
-   "ev": -0.011,
-   "verdict": "Pass \u00b7 Form story: recent form carries it; main risk: similar players.",
+   "ev": -0.01,
+   "verdict": "Pass \u00b7 Form story: recent form and blowout line up; main risk: similar players.",
    "home": "PHX",
    "away": "ATL",
    "pid": "3136193",
@@ -1605,7 +1608,7 @@
    "opp": "ATL",
    "stat": "reb",
    "proj": 2.6,
-   "sim": 3.1,
+   "sim": 2.9,
    "ob_ind": 2.5,
    "avg10": 2.6,
    "minutes": 35.2,
@@ -1619,8 +1622,16 @@
      ]
     },
     {
+     "tag": "blowout",
+     "t": "Blowout risk: 38% of sims end 15+ points apart, when starters sit late.",
+     "rec": [
+      1952,
+      1851
+     ]
+    },
+    {
      "tag": "the numbers",
-     "t": "Sim average 3.1, projection 2.6, last-10 average 2.6 against a line of 3.5; under in 64% of 10,000 simulated games.",
+     "t": "Sim average 2.9, projection 2.6, last-10 average 2.6 against a line of 3.5; under in 68% of 10,000 simulated games.",
      "rec": null
     }
    ],
@@ -1640,20 +1651,12 @@
     "risk": "Players with his profile: +5% rebounds vs ATL (178 close comps)."
    },
    "play_to": {
-    "floor_dec": 1.686,
-    "floor_am": -146,
+    "floor_dec": 1.706,
+    "floor_am": -142,
     "line": 3.5,
     "next": 2.5
    },
    "watch": [
-    {
-     "pid": "4397020",
-     "name": "Luguentz Dort",
-     "team": "ATL",
-     "status": "Questionable",
-     "self": false,
-     "min": 29.2
-    },
     {
      "pid": "5203685",
      "name": "Khaman Maluach",
@@ -1665,8 +1668,8 @@
    ],
    "kill": [
     "The line reaching 2.5",
-    "The price at 3.5 going past \u2212146",
-    "A change in Luguentz Dort (questionable), Khaman Maluach (questionable): the model re-prices on the next run",
+    "The price at 3.5 going past \u2212142",
+    "A change in Khaman Maluach (questionable): the model re-prices on the next run",
     "His minutes projection falling 15% or more"
    ],
    "market": {
@@ -2217,22 +2220,22 @@
   "p|3202|pts|Under": {
    "key": "p|3202|pts|Under",
    "kind": "prop",
-   "label": "Kevin Durant Under 21.5 points",
+   "label": "Kevin Durant Under 23.5 points",
    "espn_id": "401910111",
    "game": "NY @ HOU",
    "start": "2026-12-15T01:30Z",
    "side": "Under",
-   "point": 21.5,
-   "dec": 1.84,
-   "am": -119,
-   "conv": 36,
+   "point": 23.5,
+   "dec": 1.83,
+   "am": -120,
+   "conv": 37,
    "tier": "Pass",
-   "p": 0.537,
-   "p_sim": 0.495,
-   "p_mkt": 0.511,
-   "p_kalshi": 0.488,
-   "ev": -0.012,
-   "verdict": "Pass \u00b7 Form story: recent form and matchup line up; main risk: tonight's spot.",
+   "p": 0.541,
+   "p_sim": 0.514,
+   "p_mkt": 0.515,
+   "p_kalshi": 0.546,
+   "ev": -0.01,
+   "verdict": "Pass \u00b7 Form story: recent form and cushion line up; main risk: teammate out.",
    "home": "HOU",
    "away": "NY",
    "pid": "3202",
@@ -2240,18 +2243,34 @@
    "team": "HOU",
    "opp": "NY",
    "stat": "pts",
-   "proj": 21.4,
-   "sim": 21.7,
+   "proj": 22.8,
+   "sim": 23.3,
    "ob_ind": 21.5,
    "avg10": 21.7,
-   "minutes": 33.8,
+   "minutes": 33.3,
    "for": [
     {
      "tag": "recent form",
-     "t": "Stayed under 21.5 in 6 of his last 10 (2 of the last 5).",
+     "t": "Stayed under 23.5 in 7 of his last 10 (3 of the last 5).",
      "rec": [
       2943,
       2644
+     ]
+    },
+    {
+     "tag": "cushion",
+     "t": "Room to spare: he stayed under even 21.5 in 6 of his last 10.",
+     "rec": [
+      782,
+      722
+     ]
+    },
+    {
+     "tag": "blowout",
+     "t": "Blowout risk: 36% of sims end 15+ points apart, when starters sit late.",
+     "rec": [
+      1952,
+      1851
      ]
     },
     {
@@ -2273,16 +2292,16 @@
    ],
    "against": [
     {
-     "tag": "line move",
-     "t": "The line moved against it (19.5 to 21.5), though you now get a higher number than the opener's would have been.",
+     "tag": "usage",
+     "t": "+13% without Sengun.",
      "rec": [
-      356,
-      318
+      330,
+      270
      ]
     },
     {
      "tag": "tonight's spot",
-     "t": "Without Fred VanVleet: 16 of 58 under 21.5 (28% vs 55% lately).",
+     "t": "Without Fred VanVleet: 23 of 58 under 23.5 (40% vs 75% lately).",
      "rec": [
       1803,
       1731
@@ -2290,7 +2309,7 @@
     },
     {
      "tag": "teammate out",
-     "t": "VanVleet out: points +5% tonight. With him off the floor (602 possessions) his usage goes 24% \u2192 24%; 76% of his recent games were next to VanVleet.",
+     "t": "Sengun out: points +8% tonight. With him off the floor (1,724 possessions) his usage goes 24% \u2192 29%.",
      "rec": [
       75,
       75
@@ -2298,37 +2317,29 @@
     },
     {
      "tag": "game script",
-     "t": "Game script: the sim has HOU winning by 3.5 on average. He goes under in 64% of sims where HOU loses by 10+ (21% of games) but 43% when HOU wins by 10+ (36%).",
+     "t": "Game script: the sim has HOU winning by 2.0 on average. He goes under in 69% of sims where HOU loses by 10+ (23% of games) but 45% when HOU wins by 10+ (32%).",
      "rec": null
     }
    ],
    "story": {
     "angle": "Form",
-    "lead": "Stayed under 21.5 in 6 of his last 10 (2 of the last 5).",
-    "risk": "Without Fred VanVleet: 16 of 58 under 21.5 (28% vs 55% lately)."
+    "lead": "Stayed under 23.5 in 7 of his last 10 (3 of the last 5).",
+    "risk": "Sengun out: points +8% tonight. With him off the floor (1,724 possessions) his usage goes 24% \u2192 29%."
    },
    "play_to": {
-    "floor_dec": 1.862,
-    "floor_am": -116,
-    "line": 21.5,
-    "next": 20.5
+    "floor_dec": 1.848,
+    "floor_am": -118,
+    "line": 23.5,
+    "next": 22.5
    },
    "watch": [
-    {
-     "pid": "3934672",
-     "name": "Jalen Brunson",
-     "team": "NY",
-     "status": "Questionable",
-     "self": false,
-     "min": 36.7
-    },
     {
      "pid": "4871144",
      "name": "Alperen Sengun",
      "team": "HOU",
-     "status": "Questionable",
+     "status": "Out",
      "self": false,
-     "min": 33.9
+     "min": 34.3
     },
     {
      "pid": "2991230",
@@ -2340,15 +2351,14 @@
     }
    ],
    "kill": [
-    "The line reaching 20.5",
-    "The price at 21.5 going past \u2212116",
-    "A change in Jalen Brunson (questionable), Alperen Sengun (questionable): the model re-prices on the next run",
+    "The line reaching 22.5",
+    "The price at 23.5 going past \u2212118",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 19.5,
-    "now": 21.5,
-    "kalshi": 0.488
+    "now": 23.5,
+    "kalshi": 0.546
    },
    "started": false,
    "published": {
@@ -2368,11 +2378,8 @@
     }
    },
    "first_seen": "2026-12-14T20:32:08Z",
-   "removed": {
-    "at": "2026-12-15T00:02:11Z",
-    "why": "no longer +EV at tonight's line (20.5 at -104)"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "New"
   },
   "p|4600663|pts|Under": {
    "key": "p|4600663|pts|Under",
@@ -2673,7 +2680,7 @@
     "now": 20.5,
     "kalshi": 0.487
    },
-   "started": false,
+   "started": true,
    "published": {
     "at": "2026-12-14T22:31:47Z",
     "edition": "update",
@@ -2692,7 +2699,7 @@
    },
    "first_seen": "2026-12-14T22:31:47Z",
    "removed": null,
-   "status": "Past play-to"
+   "status": "Started"
   },
   "p|5175643|reb|Under": {
    "key": "p|5175643|reb|Under",
@@ -2837,7 +2844,7 @@
     "now": 2.5,
     "kalshi": 0.577
    },
-   "started": false,
+   "started": true,
    "published": {
     "at": "2026-12-15T00:02:11Z",
     "edition": "update",
@@ -2856,7 +2863,7 @@
    },
    "first_seen": "2026-12-15T00:02:11Z",
    "removed": null,
-   "status": "Past play-to"
+   "status": "Started"
   }
  },
  "leans": {
@@ -2936,7 +2943,7 @@
     "now": -2.5,
     "kalshi": null
    },
-   "started": false,
+   "started": true,
    "published": {
     "at": "2026-12-14T11:45:36Z",
     "edition": "morning",
@@ -2955,7 +2962,7 @@
    },
    "first_seen": "2026-12-14T11:45:36Z",
    "removed": null,
-   "status": "Past play-to"
+   "status": "Started"
   },
   "g|401910110|spread|away": {
    "key": "g|401910110|spread|away",
@@ -3612,7 +3619,7 @@
     "now": 1.5,
     "kalshi": null
    },
-   "started": false,
+   "started": true,
    "published": {
     "at": "2026-12-14T14:17:14Z",
     "edition": "update",
@@ -3631,7 +3638,7 @@
    },
    "first_seen": "2026-12-14T14:17:14Z",
    "removed": null,
-   "status": "New"
+   "status": "Started"
   },
   "g|401910105|spread|away": {
    "key": "g|401910105|spread|away",
@@ -4342,29 +4349,29 @@
   "g|401910111|total|Under": {
    "key": "g|401910111|total|Under",
    "kind": "total",
-   "label": "NY @ HOU Under 216.5",
+   "label": "NY @ HOU Under 217.5",
    "espn_id": "401910111",
    "game": "NY @ HOU",
    "start": "2026-12-15T01:30Z",
    "side": "Under",
-   "point": 216.5,
-   "dec": 1.95,
-   "am": -105,
-   "conv": 29,
+   "point": 217.5,
+   "dec": 1.86,
+   "am": -116,
+   "conv": 32,
    "tier": "Pass",
-   "p": 0.495,
-   "p_sim": 0.557,
-   "p_mkt": 0.488,
+   "p": 0.524,
+   "p_sim": 0.632,
+   "p_mkt": 0.512,
    "p_kalshi": null,
-   "ev": -0.035,
-   "verdict": "Pass \u00b7 Model story: simulation carries it; main risk: team model.",
+   "ev": -0.026,
+   "verdict": "Pass \u00b7 Model story: simulation carries it; main risk: line move.",
    "home": "HOU",
    "away": "NY",
-   "why": "Sim total 214.5 vs 216.5 \u00b7 under in 56% of sims vs 49% DraftKings",
+   "why": "Sim total 212.4 vs 217.5 \u00b7 under in 63% of sims vs 51% DraftKings",
    "for": [
     {
      "tag": "simulation",
-     "t": "Goes under in 56% of 10,000 simulated games.",
+     "t": "Goes under in 63% of 10,000 simulated games.",
      "rec": [
       3143,
       2790
@@ -4374,37 +4381,32 @@
    "against": [
     {
      "tag": "line move",
-     "t": "The line has moved against this side since it opened (212.5 to 216.5).",
+     "t": "The line has moved against this side since it opened (212.5 to 217.5).",
      "rec": [
       356,
       318
      ]
-    },
-    {
-     "tag": "team model",
-     "t": "Team ratings project 219.9 points, 3.4 the wrong side of 216.5.",
-     "rec": null
     }
    ],
    "story": {
     "angle": "Model",
-    "lead": "Goes under in 56% of 10,000 simulated games.",
-    "risk": "Team ratings project 219.9 points, 3.4 the wrong side of 216.5."
+    "lead": "Goes under in 63% of 10,000 simulated games.",
+    "risk": "The line has moved against this side since it opened (212.5 to 217.5)."
    },
    "play_to": {
-    "floor_dec": 2.02,
-    "floor_am": 102,
+    "floor_dec": 1.908,
+    "floor_am": -110,
     "line": null,
-    "next": 215.5
+    "next": 216.5
    },
    "watch": [
     {
      "pid": "4871144",
      "name": "Alperen Sengun",
      "team": "HOU",
-     "status": "Questionable",
+     "status": "Out",
      "self": false,
-     "min": 33.9
+     "min": 34.3
     },
     {
      "pid": "2991230",
@@ -4424,13 +4426,12 @@
     }
    ],
    "kill": [
-    "The line reaching 215.5",
-    "The price at 216.5 going past +102",
-    "A change in Alperen Sengun (questionable): the model re-prices on the next run"
+    "The line reaching 216.5",
+    "The price at 217.5 going past \u2212110"
    ],
    "market": {
     "open": null,
-    "now": 216.5,
+    "now": 217.5,
     "kalshi": null
    },
    "started": false,
@@ -4452,7 +4453,7 @@
    },
    "first_seen": "2026-12-15T00:02:11Z",
    "removed": null,
-   "status": "Past play-to"
+   "status": "New"
   }
  },
  "changes": [
@@ -5673,6 +5674,55 @@
    "kind": "removed",
    "text": "Removed: BKN @ DET Under 213.5 \u2014 other plays ranked higher",
    "alert": false
+  },
+  {
+   "at": "2026-12-15T00:40:35Z",
+   "key": "p|3202|pts|Under",
+   "kind": "back",
+   "text": "Back on the board: Kevin Durant Under 23.5 points at \u2212120",
+   "alert": false
+  },
+  {
+   "at": "2026-12-15T00:40:35Z",
+   "key": "p|3202|pts|Under",
+   "kind": "line",
+   "text": "Kevin Durant: line 21.5 at \u2212119 \u2192 23.5 at \u2212120",
+   "alert": false
+  },
+  {
+   "at": "2026-12-15T00:40:35Z",
+   "key": "p|3202|pts|Under",
+   "kind": "injury",
+   "text": "Alperen Sengun questionable \u2192 out (Kevin Durant Under 23.5 points re-priced: 23.5 at \u2212120, conviction 37)",
+   "alert": false
+  },
+  {
+   "at": "2026-12-15T00:40:35Z",
+   "key": "p|3136193|reb|Under",
+   "kind": "line",
+   "text": "Devin Booker: line 3.5 at \u2212149 \u2192 3.5 at \u2212145",
+   "alert": false
+  },
+  {
+   "at": "2026-12-15T00:40:35Z",
+   "key": "p|4592691|pts|Under",
+   "kind": "removed",
+   "text": "Removed: Jake LaRavia Under 7.5 points \u2014 no longer +EV at tonight's line (7.5 at -123)",
+   "alert": true
+  },
+  {
+   "at": "2026-12-15T00:40:35Z",
+   "key": "g|401910111|total|Under",
+   "kind": "line",
+   "text": "NY @ HOU Under 217.5: line 216.5 at \u2212105 \u2192 217.5 at \u2212116",
+   "alert": false
+  },
+  {
+   "at": "2026-12-15T00:40:35Z",
+   "key": "g|401910111|total|Under",
+   "kind": "injury",
+   "text": "Alperen Sengun questionable \u2192 out (NY @ HOU Under 217.5 re-priced: 217.5 at \u2212116, conviction 32)",
+   "alert": false
   }
  ],
  "narratives": [
@@ -5777,27 +5827,12 @@
  "alerts": 6,
  "slate": {
   "games": 11,
-  "to_tip": 11,
+  "to_tip": 8,
   "first": "2026-12-15T00:00Z",
   "questionable": [
    {
     "name": "LaMelo Ball",
     "team": "MIN",
-    "status": "Questionable"
-   },
-   {
-    "name": "Alperen Sengun",
-    "team": "HOU",
-    "status": "Questionable"
-   },
-   {
-    "name": "Luguentz Dort",
-    "team": "ATL",
-    "status": "Questionable"
-   },
-   {
-    "name": "Draymond Green",
-    "team": "GS",
     "status": "Questionable"
    }
   ],
@@ -5811,7 +5846,7 @@
  },
  "patterns_agent": {
   "day": "2026-12-14",
-  "updated": "2026-12-14T22:45:47Z",
+  "updated": "2026-12-15T00:30:51Z",
   "counts": {
    "Confident": 0,
    "Consider": 0,
@@ -5820,61 +5855,6 @@
    "Retired": 1
   },
   "cards": [
-   {
-    "text": "LeBron James under 11.5 RA",
-    "tier": "Consider",
-    "mkt": "ra",
-    "label": "Game total of 216 or less",
-    "score": 56.3,
-    "n": 267,
-    "hit": 0.5543071161048689,
-    "live_n": 129,
-    "mech": "environment"
-   },
-   {
-    "text": "Joel Embiid under 13.5 RA",
-    "tier": "Consider",
-    "mkt": "ra",
-    "label": "Game total of 216 or less",
-    "score": 56.3,
-    "n": 267,
-    "hit": 0.5543071161048689,
-    "live_n": 129,
-    "mech": "environment"
-   },
-   {
-    "text": "Desmond Bane under 7.5 RA",
-    "tier": "Consider",
-    "mkt": "ra",
-    "label": "Game total of 216 or less",
-    "score": 56.3,
-    "n": 267,
-    "hit": 0.5543071161048689,
-    "live_n": 129,
-    "mech": "environment"
-   },
-   {
-    "text": "Tristan da Silva under 5.5 RA",
-    "tier": "Consider",
-    "mkt": "ra",
-    "label": "Game total of 216 or less",
-    "score": 56.3,
-    "n": 267,
-    "hit": 0.5543071161048689,
-    "live_n": 129,
-    "mech": "environment"
-   },
-   {
-    "text": "Trae Young under 10.5 RA",
-    "tier": "Consider",
-    "mkt": "ra",
-    "label": "Game total of 216 or less",
-    "score": 56.3,
-    "n": 267,
-    "hit": 0.5543071161048689,
-    "live_n": 129,
-    "mech": "environment"
-   },
    {
     "text": "Kevin Durant under 8.5 RA",
     "tier": "Consider",
@@ -5885,9 +5865,68 @@
     "hit": 0.5543071161048689,
     "live_n": 129,
     "mech": "environment"
+   },
+   {
+    "text": "Jabari Smith Jr. under 7.5 RA",
+    "tier": "Consider",
+    "mkt": "ra",
+    "label": "Game total of 216 or less",
+    "score": 56.3,
+    "n": 267,
+    "hit": 0.5543071161048689,
+    "live_n": 129,
+    "mech": "environment"
+   },
+   {
+    "text": "OG Anunoby under 6.5 RA",
+    "tier": "Consider",
+    "mkt": "ra",
+    "label": "Game total of 216 or less",
+    "score": 56.3,
+    "n": 267,
+    "hit": 0.5543071161048689,
+    "live_n": 129,
+    "mech": "environment"
+   },
+   {
+    "text": "Alperen Sengun under 15.5 RA",
+    "tier": "Consider",
+    "mkt": "ra",
+    "label": "Game total of 216 or less",
+    "score": 52.9,
+    "n": 267,
+    "hit": 0.5543071161048689,
+    "live_n": 129,
+    "mech": "environment"
+   },
+   {
+    "text": "LeBron James under 11.5 RA",
+    "tier": "Consider",
+    "mkt": "ra",
+    "label": "Game total of 216 or less",
+    "score": 52.3,
+    "n": 267,
+    "hit": 0.5543071161048689,
+    "live_n": 129,
+    "mech": "environment"
+   },
+   {
+    "text": "Kentavious Caldwell-Pope under 3.5 RA",
+    "tier": "Consider",
+    "mkt": "ra",
+    "label": "Game total of 216 or less",
+    "score": 52.3,
+    "n": 267,
+    "hit": 0.5543071161048689,
+    "live_n": 129,
+    "mech": "environment"
    }
   ],
   "stacks": [
+   {
+    "game": "NY@HOU",
+    "kind": "stack"
+   },
    {
     "game": "PHI@ORL",
     "kind": "stack"
@@ -5897,15 +5936,11 @@
     "kind": "stack"
    },
    {
-    "game": "NY@HOU",
-    "kind": "stack"
-   },
-   {
     "game": "BKN@DET",
     "kind": "stack"
    }
   ]
  },
  "patterns_n": 11611,
- "updated": "2026-12-15T00:23:16Z"
+ "updated": "2026-12-15T00:40:35Z"
 }
