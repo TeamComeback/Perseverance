@@ -28,15 +28,15 @@
    "start": "2026-12-16T04:00Z",
    "side": "Under",
    "point": 11.5,
-   "dec": 1.91,
-   "am": -110,
-   "conv": 35,
+   "dec": 1.96,
+   "am": -104,
+   "conv": 36,
    "tier": "Pass",
-   "p": 0.516,
+   "p": 0.504,
    "p_sim": 0.599,
-   "p_mkt": 0.492,
+   "p_mkt": 0.48,
    "p_kalshi": 0.499,
-   "ev": -0.014,
+   "ev": -0.013,
    "verdict": "Pass \u00b7 Matchup story: similar players carries it; main risk: recent form.",
    "home": "POR",
    "away": "DEN",
@@ -102,8 +102,8 @@
     "risk": "Only 3 of his last 10 went under 11.5 (2 of the last 5)."
    },
    "play_to": {
-    "floor_dec": 1.938,
-    "floor_am": -107,
+    "floor_dec": 1.984,
+    "floor_am": -102,
     "line": null,
     "next": 10.5
    },
@@ -135,7 +135,7 @@
    ],
    "kill": [
     "The line reaching 10.5",
-    "The price at 11.5 going past \u2212107",
+    "The price at 11.5 going past \u2212102",
     "A change in Toumani Camara (questionable), Damian Lillard (doubtful): the model re-prices on the next run",
     "His minutes projection falling 15% or more"
    ],
@@ -162,11 +162,8 @@
     }
    },
    "first_seen": "2026-12-15T11:45:24Z",
-   "removed": {
-    "at": "2026-12-15T18:01:25Z",
-    "why": "no longer +EV at tonight's line (11.5 at -111)"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "Holding"
   },
   "p|4279888|pts|Under": {
    "key": "p|4279888|pts|Under",
@@ -1143,8 +1140,11 @@
     }
    },
    "first_seen": "2026-12-15T15:01:11Z",
-   "removed": null,
-   "status": "New"
+   "removed": {
+    "at": "2026-12-15T18:30:57Z",
+    "why": "no longer +EV at tonight's line (25.5 at -112)"
+   },
+   "status": "Removed"
   },
   "p|5105565|pts|Under": {
    "key": "p|5105565|pts|Under",
@@ -1319,7 +1319,7 @@
    "p": 0.546,
    "p_sim": 0.657,
    "p_mkt": 0.521,
-   "p_kalshi": 0.533,
+   "p_kalshi": 0.53,
    "ev": -0.011,
    "verdict": "Pass \u00b7 Script story: game script and shot diet line up; main risk: history.",
    "home": "CLE",
@@ -1442,7 +1442,7 @@
    "market": {
     "open": 10.5,
     "now": 12.5,
-    "kalshi": 0.533
+    "kalshi": 0.53
    },
    "started": false,
    "published": {
@@ -2428,19 +2428,19 @@
    "start": "2026-12-16T04:00Z",
    "side": "Under",
    "point": 234.5,
-   "dec": 1.9,
-   "am": -111,
-   "conv": 26,
+   "dec": 1.95,
+   "am": -105,
+   "conv": 28,
    "tier": "Pass",
-   "p": 0.504,
+   "p": 0.493,
    "p_sim": 0.538,
-   "p_mkt": 0.5,
+   "p_mkt": 0.488,
    "p_kalshi": null,
-   "ev": -0.043,
+   "ev": -0.038,
    "verdict": "Pass \u00b7 Model story: team model carries it; main risk: line move.",
    "home": "POR",
    "away": "DEN",
-   "why": "Sim total 233.8 vs 234.5 \u00b7 under in 54% of sims vs 50% DraftKings",
+   "why": "Sim total 233.8 vs 234.5 \u00b7 under in 54% of sims vs 49% DraftKings",
    "for": [
     {
      "tag": "team model",
@@ -2464,8 +2464,8 @@
     "risk": "The line has moved against this side since it opened (230.5 to 234.5)."
    },
    "play_to": {
-    "floor_dec": 1.984,
-    "floor_am": -102,
+    "floor_dec": 2.028,
+    "floor_am": 103,
     "line": null,
     "next": 233.5
    },
@@ -2497,7 +2497,7 @@
    ],
    "kill": [
     "The line reaching 233.5",
-    "The price at 234.5 going past \u2212102",
+    "The price at 234.5 going past +103",
     "A change in Toumani Camara (questionable), Damian Lillard (doubtful): the model re-prices on the next run"
    ],
    "market": {
@@ -3083,6 +3083,34 @@
    "kind": "removed",
    "text": "Removed: SA -4.5 (SA @ CLE) \u2014 other plays ranked higher",
    "alert": false
+  },
+  {
+   "at": "2026-12-15T18:30:57Z",
+   "key": "p|3138196|pts|Under",
+   "kind": "back",
+   "text": "Back on the board: Cameron Johnson Under 11.5 points at \u2212104",
+   "alert": false
+  },
+  {
+   "at": "2026-12-15T18:30:57Z",
+   "key": "p|3138196|pts|Under",
+   "kind": "line",
+   "text": "Cameron Johnson: line 11.5 at \u2212110 \u2192 11.5 at \u2212104",
+   "alert": false
+  },
+  {
+   "at": "2026-12-15T18:30:57Z",
+   "key": "p|3936299|pts|Under",
+   "kind": "removed",
+   "text": "Removed: Jamal Murray Under 25.5 points \u2014 no longer +EV at tonight's line (25.5 at -112)",
+   "alert": true
+  },
+  {
+   "at": "2026-12-15T18:30:57Z",
+   "key": "g|401910116|total|Under",
+   "kind": "line",
+   "text": "DEN @ POR Under 234.5: line 234.5 at \u2212111 \u2192 234.5 at \u2212105",
+   "alert": false
   }
  ],
  "narratives": [
@@ -3175,7 +3203,7 @@
  },
  "patterns_agent": {
   "day": "2026-12-15",
-  "updated": "2026-12-15T17:45:48Z",
+  "updated": "2026-12-15T18:30:44Z",
   "counts": {
    "Confident": 0,
    "Consider": 1,
@@ -3215,5 +3243,5 @@
   ]
  },
  "patterns_n": 11716,
- "updated": "2026-12-15T18:15:28Z"
+ "updated": "2026-12-15T18:30:57Z"
 }
