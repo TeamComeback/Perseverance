@@ -870,6 +870,11 @@ def nightly():
         synapse.nightly(log=print)
     except Exception as e:
         print(f"[synapse] nightly failed: {e}")
+    try:                                             # Dec 14: measurement studies (outlier prices, bet timing)
+        from . import studies
+        studies.run(log=print)
+    except Exception as e:
+        print(f"[studies] failed: {e}")
     try:
         citynow.mark("teacher", "Night school: learning from the graded bets")
         from . import learn

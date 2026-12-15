@@ -5136,7 +5136,18 @@ function professorHtml(lab, doc) {
 // Synapse (agent/synapse.py, Dec 9 2026): new connections between data the model already has, every one in shadow first.
 const SYN_NAME = {opp_def: "Opponent's missing defender", refs_ft: "Referee crew → free-throw points", sharp_tt: "Sharp books' team total",
   team_tt: "Team model's team total", ko_min: "NBA Cup knockout minutes", stl: "Steals props", blk: "Blocks props", tov: "Turnovers (game script)"};
-function synapseHtml(s) {
+function studiesHtml(st) {
+  if (!st) return "";
+  let h = "";
+  const o = st.outlier;
+  if (o && o.rows && o.rows.length) {
+    const rows = o.rows.map(r => `<div class="ur"><div><b>${esc(r.bucket)}</b><div class="desc">${r.bets} bets (${r.nba} NBA) · won ${r.win_rate == null ? "—" : Math.round(r.win_rate * 100) + "%"} vs ${Math.round(r.price_implied * 100)}% the price implied · beat the close ${r.beat_close == null ? "—" : Math.round(r.beat_close * 100) + "%"}</div></div><span class="${(r.clv_avg || 0) > 0 ? "pos" : "neg"}">${r.clv_avg == null ? "—" : (r.clv_avg > 0 ? "+" : "") + (r.clv_avg * 100).toFixed(1) + "% vs close"}</span></div>`).join("");
+    h += sec("st-outlier", "Study: lone outlier prices", "", `<div class="hint">When one book's price is far better than the others, is it real value or a book behind on news? Measured on the agent's settled bets.</div><div class="ulist">${rows}</div><div class="desc" style="padding:10px 4px">${esc(o.read)}. ${esc(o.note)}</div>`, false);
+  }
+  if (st.timing && typeof timingHtml === "function") h += timingHtml(st.timing);
+  return h;
+}
+function synapseHtml(s, st) {
   if (!s) return '<div class="empty">The Synapse starts with the next props run.</div>';
   const sb = s.scoreboard || {}, tn = s.tonight || {}, h = s.h2_live, ht = s.history_test || {};
   const vcls = v => /^helps|beats/.test(v || "") ? "pos" : /no help|market still/.test(v || "") ? "neg" : /promising/.test(v || "") ? "gold" : "dim";
@@ -5161,11 +5172,13 @@ function synapseHtml(s) {
     ${hist ? sec("syn-hist", "Steals and blocks: history test", "", `<div class="ulist">${hist}</div>`, true) : ""}
     ${cup ? sec("syn-cup", "NBA Cup", "", `<div class="ulist">${cup}</div>`, true) : ""}
     ${tov ? sec("syn-tov", "Projected turnovers tonight (game script)", "", `<div class="desc" style="padding:12px">${tov}</div>`, false) : ""}
+    ${studiesHtml(st)}
     ${sec("syn-map", "Who feeds the model", Object.entries(cnt).map(([k, v]) => v + " " + k).join(" · "), `<div class="ulist">${cmRows}</div>`, false)}`;
 }
 async function renderSynapse() {
   $("v-synapse").innerHTML = '<div class="empty">Loading…</div>';
-  $("v-synapse").innerHTML = synapseHtml(await get("synapse.json", null));
+  const [sy, st] = await Promise.all([get("synapse.json", null), get("studies.json", null)]);
+  $("v-synapse").innerHTML = synapseHtml(sy, st);
 }
 
 async function renderProfessor() {

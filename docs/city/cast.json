@@ -702,6 +702,10 @@
   "orion_graded.json": {
    "name": "Orion: every graded live call and pick, all nights (record and calibration)",
    "fresh_h": 72
+  },
+  "studies.json": {
+   "name": "Studies: outlier prices and bet timing",
+   "fresh_h": 30
   }
  },
  "desks": [
@@ -2212,6 +2216,21 @@
    "reads": [],
    "writes": [
     "manual_import.json"
+   ]
+  },
+  {
+   "id": "studies",
+   "company": "audit",
+   "title": "Studies",
+   "code": [
+    "agent/studies.py"
+   ],
+   "job": "Measurement only, nightly: do the bets taken at a lone outlier price (one book far better than the rest) still beat the closing line, and when in the day DraftKings' prop prices are best.",
+   "reads": [
+    "state.json"
+   ],
+   "writes": [
+    "studies.json"
    ]
   }
  ],
