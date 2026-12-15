@@ -408,7 +408,23 @@ catch (e) { bad("city map: " + ((e.stderr || "") + (e.stdout || "")).trim().repl
           !gone ? ok("team color cleared when the card closes") : bad("team color stuck after close");
         }
       } catch (e) { bad("5u: " + e.message); }
-      console.log("5d. color rules and line history");
+      console.log("5v. everything fits: no text runs off a phone screen on any Model tab, Tonight, Games, Players, My bets");
+      try {
+        const bad5v = [];
+        for (const m of ["health", "book", "trends", "edge", "patterns", "professor", "sentinel", "orion", "synapse", "agent"]) {
+          await p.evaluate(m => { store.set("msub", m); go("model"); renderModel(); }, m); await p.waitForTimeout(900);
+          await p.evaluate(() => document.querySelectorAll("#v-model details").forEach(d => d.open = true)); await p.waitForTimeout(300);
+          const o = await p.evaluate(() => [...document.querySelectorAll("#app *")].filter(e => e.offsetParent && !e.closest("svg,canvas,.seg,.chips") && e.getBoundingClientRect().width && (e.getBoundingClientRect().right > innerWidth + 1 || e.getBoundingClientRect().left < -1)).map(e => e.tagName + "." + e.className + "«" + e.textContent.trim().slice(0, 30) + "»").slice(0, 3));
+          if (o.length) bad5v.push(m + ": " + o.join(" | "));
+        }
+        for (const v of ["today", "games", "players", "bets"]) {
+          await p.evaluate(v => go(v), v); await p.waitForTimeout(800);
+          const o = await p.evaluate(() => [...document.querySelectorAll("#app *")].filter(e => e.offsetParent && !e.closest("svg,canvas,.seg,.chips") && e.getBoundingClientRect().width && e.getBoundingClientRect().right > innerWidth + 1).map(e => e.className + "«" + e.textContent.trim().slice(0, 30) + "»").slice(0, 3));
+          if (o.length) bad5v.push(v + ": " + o.join(" | "));
+        }
+        bad5v.length ? bad("text off screen: " + bad5v.join("; ")) : ok("no text runs off screen on Model (10 tabs), Tonight, Games, Players, My bets");
+      } catch (e) { bad("5v: " + e.message); }
+console.log("5d. color rules and line history");
       try {
         const cr = await p.evaluate(async () => { const cs = getComputedStyle(document.documentElement), v = k => cs.getPropertyValue(k).trim().toLowerCase();
           const el = document.createElement("span"); el.className = "lean Under"; document.body.appendChild(el); const under = getComputedStyle(el).color; el.className = "lean Over"; const over = getComputedStyle(el).color; el.remove();

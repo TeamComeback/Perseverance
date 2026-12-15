@@ -589,7 +589,7 @@ nav.tabs button.on svg{filter:drop-shadow(0 0 6px #7EC8E3bb)}
 #v-book .row2{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:4px 0;border-top:1px solid var(--line)}#v-book .row2 span:first-child{color:var(--dim)}#v-book .row2 b{color:var(--text)}
 .pbar{height:3px;background:var(--line);border-radius:2px;margin-top:3px;min-width:50px}.pbar i{display:block;height:100%;background:var(--gold, #d6b34a);border-radius:2px}
 .cr .ol{color:var(--dim)}.cr .rt{max-width:52vw}.cr .rt .b{white-space:normal}.cr>div:first-child{min-width:34vw}
-.hdr-r{display:flex;align-items:center;gap:8px}.hdr-r{min-width:0;flex-shrink:1}.hdr-r #updated{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex-shrink:1}.hsearch{background:var(--panel2);border:1px solid var(--line);border-radius:10px;width:34px;height:30px;display:grid;place-items:center;cursor:pointer;padding:0}
+.hdr-r{display:flex;align-items:center;gap:8px}.hdr-r{min-width:0;flex-shrink:1}.hdr-r #updated{white-space:nowrap;flex:none;overflow:visible}.hsearch{background:var(--panel2);border:1px solid var(--line);border-radius:10px;width:34px;height:30px;display:grid;place-items:center;cursor:pointer;padding:0}
 .hsearch svg{width:16px;height:16px;fill:none;stroke:var(--text);stroke-width:2;stroke-linecap:round}
 .sbox{position:relative}.sbox .search{padding-right:38px}.sbox .sx{position:absolute;right:6px;top:5px;background:none;border:0;color:var(--dim);font-size:22px;line-height:1;width:30px;height:30px;cursor:pointer}
 .sblock{margin-bottom:10px}.sblock .sbh{padding-bottom:6px}.srow .rt .a{font-size:15px}
@@ -798,6 +798,22 @@ details.sec>summary{font-size:16px}details.sec>summary .meta,details.sec>summary
 .pwhint{font-size:13px;color:var(--dim)}.seas .k{text-transform:none!important;letter-spacing:.01em!important;font-size:13px;font-weight:700;color:var(--dim)}.pwnarr{font-size:14.5px}
 a{color:#EE8AA8}
 small{font-size:max(12px,.85em)}
+/* FIT EVERYTHING (Dec 14): no text runs off the screen or hides behind an ellipsis. Titles wrap, tables squeeze, nothing is clipped. */
+#app,.sheet{overflow-wrap:break-word}
+.ti{align-items:flex-start}
+.ti>span{min-width:0;flex:1 1 auto;overflow-wrap:anywhere}
+.ti b{white-space:normal;overflow-wrap:anywhere}
+.ti>b{white-space:nowrap;flex:none;overflow-wrap:normal}
+.tbl{table-layout:auto}
+.tbl th,.tbl td{white-space:normal;overflow-wrap:anywhere;padding:6px 4px;vertical-align:top}
+.tbl td .cvb{white-space:normal}
+a.opt .n,.cr .why,.ur .nm,.ur .l2,.bt td.t,.bxt td.t,.tl .v,.tl .r{white-space:normal;overflow:visible;text-overflow:clip;max-width:none;overflow-wrap:anywhere}
+header .tag{max-width:none;overflow:visible;flex:none}
+header .brand{min-width:0;flex:1 1 auto}
+header h1{letter-spacing:.1em;font-size:15px;white-space:nowrap}@media(max-width:400px){header h1{letter-spacing:.06em;font-size:14px}header{gap:8px}.hdr-r{gap:6px}.hdr-r .tag{padding:3px 6px;font-size:12px}}
+.mview details>summary,details.sec summary{overflow-wrap:anywhere}
+.mview .card,.mview .desc,.mview .row{min-width:0}
+.sheet .chips{flex-wrap:wrap;overflow:visible}
 /* player card, option B: the team's color glows from the header into a dark, team-tinted card */
 .sheet .pane.team{background:linear-gradient(180deg,color-mix(in srgb,var(--tc) 30%,#120d13) 0,#120d13 420px,var(--bg) 900px)}
 .sheet .pane.team .hd{background:linear-gradient(135deg,var(--tcd),var(--tch));border:0;border-radius:20px;padding:14px 14px 12px;margin:10px 0 12px;color:#fff;position:relative;top:auto}
