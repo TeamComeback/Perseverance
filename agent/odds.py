@@ -149,7 +149,14 @@ class Budget:
                 cap = 0
             self.allowance = int(max(0, min(config.RUN_CAP, left_today, cap - b.get("jobs_day", {}).get("orion", 0))))
         elif self.job == "scan":
-            ahead = b["day_budget"] * min(1.0, self.pace() + config.PACE_HEADROOM) - b["spent_today"]
+            # Dec 14: hold Orion's live allowance back from the paced scan, so the evening's live games still have it
+            try:
+                from . import orion
+                hold = max(0, orion.params()["credits_day"] - b.get("jobs_day", {}).get("orion", 0))
+            except Exception:
+                hold = 0
+            left_today = max(0, left_today - hold)
+            ahead = (b["day_budget"] - hold) * min(1.0, self.pace() + config.PACE_HEADROOM) - b["spent_today"]
             self.allowance = int(max(0, min(config.RUN_CAP, left_today, ahead)))
         else:
             self.allowance = int(min(config.RUN_CAP, left_today))

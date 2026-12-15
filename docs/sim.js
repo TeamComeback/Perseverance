@@ -133,6 +133,7 @@ function simGame(P, log, start) {   // start: {period, clock (sec), home, away} 
   const sides = ["home", "away"], T = P.teams;
   const box = {}, secs = {};
   for (const s of sides) T[s].players.forEach(p => { box[p.pid] = {pts: 0, reb: 0, ast: 0, tpm: 0, tpa: 0, fgm: 0, fga: 0, ftm: 0, fta: 0, tov: 0}; secs[p.pid] = 0; });
+  if (start && start.secs) for (const k in start.secs) if (k in secs) secs[k] = start.secs[k];   // live re-sim: minutes already played
   const score = {home: start ? start.home : 0, away: start ? start.away : 0};
   const possLen = 2880 / (2 * P.pace) * (P.lenK || 1);
   const poss = {home: 0, away: 0};

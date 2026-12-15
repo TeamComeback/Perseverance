@@ -497,9 +497,19 @@ def orion_params(now, prev=None):
     prev = dict(prev or {})
     b = _load("budget.json", {}) or {}
     rem, day = b.get("remaining"), b.get("day_budget") or 0
-    credits = int(min(150, 0.15 * day)) if (rem or 0) > 1500 and not credit_held("orion") else 0
+    # Dec 14 (owner: "budget credits if it requires more for Orion to run live"): 30% of today's budget, at most 250,
+    # held back from the paced scan so the evening still has them (odds.Budget.start_run); none when the cycle is short.
+    credits = int(min(250, 0.30 * day)) if (rem or 0) > 1200 and not credit_held("orion") else 0
     o = _load("orion.json", {}) or {}
     r = ((o.get("record") or {}).get("all")) or {}
+    pr = ((o.get("record") or {}).get("picks")) or {}
+    pe = prev.get("pick_edge", 0.04)
+    if pr.get("n", 0) >= 60 and prev.get("pick_tuned_n", 0) + 30 <= pr["n"]:   # the pick bar learns from the picks
+        if pr.get("z", 0) < 0:
+            pe = min(0.12, round(pe + 0.01, 3))
+        elif pr.get("z", 0) >= 2.5 and pe > 0.03:
+            pe = max(0.03, round(pe - 0.005, 3))
+        prev["pick_tuned_n"] = pr["n"]
     bar = prev.get("edge_min", 0.08)
     if r.get("n", 0) >= 150 and prev.get("tuned_n", 0) + 50 <= r["n"]:      # re-tune after every 50 new graded calls
         if r.get("z", 0) < 0:
@@ -508,7 +518,8 @@ def orion_params(now, prev=None):
             bar = max(0.05, round(bar - 0.005, 3))
         prev["tuned_n"] = r["n"]
     prev.update(credits_day=credits, gap_s=prev.get("gap_s", 150), loop_min=prev.get("loop_min", 9), edge_min=bar,
-                alert_edge=prev.get("alert_edge", 0.05), dk_checks=prev.get("dk_checks", 3), on=True, set=store.iso(now))
+                alert_edge=prev.get("alert_edge", 0.05), dk_checks=max(6, prev.get("dk_checks", 6)), on=True, set=store.iso(now),
+                pick_edge=pe, pick_cap=prev.get("pick_cap", 20), dk_gap_s=prev.get("dk_gap_s", 360), resim=prev.get("resim", True))
     return prev
 
 
@@ -516,13 +527,13 @@ def decide_orion(now, st):
     """Orion proposes nothing on its own: the Overseer watches its shadow record and asks the owner once it has earned
     a promotion (150+ graded calls beating the price at z >= 2 with positive ROI)."""
     o = _load("orion.json", {}) or {}
-    r = ((o.get("record") or {}).get("all")) or {}
+    r = ((o.get("record") or {}).get("picks")) or {}     # Dec 14: judged on its worth-taking picks, not every shadow call
     esc, al = [], []
     if r.get("n", 0) >= 150 and r.get("z", 0) >= 2 and r.get("roi", 0) > 0:
         aid = "orion-promote"
-        esc.append((aid, f"Orion has earned a look: {r['n']} live calls, {r['w']}-{r['l']}, ROI {r['roi'] * 100:+.1f}%, z {r['z']}",
-                    "Shadow live-prop calls graded against Kalshi's live price. Approving means paper bets on its calls (say please build)."))
-        al.append((f"ov-orion-promote-{r['n'] // 50}", f"APPROVAL NEEDED (Orion): {r['n']} live calls beating the price, ROI {r['roi'] * 100:+.1f}%, z {r['z']}"))
+        esc.append((aid, f"Orion's live picks have earned a look: {r['n']} picks, {r['w']}-{r['l']}, ROI {r['roi'] * 100:+.1f}%, z {r['z']}",
+                    "Worth-taking live picks graded at the price they were found. Approving means paper bets on them."))
+        al.append((f"ov-orion-promote-{r['n'] // 50}", f"APPROVAL NEEDED (Orion): {r['n']} live picks beating the price, ROI {r['roi'] * 100:+.1f}%, z {r['z']}"))
     return esc, al
 
 
