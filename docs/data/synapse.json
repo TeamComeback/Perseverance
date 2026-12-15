@@ -1,9 +1,10 @@
 {
  "scoreboard": {},
  "h2_live": {
-  "n": 213,
-  "ll_base": 0.5659,
-  "ll_shadow": 0.5742,
+  "n": 227,
+  "ll_base": 0.5696,
+  "ll_shadow": 0.5761,
+  "p": 0.81,
   "verdict": "no help yet"
  },
  "contribution": [
@@ -19,6 +20,7 @@
     "proplog",
     "roster",
     "saved",
+    "slips",
     "sostrack",
     "spots",
     "team_model"
@@ -192,6 +194,7 @@
    "name": "Matchup top 5",
    "file": "matchtop.json",
    "readers": [
+    "orion_board",
     "sentinel"
    ],
    "shown": true,
@@ -297,7 +300,9 @@
    "agent": "synapse",
    "name": "Synapse (shadow links, who feeds the model)",
    "file": "synapse.json",
-   "readers": [],
+   "readers": [
+    "credits"
+   ],
    "shown": true,
    "feeds": "display"
   },
@@ -331,6 +336,7 @@
    "readers": [
     "agents",
     "carpet",
+    "credits",
     "edgelab",
     "matchtop",
     "odds",
@@ -340,7 +346,8 @@
     "research",
     "sentinel",
     "sharp",
-    "simtop"
+    "simtop",
+    "studies"
    ],
    "shown": true,
    "feeds": "bets"
@@ -384,6 +391,7 @@
    "name": "Orion (live props)",
    "file": "orion.json",
    "readers": [
+    "credits",
     "synapse"
    ],
    "shown": true,
@@ -416,5 +424,26 @@
    "verdict": "market better so far"
   }
  },
- "updated": "2026-12-14T01:01:26Z"
+ "updated": "2026-12-15T06:42:04Z",
+ "incentives": {
+  "game_qual": {
+   "pts": {
+    "effect": 0.0037,
+    "raw": 0.0041,
+    "n": 3248
+   },
+   "pra": {
+    "effect": 0.0024,
+    "raw": 0.0027,
+    "n": 3248
+   }
+  },
+  "dd_chase": {
+   "ast": {
+    "effect": 0.06,
+    "raw": 0.0932,
+    "n": 627
+   }
+  }
+ }
 }

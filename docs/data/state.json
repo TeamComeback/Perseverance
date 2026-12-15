@@ -2,7 +2,7 @@
  "book": {
   "name": "Perseverance",
   "run": 3,
-  "cash": 57.67,
+  "cash": 103.52,
   "start": 100.0,
   "goal": 1000.0,
   "peak": 207.69,
@@ -45270,14 +45270,18 @@
       "book": "polymarket_us",
       "fair_p": 0.2082,
       "close_p": 0.2069,
-      "result": null,
+      "result": "win",
       "shop": {
        "median": 4.667,
        "gain": 0.0665,
        "n": 8
       },
       "close_at": "2026-12-14T22:30:37Z",
-      "close_mins": 89
+      "close_mins": 89,
+      "final": {
+       "home": 65.0,
+       "away": 72.0
+      }
      }
     ],
     "dec": 4.978,
@@ -45287,10 +45291,10 @@
     "note": "3.6% edge vs 8-book consensus",
     "group": null,
     "issue": null,
-    "status": "open",
-    "payout": null,
-    "profit": null,
-    "settled": null,
+    "status": "won",
+    "payout": 24.89,
+    "profit": 19.89,
+    "settled": "2026-12-15T06:34:22Z",
     "shadow": {
      "newsroom": {
       "hold": false,
@@ -45300,7 +45304,33 @@
       "hold": false,
       "final": true
      }
-    }
+    },
+    "review": {
+     "headline": "WON: Northwestern St Demons won by 7",
+     "final": "Northwestern St Demons 72 \u2013 Tenn-Martin Skyhawks 65",
+     "legs": [
+      {
+       "outcome": "Northwestern St Demons",
+       "result": "win",
+       "headline": "Northwestern St Demons won by 7",
+       "final": "Northwestern St Demons 72 \u2013 Tenn-Martin Skyhawks 65",
+       "why": [
+        "Northwestern St Demons won by 7.",
+        "We priced it at 21% to hit vs 20% needed to break even at 4.978x (+3.6% expected edge).",
+        "Closing consensus 21% vs 20% implied by our price: we beat the closing line."
+       ],
+       "tags": [
+        "upset-hit",
+        "beat-closing-line"
+       ]
+      }
+     ],
+     "tags": [
+      "beat-closing-line",
+      "upset-hit"
+     ]
+    },
+    "recap_tried": 1
    },
    {
     "id": "6b384bcd",
@@ -45322,14 +45352,18 @@
       "book": "williamhill_us",
       "fair_p": 0.4905,
       "close_p": 0.4984,
-      "result": null,
+      "result": "loss",
       "shop": {
        "median": 1.97,
        "gain": 0.0661,
        "n": 9
       },
       "close_at": "2026-12-14T22:30:37Z",
-      "close_mins": 269
+      "close_mins": 269,
+      "final": {
+       "home": 83.0,
+       "away": 81.0
+      }
      }
     ],
     "dec": 2.1,
@@ -45339,10 +45373,10 @@
     "note": "3.0% edge vs 9-book consensus",
     "group": null,
     "issue": null,
-    "status": "open",
-    "payout": null,
-    "profit": null,
-    "settled": null,
+    "status": "lost",
+    "payout": 0.0,
+    "profit": -5.0,
+    "settled": "2026-12-15T06:34:22Z",
     "shadow": {
      "newsroom": {
       "hold": false,
@@ -45352,6 +45386,151 @@
       "hold": false,
       "final": true
      }
+    },
+    "review": {
+     "headline": "LOST: Arizona St Sun Devils lost by 2",
+     "final": "Arizona St Sun Devils 81 \u2013 Oregon St Beavers 83",
+     "legs": [
+      {
+       "outcome": "Arizona St Sun Devils",
+       "result": "loss",
+       "headline": "Arizona St Sun Devils lost by 2",
+       "final": "Arizona St Sun Devils 81 \u2013 Oregon St Beavers 83",
+       "why": [
+        "Arizona St Sun Devils lost by 2.",
+        "We priced it at 49% to hit vs 48% needed to break even at 2.1x (+3.0% expected edge).",
+        "Closing consensus 50% vs 48% implied by our price: we beat the closing line."
+       ],
+       "tags": [
+        "underdog-lost",
+        "near-miss",
+        "beat-closing-line"
+       ]
+      }
+     ],
+     "tags": [
+      "beat-closing-line",
+      "near-miss",
+      "underdog-lost"
+     ],
+     "recaps": [
+      {
+       "kind": "basketball",
+       "teams": {
+        "home": "ORST",
+        "away": "ASU"
+       },
+       "final": "ASU 81 \u2013 ORST 83",
+       "periods": {
+        "away": [
+         34,
+         47
+        ],
+        "home": [
+         39,
+         44
+        ]
+       },
+       "largest_lead": {
+        "ASU": 4,
+        "ORST": 13
+       },
+       "largest_lead_at": {
+        "ASU": "6:39 1st half",
+        "ORST": "16:33 2nd half"
+       },
+       "lead_changes": 6,
+       "ties": 5,
+       "runs": [
+        {
+         "team": "ASU",
+         "pts": 9,
+         "from": "12:03 1st half",
+         "to": "10:42 1st half",
+         "score": "ASU 20-18 ORST"
+        },
+        {
+         "team": "ORST",
+         "pts": 9,
+         "from": "5:41 1st half",
+         "to": "2:00 1st half",
+         "score": "ASU 28-33 ORST"
+        }
+       ],
+       "swings": [
+        {
+         "team": "ORST",
+         "swing": 13,
+         "from": "6:39 1st half",
+         "to": "18:43 2nd half",
+         "mins": 7.9,
+         "from_score": "ASU 28-24 ORST",
+         "to_score": "ASU 34-43 ORST",
+         "pts_for": 19,
+         "pts_against": 6
+        },
+        {
+         "team": "ASU",
+         "swing": 10,
+         "from": "12:18 1st half",
+         "to": "6:39 1st half",
+         "mins": 5.7,
+         "from_score": "ASU 12-18 ORST",
+         "to_score": "ASU 28-24 ORST",
+         "pts_for": 16,
+         "pts_against": 6
+        }
+       ],
+       "clutch": [
+        "1:55 2nd half: Josiah Lake II makes free throw 1 of 2 (ASU 75-78 ORST)",
+        "1:55 2nd half: Josiah Lake II makes free throw 2 of 2 (ASU 75-79 ORST)",
+        "1:37 2nd half: Jonathan Griman makes 10-foot jumper (ASU 77-79 ORST)",
+        "1:27 2nd half: Josiah Lake II makes driving layup (ASU 77-81 ORST)",
+        "1:06 2nd half: Jonathan Griman makes free throw 1 of 2 (ASU 78-81 ORST)",
+        "1:06 2nd half: Jonathan Griman makes free throw 2 of 2 (ASU 79-81 ORST)",
+        "0:21 2nd half: Jonathan Griman makes layup (Dillan Shaw assists) (ASU 81-81 ORST)",
+        "0:02 2nd half: Josiah Lake II makes layup (ASU 81-83 ORST)"
+       ],
+       "leaders": [
+        "Paulius Murauskas (ASU): 25 pts, 8 reb, 6 ast, 2-7 3PT in 37 min",
+        "Dillan Shaw (ASU): 10 pts, 13 reb, 5 ast, 1-3 3PT in 38 min",
+        "Daniel Freitag (ORST): 23 pts, 8 reb, 5 ast, 1-1 3PT in 35 min",
+        "Josiah Lake II (ORST): 20 pts, 3 reb, 1 ast, 1-6 3PT in 29 min"
+       ],
+       "story": [
+        "Halftime: ASU 81-83 ORST, ORST up 2.",
+        "Largest leads: ASU 4 (6:39 1st half), ORST 13 (16:33 2nd half). 6 lead changes, 5 ties.",
+        "Momentum swing: ORST outscored them 19-6 in 7.9 minutes (6:39 1st half to 18:43 2nd half), moving it from ASU 28-24 ORST to ASU 34-43 ORST.",
+        "Momentum swing: ASU outscored them 16-6 in 5.7 minutes (12:18 1st half to 6:39 1st half), moving it from ASU 12-18 ORST to ASU 28-24 ORST.",
+        "ASU went on a 9-0 run (12:03 1st half to 10:42 1st half), making it ASU 20-18 ORST.",
+        "ORST went on a 9-0 run (5:41 1st half to 2:00 1st half), making it ASU 28-33 ORST.",
+        "Close finish: 8 scoring plays in the last five minutes with the game within six."
+       ],
+       "espn_id": "401921737",
+       "leg": {
+        "lines": [
+         {
+          "k": "How it went",
+          "t": "ASU lost 81-83. They led on 10% of scoring plays; biggest lead 4 (6:39 Q1), biggest deficit 13 (16:33 Q2)."
+         },
+         {
+          "k": "Decided",
+          "t": "The lead was lost for good at 4:06 Q1 (ASU 28-29 ORST): Joel Foxwell misses driving layup."
+         },
+         {
+          "k": "Shooting",
+          "t": "ASU 30-72 FG, 8-26 3PT, 13-16 FT; ORST 27-60 FG, 7-21 3PT, 22-23 FT."
+         }
+        ],
+        "verdict": {
+         "label": "Lost close",
+         "cause": "moneyline"
+        },
+        "v": 1
+       },
+       "link": "https://www.espn.com/mens-college-basketball/game/_/gameId/401921737"
+      }
+     ]
     }
    },
    {
@@ -45374,14 +45553,18 @@
       "book": "espnbet",
       "fair_p": 0.5197,
       "close_p": 0.5184,
-      "result": null,
+      "result": "loss",
       "shop": {
        "median": 1.89,
        "gain": 0.0317,
        "n": 2
       },
       "close_at": "2026-12-14T21:30:38Z",
-      "close_mins": 269
+      "close_mins": 269,
+      "final": {
+       "home": 71.0,
+       "away": 53.0
+      }
      }
     ],
     "dec": 1.95,
@@ -45391,10 +45574,10 @@
     "note": "1.3% edge vs 2-book consensus",
     "group": null,
     "issue": null,
-    "status": "open",
-    "payout": null,
-    "profit": null,
-    "settled": null,
+    "status": "lost",
+    "payout": 0.0,
+    "profit": -5.0,
+    "settled": "2026-12-15T06:34:22Z",
     "shadow": {
      "newsroom": {
       "hold": false,
@@ -45404,7 +45587,33 @@
       "hold": false,
       "final": true
      }
-    }
+    },
+    "review": {
+     "headline": "LOST: Cal Baptist Lancers +3.5: missed by 14.5",
+     "final": "Cal Baptist Lancers 53 \u2013 UC Davis Aggies 71",
+     "legs": [
+      {
+       "outcome": "Cal Baptist Lancers",
+       "result": "loss",
+       "headline": "Cal Baptist Lancers +3.5: missed by 14.5",
+       "final": "Cal Baptist Lancers 53 \u2013 UC Davis Aggies 71",
+       "why": [
+        "Cal Baptist Lancers lost the game by 18 and needed to win or lose by less than 3.5: missed the spread by 14.5.",
+        "We priced it at 52% to hit vs 51% needed to break even at 1.95x (+1.3% expected edge).",
+        "Closing consensus 52% vs 51% implied by our price: we beat the closing line."
+       ],
+       "tags": [
+        "blowout",
+        "beat-closing-line"
+       ]
+      }
+     ],
+     "tags": [
+      "beat-closing-line",
+      "blowout"
+     ]
+    },
+    "recap_tried": 1
    },
    {
     "id": "e139ae3d",
@@ -45510,14 +45719,18 @@
       "book": "kalshi",
       "fair_p": 0.5,
       "close_p": 0.4906,
-      "result": null,
+      "result": "win",
       "shop": {
        "median": 1.91,
        "gain": 0.0948,
        "n": 3
       },
       "close_at": "2026-12-14T07:45:34Z",
-      "close_mins": 1064
+      "close_mins": 1064,
+      "final": {
+       "home": 88.0,
+       "away": 79.0
+      }
      }
     ],
     "dec": 2.091,
@@ -45527,10 +45740,10 @@
     "note": "4.6% edge vs 3-book consensus",
     "group": null,
     "issue": null,
-    "status": "open",
-    "payout": null,
-    "profit": null,
-    "settled": null,
+    "status": "won",
+    "payout": 10.46,
+    "profit": 5.46,
+    "settled": "2026-12-15T06:34:22Z",
     "shadow": {
      "newsroom": {
       "hold": false,
@@ -45540,6 +45753,120 @@
       "hold": false,
       "final": true
      }
+    },
+    "review": {
+     "headline": "WON: Winthrop Eagles +20.5: covered by 11.5",
+     "final": "Winthrop Eagles 79 \u2013 Wyoming Cowboys 88",
+     "legs": [
+      {
+       "outcome": "Winthrop Eagles",
+       "result": "win",
+       "headline": "Winthrop Eagles +20.5: covered by 11.5",
+       "final": "Winthrop Eagles 79 \u2013 Wyoming Cowboys 88",
+       "why": [
+        "Winthrop Eagles lost the game by 9 and needed to win or lose by less than 20.5: covered by 11.5.",
+        "We priced it at 50% to hit vs 48% needed to break even at 2.091x (+4.5% expected edge).",
+        "Closing consensus 49% vs 48% implied by our price: we beat the closing line."
+       ],
+       "tags": [
+        "beat-closing-line"
+       ]
+      }
+     ],
+     "tags": [
+      "beat-closing-line"
+     ],
+     "recaps": [
+      {
+       "kind": "basketball",
+       "teams": {
+        "home": "WYO",
+        "away": "WIN"
+       },
+       "final": "WIN 79 \u2013 WYO 88",
+       "periods": {
+        "away": [
+         38,
+         41
+        ],
+        "home": [
+         38,
+         50
+        ]
+       },
+       "largest_lead": {
+        "WIN": 3,
+        "WYO": 13
+       },
+       "largest_lead_at": {
+        "WIN": "8:28 2nd half",
+        "WYO": "0:29 2nd half"
+       },
+       "lead_changes": 14,
+       "ties": 6,
+       "runs": [
+        {
+         "team": "WYO",
+         "pts": 8,
+         "from": "6:42 2nd half",
+         "to": "5:12 2nd half",
+         "score": "WIN 61-70 WYO"
+        }
+       ],
+       "swings": [
+        {
+         "team": "WYO",
+         "swing": 16,
+         "from": "8:28 2nd half",
+         "to": "0:29 2nd half",
+         "mins": 8.0,
+         "from_score": "WIN 59-56 WYO",
+         "to_score": "WIN 73-86 WYO",
+         "pts_for": 30,
+         "pts_against": 14
+        }
+       ],
+       "clutch": [
+        "2:20 2nd half: Renars Sondors makes free throw 2 of 2 (WIN 71-78 WYO)"
+       ],
+       "leaders": [
+        "Keshawn Fisher (WIN): 20 pts, 3 reb, 7 ast, 0-4 3PT in 30 min",
+        "George Natsvlishvili (WIN): 12 pts, 9 reb, 1 ast, 0-0 3PT in 26 min",
+        "Nasir Meyer (WYO): 24 pts, 5 reb, 4 ast, 4-5 3PT in 33 min",
+        "Khaden Bennett (WYO): 15 pts, 4 reb, 3 ast, 2-7 3PT in 23 min"
+       ],
+       "story": [
+        "Halftime: WIN 79-88 WYO, WYO up 9.",
+        "Largest leads: WIN 3 (8:28 2nd half), WYO 13 (0:29 2nd half). 14 lead changes, 6 ties.",
+        "Momentum swing: WYO outscored them 30-14 in 8 minutes (8:28 2nd half to 0:29 2nd half), moving it from WIN 59-56 WYO to WIN 73-86 WYO.",
+        "WYO went on a 8-0 run (6:42 2nd half to 5:12 2nd half), making it WIN 61-70 WYO.",
+        "Close finish: 1 scoring plays in the last five minutes with the game within six."
+       ],
+       "espn_id": "401924924",
+       "leg": {
+        "lines": [
+         {
+          "k": "Cover path",
+          "t": "WIN +20.5: cover margin (their lead plus the number) after each quarter was Q1 +20.5, Q2 +11.5, Q3 \u2212NaN, Q4 \u2212NaN, and it finished covering by 11.5."
+         },
+         {
+          "k": "Swings",
+          "t": "WIN's biggest lead was 3 (8:28 Q2); their biggest deficit was 13 (0:29 Q2)."
+         },
+         {
+          "k": "Shooting",
+          "t": "WIN 26-56 FG, 8-23 3PT, 19-29 FT; WYO 29-65 FG, 10-26 3PT, 20-29 FT."
+         }
+        ],
+        "verdict": {
+         "label": "Covered",
+         "cause": "spread"
+        },
+        "v": 1
+       },
+       "link": "https://www.espn.com/mens-college-basketball/game/_/gameId/401924924"
+      }
+     ]
     }
    },
    {
@@ -45614,14 +45941,18 @@
       "book": "betrivers",
       "fair_p": 0.4802,
       "close_p": 0.5021,
-      "result": null,
+      "result": "win",
       "shop": {
        "median": 2.0,
        "gain": 0.05,
        "n": 10
       },
       "close_at": "2026-12-14T23:00:39Z",
-      "close_mins": 129
+      "close_mins": 129,
+      "final": {
+       "home": 135.0,
+       "away": 129.0
+      }
      }
     ],
     "dec": 2.1,
@@ -45631,10 +45962,10 @@
     "note": "0.8% edge vs 10-book consensus",
     "group": null,
     "issue": null,
-    "status": "open",
-    "payout": null,
-    "profit": null,
-    "settled": null,
+    "status": "won",
+    "payout": 10.5,
+    "profit": 5.5,
+    "settled": "2026-12-15T06:34:22Z",
     "shadow": {
      "newsroom": {
       "hold": false,
@@ -45644,6 +45975,152 @@
       "hold": false,
       "final": true
      }
+    },
+    "review": {
+     "headline": "WON: Memphis Grizzlies won by 6",
+     "final": "Golden State Warriors 129 \u2013 Memphis Grizzlies 135",
+     "legs": [
+      {
+       "outcome": "Memphis Grizzlies",
+       "result": "win",
+       "headline": "Memphis Grizzlies won by 6",
+       "final": "Golden State Warriors 129 \u2013 Memphis Grizzlies 135",
+       "why": [
+        "Memphis Grizzlies won by 6.",
+        "We priced it at 48% to hit vs 48% needed to break even at 2.1x (+0.8% expected edge).",
+        "Closing consensus 50% vs 48% implied by our price: we beat the closing line."
+       ],
+       "tags": [
+        "upset-hit",
+        "beat-closing-line"
+       ]
+      }
+     ],
+     "tags": [
+      "beat-closing-line",
+      "upset-hit"
+     ],
+     "recaps": [
+      {
+       "kind": "basketball",
+       "teams": {
+        "home": "MEM",
+        "away": "GS"
+       },
+       "final": "GS 129 \u2013 MEM 135",
+       "periods": {
+        "away": [
+         34,
+         29,
+         35,
+         31
+        ],
+        "home": [
+         43,
+         24,
+         34,
+         34
+        ]
+       },
+       "largest_lead": {
+        "GS": 3,
+        "MEM": 12
+       },
+       "largest_lead_at": {
+        "GS": "10:46 1st Q",
+        "MEM": "9:08 2nd Q"
+       },
+       "lead_changes": 14,
+       "ties": 5,
+       "runs": [
+        {
+         "team": "MEM",
+         "pts": 10,
+         "from": "9:06 1st Q",
+         "to": "7:50 1st Q",
+         "score": "GS 7-15 MEM"
+        },
+        {
+         "team": "GS",
+         "pts": 9,
+         "from": "6:02 1st Q",
+         "to": "4:39 1st Q",
+         "score": "GS 19-17 MEM"
+        }
+       ],
+       "swings": [
+        {
+         "team": "MEM",
+         "swing": 14,
+         "from": "4:39 1st Q",
+         "to": "9:08 2nd Q",
+         "mins": 7.5,
+         "from_score": "GS 19-17 MEM",
+         "to_score": "GS 41-53 MEM",
+         "pts_for": 36,
+         "pts_against": 22
+        },
+        {
+         "team": "GS",
+         "swing": 10,
+         "from": "7:50 1st Q",
+         "to": "4:39 1st Q",
+         "mins": 3.2,
+         "from_score": "GS 7-15 MEM",
+         "to_score": "GS 19-17 MEM",
+         "pts_for": 12,
+         "pts_against": 2
+        }
+       ],
+       "clutch": [
+        "4:17 4th Q: Zach Edey makes 1-foot dunk (Cam Spencer assists) (GS 115-123 MEM)",
+        "3:56 4th Q: Cam Spencer makes 24-foot three pointer (GS 117-126 MEM)",
+        "3:24 4th Q: Cam Spencer makes 25-foot three pointer (GS 120-129 MEM)",
+        "2:32 4th Q: Cedric Coward makes free throw 1 of 2 (GS 123-130 MEM)",
+        "6.9 4th Q: Cedric Coward makes free throw 1 of 2 (GS 129-134 MEM)",
+        "6.9 4th Q: Cedric Coward makes free throw 2 of 2 (GS 129-135 MEM)"
+       ],
+       "leaders": [
+        "Stephen Curry (GS): 40 pts, 4 reb, 3 ast, 8-14 3PT in 33 min",
+        "Brandon Williams (GS): 22 pts, 1 reb, 0 ast, 3-7 3PT in 15 min",
+        "Cedric Coward (MEM): 44 pts, 6 reb, 6 ast, 4-10 3PT in 36 min",
+        "Jerami Grant (MEM): 18 pts, 3 reb, 2 ast, 4-7 3PT in 25 min"
+       ],
+       "story": [
+        "Halftime: GS 63-67 MEM, MEM up 4.",
+        "The 1st quarter decided the most: MEM won it 43-34.",
+        "Largest leads: GS 3 (10:46 1st Q), MEM 12 (9:08 2nd Q). 14 lead changes, 5 ties.",
+        "Momentum swing: MEM outscored them 36-22 in 7.5 minutes (4:39 1st Q to 9:08 2nd Q), moving it from GS 19-17 MEM to GS 41-53 MEM.",
+        "Momentum swing: GS outscored them 12-2 in 3.2 minutes (7:50 1st Q to 4:39 1st Q), moving it from GS 7-15 MEM to GS 19-17 MEM.",
+        "MEM went on a 10-0 run (9:06 1st Q to 7:50 1st Q), making it GS 7-15 MEM.",
+        "GS went on a 9-0 run (6:02 1st Q to 4:39 1st Q), making it GS 19-17 MEM.",
+        "Close finish: 6 scoring plays in the last five minutes with the game within six."
+       ],
+       "espn_id": "401910110",
+       "leg": {
+        "lines": [
+         {
+          "k": "How it went",
+          "t": "MEM won 135-129. They led on 87% of scoring plays; biggest lead 12 (9:08 Q2), biggest deficit 3 (10:46 Q1)."
+         },
+         {
+          "k": "Decided",
+          "t": "They went ahead for good at 5:26 Q3 (GS 83-84 MEM): Isaiah Stewart makes layup (Scotty Pippen Jr. assists)."
+         },
+         {
+          "k": "Shooting",
+          "t": "MEM 46-89 FG, 18-42 3PT, 25-31 FT; GS 43-79 FG, 21-46 3PT, 22-26 FT."
+         }
+        ],
+        "verdict": {
+         "label": "Won",
+         "cause": "moneyline"
+        },
+        "v": 1
+       },
+       "link": "https://www.espn.com/nba/game/_/gameId/401910110"
+      }
+     ]
     }
    },
    {
@@ -45721,7 +46198,7 @@
       "book": "fanduel",
       "fair_p": 0.5579,
       "close_p": null,
-      "result": null,
+      "result": "loss",
       "shop": {
        "median": 1.7,
        "gain": 0.0471,
@@ -45757,6 +46234,22 @@
          "txt": "DET games have -1% rebounds up for grabs vs the league (missed shots and extra possessions)"
         }
        ]
+      },
+      "final": {
+       "home": 106.0,
+       "away": 108.0
+      },
+      "actual": 0.0,
+      "box": {
+       "min": 15.0,
+       "pts": 0.0,
+       "reb": 3.0,
+       "ast": 0.0,
+       "tpm": 0.0,
+       "tpa": 1.0,
+       "fga": 1.0,
+       "fta": 0.0,
+       "tov": 2.0
       }
      }
     ],
@@ -45767,10 +46260,10 @@
     "note": "Proj 2.8 vs line 1.5 (norm 2.9, 32 min). Model 68% vs market 56%. DET gives small forwards -8% threes vs their norm (#3 toughest of 30) \u00b7 Players with his profile: -1% threes vs DET (24 close comps) \u00b7 His history vs DET: 1.2 threes/g in 4 games (-4%)",
     "group": null,
     "issue": null,
-    "status": "open",
-    "payout": null,
-    "profit": null,
-    "settled": null,
+    "status": "lost",
+    "payout": 0.0,
+    "profit": -5.0,
+    "settled": "2026-12-15T06:34:22Z",
     "shadow": {
      "skeptic": {
       "hold": true,
@@ -45782,6 +46275,249 @@
       "hold": false,
       "final": true
      }
+    },
+    "review": {
+     "headline": "LOST: 0 threes vs Over 1.5",
+     "final": "Brooklyn Nets 108 \u2013 Detroit Pistons 106",
+     "legs": [
+      {
+       "outcome": "Danny Wolf Over",
+       "result": "loss",
+       "headline": "0 threes vs Over 1.5",
+       "final": "Brooklyn Nets 108 \u2013 Detroit Pistons 106",
+       "why": [
+        "Danny Wolf finished with 0 threes against a line of 1.5: over missed by 1.5.",
+        "Minutes: played 15 vs 31.9 projected.",
+        "Box score: 0-of-1 from three.",
+        "Model projected 2.8 (2.9 norm \u00d7 0.96 matchup); actual was -2.8 off (-1.8 standard deviations).",
+        "Matchup read was right: he fell short of his own norm for the minutes played (1.4) in a matchup the model rated tough.",
+        "Signal: DET gives small forwards -8% threes vs their norm (#3 toughest of 30)",
+        "Signal: Players with his profile: -1% threes vs DET (24 close comps)",
+        "Signal: His history vs DET: 1.2 threes/g in 4 games (-4%)",
+        "We priced it at 58% to hit vs 56% needed to break even at 1.78x (+3.4% expected edge).",
+        "Consensus fair probability when placed: 56% (no closing price captured)."
+       ],
+       "tags": [
+        "minutes-short",
+        "matchup-read-right"
+       ]
+      }
+     ],
+     "tags": [
+      "matchup-read-right",
+      "minutes-short"
+     ],
+     "recaps": [
+      {
+       "kind": "basketball",
+       "teams": {
+        "home": "DET",
+        "away": "BKN"
+       },
+       "final": "BKN 108 \u2013 DET 106",
+       "periods": {
+        "away": [
+         22,
+         30,
+         25,
+         31
+        ],
+        "home": [
+         28,
+         24,
+         29,
+         25
+        ]
+       },
+       "largest_lead": {
+        "BKN": 6,
+        "DET": 12
+       },
+       "largest_lead_at": {
+        "BKN": "5:39 4th Q",
+        "DET": "4:30 2nd Q"
+       },
+       "lead_changes": 12,
+       "ties": 15,
+       "runs": [
+        {
+         "team": "DET",
+         "pts": 9,
+         "from": "4:59 4th Q",
+         "to": "3:10 4th Q",
+         "score": "BKN 97-100 DET"
+        },
+        {
+         "team": "BKN",
+         "pts": 8,
+         "from": "4:12 2nd Q",
+         "to": "3:18 2nd Q",
+         "score": "BKN 40-44 DET"
+        },
+        {
+         "team": "DET",
+         "pts": 8,
+         "from": "4:12 3rd Q",
+         "to": "2:08 3rd Q",
+         "score": "BKN 70-75 DET"
+        },
+        {
+         "team": "BKN",
+         "pts": 8,
+         "from": "9:59 4th Q",
+         "to": "9:05 4th Q",
+         "score": "BKN 87-84 DET"
+        }
+       ],
+       "swings": [
+        {
+         "team": "BKN",
+         "swing": 15,
+         "from": "4:30 2nd Q",
+         "to": "10:56 3rd Q",
+         "mins": 5.6,
+         "from_score": "BKN 32-44 DET",
+         "to_score": "BKN 55-52 DET",
+         "pts_for": 23,
+         "pts_against": 8
+        },
+        {
+         "team": "DET",
+         "swing": 12,
+         "from": "11:25 1st Q",
+         "to": "4:06 1st Q",
+         "mins": 7.3,
+         "from_score": "BKN 2-0 DET",
+         "to_score": "BKN 11-21 DET",
+         "pts_for": 21,
+         "pts_against": 9
+        }
+       ],
+       "clutch": [
+        "1:29 4th Q: Egor Demin makes free throw 1 of 3 (BKN 102-100 DET)",
+        "1:29 4th Q: Egor Demin makes free throw 2 of 3 (BKN 103-100 DET)",
+        "1:29 4th Q: Egor Demin makes free throw 3 of 3 (BKN 104-100 DET)",
+        "28.6 4th Q: John Collins makes 3-foot dunk (Ausar Thompson assists) (BKN 104-102 DET)",
+        "4.2 4th Q: Egor Demin makes 20-foot fade away jump shot (BKN 106-102 DET)",
+        "4.2 4th Q: Isaiah Joe makes free throw 1 of 1 (BKN 106-103 DET)",
+        "1.8 4th Q: Daniss Jenkins makes 27-foot three point jumper (Kevin Huerter assists) (BKN 106-106 DET)",
+        "0.3 4th Q: Julius Randle makes 15-foot two point shot (Egor Demin assists) (BKN 108-106 DET)"
+       ],
+       "leaders": [
+        "Julius Randle (BKN): 25 pts, 11 reb, 1 ast, 3-8 3PT in 35 min",
+        "Mikel Brown Jr. (BKN): 22 pts, 2 reb, 8 ast, 3-7 3PT in 31 min",
+        "Daniss Jenkins (DET): 21 pts, 2 reb, 3 ast, 5-8 3PT in 35 min",
+        "Isaiah Joe (DET): 15 pts, 4 reb, 7 ast, 3-6 3PT in 35 min"
+       ],
+       "player": {
+        "by_period": [
+         {
+          "per": 1,
+          "label": "Q1",
+          "pts": 0,
+          "reb": 2,
+          "ast": 0,
+          "tpm": 0,
+          "pf": 1,
+          "fga": 1,
+          "fgm": 0
+         },
+         {
+          "per": 2,
+          "label": "Q2",
+          "pts": 0,
+          "reb": 1,
+          "ast": 0,
+          "tpm": 0,
+          "pf": 1,
+          "fga": 0,
+          "fgm": 0
+         },
+         {
+          "per": 3,
+          "label": "Q3",
+          "pts": 0,
+          "reb": 0,
+          "ast": 0,
+          "tpm": 0,
+          "pf": 1,
+          "fga": 0,
+          "fgm": 0
+         },
+         {
+          "per": 4,
+          "label": "Q4",
+          "pts": 0,
+          "reb": 0,
+          "ast": 0,
+          "tpm": 0,
+          "pf": 0,
+          "fga": 0,
+          "fgm": 0
+         }
+        ],
+        "threes_at": [],
+        "box": {
+         "id": "5107173",
+         "name": "Danny Wolf",
+         "team": "BKN",
+         "min": "15",
+         "pts": 0,
+         "reb": 3,
+         "ast": 0,
+         "3pt": "0-1",
+         "fg": "0-1",
+         "pf": "3",
+         "starter": true
+        }
+       },
+       "story": [
+        "Halftime: BKN 52-52 DET, tied.",
+        "The 1st quarter decided the most: DET won it 28-22.",
+        "Largest leads: BKN 6 (5:39 4th Q), DET 12 (4:30 2nd Q). 12 lead changes, 15 ties.",
+        "Momentum swing: BKN outscored them 23-8 in 5.6 minutes (4:30 2nd Q to 10:56 3rd Q), moving it from BKN 32-44 DET to BKN 55-52 DET.",
+        "Momentum swing: DET outscored them 21-9 in 7.3 minutes (11:25 1st Q to 4:06 1st Q), moving it from BKN 2-0 DET to BKN 11-21 DET.",
+        "DET went on a 9-0 run (4:59 4th Q to 3:10 4th Q), making it BKN 97-100 DET.",
+        "BKN went on a 8-0 run (4:12 2nd Q to 3:18 2nd Q), making it BKN 40-44 DET.",
+        "Close finish: 8 scoring plays in the last five minutes with the game within six.",
+        "Danny Wolf by period (TPM): Q1 0, Q2 0, Q3 0, Q4 0.",
+        "He never got past 1.5."
+       ],
+       "espn_id": "401910105",
+       "leg": {
+        "lines": [
+         {
+          "k": "Path",
+          "t": "Finished 1.5 short of 1.5: 0 at the half left 1.5 to find after it and he added 0. He was on the bench for the last 12:00. By quarter: Q1 0 \u00b7 Q2 0 \u00b7 Q3 0 \u00b7 Q4 0."
+         },
+         {
+          "k": "Minutes",
+          "t": "Played 15 minutes against 31.9 projected (a cut of 53%): rested 9.4 min from 9:40 Q3 (score close)."
+         },
+         {
+          "k": "Threes",
+          "t": "0-of-1 from three (a 36% shooter makes 0.4 of 1); first half 0-of-1, second half 0-of-0. Missed from 27 ft."
+         },
+         {
+          "k": "Teammates",
+          "t": "Randle led BKN with 25 on 21 shots. Not playing for BKN: J. Minott, T. Bilodeau."
+         },
+         {
+          "k": "Pre-game read",
+          "t": "Model had 2.8 (2.9 norm \u00d7 0.96 matchup over 31.9 min); he finished -2.8 from that (-1.8 standard deviations). Scaled to the 15 minutes he played his norm was 1.4; he fell short of it in a matchup rated tough, so the matchup read held (DET gives small forwards -8% threes vs their norm (#3 toughest of 30))."
+         }
+        ],
+        "verdict": {
+         "label": "Missed the projection",
+         "cause": "model-miss"
+        },
+        "stat": 0,
+        "line": 1.5,
+        "v": 1
+       },
+       "link": "https://www.espn.com/nba/game/_/gameId/401910105"
+      }
+     ]
     }
    }
   ],
@@ -45818,7 +46554,7 @@
   ]
  },
  "params": {
-  "min_edge": 0.005,
+  "min_edge": 0.01,
   "kelly_mult": 0.05,
   "max_bet_pct": 0.08,
   "max_exposure_pct": 0.45,
@@ -45838,16 +46574,16 @@
  },
  "arms": {
   "value_fav": {
-   "bets": 21,
-   "staked": 105.0,
-   "profit": 13.05,
-   "clv_n": 18,
-   "clv_sum": -0.19988600000000012,
+   "bets": 23,
+   "staked": 115.0,
+   "profit": 13.510000000000002,
+   "clv_n": 20,
+   "clv_sum": -0.1631614,
    "tags": {
     "blowout": {
-     "n": 4,
+     "n": 5,
      "won": 2,
-     "lost": 2
+     "lost": 3
     },
     "lost-closing-line": {
      "n": 11,
@@ -45855,9 +46591,9 @@
      "lost": 4
     },
     "beat-closing-line": {
-     "n": 6,
-     "won": 1,
-     "lost": 3
+     "n": 8,
+     "won": 2,
+     "lost": 4
     },
     "favorite-upset": {
      "n": 1,
@@ -45878,11 +46614,11 @@
    "clv_gate": false
   },
   "value_dog": {
-   "bets": 44,
-   "staked": 220.0,
-   "profit": -19.1,
-   "clv_n": 44,
-   "clv_sum": 0.2333984999999993,
+   "bets": 47,
+   "staked": 235.0,
+   "profit": 1.2899999999999991,
+   "clv_n": 47,
+   "clv_sum": 0.36439669999999935,
    "tags": {
     "blowout": {
      "n": 6,
@@ -45895,23 +46631,23 @@
      "lost": 10
     },
     "underdog-lost": {
-     "n": 21,
+     "n": 22,
      "won": 0,
-     "lost": 21
+     "lost": 22
     },
     "beat-closing-line": {
-     "n": 23,
-     "won": 6,
-     "lost": 15
+     "n": 26,
+     "won": 8,
+     "lost": 16
     },
     "near-miss": {
-     "n": 4,
+     "n": 5,
      "won": 0,
-     "lost": 4
+     "lost": 5
     },
     "upset-hit": {
-     "n": 4,
-     "won": 4,
+     "n": 6,
+     "won": 6,
      "lost": 0
     },
     "void": {
@@ -46037,9 +46773,9 @@
    "clv_gate": false
   },
   "matchup_over": {
-   "bets": 23,
-   "staked": 115.0,
-   "profit": -4.299999999999997,
+   "bets": 24,
+   "staked": 120.0,
+   "profit": -9.299999999999997,
    "clv_n": 18,
    "clv_sum": -0.19911499999999982,
    "tags": {
@@ -46054,14 +46790,14 @@
      "lost": 6
     },
     "matchup-read-right": {
-     "n": 14,
+     "n": 15,
      "won": 8,
-     "lost": 6
+     "lost": 7
     },
     "minutes-short": {
-     "n": 5,
+     "n": 6,
      "won": 3,
-     "lost": 2
+     "lost": 3
     },
     "matchup-read-wrong": {
      "n": 6,
@@ -46166,9 +46902,9 @@
  "sports": {
   "basketball_nba": {
    "last_scanned": "2026-12-15T06:15:25Z",
-   "bets": 92.0,
-   "staked": 481.16999999999996,
-   "profit": -61.12
+   "bets": 94.0,
+   "staked": 491.16999999999996,
+   "profit": -60.620000000000005
   },
   "icehockey_nhl": {
    "last_scanned": "2026-12-15T06:15:25Z",
@@ -46274,9 +47010,9 @@
   },
   "basketball_ncaab": {
    "last_scanned": "2026-12-15T06:15:24Z",
-   "bets": 69.0,
-   "staked": 402.69000000000005,
-   "profit": -27.62
+   "bets": 73.0,
+   "staked": 422.69000000000005,
+   "profit": -12.27
   },
   "soccer_netherlands_eredivisie": {
    "last_scanned": "2026-12-13T17:30:28Z",
@@ -46487,56 +47223,6 @@
   }
  },
  "journal": [
-  {
-   "ts": "2026-12-07T23:30:47Z",
-   "kind": "result",
-   "text": "LOST -$5.00: M\u00e1laga @ +650 (FanDuel) \u2014 LOST: M\u00e1laga lost by 5 [beat-closing-line, blowout, underdog-lost]"
-  },
-  {
-   "ts": "2026-12-07T23:30:48Z",
-   "kind": "result",
-   "text": "LOST -$5.00: Hibernian @ +480 (FanDuel) \u2014 LOST: Hibernian lost by 1 [beat-closing-line, near-miss, underdog-lost]"
-  },
-  {
-   "ts": "2026-12-07T23:30:56Z",
-   "kind": "props",
-   "text": "NBA matchups: 4 games, strongest spots: Jamison Battle ra -12% vs CHA; Andrew Nembhard ast +13% vs MIA; Allen Graves ra -12% vs CHA. Bought prop odds for CHA@TOR (ra, pra, team totals), MIA@IND (ast, ra, pra, team totals), GS@NO (ra, ast, team totals), BKN@CHI (ast, pra, ra, team totals) (22 credits). Placed 1: Trey Murphy III Over 2.5 @ -130 (BetMGM)"
-  },
-  {
-   "ts": "2026-12-07T23:45:35Z",
-   "kind": "research",
-   "text": "Research refresh for Mon Dec 7: 4 games, 97 players projected, lineups for 4 games."
-  },
-  {
-   "ts": "2026-12-08T00:00:45Z",
-   "kind": "props",
-   "text": "NBA matchups: 3 games, strongest spots: Jamison Battle ra -12% vs CHA; Allen Graves ra -12% vs CHA; Gui Santos ra +11% vs NO. Bought prop odds for CHA@TOR (ra, pra, team totals), GS@NO (ra, ast, team totals), BKN@CHI (ast, pra, ra, team totals) (14 credits). Nothing cleared the bar."
-  },
-  {
-   "ts": "2026-12-08T03:10:23Z",
-   "kind": "research",
-   "text": "Research refresh for Mon Dec 7: 4 games, 96 players projected, lineups for 4 games."
-  },
-  {
-   "ts": "2026-12-08T04:15:12Z",
-   "kind": "result",
-   "text": "LOST -$5.00: Andrew Nembhard Over 6.5 @ +110 (BetRivers) \u2014 LOST: 6 assists vs Over 6.5 [blowout, lost-closing-line, matchup-read-wrong, near-miss, ordinary-variance]"
-  },
-  {
-   "ts": "2026-12-08T04:15:12Z",
-   "kind": "result",
-   "text": "LOST -$5.00: Charlotte Hornets @ +198 (Polymarket) \u2014 LOST: Charlotte Hornets lost by 6 [lost-closing-line, underdog-lost]"
-  },
-  {
-   "ts": "2026-12-08T04:15:13Z",
-   "kind": "result",
-   "text": "LOST -$5.00: East Texas A&M Lions @ +575 (BetMGM) \u2014 LOST: East Texas A&M Lions lost by 16 [beat-closing-line, underdog-lost]"
-  },
-  {
-   "ts": "2026-12-08T04:15:13Z",
-   "kind": "result",
-   "text": "WON +$4.55: SE Louisiana Lions +1.5 @ -110 (FanDuel) \u2014 WON: SE Louisiana Lions +1.5: covered by 8.5 [lost-closing-line]"
-  },
   {
    "ts": "2026-12-08T04:15:13Z",
    "kind": "result",
@@ -47986,6 +48672,56 @@
    "ts": "2026-12-15T05:08:58Z",
    "kind": "research",
    "text": "Research refresh for Tue Dec 15: 2 games, 49 players projected, lineups for 11 games."
+  },
+  {
+   "ts": "2026-12-15T06:34:22Z",
+   "kind": "result",
+   "text": "LOST -$5.00: Danny Wolf Over 1.5 @ -128 (FanDuel) \u2014 LOST: 0 threes vs Over 1.5 [matchup-read-right, minutes-short]"
+  },
+  {
+   "ts": "2026-12-15T06:34:22Z",
+   "kind": "result",
+   "text": "WON +$5.50: Memphis Grizzlies @ +110 (BetRivers) \u2014 WON: Memphis Grizzlies won by 6 [beat-closing-line, upset-hit]"
+  },
+  {
+   "ts": "2026-12-15T06:34:22Z",
+   "kind": "result",
+   "text": "WON +$19.89: Northwestern St Demons @ +398 (Polymarket) \u2014 WON: Northwestern St Demons won by 7 [beat-closing-line, upset-hit]"
+  },
+  {
+   "ts": "2026-12-15T06:34:22Z",
+   "kind": "result",
+   "text": "LOST -$5.00: Arizona St Sun Devils @ +110 (Caesars) \u2014 LOST: Arizona St Sun Devils lost by 2 [beat-closing-line, near-miss, underdog-lost]"
+  },
+  {
+   "ts": "2026-12-15T06:34:22Z",
+   "kind": "result",
+   "text": "LOST -$5.00: Cal Baptist Lancers +3.5 @ -105 (theScore Bet) \u2014 LOST: Cal Baptist Lancers +3.5: missed by 14.5 [beat-closing-line, blowout]"
+  },
+  {
+   "ts": "2026-12-15T06:34:22Z",
+   "kind": "result",
+   "text": "WON +$5.46: Winthrop Eagles +20.5 @ +109 (Kalshi) \u2014 WON: Winthrop Eagles +20.5: covered by 11.5 [beat-closing-line]"
+  },
+  {
+   "ts": "2026-12-15T06:36:32Z",
+   "kind": "adapt",
+   "text": "Closing-line value is -0.0% over 76 legs, so the market is beating my picks. Raising the minimum edge to 1.0%."
+  },
+  {
+   "ts": "2026-12-15T06:42:01Z",
+   "kind": "focus",
+   "text": "Prop prices start from the market; the model moves them in pts, reb, tpm (walk-forward test, 18,387 graded props)."
+  },
+  {
+   "ts": "2026-12-15T06:42:04Z",
+   "kind": "adapt",
+   "text": "Learning loop: REB raw projections ran +5.6% vs actual over 3943 player-games: level x0.954 (was x0.966); TPM raw projections ran +0.3% vs actual over 3943 player-games: level x0.998 (was x0.993); PRA raw projections ran +5.3% vs actual over 3943 player-games: level x0.956 (was x0.961); RA raw projections ran +4.8% vs actual over 3943 player-games: level x0.961 (was x0.967); starter minutes (raw) were off by +1.9 on average over 2060 player-games: correction -1.6 min (was -1.4); conviction factor 'bump' hurt by -6.3 pts of hit rate over 5980 plays: weight 0.49 -> 0.42."
+  },
+  {
+   "ts": "2026-12-15T06:42:05Z",
+   "kind": "daily",
+   "text": "Day close \u2014 equity $113.52 (run #3), 69-148-14, ROI -11.2%, CLV +0.8%."
   }
  ],
  "learned_ids": [
@@ -48213,34 +48949,40 @@
   "4d422653",
   "51ec6932",
   "4bf93c13",
-  "e139ae3d"
+  "e139ae3d",
+  "4f4fe512",
+  "f7ecbc4a",
+  "a1c3e7f9",
+  "6b384bcd",
+  "c825bfdb",
+  "3f674a33"
  ],
  "strategist": null,
- "updated": "2026-12-15T06:30:34Z",
+ "updated": "2026-12-15T06:42:05Z",
  "stats": {
-  "bets": 225,
-  "won": 66,
-  "lost": 145,
+  "bets": 231,
+  "won": 69,
+  "lost": 148,
   "shop_n": 172,
   "shop_avg": 0.076,
   "push": 14,
-  "staked": 1237.6,
-  "profit": -158.32,
-  "roi": -0.1279,
+  "staked": 1267.6,
+  "profit": -142.47,
+  "roi": -0.1124,
   "clv": 0.0082,
   "clv_n": 217,
-  "clv_no_close": 15,
+  "clv_no_close": 16,
   "close_mins_median": 14,
-  "open": 8,
-  "equity": 97.67
+  "open": 2,
+  "equity": 113.52
  },
  "weights": {
-  "value_fav": 1.128,
-  "value_dog": 0.879,
+  "value_fav": 1.13,
+  "value_dog": 1.032,
   "longshot": 0.855,
   "arb": 1.098,
   "parlay_ev": 1.0,
-  "matchup_over": 0.921,
+  "matchup_over": 0.867,
   "matchup_under": 0.3
  },
  "paused": [
@@ -48275,39 +49017,39 @@
     "paused": false
    },
    "matchup_over": {
-    "bets": 12,
+    "bets": 13,
     "won": 4,
-    "lost": 8,
+    "lost": 9,
     "push": 0,
-    "staked": 60.0,
-    "profit": -23.5,
-    "roi": -0.3917,
+    "staked": 65.0,
+    "profit": -28.5,
+    "roi": -0.4385,
     "clv": -0.0055,
-    "open": 1,
+    "open": 0,
     "paused": false
    },
    "value_dog": {
-    "bets": 32,
-    "won": 9,
-    "lost": 17,
+    "bets": 35,
+    "won": 11,
+    "lost": 18,
     "push": 6,
-    "staked": 160.0,
-    "profit": 16.0,
-    "roi": 0.1,
+    "staked": 175.0,
+    "profit": 36.39,
+    "roi": 0.2079,
     "clv": 0.0132,
-    "open": 5,
+    "open": 2,
     "paused": false
    },
    "value_fav": {
-    "bets": 20,
-    "won": 10,
-    "lost": 6,
+    "bets": 22,
+    "won": 11,
+    "lost": 7,
     "push": 4,
-    "staked": 100.0,
-    "profit": 18.05,
-    "roi": 0.1805,
+    "staked": 110.0,
+    "profit": 18.51,
+    "roi": 0.1683,
     "clv": -0.007,
-    "open": 2,
+    "open": 0,
     "paused": false
    }
   },
@@ -48337,15 +49079,15 @@
     "paused": false
    },
    "matchup_over": {
-    "bets": 23,
+    "bets": 24,
     "won": 11,
-    "lost": 12,
+    "lost": 13,
     "push": 0,
-    "staked": 115.0,
-    "profit": -4.3,
-    "roi": -0.0374,
+    "staked": 120.0,
+    "profit": -9.3,
+    "roi": -0.0775,
     "clv": -0.0111,
-    "open": 1,
+    "open": 0,
     "paused": false
    },
    "matchup_under": {
@@ -48361,27 +49103,27 @@
     "paused": true
    },
    "value_dog": {
-    "bets": 44,
-    "won": 11,
-    "lost": 27,
+    "bets": 47,
+    "won": 13,
+    "lost": 28,
     "push": 6,
-    "staked": 220.0,
-    "profit": -19.1,
-    "roi": -0.0868,
+    "staked": 235.0,
+    "profit": 1.29,
+    "roi": 0.0055,
     "clv": 0.0074,
-    "open": 5,
+    "open": 2,
     "paused": false
    },
    "value_fav": {
-    "bets": 21,
-    "won": 10,
-    "lost": 7,
+    "bets": 23,
+    "won": 11,
+    "lost": 8,
     "push": 4,
-    "staked": 105.0,
-    "profit": 13.05,
-    "roi": 0.1243,
+    "staked": 115.0,
+    "profit": 13.51,
+    "roi": 0.1175,
     "clv": -0.0082,
-    "open": 2,
+    "open": 0,
     "paused": false
    }
   }

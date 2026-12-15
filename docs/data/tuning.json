@@ -1,14 +1,14 @@
 {
  "stat_factor": {
   "pts": 0.9491,
-  "reb": 0.9658,
+  "reb": 0.9538,
   "ast": 0.956,
-  "pra": 0.9607,
-  "ra": 0.9672,
-  "tpm": 0.9927
+  "pra": 0.956,
+  "ra": 0.9605,
+  "tpm": 0.9976
  },
  "min_delta": {
-  "starter": -1.43,
+  "starter": -1.62,
   "bench": -1.55
  },
  "sim_anchor": 0.75,
@@ -16,7 +16,7 @@
   "minutes": 1.0,
   "agree": 1.06,
   "rest": 1.33,
-  "bump": 0.49,
+  "bump": 0.42,
   "vegas": 1.32,
   "blowout": 1.06
  },
@@ -415,9 +415,20 @@
     "TPM raw projections ran +0.8% vs actual over 3732 player-games: level x0.993 (was x0.986)",
     "RA raw projections ran +4.0% vs actual over 3732 player-games: level x0.967 (was x0.971)"
    ]
+  },
+  {
+   "ts": "2026-12-15T06:42:04Z",
+   "changes": [
+    "REB raw projections ran +5.6% vs actual over 3943 player-games: level x0.954 (was x0.966)",
+    "TPM raw projections ran +0.3% vs actual over 3943 player-games: level x0.998 (was x0.993)",
+    "PRA raw projections ran +5.3% vs actual over 3943 player-games: level x0.956 (was x0.961)",
+    "RA raw projections ran +4.8% vs actual over 3943 player-games: level x0.961 (was x0.967)",
+    "starter minutes (raw) were off by +1.9 on average over 2060 player-games: correction -1.6 min (was -1.4)",
+    "conviction factor 'bump' hurt by -6.3 pts of hit rate over 5980 plays: weight 0.49 -> 0.42"
+   ]
   }
  ],
- "updated": "2026-12-14T01:01:26Z",
+ "updated": "2026-12-15T06:42:04Z",
  "applied": {
   "2026-11-23": {
    "stat_factor": {
@@ -696,6 +707,20 @@
    },
    "min_delta": {
     "starter": -1.43,
+    "bench": -1.55
+   }
+  },
+  "2026-12-15": {
+   "stat_factor": {
+    "pts": 0.9491,
+    "reb": 0.9538,
+    "ast": 0.956,
+    "pra": 0.956,
+    "ra": 0.9605,
+    "tpm": 0.9976
+   },
+   "min_delta": {
+    "starter": -1.62,
     "bench": -1.55
    }
   }
