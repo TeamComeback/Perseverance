@@ -632,7 +632,7 @@
    "fresh_h": 26
   },
   "orion.json": {
-   "name": "Orion: live gaps, shadow calls, record, better-number alerts",
+   "name": "Orion: live board, picks, calibration, shadow calls, record, alerts",
    "fresh_h": 48
   },
   "orion_live.json": {
@@ -698,6 +698,10 @@
   "promotions.json": {
    "name": "Your approvals",
    "path": "docs/data/promotions.json"
+  },
+  "orion_graded.json": {
+   "name": "Orion: every graded live call and pick, all nights (record and calibration)",
+   "fresh_h": 72
   }
  },
  "desks": [
@@ -2135,9 +2139,11 @@
    "code": [
     "agent/orion.py",
     "docs/livewave.js",
-    "docs/propwave.js"
+    "docs/propwave.js",
+    "agent/orion_board.py",
+    "tools/orion_resim.js"
    ],
-   "job": "The live-props agent, with unrelenting ambition to beat the books live. While NBA games are on it looks every couple of minutes (as often as the Overseer allows): reprices every player's points, rebounds, assists and threes from tonight's sims plus the live box score, checks Kalshi's live ladders (free) and DraftKings' live prices (inside the Overseer's credit allowance), freezes every gap as a shadow call and grades it after the final. Watches the owner's open NBA bets and alerts his phone when a better live number shows up that the live model still likes. Reports to the Overseer; paper only.",
+   "job": "The live-props agent, with unrelenting ambition to beat the books live. While NBA games are on it looks every couple of minutes (as often as the Overseer allows). It starts from tonight's pregame work (Best Bets, sim and matchup top 5s), reprices every prop you bet (points, rebounds, assists, threes, PRA, R+A, steals, blocks) from the sims plus the live box score, calibrates that chance against Kalshi's live price (learned from every graded call), buys the books' live prices inside the Overseer's credit allowance, and calls a prop worth taking only at 55%+ to hit (longshots only when the live game script backs them), beating the price, with the pregame read on its side, past the early minutes, on two looks in a row. Alerts the phone with each pick, a 10-point move, and halftime and end-of-Q3 roundups. Re-runs the possession sim from the live state in shadow. Freezes every Kalshi gap as a shadow call, grades everything after the final, keeps an all-nights record. Reports to the Overseer; paper only.",
    "reads": [
     "sims.json",
     "players.json",
@@ -2146,11 +2152,15 @@
     "manual.json",
     "city_trace.json",
     "overseer.json",
-    "budget.json"
+    "budget.json",
+    "best.json",
+    "simtop.json",
+    "matchtop.json"
    ],
    "writes": [
     "orion.json",
-    "orion_live.json"
+    "orion_live.json",
+    "orion_graded.json"
    ]
   },
   {

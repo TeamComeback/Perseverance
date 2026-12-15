@@ -32,9 +32,13 @@ WATCH = "orion_watch.json"
 STATS = ("pts", "reb", "ast", "tpm")
 SITE = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba"
 KALSHI_COST = 0.02          # fee + spread allowance on Kalshi's mid
-DEFAULTS = {"credits_day": 0, "gap_s": 150, "loop_min": 9, "edge_min": 0.08, "alert_edge": 0.05, "dk_checks": 3, "on": True}
-BOUNDS = {"gap_s": (60, 600), "loop_min": (0, 11), "edge_min": (0.05, 0.2), "alert_edge": (0.03, 0.15), "dk_checks": (0, 8)}
+DEFAULTS = {"credits_day": 0, "gap_s": 150, "loop_min": 9, "edge_min": 0.08, "alert_edge": 0.05, "dk_checks": 6, "on": True,
+            "pick_edge": 0.04, "pick_cap": 20, "dk_gap_s": 360, "resim": True}
+BOUNDS = {"gap_s": (60, 600), "loop_min": (0, 11), "edge_min": (0.05, 0.2), "alert_edge": (0.03, 0.15), "dk_checks": (0, 12),
+          "pick_edge": (0.02, 0.12), "pick_cap": (0, 40), "dk_gap_s": (120, 1200)}
 KEEP_GRADED = 600
+PSEUDO_MIN = 60.0           # Dec 14: replay of 2,638 graded calls: 20 -> 60 cut the live model's log loss 0.723 -> 0.682
+                            # (it was chasing hot and cold starts). docs/livewave.js uses the same number.
 HIST_MAX = 200
 
 
@@ -94,7 +98,7 @@ def player_live(pre, cur, mp, period, clock_s, pf=0, margin=0):
     ml = m0 * tl * r
     if period > 4:
         ml = min(ml + 0.0, 5.0 * tl * 2880 / 300)       # in OT at most the minutes left in the period
-    w = mp / (mp + 20.0)                               # the in-game rate is noisy: 20 pseudo-minutes of the pregame rate
+    w = mp / (mp + PSEUDO_MIN)                         # the in-game rate is noisy: PSEUDO_MIN minutes of the pregame rate
     rate = (1 - w) * (mu / m0) + w * (cur / mp if mp > 0 else mu / m0)
     lam = max(0.0, rate * ml)
     sd = pre.get("sd") or math.sqrt(mu)
@@ -185,7 +189,8 @@ def live_box(eid):
                         return 0.0
                 try:
                     out["players"][str(a["athlete"]["id"])] = {"min": num("MIN"), "pts": num("PTS"), "reb": num("REB"), "ast": num("AST"),
-                                                               "tpm": num("3PT"), "pf": num("PF"), "team": s, "name": a["athlete"].get("shortName")}
+                                                               "tpm": num("3PT"), "pf": num("PF"), "stl": num("STL"), "blk": num("BLK"),
+                                                               "team": s, "name": a["athlete"].get("shortName")}
                 except (ValueError, IndexError):
                     pass
     return out
@@ -267,7 +272,7 @@ def tick(client=None, budget=None, log=print, P=None, now=None):
         log(f"[orion] Kalshi look failed: {type(e).__name__}: {e}")
     held = held_bets()
     traces = [t for t in ((store.load("city_trace.json", {}) or {}).get("traces") or []) if t.get("kind") == "best" and t.get("status") == "open"]
-    gaps, alerts, n_live = [], [], 0
+    gaps, alerts, n_live, live = [], [], 0, {}
     for g in games:
         eid = g["espn_id"]
         try:
@@ -280,6 +285,7 @@ def tick(client=None, budget=None, log=print, P=None, now=None):
         G = sg.get(eid) or {}
         margin = box["hs"] - box["as"]
         lbl = f"{box['away']} @ {box['home']} {box['detail']}"
+        live[eid] = {"box": box, "G": G, "lbl": lbl}
         # players
         for pid, b in box["players"].items():
             sp = (G.get("players") or {}).get(pid)
@@ -328,8 +334,25 @@ def tick(client=None, budget=None, log=print, P=None, now=None):
             _hist(hist, f"b:{h['bet']}:{h['leg']}", now, res["p"], box, res.get("cur"))
             for alt in res.get("better") or []:
                 alerts.append(alt)
-    # DraftKings live confirmation for the biggest gaps and the owner's bets, inside the Overseer's credit allowance
-    dk_used = _dk_confirm(client, budget, gaps, alerts, held, P, D, log)
+    # the live board (owner, Dec 14): pregame watchlist, books' live prices inside the credit allowance, calibrated
+    # chance, worth-taking picks, alerts and roundups. It buys the books' prices (the old DraftKings check is folded in).
+    from . import orion_board as OB
+    d0 = D["dk_checks"]
+    try:
+        _, board_sent = OB.run(live, K, st, P, client, budget, now, day_key, D, log)
+    except Exception as e:
+        import traceback
+        log(f"[orion] board failed: {type(e).__name__}: {e} {traceback.format_exc()[-400:]}"); board_sent = 0
+    dk_used = D["dk_checks"] - d0
+    cal = st.get("calib") or {}
+    for x in gaps:                                  # shadow calls carry the calibrated chance and the re-sim (scored later)
+        pk_side = x["price_p"]
+        pc, _ = OB.calibrated(cal, x["p"], pk_side, mins=x["min"])
+        x["p_cal"] = round(pc, 4)
+        h = ((live.get(x["eid"]) or {}).get("rs") or {}).get(x["pid"], {}).get(x["stat"])
+        pr = OB.p_hist(h, x["line"])
+        if pr is not None:
+            x["p_rs"] = round(pr if x["side"] == "over" else 1 - pr, 4)
     # freeze new shadow calls at first sight
     new = 0
     for x in sorted(gaps, key=lambda x: -x["edge"]):
@@ -350,7 +373,7 @@ def tick(client=None, budget=None, log=print, P=None, now=None):
             log(f"[orion] alert failed: {e}")
     seen = {x.get("key") for x in st.get("alerts") or []}
     st["alerts"] = ((st.get("alerts") or []) + [{"at": store.iso(now), "key": a["key"], "text": a["text"]} for a in alerts if a["key"] not in seen])[-60:]
-    D["ticks"] += 1; D["calls"] += new; D["alerts"] += sent; D["dk_checks"] += dk_used
+    D["ticks"] += 1; D["calls"] += new; D["alerts"] += sent + board_sent
     st["days"] = dict(sorted(st["days"].items())[-21:])
     st.update(status=f"{n_live} game{'s' if n_live != 1 else ''} live", checked=store.iso(now), live_games=n_live,
               last_gaps=sorted(gaps, key=lambda x: -x["edge"])[:12])
@@ -465,55 +488,6 @@ def _held_live(h, G, box, margin, K):
     return None
 
 
-def _dk_confirm(client, budget, gaps, alerts, held, P, D, log):
-    """Spend at most the Overseer's allowance on DraftKings' live prop prices: the owner's held players first, then the
-    biggest Kalshi gaps. A DraftKings price that also clears the bar upgrades the shadow call (src kalshi+dk)."""
-    if not client or not budget or P["credits_day"] <= 0 or P["dk_checks"] <= 0:
-        return 0
-    left = P["credits_day"] - D["credits"]
-    if left < 1:
-        return 0
-    from . import nba_model as nm
-    try:
-        evs = client.events("basketball_nba")
-    except Exception as e:
-        log(f"[orion] events failed: {e}"); return 0
-    from .props import nick, norm, parse_props
-    want = []                                          # (eid, stat, pid, name) in priority order
-    for x in sorted(gaps, key=lambda x: -x["edge"]):
-        k = (x["eid"], x["stat"])
-        if k not in [w[:2] for w in want]:
-            want.append((x["eid"], x["stat"], x["pid"], x["name"]))
-    used = 0
-    games = {g["espn_id"]: g for g in live_slate(log)}
-    for eid, s, pid, name in want[:P["dk_checks"]]:
-        g = games.get(eid)
-        if not g or s not in nm.ODDS_KEY or left - used < 1:
-            continue
-        ev = next((e for e in evs if {nick(e["home_team"]), nick(e["away_team"])} == {g["home_nick"].lower(), g["away_nick"].lower()}), None)
-        if not ev:
-            continue
-        try:
-            before = budget.spent_this_run
-            data = client.event_odds("basketball_nba", ev["id"], [nm.ODDS_KEY[s]])
-            used += max(1, budget.spent_this_run - before)
-        except Exception as e:
-            log(f"[orion] DraftKings live check stopped: {type(e).__name__}: {e}"); break
-        lines = parse_props(data)
-        for x in gaps:
-            if x["eid"] != eid or x["stat"] != s:
-                continue
-            e = lines.get((norm(x["name"] or ""), nm.ODDS_KEY[s], float(x["line"])))
-            pr = e and (e["books"].get("draftkings") or {}).get("Over" if x["side"] == "over" else "Under")
-            if pr:
-                x["dk"] = round(pr, 3)
-                x["dk_edge"] = round(x["p"] - 1 / pr, 4)
-                if x["dk_edge"] >= P["edge_min"]:
-                    x["src"] = "kalshi+dk"
-    D["credits"] += used
-    return used
-
-
 def _prune_calls(st, now):
     cut = store.iso(now - timedelta(days=3))
     st["calls"] = {k: v for k, v in st["calls"].items() if v.get("at", "") >= cut or not v.get("graded")}
@@ -521,24 +495,26 @@ def _prune_calls(st, now):
 
 # ----------------------------------------------------------------------------------------------- grading
 def grade(log=print, now=None):
-    """Grade shadow calls whose games are final, from ESPN's box score (free). Nightly and on every quiet run."""
+    """Grade shadow calls and live picks whose games are final, from ESPN's box score (free). Nightly and on every quiet
+    run. Every graded call and pick goes into the all-nights archive (orion_graded.json): the record and the live
+    calibration are learned from all of it, not just the latest 600."""
+    from . import orion_board as OB
     now = now or store.now()
     st = store.load(FILE, None) or {"calls": {}, "graded": [], "record": {}, "alerts": [], "days": {}, "status": "waiting for the first live game"}
     st["checked"] = store.iso(now)
-    if not st.get("calls"):
-        store.save(FILE, st, compact=True)
-        return 0
-    finals, n = {}, 0
-    for cid, c in list(st["calls"].items()):
-        if c.get("graded"):
-            continue
-        eid = c["eid"]
+    finals, n, rows = {}, 0, []
+
+    def fin(eid):
         if eid not in finals:
             try:
                 finals[eid] = live_box(eid)
             except Exception:
                 finals[eid] = None
-        bx = finals[eid]
+        return finals[eid]
+    for cid, c in list((st.get("calls") or {}).items()):
+        if c.get("graded"):
+            continue
+        bx = fin(c["eid"])
         if not bx or bx["state"] != "post":
             continue
         pl = bx["players"].get(c["pid"])
@@ -553,12 +529,28 @@ def grade(log=print, now=None):
         if c.get("dk"):
             c["u_dk"] = round(c["dk"] - 1 if won else -1.0, 4)
         st["graded"] = (st.get("graded") or []) + [c]
+        rows.append(OB.call_row(c))
         n += 1
+    for p in (st.get("picks") or {}).values():
+        if not p.get("graded"):
+            fin(p["eid"])
+    rows += OB.grade_picks(st, finals)
+    db = store.load(OB.ARCH, None)
+    if db is None:                                  # first time: seed the archive with every graded call still on file
+        seed = {x["id"]: x for x in (st.get("graded") or []) if x.get("graded") in ("won", "lost")}
+        seed.update({k: v for k, v in (st.get("calls") or {}).items() if v.get("graded") in ("won", "lost")})
+        rows = [OB.call_row(x) for x in seed.values()] + rows
+    for _, r in rows:                               # older calls have no u_k: rebuild it from the price
+        if r[9] == "k" and r[11] is None and r[4] is not None:
+            cost = r[4] + KALSHI_COST
+            r[11] = round((1 - cost) / cost if r[7] else -1.0, 4)
+    db = OB.archive_add(rows)
     st["graded"] = (st.get("graded") or [])[-KEEP_GRADED:]
-    st["record"] = record(st["graded"])
+    st["calib"] = OB.fit(db["rows"])
+    st["record"] = OB.records(db)
     store.save(FILE, st, compact=True)
-    if n:
-        log(f"[orion] graded {n} shadow calls")
+    if n or rows:
+        log(f"[orion] graded {n} shadow calls, archive {len(db['rows'])} rows, live weight {st['calib'].get('w_all')}")
     return n
 
 

@@ -46,7 +46,7 @@ const LW = (() => {
     if (pf >= 5 && tl > .08) r *= .7; else if (pf >= 4 && period <= 3) r *= .85;
     if (period >= 4 && Math.abs(margin) >= 20) r *= .55;
     let ml = m0 * tl * r; if (period > 4) ml = Math.min(ml, 5 * tl * 2880 / 300);
-    const w = mp / (mp + 20), rate = (1 - w) * (mu / m0) + w * (mp > 0 ? cur / mp : mu / m0);
+    const w = mp / (mp + 60), rate = (1 - w) * (mu / m0) + w * (mp > 0 ? cur / mp : mu / m0);
     return {lam: Math.max(0, rate * ml), disp: Math.max(1, Math.min(4, pre.sd * pre.sd / mu)), ml, cur, tl, mp};
   }
   function finalDist(st) { const kmax = Math.max(6, Math.ceil(st.lam + 6 * Math.sqrt(st.lam * st.disp + 1))), w = pmf(st.lam, st.disp, kmax); return {xs: w.map((_, i) => st.cur + i), ws: w}; }
