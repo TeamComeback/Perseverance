@@ -366,20 +366,37 @@ def scout_run(games):
     save_all(state, manual, budget)
 
 
-def prop_slot_due(games, now):
-    """Prop Pricer: 11am, 2pm, 5pm ET and about an hour before the first tip. Returns the slot due now, or None."""
+def prop_waves_due(games, now):
+    """Prop Pricer (Dec 15 2026): buy prices only when they can have changed, once per game per reason.
+      day     10am and 1pm ET: every game still to play.
+      inj     30-50 min before a game's own tip: after the final injury report (out 45-60 min before tip).
+      late    15-30 min before its own tip: the sharp money has come in; the last look before tip. Covers `inj` if that was missed.
+    Replaces the old "1h before the next tip" wave, which re-bought every game still to play each time a game tipped.
+    Returns {"slot": hour or None, "only": set of ESPN game ids or None for all, "look": "day" | "inj" | "late"} or None."""
     from . import research
     et = now.astimezone(nd_et())
     h = et.hour + et.minute / 60
-    pre = [g for g in games if g["state"] == "pre" and store.parse(g["start"]) > now + timedelta(minutes=30)]
+    pre = [g for g in games if g["state"] == "pre" and store.parse(g["start"]) > now + timedelta(minutes=config.PROP_LATE_WINDOW[0])]
     if not pre:
         return None
-    first = min(store.parse(g["start"]) for g in pre).astimezone(nd_et())
-    slots = list(config.PROP_REFRESH_ET) + [round(first.hour + first.minute / 60 - config.PROP_PRE_TIP_H, 2)]
     ran = store.load("props_ran.json", {}) or {}
-    done = ran.get("slots", []) if ran.get("date") == research.et_today().isoformat() else []
-    due = [x for x in slots if x <= h < x + 2.5 and x not in done]
-    return max(due) if due else None
+    same = ran.get("date") == research.et_today().isoformat()
+    done = ran.get("slots", []) if same else []
+    per = (ran.get("games") or {}) if same else {}
+    due = [x for x in config.PROP_REFRESH_ET if x <= h < x + 2.5 and x not in done]
+    if due:
+        return {"slot": max(due), "only": None, "look": "day"}
+    ids, looks = set(), set()
+    ilo, ihi = config.PROP_INJ_WINDOW
+    llo, lhi = config.PROP_LATE_WINDOW
+    for g in pre:
+        mins = (store.parse(g["start"]) - now).total_seconds() / 60
+        st = per.get(g["espn_id"]) or {}
+        if ilo < mins <= ihi and "inj" not in st:
+            ids.add(g["espn_id"]); looks.add("inj")
+        elif llo <= mins <= lhi and "late" not in st:
+            ids.add(g["espn_id"]); looks.add("late")
+    return {"slot": None, "only": ids, "look": "+".join(sorted(looks))} if ids else None
 
 
 SIM_REASON = None      # why the next sims run (shown in the dashboard's run log)
@@ -631,7 +648,7 @@ def research_run():
     print(state["journal"][-1]["text"])
 
 
-def props_run(backup=False, slot=None):
+def props_run(backup=False, slot=None, only=None, look=None):
     """Afternoon NBA matchup run (about 2pm ET in winter). The backup run an hour later
     only does anything if the first one didn't happen (GitHub sometimes delays or drops scheduled runs)."""
     from . import research
@@ -643,13 +660,26 @@ def props_run(backup=False, slot=None):
             return
     # Prop Pricer slots (11am, 2pm, 5pm ET, ~1h before first tip): this run covers every slot whose time has come
     ran = store.load("props_ran.json", {}) or {}
-    slots = ran.get("slots", []) if ran.get("date") == today else []
+    same = ran.get("date") == today
+    slots = ran.get("slots", []) if same else []
+    gstamp = dict(ran.get("games") or {}) if same else {}
     et = store.now().astimezone(nd_et())
     h = et.hour + et.minute / 60
     if slot is not None:
         slots.append(slot)
-    slots += [x for x in config.PROP_REFRESH_ET if x <= h and x not in slots]
-    store.save("props_ran.json", {"date": today, "at": store.iso(store.now()), "slots": sorted(set(slots))})
+    if only is None:
+        slots += [x for x in config.PROP_REFRESH_ET if x <= h and x not in slots]
+    else:                                              # a per-game look: remember which game got which look (never re-bought for the same reason)
+        t_now = store.iso(store.now())
+        for gid in only:
+            st = dict(gstamp.get(gid) or {})
+            for k in (look or "").split("+"):
+                if k:
+                    st[k] = t_now
+            if "late" in st and "inj" not in st:
+                st["inj"] = t_now                      # the last look also saw the final injury report
+            gstamp[gid] = st
+    store.save("props_ran.json", {"date": today, "at": store.iso(store.now()), "slots": sorted(set(slots)), "games": gstamp})
     budget = Budget()
     client = OddsClient(budget)
     state, manual = load_all()
@@ -670,7 +700,7 @@ def props_run(backup=False, slot=None):
         except Exception as e:
             brain.note(state, "error", f"Research files failed: {e}")
         citynow.mark("props", "Pricing player props against the matchup model")
-        out = nba_props.run(state, manual, client, budget, ctx=ctx)
+        out = nba_props.run(state, manual, client, budget, ctx=ctx, only=only, look=look or "day")
     except Exception as e:
         import traceback; traceback.print_exc()
         brain.note(state, "error", f"NBA props run failed: {e}")
@@ -1226,13 +1256,14 @@ def auto_run():
             scout_run(games)
         except Exception as e:
             print(f"[scout] failed: {e}")
-    if pre:                                         # Prop Pricer: 11am, 2pm, 5pm and ~1h before the first tip
+    if pre:                                         # Prop Pricer: 10am, 1pm, then each game's own injury-report and last looks
         try:
-            slot = prop_slot_due(games, now)
-            if slot is not None:
-                print(f"[auto] prop refresh due (slot {slot:g}h ET)")
-                citynow.mark("props", f"Prop Pricer: refresh for the {slot:g}h ET slot")
-                props_run(slot=slot)
+            wave = prop_waves_due(games, now)
+            if wave is not None:
+                what = f"slot {wave['slot']:g}h ET" if wave["slot"] is not None else f"{len(wave['only'])} game(s), {wave['look']} look"
+                print(f"[auto] prop refresh due ({what})")
+                citynow.mark("props", f"Prop Pricer: {what}")
+                props_run(slot=wave["slot"], only=wave["only"], look=wave["look"])
         except Exception as e:
             print(f"[props] refresh failed: {e}")
     if pre:

@@ -77,3 +77,45 @@ def test_engineer_treats_cap_constants_as_protected():
     assert E.scope(["agent/credits.py"])[0] == "approval"
     assert E.eligible({"id": "credit-waste-props", "family": "D", "fix": None})
     assert not E.eligible({"id": "credits-low", "family": "D", "fix": None})
+
+
+# ---- per-game prop looks (Dec 15 2026): run.prop_waves_due
+def _games(now, tips_min):
+    return [{"espn_id": f"g{i}", "state": "pre", "start": (now + timedelta(minutes=m)).strftime("%Y-%m-%dT%H:%MZ")} for i, m in enumerate(tips_min)]
+
+
+def test_each_game_is_priced_near_its_own_tip_not_every_wave(monkeypatch):
+    from agent import run, research
+    now = datetime(2026, 12, 15, 23, 40, tzinfo=timezone.utc)                  # 6:40pm ET: past the day slots, nothing due by clock
+    monkeypatch.setattr(research, "et_today", lambda: datetime(2026, 12, 15).date())
+    ran = {"date": "2026-12-15", "slots": [10.0, 13.0], "games": {}}
+    monkeypatch.setattr(run.store, "load", lambda n, d=None: ran if n == "props_ran.json" else d)
+    w = run.prop_waves_due(_games(now, [40, 70, 190]), now)                    # first game tips in 40 min: injury look; others not yet
+    assert w["only"] == {"g0"} and w["look"] == "inj" and w["slot"] is None
+    w = run.prop_waves_due(_games(now, [20, 50, 190]), now)                    # 20 min: the last look for g0, injury look for g1 is 50 > window? 50 is inside (30, 50]
+    assert w["only"] == {"g0", "g1"} and w["look"] == "inj+late"
+    assert run.prop_waves_due(_games(now, [75, 190]), now) is None             # nothing is close enough: no purchase at all
+
+
+def test_a_look_is_never_bought_twice_for_the_same_game(monkeypatch):
+    from agent import run, research
+    now = datetime(2026, 12, 15, 23, 40, tzinfo=timezone.utc)
+    monkeypatch.setattr(research, "et_today", lambda: datetime(2026, 12, 15).date())
+    ran = {"date": "2026-12-15", "slots": [10.0, 13.0], "games": {"g0": {"inj": "x"}}}
+    monkeypatch.setattr(run.store, "load", lambda n, d=None: ran if n == "props_ran.json" else d)
+    assert run.prop_waves_due(_games(now, [40]), now) is None                  # already had its injury look
+    ran["games"]["g0"] = {"inj": "x"}
+    w = run.prop_waves_due(_games(now, [22]), now)
+    assert w["only"] == {"g0"} and w["look"] == "late"
+    ran["games"]["g0"] = {"inj": "x", "late": "y"}
+    assert run.prop_waves_due(_games(now, [22]), now) is None
+
+
+def test_day_slots_price_every_game_once(monkeypatch):
+    from agent import run, research
+    now = datetime(2026, 12, 15, 15, 5, tzinfo=timezone.utc)                   # 10:05am ET
+    monkeypatch.setattr(research, "et_today", lambda: datetime(2026, 12, 15).date())
+    monkeypatch.setattr(run.store, "load", lambda n, d=None: {"date": "2026-12-15", "slots": []} if n == "props_ran.json" else d)
+    w = run.prop_waves_due(_games(now, [600, 660]), now)
+    assert w == {"slot": 10.0, "only": None, "look": "day"}
+    assert 17.0 not in run.config.PROP_REFRESH_ET                              # the 5pm wave that re-bought every game is gone

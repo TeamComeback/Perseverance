@@ -118,6 +118,7 @@ def plan(now=None, holds=None):
             if (x.get("placed") or "") >= (b.get("cycle_start") or "") and x.get("legs")]
     by_sport = defaultdict(lambda: {"bets": 0, "stake": 0.0, "profit": 0.0, "clv_sum": 0.0, "clv_n": 0})
     by_job = defaultdict(lambda: {"bets": 0})
+    by_look = defaultdict(lambda: {"bets": 0, "stake": 0.0, "profit": 0.0, "clv_sum": 0.0, "clv_n": 0})   # Prop Pricer looks (Dec 15)
     for x in bets:
         l = x["legs"][0]
         s = by_sport[l.get("sport") or "?"]
@@ -129,6 +130,15 @@ def plan(now=None, holds=None):
             s["clv_sum"] += l["close_p"] * x["dec"] - 1
             s["clv_n"] += 1
         by_job["props" if l.get("player") else "scan"]["bets"] += 1
+        if l.get("player"):
+            k = by_look[l.get("look") or "before Dec 15"]
+            k["bets"] += 1
+            k["stake"] += x.get("stake") or 0
+            if x.get("status") in ("won", "lost"):
+                k["profit"] += x.get("profit") or 0
+            if l.get("close_p") and x.get("dec"):
+                k["clv_sum"] += l["close_p"] * x["dec"] - 1
+                k["clv_n"] += 1
     rows = []
     for sp in sorted(set(led["sports"]) | set(by_sport), key=lambda k: -led["sports"].get(k, 0)):
         cr, s = led["sports"].get(sp, 0), by_sport.get(sp) or {}
@@ -140,6 +150,8 @@ def plan(now=None, holds=None):
         if cr >= 200 and not s.get("bets"):
             out["suggest"].append(f"{sp}: {cr} credits tracked and no bets placed. Thinning or dropping this board would save credits (your call).")
     out["sports"] = rows[:14]
+    out["looks"] = [{"look": k, "bets": v["bets"], "clv": round(v["clv_sum"] / v["clv_n"], 4) if v["clv_n"] else None,
+                     "roi": round(v["profit"] / v["stake"], 3) if v["stake"] else None} for k, v in sorted(by_look.items())]
 
     # ---- caps for the steerable jobs, each inside its fixed range
     syn = _load("synapse.json", {}) or {}
