@@ -85,7 +85,10 @@ def refresh(ctx, players, log=print):
         try:
             pr = eo.props(eid)
         except Exception as e:
-            log(f"[dk] props {eid} failed: {e}")
+            if "404" in str(e):
+                log(f"[dk] props {eid}: not posted yet")        # DraftKings hasn't listed props for this game; not a failure (Dec 15 2026)
+            else:
+                log(f"[dk] props {eid} failed: {e}")
             pr = {}
         for (pid, st), v in pr.items():
             e = entries.get(pid)

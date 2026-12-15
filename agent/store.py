@@ -44,8 +44,8 @@ def load(name: str, default):
 
 
 def save(name: str, obj, compact=False) -> None:
-    config.DATA.mkdir(parents=True, exist_ok=True)
     tmp = config.DATA / (name + ".tmp")
+    tmp.parent.mkdir(parents=True, exist_ok=True)       # names like shadowmk/<day>.json need their folder (Dec 15 2026)
     with open(tmp, "w") as f:
         if compact:
             json.dump(obj, f, separators=(",", ":"))
