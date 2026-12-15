@@ -53,3 +53,19 @@ def test_outlier_study_buckets():
     o = studies.outlier(bets)
     big = [r for r in o["rows"] if r["bucket"].startswith("over")][0]
     assert big["bets"] == 40 and big["clv_avg"] == 0.1 and big["beat_close"] == 1.0 and "look real" in o["read"]
+
+
+def test_timing_study(tmp_path):
+    import json as J
+    from agent import studies
+    (tmp_path / "dkh").mkdir(); (tmp_path / "dk").mkdir()
+    hist, props = {}, {}
+    for i in range(40):
+        k = f"{i}|pts"
+        hist[k] = [["2026-12-12T05:00:00Z", 20.5, 1.9, 1.9], ["2026-12-12T15:00:00Z", 20.5, 1.95, 1.85]]
+        props[k] = {"espn_id": "g", "stat": "pts", "actual": 22, "c": [20.5, 1.8, 2.0]}
+    (tmp_path / "dkh" / "2026-12-12.json").write_text(J.dumps({"props": hist}))
+    (tmp_path / "dk" / "2026-12-12.json").write_text(J.dumps({"games": {"g": {"start": "2026-12-13T00:00Z"}}, "props": props}))
+    t = studies.timing(str(tmp_path))
+    m = [r for r in t["rows"] if r["slot"] == "morning"][0]
+    assert t["days"] == 1 and m["props"] == 40 and m["moved"] == 0 and m["over_vs_close"] > 0 and m["over_real"] == 0.95
