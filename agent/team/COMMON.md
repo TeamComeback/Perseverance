@@ -33,3 +33,10 @@ unattended as a scheduled task: never ask questions, and finish in one pass.
    ```
 6. Stop. No summary message to the owner unless your role file says so. If you stop early without saving, sign off
    anyway: `python3 -m agent.agents shift <role> done "<why>"`, then commit and push `docs/data/agents/shift.json`.
+
+## Vetting standard for new ideas (Dec 14 2026)
+Before any new idea gets a shadow link, check three things and write the result next to it:
+1. Does the raw box-score distribution show it (not a regression artifact)? Example that failed: games ending at exactly 10 rebounds ran 3% under the curve, so there is no double-double chase on rebounds.
+2. Does it survive once opponent quality is accounted for? Example that failed: national TV games looked different only because 51% of them are against top-10 defenses; minutes did not change.
+3. Do DraftKings lines already price it in? Example that failed: revenge games versus a former team, 285 games, per-minute scoring exactly normal (0.0%), minutes -0.9%.
+Narratives (TV, revenge, chasing a milestone) mostly fail check 1. Anything that passes still starts in shadow and must clear the multiple-testing bar.

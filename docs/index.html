@@ -5151,7 +5151,8 @@ function professorHtml(lab, doc) {
 }
 // Synapse (agent/synapse.py, Dec 9 2026): new connections between data the model already has, every one in shadow first.
 const SYN_NAME = {opp_def: "Opponent's missing defender", refs_ft: "Referee crew → free-throw points", sharp_tt: "Sharp books' team total",
-  team_tt: "Team model's team total", ko_min: "NBA Cup knockout minutes", stl: "Steals props", blk: "Blocks props", tov: "Turnovers (game script)"};
+  team_tt: "Team model's team total", ko_min: "NBA Cup knockout minutes", stl: "Steals props", blk: "Blocks props", tov: "Turnovers (game script)",
+  game_qual: "Game quality (both teams top half)", dd_chase: "Assist double-double chase", h2_live: "Second-half profiles"};
 function timingHtml(t) {
   if (!t || !t.rows || !t.rows.length) return "";
   const SL = {open: "Open", morning: "Morning", afternoon: "Afternoon", late: "Late"}, pc = v => v == null ? "—" : (v > 0 ? "+" : "") + (v * 100).toFixed(1) + "%";
