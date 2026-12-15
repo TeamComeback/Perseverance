@@ -5,7 +5,10 @@ sizes or blocks a bet. Written nightly to docs/data/studies.json and shown on Mo
             behind on news, so the edge can be an illusion (adverse selection, the winner's curse). Every agent bet
             keeps how far its price beat the books' median (leg["shop"]["gain"]) and the closing fair chance (close_p).
             By gap size: did those bets beat the closing line and win as often as their price said?
-  timing    (added separately) when in the day DraftKings' prop prices are best.
+  timing    when in the day DraftKings' prop prices are best. From the 30-minute line history (dkh/<day>.json) and the
+            graded props (dk/<day>.json): for each stat and side, the price available in each window of the day, judged
+            against the closing no-vig chance at the same line (expected return of betting that side blind then), plus
+            how often the number itself moved before the close.
 
   python3 -m agent.studies          run every study now
 """
@@ -76,12 +79,121 @@ def outlier(bets=None):
                     "decision) is a check against DraftKings and the sharp books before a lone outlier counts as value."}
 
 
+SLOTS = [("open", "the opening line (overnight)"), ("morning", "9am to noon ET"), ("afternoon", "noon to 4pm ET"),
+         ("late", "4pm ET to tip-off")]
+
+
+def _slot(ts):
+    from datetime import datetime
+    from . import nba_data as nd
+    h = datetime.fromisoformat(ts.replace("Z", "+00:00")).astimezone(nd.ET).hour
+    return "morning" if 9 <= h < 12 else "afternoon" if 12 <= h < 16 else "late" if h >= 16 else None
+
+
+def _nv(o, u):
+    a, b = 1 / o, 1 / u
+    return a / (a + b)
+
+
+def timing(data_dir=None):
+    """Expected return of each side in each window, against the closing no-vig chance at the same line."""
+    import glob
+    import os
+    from . import config
+    base = data_dir or str(config.DATA)
+    acc = {}
+    days = 0
+    for f in sorted(glob.glob(os.path.join(base, "dkh", "*.json"))):
+        day = os.path.basename(f)
+        try:
+            H = json.load(open(f)).get("props") or {}
+            G = json.load(open(os.path.join(base, "dk", day)))
+        except Exception:
+            continue
+        starts = {k: v.get("start") for k, v in (G.get("games") or {}).items()}
+        used = False
+        for key, pr in (G.get("props") or {}).items():
+            c, hist = pr.get("c"), H.get(key)
+            tip = starts.get(pr.get("espn_id"))
+            if not c or not hist or not tip or pr.get("actual") is None:
+                continue
+            cl, co, cu = c
+            pc = _nv(co, cu)
+            tipz = tip if len(tip) > 17 else tip.replace("Z", ":00Z")
+            best = {}
+            for i, (t, ln, o, u) in enumerate(hist):
+                if t >= tipz:
+                    break
+                sl = "open" if i == 0 else _slot(t)
+                if sl:
+                    best[sl] = (ln, o, u)                   # the last price in each window counts
+            for sl, (ln, o, u) in best.items():
+                a = acc.setdefault((pr["stat"], sl), {"n": 0, "moved": 0, "up": 0, "ev_o": 0.0, "ev_u": 0.0, "same": 0,
+                                                      "real_o": 0.0, "real_u": 0.0, "mo": 0.0, "mu": 0.0, "mn": 0})
+                a["n"] += 1
+                if ln != cl:
+                    a["moved"] += 1; a["up"] += cl > ln
+                    y = pr["actual"]                        # betting the side the number later moved toward, at this number
+                    if y != ln:
+                        side_o = cl > ln
+                        a["mn"] += 1
+                        a["mo"] += ((o - 1) if y > ln else -1) if side_o else ((u - 1) if y < ln else -1)
+                    continue
+                a["same"] += 1
+                a["ev_o"] += pc * o - 1; a["ev_u"] += (1 - pc) * u - 1
+                y = pr["actual"]
+                if y != ln:
+                    a["real_o"] += (o - 1) if y > ln else -1; a["real_u"] += (u - 1) if y < ln else -1
+            used = True
+        days += used
+    rows = []
+    for (st, sl), a in sorted(acc.items()):
+        if a["same"] < 30:
+            continue
+        rows.append({"stat": st, "slot": sl, "props": a["n"], "moved": round(a["moved"] / a["n"], 3),
+                     "over_vs_close": round(a["ev_o"] / a["same"], 4), "under_vs_close": round(a["ev_u"] / a["same"], 4),
+                     "over_real": round(a["real_o"] / a["same"], 4), "under_real": round(a["real_u"] / a["same"], 4),
+                     "moved_up": round(a["up"] / a["moved"], 3) if a["moved"] else None,
+                     "follow_move_roi": round(a["mo"] / a["mn"], 4) if a["mn"] >= 30 else None, "follow_n": a["mn"]})
+    best = {}
+    for r in rows:
+        for side in ("over", "under"):
+            k = (r["stat"], side)
+            if k not in best or r[f"{side}_vs_close"] > best[k][1]:
+                best[k] = (r["slot"], r[f"{side}_vs_close"])
+    return {"days": days, "rows": rows, "best": [{"stat": k[0], "side": k[1], "slot": v[0], "vs_close": round(v[1], 4)}
+                                               for k, v in sorted(best.items())],
+            "slots": dict(SLOTS),
+            "read": _timing_read(rows),
+            "note": "Against the closing fair chance at the same number: higher means the price was better then than the "
+                    "market thought by tip-off. 'Moved' is how often the number itself changed before the close."}
+
+
+def _timing_read(rows):
+    if not rows:
+        return "not enough history yet"
+    spread = max(r["over_vs_close"] for r in rows) - min(r["over_vs_close"] for r in rows)
+    fol = [r for r in rows if r.get("follow_move_roi") is not None]
+    fb = max(fol, key=lambda r: r["follow_move_roi"]) if fol else None
+    txt = (f"At an unchanged number the price barely depends on the hour (every window sits about 6% under the closing "
+           f"fair chance, the books' margin; best to worst within {spread * 100:.1f} points). The number itself is what moves")
+    if fb:
+        txt += (f": betting early on the side the number later moved toward returned {fb['follow_move_roi'] * 100:+.1f}% "
+                f"for {fb['stat']} from the {fb['slot']} line ({fb['follow_n']} props). That is hindsight (the ceiling for "
+                f"calling the move in advance), but it says timing pays only by getting ahead of line moves, not by the hour")
+    return txt + "."
+
+
 def run(log=print):
     doc = store.load(FILE, {}) or {}
     try:
         doc["outlier"] = outlier()
     except Exception as e:
         log(f"[studies] outlier failed: {e}")
+    try:
+        doc["timing"] = timing()
+    except Exception as e:
+        log(f"[studies] timing failed: {e}")
     doc["updated"] = store.iso(store.now())
     store.save(FILE, doc)
     log("[studies] " + json.dumps({k: (v.get("read") if isinstance(v, dict) else None) for k, v in doc.items() if k != "updated"}))

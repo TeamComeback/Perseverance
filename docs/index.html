@@ -5136,6 +5136,14 @@ function professorHtml(lab, doc) {
 // Synapse (agent/synapse.py, Dec 9 2026): new connections between data the model already has, every one in shadow first.
 const SYN_NAME = {opp_def: "Opponent's missing defender", refs_ft: "Referee crew → free-throw points", sharp_tt: "Sharp books' team total",
   team_tt: "Team model's team total", ko_min: "NBA Cup knockout minutes", stl: "Steals props", blk: "Blocks props", tov: "Turnovers (game script)"};
+function timingHtml(t) {
+  if (!t || !t.rows || !t.rows.length) return "";
+  const SL = {open: "Open", morning: "Morning", afternoon: "Afternoon", late: "Late"}, pc = v => v == null ? "—" : (v > 0 ? "+" : "") + (v * 100).toFixed(1) + "%";
+  const by = {};
+  t.rows.forEach(r => (by[r.stat] = by[r.stat] || []).push(r));
+  const body = Object.entries(by).map(([st, rs]) => `<div class="ur"><div><b>${STATL[st] || st}</b><div class="desc">${["open", "morning", "afternoon", "late"].map(k => { const r = rs.find(x => x.slot === k); return r ? `${SL[k]}: number moves ${Math.round(r.moved * 100)}% · following the move ${pc(r.follow_move_roi)}` : ""; }).filter(Boolean).join("<br>")}</div></div></div>`).join("");
+  return sec("st-timing", "Study: when to bet", t.days + " days", `<div class="hint">${esc(t.read)}</div><div class="ulist">${body}</div><div class="desc" style="padding:10px 4px">Open = the first line posted overnight; morning 9am–noon, afternoon noon–4pm, late 4pm to tip-off (ET). ${esc(t.note)}</div>`, false);
+}
 function studiesHtml(st) {
   if (!st) return "";
   let h = "";
