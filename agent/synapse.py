@@ -19,6 +19,10 @@ Links (kinds in synapse_log.json):
   sharp_tt  the sharp books' (Pinnacle, Circa...) consensus team total vs the model's: points and PRA scaled toward it.
             Sharp books stay unbettable; this only reads their number (before Dec 9 nothing in the model read sharp.json).
   team_tt   the team model's roster-adjusted points (team_model.json, display only until now) vs the matchup model's.
+  natl_tv   (Dec 14) national TV games (ESPN, ABC, TNT, Prime Video; NBA TV alone doesn't count): how starters' points
+            and PRA ran against their usual level in past national games, applied to tonight's national games.
+  dd_chase  (Dec 14) players a few rebounds or assists short of a double-double on a normal night (10+ points and 7.5 to
+            10.5 in the other stat): do they finish above their usual level in that stat (late-game chasing)?
   h2_live   second-half profiles (from our own quarter scores, plus the 2H-Comeback repo's alerts and player halves):
             the halftime live price with each team's 2H tendency added vs without, graded on the final.
 
@@ -103,6 +107,80 @@ def opp_factor(model, team, out_pid, role, stat, played, cache):
     return max(1 - OPP_CAP, min(1 + OPP_CAP, math.exp(gap * shr))), round(a[2], 1)
 
 
+# ---------------------------------------------------------------------------------------------- incentives (Dec 14)
+TV_FILE = config.ROOT / "data" / "nba" / "tv.json"
+NAT_SKIP = {"NBA TV", "NBATV"}
+K_INC = 300.0          # player-games of prior toward "no effect"
+INC_CAP = 0.06
+
+
+def tv_update(days):
+    """National broadcasts by day and team (ESPN scoreboard, free): {"2026-12-08": {"SA": ["Prime Video"], ...}}."""
+    try:
+        tv = json.load(open(TV_FILE))
+    except Exception:
+        tv = {}
+    for d in days:
+        try:
+            evs = nd.scoreboard(d)
+        except Exception:
+            continue
+        day = {}
+        for e in evs or []:
+            c = e["competitions"][0]
+            names = [n for b in c.get("broadcasts") or [] if b.get("market") == "national" for n in b.get("names") or []]
+            for x in c["competitors"]:
+                day[x["team"]["abbreviation"]] = names
+        if day:
+            tv[d.isoformat()] = day
+    TV_FILE.parent.mkdir(parents=True, exist_ok=True)
+    json.dump(tv, open(TV_FILE, "w"), separators=(",", ":"), sort_keys=True)
+    return tv
+
+
+def _national(names):
+    return any(n.replace(" ", "").upper() not in {x.replace(" ", "") for x in NAT_SKIP} for n in names or [])
+
+
+def incentive_effects(model, tv=None):
+    """Shrunk log effects from history (rate x usual minutes vs what happened, so minutes count too):
+    natl_tv[stat] for starters (28+ min) in national games; dd_chase[stat] for near double-double players."""
+    if tv is None:
+        try:
+            tv = json.load(open(TV_FILE))
+        except Exception:
+            tv = {}
+    avg = {}
+    for r in model.rows:
+        a = avg.setdefault((r["pid"], r["season"]), [0, 0.0, 0.0, 0.0, 0.0])
+        a[0] += 1; a[1] += r["min"]; a[2] += r["pts"]; a[3] += r["reb"]; a[4] += r["ast"]
+    acc = defaultdict(lambda: [0.0, 0.0])
+    for r in model.rows:
+        a = avg.get((r["pid"], r["season"]))
+        if not a or a[0] < 8 or r["pid"] not in model.players or r["min"] < 6:
+            continue
+        mm, pts, reb, ast = a[1] / a[0], a[2] / a[0], a[3] / a[0], a[4] / a[0]
+        nat = _national((tv.get(r["d"]) or {}).get(r["team"]))
+        for s in ("pts", "pra", "reb", "ast"):
+            e = model.rate(r["pid"], s, r["season"]) * mm
+            lr = math.log((r[s] + 0.5) / (e + 0.5))
+            if mm >= 28 and s in ("pts", "pra") and r["d"] in tv:
+                k = acc[("natl_tv", s, nat)]; k[0] += 1; k[1] += lr
+            if pts >= 10 and s in ("reb", "ast"):
+                near = 7.5 <= (reb if s == "reb" else ast) < 10.5
+                k = acc[("dd_chase", s, near)]; k[0] += 1; k[1] += lr
+    out = {}
+    for kind in ("natl_tv", "dd_chase"):
+        for s in ("pts", "pra", "reb", "ast"):
+            on, off = acc.get((kind, s, True)), acc.get((kind, s, False))
+            if not on or not off or on[0] < 30 or off[0] < 30:
+                continue
+            gap = on[1] / on[0] - off[1] / off[0]                # against the same group's other games
+            out.setdefault(kind, {})[s] = {"effect": round(max(-INC_CAP, min(INC_CAP, gap * on[0] / (on[0] + K_INC))), 4),
+                                           "raw": round(gap, 4), "n": int(on[0])}
+    return out
+
+
 # ---------------------------------------------------------------------------------------------- record (every props run)
 def _ft_share(model, pid):
     rs = [r for r in model.by_player.get(pid, []) if r["season"] == model.cur][-30:]
@@ -144,10 +222,21 @@ def record(ctx, log=print):
         if e["out"] and model.minutes(e["pid"]) >= KEY_MIN:
             outs[e["team"]].append((e["pid"], e["name"]))
     rows, tov = [], defaultdict(float)
+    try:
+        tv = tv_update([ctx["day"]])
+    except Exception:
+        tv = {}
+    tv_today = tv.get(day) or {}
+    syn0 = store.load(FILE, {}) or {}
+    INC = syn0.get("incentives") or {}
     from .research import team_projection
     sh = store.load("sharp.json", {}) or {}
     sharp_tt = {}
-    for sg in (sh.get("games") or []) if sh.get("date") == day else []:
+    sgs = sh.get("games") or []
+    sgs = list(sgs.values()) if isinstance(sgs, dict) else sgs          # sharp.json keys games by ESPN id (fixed Dec 14)
+    for sg in sgs if sh.get("date") == day else []:
+        if not isinstance(sg, dict):
+            continue
         ln = sg.get("close") or (sg.get("cons") if not sg.get("live") else None) or {}
         if ln.get("sp") is None or ln.get("tot") is None:
             continue
@@ -215,6 +304,24 @@ def record(ctx, log=print):
             if pr and abs(f - 1) >= 0.005:
                 rows.append({**base, "kind": "team_tt", "stat": "pts", "base": pr["proj"], "shadow": round(pr["proj"] * f, 2),
                              "why": f"team model has {e['team']} at {tt[0]:.1f}, the matchup model {tt[1]:.1f}"})
+        # national TV and double-double chases
+        nat = _national(tv_today.get(e["team"]))
+        for kind, stats, on in (("natl_tv", ("pts", "pra"), nat and e.get("min_base", 0) >= 28), ("dd_chase", ("reb", "ast"), True)):
+            if not on:
+                continue
+            for s in stats:
+                ef = (INC.get(kind) or {}).get(s)
+                pr = (e.get("proj") or {}).get(s)
+                if not ef or not pr or abs(ef["effect"]) < 0.005:
+                    continue
+                if kind == "dd_chase":
+                    pts_ = ((e.get("proj") or {}).get("pts") or {}).get("proj") or 0
+                    if pts_ < 10 or not (7.5 <= pr["proj"] < 10.5):
+                        continue
+                rows.append({**base, "kind": kind, "stat": s, "base": pr["proj"], "shadow": round(pr["proj"] * math.exp(ef["effect"]), 2),
+                             "why": (f"national TV ({', '.join(tv_today.get(e['team']) or [])})" if kind == "natl_tv"
+                                     else f"{pr['proj']:.1f} projected, a double-double within reach") +
+                                    f": history {ef['effect'] * 100:+.1f}% over {ef['n']} games"})
         # NBA Cup knockout minutes
         if g.get("knockout") and e.get("min_base", 0) >= KO_MIN:
             rows.append({**base, "kind": "ko_min", "stat": "min", "base": e["minutes"], "shadow": round(e["minutes"] + KO_BUMP, 1),
@@ -236,6 +343,8 @@ def record(ctx, log=print):
                 row.update(line=pt, p_model=round(nm.p_over(pr, pt), 4), p_mkt=round(pm, 4), best_over=bo, best_under=bu, books=nb)
             rows.append(row)
     db = store.load(LOG, {}) or {}
+    if not isinstance(db, dict):
+        db = {}
     days = db.get("days") or {}
     days[day] = {"rows": rows, "at": store.iso(store.now())}
     keep = (_today() - timedelta(days=KEEP_DAYS)).isoformat()
@@ -267,6 +376,8 @@ def _actual(p, stat):
 
 def grade(log=print):
     db = store.load(LOG, {}) or {}
+    if not isinstance(db, dict):
+        db = {}
     today = _today().isoformat()
     n = 0
     for day, v in (db.get("days") or {}).items():
@@ -737,6 +848,13 @@ def nightly(log=print):
         syn["idle"] = [x for x in cm if x["feeds"] == "none"]
     except Exception as e:
         log(f"[synapse] contribution map failed: {e}")
+    try:
+        from .nba_model import Model
+        today = _today()
+        tv = tv_update([today - timedelta(days=i) for i in range(1, 4)])
+        syn["incentives"] = incentive_effects(Model(nd.season_of(today)), tv)
+    except Exception as e:
+        log(f"[synapse] incentives failed: {e}")
     bt = store.load(BT, None)
     if bt:
         syn["history_test"] = bt.get("by_stat")
