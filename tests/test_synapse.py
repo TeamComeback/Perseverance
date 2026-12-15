@@ -69,3 +69,8 @@ def test_timing_study(tmp_path):
     t = studies.timing(str(tmp_path))
     m = [r for r in t["rows"] if r["slot"] == "morning"][0]
     assert t["days"] == 1 and m["props"] == 40 and m["moved"] == 0 and m["over_vs_close"] > 0 and m["over_real"] == 0.95
+
+
+def test_national_flag_ignores_nba_tv_alone():
+    assert synapse._national(["ESPN"]) and synapse._national(["NBA TV", "Prime Video"])
+    assert not synapse._national(["NBA TV"]) and not synapse._national([])
