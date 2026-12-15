@@ -21,7 +21,7 @@
       "hit": 0.5128205128205128
      },
      "model": {
-      "txt": "model has CLE losing by 7.9 vs a +5.5 line",
+      "txt": "model has CLE losing by 9 vs a +5.5 line",
       "agree": false
      },
      "score": 1.26
@@ -43,7 +43,7 @@
       "hit": 0.5128205128205128
      },
      "model": {
-      "txt": "model has SA by 7.9 vs a -5.5 line",
+      "txt": "model has SA by 9 vs a -5.5 line",
       "agree": true
      },
      "score": 1.23
@@ -65,10 +65,32 @@
       "hit": 0.5882352941176471
      },
      "model": {
-      "txt": "model has SA by 7.9 vs a -5.5 line",
+      "txt": "model has SA by 9 vs a -5.5 line",
       "agree": true
      },
      "score": 1.03
+    },
+    {
+     "id": "total:tot_steam_under",
+     "mkt": "total",
+     "bet": "under",
+     "team": null,
+     "fam": "market",
+     "x": "Total moved down 4 since the open (227.5 \u2192 223.5)",
+     "label": "Total moved down 1.5+ since the open",
+     "pick": "Under 223.5",
+     "proof": {
+      "label": "Watching \u00b7 small sample",
+      "cls": "gold",
+      "txt": "9-12 (43%) in 21 past games, 12 since it was registered",
+      "n": 21,
+      "hit": 0.42857142857142855
+     },
+     "model": {
+      "txt": "model total 229.5 leans over",
+      "agree": false
+     },
+     "score": 0.83
     },
     {
      "id": "side:revenge",
@@ -87,32 +109,10 @@
       "hit": 0.5077262693156733
      },
      "model": {
-      "txt": "model has SA by 7.9 vs a -5.5 line",
+      "txt": "model has SA by 9 vs a -5.5 line",
       "agree": true
      },
      "score": 0.67
-    },
-    {
-     "id": "total:tot_steam_under",
-     "mkt": "total",
-     "bet": "under",
-     "team": null,
-     "fam": "market",
-     "x": "Total moved down 3 since the open (227.5 \u2192 224.5)",
-     "label": "Total moved down 1.5+ since the open",
-     "pick": "Under 224.5",
-     "proof": {
-      "label": "Watching \u00b7 small sample",
-      "cls": "gold",
-      "txt": "9-12 (43%) in 21 past games, 12 since it was registered",
-      "n": 21,
-      "hit": 0.42857142857142855
-     },
-     "model": {
-      "txt": "model total 226.6 leans over",
-      "agree": false
-     },
-     "score": 0.58
     },
     {
      "id": "side:home_dog",
@@ -131,7 +131,7 @@
       "hit": 0.5
      },
      "model": {
-      "txt": "model has CLE losing by 7.9 vs a +5.5 line",
+      "txt": "model has CLE losing by 9 vs a +5.5 line",
       "agree": false
      },
      "score": 0.3
@@ -153,7 +153,7 @@
       "hit": 0.4953271028037383
      },
      "model": {
-      "txt": "model has SA by 7.9 vs a -5.5 line",
+      "txt": "model has SA by 9 vs a -5.5 line",
       "agree": true
      },
      "score": 0.23
@@ -175,7 +175,7 @@
       "hit": 0.4117647058823529
      },
      "model": {
-      "txt": "model has CLE losing by 7.9 vs a +5.5 line",
+      "txt": "model has CLE losing by 9 vs a +5.5 line",
       "agree": false
      },
      "score": -0.04
@@ -200,7 +200,7 @@
      "hit": 0.5128205128205128
     },
     "model": {
-     "txt": "model has CLE losing by 7.9 vs a +5.5 line",
+     "txt": "model has CLE losing by 9 vs a +5.5 line",
      "agree": false
     },
     "score": 1.26
@@ -209,28 +209,6 @@
   "401910116": {
    "game": "DEN@POR",
    "items": [
-    {
-     "id": "side:ats_cold",
-     "mkt": "side",
-     "bet": "team",
-     "team": "POR",
-     "fam": "streak",
-     "x": "POR covered 3 of its last 10",
-     "label": "Team that covered 30% or less of its last 10",
-     "pick": "POR +2.5",
-     "proof": {
-      "label": "No edge yet",
-      "cls": "dim",
-      "txt": "220-209 (51%) in 429 past games, 24 since it was registered",
-      "n": 429,
-      "hit": 0.5128205128205128
-     },
-     "model": {
-      "txt": "model has POR losing by 1.2 vs a +2.5 line",
-      "agree": true
-     },
-     "score": 1.23
-    },
     {
      "id": "total:tot_steam_over",
      "mkt": "total",
@@ -248,8 +226,8 @@
       "hit": 0.7058823529411765
      },
      "model": {
-      "txt": "model total 233.4 leans under",
-      "agree": false
+      "txt": "model total 234.1: no lean",
+      "agree": null
      },
      "score": 1.13,
      "also": [
@@ -258,6 +236,28 @@
        "proof": "5-0 (100%) in 5 past games, 3 since it was registered"
       }
      ]
+    },
+    {
+     "id": "side:ats_cold",
+     "mkt": "side",
+     "bet": "team",
+     "team": "POR",
+     "fam": "streak",
+     "x": "POR covered 3 of its last 10",
+     "label": "Team that covered 30% or less of its last 10",
+     "pick": "POR +2.5",
+     "proof": {
+      "label": "No edge yet",
+      "cls": "dim",
+      "txt": "220-209 (51%) in 429 past games, 24 since it was registered",
+      "n": 429,
+      "hit": 0.5128205128205128
+     },
+     "model": {
+      "txt": "model has POR by -1.6: right on the number",
+      "agree": null
+     },
+     "score": 0.93
     },
     {
      "id": "side:ats_cold",
@@ -276,8 +276,8 @@
       "hit": 0.5128205128205128
      },
      "model": {
-      "txt": "model has DEN by 1.2 vs a -2.5 line",
-      "agree": false
+      "txt": "model has DEN by 1.6: right on the number",
+      "agree": null
      },
      "score": 0.93
     },
@@ -298,8 +298,8 @@
       "hit": 0.5882352941176471
      },
      "model": {
-      "txt": "model has DEN by 1.2 vs a -2.5 line",
-      "agree": false
+      "txt": "model has DEN by 1.6: right on the number",
+      "agree": null
      },
      "score": 0.73
     },
@@ -320,8 +320,8 @@
       "hit": 0.525
      },
      "model": {
-      "txt": "model total 233.4 leans under",
-      "agree": false
+      "txt": "model total 234.1: no lean",
+      "agree": null
      },
      "score": 0.68
     },
@@ -342,8 +342,8 @@
       "hit": 0.5077262693156733
      },
      "model": {
-      "txt": "model has DEN by 1.2 vs a -2.5 line",
-      "agree": false
+      "txt": "model has DEN by 1.6: right on the number",
+      "agree": null
      },
      "score": 0.37
     },
@@ -364,10 +364,10 @@
       "hit": 0.4117647058823529
      },
      "model": {
-      "txt": "model has POR losing by 1.2 vs a +2.5 line",
-      "agree": true
+      "txt": "model has POR by -1.6: right on the number",
+      "agree": null
      },
-     "score": 0.26
+     "score": -0.04
     },
     {
      "id": "total:over_high_total",
@@ -386,8 +386,8 @@
       "hit": 0.490272373540856
      },
      "model": {
-      "txt": "model total 233.4 leans under",
-      "agree": false
+      "txt": "model total 234.1: no lean",
+      "agree": null
      },
      "score": -0.14
     }
@@ -395,26 +395,32 @@
    "n": 9,
    "conflict": "Trends split on the side: DEN vs POR",
    "head": {
-    "id": "side:ats_cold",
-    "mkt": "side",
-    "bet": "team",
-    "team": "POR",
-    "fam": "streak",
-    "x": "POR covered 3 of its last 10",
-    "label": "Team that covered 30% or less of its last 10",
-    "pick": "POR +2.5",
+    "id": "total:tot_steam_over",
+    "mkt": "total",
+    "bet": "over",
+    "team": null,
+    "fam": "market",
+    "x": "Total moved up 4 since the open (230.5 \u2192 234.5)",
+    "label": "Total moved up 1.5+ since the open",
+    "pick": "Over 234.5",
     "proof": {
-     "label": "No edge yet",
-     "cls": "dim",
-     "txt": "220-209 (51%) in 429 past games, 24 since it was registered",
-     "n": 429,
-     "hit": 0.5128205128205128
+     "label": "Watching \u00b7 small sample",
+     "cls": "gold",
+     "txt": "12-5 (71%) in 17 past games, 12 since it was registered",
+     "n": 17,
+     "hit": 0.7058823529411765
     },
     "model": {
-     "txt": "model has POR losing by 1.2 vs a +2.5 line",
-     "agree": true
+     "txt": "model total 234.1: no lean",
+     "agree": null
     },
-    "score": 1.23
+    "score": 1.13,
+    "also": [
+     {
+      "label": "Total moved up 4+ points since the open",
+      "proof": "5-0 (100%) in 5 past games, 3 since it was registered"
+     }
+    ]
    }
   }
  },
