@@ -28,3 +28,18 @@ def test_neutral_site_drops_home_court():
         teams = {"A": {"ortg": 110, "drtg": 110, "pace": 100}, "B": {"ortg": 110, "drtg": 110, "pace": 100}}
     assert research.team_projection(M, "A", "B")["spread_home"] < 0
     assert research.team_projection(M, "A", "B", neutral=True)["spread_home"] == 0
+
+
+def test_links_must_survive_the_multiple_testing_correction():
+    import random
+    random.seed(1)
+    rows = []
+    for i in range(400):                                   # a real link: shadow closer most of the time
+        y = 10 + random.gauss(0, 3)
+        rows.append({"kind": "opp_def", "base": 10, "shadow": 10 + (y - 10) * 0.3, "actual": y})
+    for i in range(400):                                   # noise: shadow moves at random
+        y = 10 + random.gauss(0, 3)
+        rows.append({"kind": "refs_ft", "base": 10, "shadow": 10 + random.choice((-0.5, 0.5)), "actual": y})
+    sb = synapse.scoreboard({"days": {"d": {"rows": rows}}})
+    assert sb["opp_def"]["fdr_pass"] and sb["opp_def"]["verdict"] == "helps"
+    assert not sb["refs_ft"]["fdr_pass"] and sb["refs_ft"]["verdict"] != "helps"
