@@ -706,6 +706,10 @@
   "studies.json": {
    "name": "Studies: outlier prices and bet timing",
    "fresh_h": 30
+  },
+  "engineer_log.json": {
+   "name": "Overseer's Engineer: fixes, merges and sample-test results",
+   "fresh_h": 72
   }
  },
  "desks": [
@@ -2231,6 +2235,21 @@
    ],
    "writes": [
     "studies.json"
+   ]
+  },
+  {
+   "id": "engineer",
+   "company": "ops",
+   "title": "Overseer's Engineer",
+   "code": [
+    "agent/engineer.py"
+   ],
+   "job": "The Overseer's repair crew. A scheduled Claude task that reads the issues nobody can fix by re-running (open 2+ hours), reproduces them, patches the code on a branch, runs the sample tests (unit tests, the city map, the phone UI against main's baseline) and merges only when they pass and the change touches monitoring, saving, display or scheduling code. Fixes that touch the model's core, pricing, sizing, books or stakes wait for the owner. Also runs the sample tests with nothing queued, to find silent failures. Never bets; costs no credits.",
+   "reads": [
+    "overseer.json"
+   ],
+   "writes": [
+    "engineer_log.json"
    ]
   }
  ],

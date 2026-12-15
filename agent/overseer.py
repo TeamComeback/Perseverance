@@ -15,7 +15,10 @@ Autonomy (owner: "Automatic"):
   Tier 2 holds  stop a research feed's flags (sharp) when its data is clearly wrong, or hold a research credit job (sharp,
                 backtest) when it burns credits at over twice its normal rate. Never touches bets, Scout or the Prop Pricer
                 (they place bets), never deletes data. Learning and tracking go on while held. Released on its own.
-  Tier 3        anything else (promotions, credit moves, code changes) goes to `approvals` and the phone.
+  Tier 3        anything else (promotions, credit moves) goes to `approvals` and the phone.
+  Engineer      (Dec 15, owner: "fix any issue that arises") issues no re-run can fix go to the scheduled engineer task
+                (agent/engineer.py, agent/team/ENGINEER.md): it patches, runs the sample tests and merges on its own only when they
+                pass and the change touches monitoring, saving, display or scheduling code. Core model changes wait for the owner.
 
 Outputs (all local, committed with each run): docs/data/overseer.json (state, issues, components, holds, approvals,
 morning report) and overseer_log.json (events and daily metrics, 14 days). Phone alerts go through agent/alerts.py:
@@ -470,6 +473,33 @@ def check_approvals(c, apps, st=None):
     apps[:] = keep
 
 
+def check_steps(c):
+    """B: workflow steps set to 'continue on error' report here (tools/stepstat.py), so a silent failure is an issue, not a mystery.
+    The city-map step crashed for 72 hours on Dec 12-15 with nobody told."""
+    for name, r in ((_load("step_status.json", {}) or {}).get("steps") or {}).items():
+        if r.get("rc") in (0, None):
+            continue
+        a = _age_h(r.get("at"), c.now)
+        if a is not None and a <= 6:
+            c.issue(f"step-{name}", "A", "inspector", "red" if (_age_h(r.get("first_fail"), c.now) or 0) >= 3 else "warn",
+                    f"Workflow step failing: {name}", f"{(r.get('err') or 'exit ' + str(r.get('rc')))[:180]}")
+
+
+def check_engineer(c, apps, st):
+    """The Overseer's engineer (agent/engineer.py): its failing sample tests become issues, its waiting PRs become approvals,
+    and merged fixes are graded (did the issue stay closed?)."""
+    from . import engineer as E
+    for i in E.hunt_issues(c.now):
+        c.issue(i["id"], i["family"], i["component"], i["sev"], i["title"], i["detail"])
+    have = {a["id"] for a in apps}
+    for a in E.pending_approvals():
+        if a["id"] not in have and not _declined(st, a["id"], c.now):
+            apps.append({**a, "since": store.iso(c.now), "kind": "approval"})
+    live = {a["id"] for a in E.pending_approvals()}
+    apps[:] = [a for a in apps if not a["id"].startswith("eng-") or a["id"] in live]
+    E.grade({i["id"] for i in c.issues}, c.now)
+
+
 def _declined(st, aid, now):
     from . import promotions
     return promotions.declined_recently(st, aid, now)
@@ -629,6 +659,8 @@ def run_pass(now=None, mode="manual"):
     m = check_performance(c, st)
     apps = st.get("approvals") or []
     check_approvals(c, apps, st)
+    check_engineer(c, apps, st)
+    check_steps(c)
     for tag, line in _ERR:
         events.append({"at": store.iso(now), "kind": "error", "component": TAGS.get(tag, tag), "text": line})
     for cid, r in _REPORTS.items():
@@ -725,6 +757,11 @@ def run_pass(now=None, mode="manual"):
     sev = "red" if any(i["sev"] == "red" for i in c.issues) else "warn" if any(i["sev"] == "warn" for i in c.issues) else "ok"
     st["status"] = sev
     st["headline"] = headline(c, sev, holds, apps)
+    try:
+        from . import engineer as E
+        st["engineer_queue"] = E.queue(st)           # open 2h+ with no re-run available: what the engineer works on
+    except Exception as e:
+        print(f"[overseer] engineer queue failed: {type(e).__name__}: {e}")
 
     # morning report once per ET day, after MORNING_HOUR
     hr, day = et_hour(now), et_day(now)

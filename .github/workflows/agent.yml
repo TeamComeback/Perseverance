@@ -76,7 +76,8 @@ jobs:
         continue-on-error: true
         timeout-minutes: 6
         run: |
-          npm i --no-save --silent playwright@1 && npx playwright install chromium >/dev/null && node tools/ui_perf.js
+          npm i --no-save --silent playwright@1 && npx playwright install chromium >/dev/null && node tools/ui_perf.js 2>/tmp/uiperf.err && rc=0 || rc=$?
+          python3 tools/stepstat.py ui_perf $rc /tmp/uiperf.err || true
       - name: Update the city map
         # Perseverance City (docs/city.html): freshness, desk shifts, coherence and bet traces. Local files only, no credits.
         continue-on-error: true
@@ -84,7 +85,8 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           export CITY_COMMITS=$(gh api -i "repos/${{ github.repository }}/commits?per_page=1" 2>/dev/null | grep -i '^link:' | sed -E 's/.*[?&]page=([0-9]+)>; rel="last".*/\1/')
-          node tools/orgmap.js
+          node tools/orgmap.js 2>/tmp/orgmap.err && rc=0 || rc=$?
+          python3 tools/stepstat.py city_map $rc /tmp/orgmap.err || true      # the Overseer reads this: no more silent failures (Dec 15)
       - name: Save books
         run: |
           git config user.name "perseverance-bot"

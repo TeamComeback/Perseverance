@@ -342,10 +342,15 @@ for (const b of ((state.book && state.book.bets) || []).slice(-60)) {
 
 // 3. the chairman's sportsbook slips
 for (const it of (dataJ("manual_import.json", {items: []}).items || [])) {
-  const L = it.leg, steps = [], day = etDate(new Date(new Date(L.commence) - 6 * 36e5));
-  const label = L.player ? `${L.player} ${L.side} ${L.point} ${sname(L.stat)}` : `${L.outcome} ${L.point > 0 ? "+" : ""}${L.point}`;
+  // Dec 15 2026: parlays/SGPs are stored with `legs` (no `leg`); the first version of this loop crashed on them and froze the city map for 72h.
+  const parlay = !it.leg && Array.isArray(it.legs) && it.legs.length > 0;
+  const L = it.leg || (parlay ? it.legs[0] : null);
+  if (!L || !L.commence) continue;
+  const steps = [], day = etDate(new Date(new Date(L.commence) - 6 * 36e5));
+  const legLabel = l => l.player ? `${l.player} ${l.side} ${l.point} ${sname(l.stat)}` : `${l.outcome} ${l.point > 0 ? "+" : ""}${l.point}`;
+  const label = parlay ? `${it.legs.length}-leg ${it.sgp ? "SGP" : "parlay"}: ${it.legs.map(legLabel).join(" + ")}` : legLabel(L);
   const key = L.player_id + "|" + L.stat, dk = L.player ? (dataJ(`dk/${day}.json`, {props: {}}).props || {})[key] : null;
-  steps.push({desk: "clerk", t: `The chairman took it at DraftKings: $${it.stake.toFixed(2)} at ${am(L.price)}.`});
+  steps.push({desk: "clerk", t: `The chairman took it at DraftKings: $${it.stake.toFixed(2)} at ${parlay && it.ticket_am != null ? (it.ticket_am > 0 ? "+" : "") + it.ticket_am : am(L.price)}.`});
   if (dk) {
     if (dk.o) steps.push({desk: "dk", t: `DraftKings opened ${dk.o[0]} and closed ${dk.c ? dk.c[0] : "?"} that day.`});
     if (dk.proj != null) steps.push({desk: "matchup", t: `Model projection ${dk.proj} ${sname(L.stat)}; matchup lean ${dk.lean}.`});
