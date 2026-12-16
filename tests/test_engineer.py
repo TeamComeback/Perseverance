@@ -92,3 +92,11 @@ def test_not_a_bug_is_silent_and_left_alone(monkeypatch):
     assert E.pending_approvals({"stale-scan"}) == []
     st = {"issues": [{"id": "stale-scan", "family": "A", "sev": "warn", "title": "t", "detail": "d", "streak": 99}]}
     assert E.queue(st) == []                                           # not re-queued for 24h
+
+
+def test_ui_check_that_never_finishes_is_not_a_pass():
+    from agent import engineer
+    assert engineer._finished("  ok   x\n\nall checks passed\n")
+    assert engineer._finished("  FAIL x\n\n2 check(s) failed\n")
+    assert not engineer._finished("timed out")
+    assert not engineer._finished("  ok   x\nError: page crashed\n    at main\n")

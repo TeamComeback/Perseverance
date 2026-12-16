@@ -118,6 +118,11 @@ def _failures(out):
     return sorted({re.sub(r"\d+", "#", re.sub(r"\s+", " ", l.strip())) for l in out.splitlines() if re.match(r"\s*(FAIL|fail|✗|x )", l)})
 
 
+def _finished(out):
+    """True when tools/check.js got to its summary line. A crash or timeout prints no FAIL line, so without this it read as a pass."""
+    return bool(re.search(r"^(all checks passed|\d+ check\(s\) failed)\s*$", out, re.M))
+
+
 def gate():
     """The sample tests the Overseer wants green before anything merges. The UI check is compared with main's own failures
     (some checks depend on tonight's slate), so a change only fails it by adding failures."""
@@ -139,6 +144,9 @@ def gate():
         _run(f"git worktree remove --force {wt}/m")
     new = sorted(mine - base)
     res["ui_check"] = {"ok": not new, "detail": f"{len(mine)} failing here, {len(base)} on main, {len(new)} new", "new": new[:6]}
+    if not _finished(out):
+        tail = " ".join(out.strip().splitlines()[-1:])[:160]
+        res["ui_check"] = {"ok": False, "detail": f"UI check did not finish (exit {rc}): {tail}", "new": new[:6]}
     _run("git checkout -- docs/data 2>/dev/null; git clean -fdq docs/data")
     res["passed"] = all(v["ok"] for v in res.values() if isinstance(v, dict))
     return res
