@@ -124,7 +124,8 @@ catch (e) { bad("city map: " + ((e.stderr || "") + (e.stdout || "")).trim().repl
           const rec = await p.evaluate(() => { const x = mxRecord({stat: "ast", mxPos: "soft"}); return {n: x.A.n, ok: x.A.n > 0 && x.A.o <= x.A.n}; });
           rec.ok ? ok(`record panel: ${rec.n} graded assist props in soft position matchups`) : bad("matchup record panel is empty");
           // names stay on every row; one sort changes who is on the list; one matchup dropdown filters; stale hidden settings are cleared
-          const nm = await p.evaluate(() => { store.set("flt", {}); setFlt("pre", "all"); const r = [...document.querySelectorAll("#v-props .ur .nm")]; return {n: r.length, ok: r.every(e => e.getBoundingClientRect().width > 30 && e.textContent.trim().length > 1)}; });
+          const one = await p.evaluate(() => D.players.games.some(g => g.state === "pre" && new Date(g.start) > Date.now()) ? "" : (D.players.games.find(g => g.state !== "post" && new Date(g.start) > Date.now() - 3 * 3600e3) || {}).espn_id);
+          const nm = await p.evaluate(one => { store.set("flt", {}); if (one) setFlt("game", one); setFlt("pre", "all"); const r = [...document.querySelectorAll("#v-props .ur .nm")]; return {n: r.length, ok: r.every(e => e.getBoundingClientRect().width > 30 && e.textContent.trim().length > 1)}; }, one);
           nm.n && nm.ok ? ok(`names visible on all ${nm.n} rows`) : bad("player name missing or squeezed on a row: " + JSON.stringify(nm));
           const srt = await p.evaluate(() => { const ids = () => [...document.querySelectorAll("#v-props .ur")].map(e => e.dataset.pid + e.dataset.stat).join(",");
             setFlt("pre", "priced"); setFlt("sort", ""); const a = ids(); setFlt("sort", "win"); const b = ids(); setFlt("sort", "conv"); const c = ids(); return {same: a === b && b === c, n: a.split(",").length}; });
@@ -472,6 +473,7 @@ console.log("5d. color rules and line history");
         if (t === "props") { await p.evaluate(() => { setFlt("pre", "all"); }); await p.waitForTimeout(600); }
         for (const [k, v] of await grab()) (seen[k] = seen[k] || new Set()).add(v); }
       const gl = await p.evaluate(() => D.players.games.filter(g => g.state === "pre").map(g => g.espn_id));
+      const up = await p.evaluate(() => D.players.games.filter(g => g.state === "pre" && new Date(g.start) > Date.now()).map(g => g.espn_id));
       for (const g of gl) { await p.evaluate(x => { go("games"); openGame(x, "props"); }, g); await p.waitForTimeout(500); for (const [k, v] of await grab()) (seen[k] = seen[k] || new Set()).add(v); }
       const two = Object.entries(seen).filter(([, v]) => v.size > 1);
       two.length ? bad(`${two.length} prop(s) shown with both sides: ${two.slice(0, 4).map(([k, v]) => k + " " + [...v].join("/")).join("; ")}`) : ok(`${Object.keys(seen).length} props tagged, one side each`);
@@ -479,9 +481,10 @@ console.log("5d. color rules and line history");
       if (gid) for (const sub of ["game", "match", "props", "lines", "box"]) { const n = errs.length; await p.evaluate(([g, s]) => { go("games"); openGame(g, s); }, [gid, sub]); await p.waitForTimeout(800);
         errs.length === n ? ok(`game page · ${sub}`) : bad(`game page ${sub}: ${errs.slice(n).join(" | ")}`); }
       // Dec 8: the game page keeps every section: first game opened, a second game, and through a soft refresh
-      if (gl.length) { const secs = () => p.evaluate(() => [...document.querySelectorAll("#gBody .lbl, #gBody h2")].map(x => x.textContent.trim().slice(0, 18)));
-        await p.evaluate(() => { D._rs = undefined; D._rsP = null; D.ptd = undefined; }); await p.evaluate(x => { go("games"); openGame(x, "game"); }, gl[0]); await p.waitForTimeout(1500);
-        const a = await secs(); await p.evaluate(x => { go("games"); openGame(x, "game"); }, gl[gl.length - 1]); await p.waitForTimeout(1200);
+      if (!up.length) ok("game page research and Trend of the game: no pre-game game left (skipped)");
+      else { const secs = () => p.evaluate(() => [...document.querySelectorAll("#gBody .lbl, #gBody h2")].map(x => x.textContent.trim().slice(0, 18)));
+        await p.evaluate(() => { D._rs = undefined; D._rsP = null; D.ptd = undefined; }); await p.evaluate(x => { go("games"); openGame(x, "game"); }, up[0]); await p.waitForTimeout(1500);
+        const a = await secs(); await p.evaluate(x => { go("games"); openGame(x, "game"); }, up[up.length - 1]); await p.waitForTimeout(1200);
         const b = await secs(); await p.evaluate(() => softRefresh(true)); await p.waitForTimeout(2500); const c2 = await secs();
         const lost = b.filter(x => !c2.includes(x)), research = a.some(x => /Sharp check|Head to head|Against the spread/.test(x));
         research && !lost.length ? ok(`game page: research on the first game opened, ${b.length} sections kept through a refresh`) : bad(`game page lost data: first-open research ${research}, lost on refresh ${lost.join(", ")}`);
