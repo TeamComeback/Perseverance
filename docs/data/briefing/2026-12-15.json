@@ -324,8 +324,11 @@
     }
    },
    "first_seen": "2026-12-15T11:45:24Z",
-   "removed": null,
-   "status": "Holding"
+   "removed": {
+    "at": "2026-12-16T03:23:48Z",
+    "why": "no longer +EV at tonight's line (19.5 at -111)"
+   },
+   "status": "Removed"
   },
   "p|4576087|pts|Under": {
    "key": "p|4576087|pts|Under",
@@ -1135,7 +1138,7 @@
    "p": 0.554,
    "p_sim": 0.63,
    "p_mkt": 0.529,
-   "p_kalshi": 0.558,
+   "p_kalshi": 0.556,
    "ev": -0.014,
    "verdict": "Pass \u00b7 Form story: recent form and blowout line up; main risk: history.",
    "home": "POR",
@@ -1250,7 +1253,7 @@
    "market": {
     "open": 12.5,
     "now": 13.5,
-    "kalshi": 0.558
+    "kalshi": 0.556
    },
    "started": false,
    "published": {
@@ -1270,11 +1273,8 @@
     }
    },
    "first_seen": "2026-12-15T15:09:16Z",
-   "removed": {
-    "at": "2026-12-16T02:30:45Z",
-    "why": "no longer +EV at tonight's line (12.5 at -105)"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "New"
   },
   "p|4066328|pts|Under": {
    "key": "p|4066328|pts|Under",
@@ -2735,44 +2735,36 @@
   "g|401910116|total|Under": {
    "key": "g|401910116|total|Under",
    "kind": "total",
-   "label": "DEN @ POR Under 235.5",
+   "label": "DEN @ POR Under 234.5",
    "espn_id": "401910116",
    "game": "DEN @ POR",
    "start": "2026-12-16T04:00Z",
    "side": "Under",
-   "point": 235.5,
-   "dec": 1.86,
-   "am": -116,
-   "conv": 27,
+   "point": 234.5,
+   "dec": 1.92,
+   "am": -109,
+   "conv": 28,
    "tier": "Pass",
-   "p": 0.516,
-   "p_sim": 0.558,
-   "p_mkt": 0.512,
+   "p": 0.5,
+   "p_sim": 0.537,
+   "p_mkt": 0.496,
    "p_kalshi": null,
-   "ev": -0.039,
-   "verdict": "Pass \u00b7 Model story: simulation and team model line up; main risk: line move.",
+   "ev": -0.04,
+   "verdict": "Pass \u00b7 Model story: team model carries it; main risk: line move.",
    "home": "POR",
    "away": "DEN",
-   "why": "Sim total 233.5 vs 235.5 \u00b7 under in 56% of sims vs 51% DraftKings",
+   "why": "Sim total 233.5 vs 234.5 \u00b7 under in 54% of sims vs 50% DraftKings",
    "for": [
     {
-     "tag": "simulation",
-     "t": "Goes under in 56% of 10,000 simulated games.",
-     "rec": [
-      3111,
-      2762
-     ]
-    },
-    {
      "tag": "team model",
-     "t": "Team ratings project 228.6 points, 6.9 on your side of 235.5.",
+     "t": "Team ratings project 228.6 points, 5.9 on your side of 234.5.",
      "rec": null
     }
    ],
    "against": [
     {
      "tag": "line move",
-     "t": "The line has moved against this side since it opened (230.5 to 235.5).",
+     "t": "The line has moved against this side since it opened (230.5 to 234.5).",
      "rec": [
       339,
       315
@@ -2789,14 +2781,14 @@
    ],
    "story": {
     "angle": "Model",
-    "lead": "Goes under in 56% of 10,000 simulated games.",
-    "risk": "The line has moved against this side since it opened (230.5 to 235.5)."
+    "lead": "Team ratings project 228.6 points, 5.9 on your side of 234.5.",
+    "risk": "The line has moved against this side since it opened (230.5 to 234.5)."
    },
    "play_to": {
-    "floor_dec": 1.938,
-    "floor_am": -107,
+    "floor_dec": 2.0,
+    "floor_am": 100,
     "line": null,
-    "next": 234.5
+    "next": 233.5
    },
    "watch": [
     {
@@ -2825,13 +2817,13 @@
     }
    ],
    "kill": [
-    "The line reaching 234.5",
-    "The price at 235.5 going past \u2212107",
+    "The line reaching 233.5",
+    "The price at 234.5 going past +100",
     "A change in Toumani Camara (questionable), Damian Lillard (doubtful): the model re-prices on the next run"
    ],
    "market": {
     "open": null,
-    "now": 235.5,
+    "now": 234.5,
     "kalshi": null
    },
    "started": false,
@@ -3874,6 +3866,27 @@
    "kind": "removed",
    "text": "Removed: Donovan Clingan Under 13.5 points \u2014 no longer +EV at tonight's line (12.5 at -105)",
    "alert": true
+  },
+  {
+   "at": "2026-12-16T03:23:48Z",
+   "key": "p|5105565|pts|Under",
+   "kind": "back",
+   "text": "Back on the board: Donovan Clingan Under 13.5 points at \u2212128",
+   "alert": false
+  },
+  {
+   "at": "2026-12-16T03:23:48Z",
+   "key": "p|4279888|pts|Under",
+   "kind": "removed",
+   "text": "Removed: Ja Morant Under 20.5 points \u2014 no longer +EV at tonight's line (19.5 at -111)",
+   "alert": true
+  },
+  {
+   "at": "2026-12-16T03:23:48Z",
+   "key": "g|401910116|total|Under",
+   "kind": "line",
+   "text": "DEN @ POR Under 234.5: line 235.5 at \u2212116 \u2192 234.5 at \u2212109",
+   "alert": false
   }
  ],
  "narratives": [
@@ -4092,5 +4105,5 @@
   ]
  },
  "patterns_n": 11716,
- "updated": "2026-12-16T03:08:38Z"
+ "updated": "2026-12-16T03:23:48Z"
 }
