@@ -1148,6 +1148,7 @@ function importBets(imp) {
   L.imported = L.imported || []; let n = 0;
   for (const it of items) {
     if (L.imported.includes(it.id)) continue;
+    if (it.source === "dashboard") continue;   // bets logged here are already in this book (synced out by syncBetsRepo)
     // Dec 11 2026: an import can be a parlay/SGP (it.legs with each leg's own result, it.dec the ticket's price)
     const legs = it.legs ? it.legs.map(l => ({...l})) : [{...it.leg}], leg = legs[0];
     const stake = it.stake || MIN_STAKE, dec = Math.round((it.dec || legs.reduce((d, l) => d * l.price, 1)) * 1000) / 1000;
@@ -1191,7 +1192,36 @@ function statsOf(book) {
     push: st.filter(b => b.status === "push").length, staked, profit: Math.round(profit * 100) / 100, roi: staked ? profit / staked : 0,
     clv: null, open: book.bets.filter(b => b.status === "open").length, equity: equityOf(book)};
 }
-function syncManual() { D.manual = {book: L.book, stats: statsOf(L.book)}; }
+// The owner's dashboard bets (source "you") go to docs/data/manual_import.json, so the widget sees them too.
+// Upserts by id and leaves every other row (slip-reader rows) alone. Uses the token saved by Orion (Contents: read and write).
+async function syncBetsRepo() {
+  let tok = null; try { tok = localStorage.getItem(OW_TOKEN); } catch (e) {}
+  if (!tok || !L || !L.book) return false;
+  const RES = {won: "win", lost: "loss", push: "push", cancelled: "void"};
+  const items = L.book.bets.filter(b => b.source === "you" && !b.imported).map(b => ({id: "dash-" + b.id,
+    ...(b.legs.length === 1 ? {leg: {...b.legs[0]}} : {legs: b.legs.map(l => ({...l}))}), dec: b.dec, result: RES[b.status] || null, actual: null,
+    stake: b.stake, placed: b.placed, settled: b.settled || null, note: b.note || "", source: "dashboard"}));
+  if (!items.length) return true;
+  const sig = JSON.stringify(items);
+  if (store.get("bets-sig", "") === sig) return true;
+  const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/docs/data/manual_import.json`, H = {Authorization: "Bearer " + tok, Accept: "application/vnd.github+json"};
+  for (let i = 0; i < 3; i++) {
+    const cur = await fetch(url + "?ref=main", {headers: H, cache: "no-store"});
+    if (cur.status === 401 || cur.status === 403) { store.set("bets-err", "GitHub refused the token (" + cur.status + ")"); return false; }
+    let doc = {updated: null, items: []}, sha;
+    if (cur.ok) { const j = await cur.json(); sha = j.sha; try { doc = JSON.parse(decodeURIComponent(escape(atob(j.content)))); } catch (e) { return false; } }
+    const byId = new Map((doc.items || []).map(x => [x.id, x]));
+    for (const it of items) byId.set(it.id, it);
+    doc.items = [...byId.values()]; doc.updated = new Date().toISOString();
+    const body = {message: `Bets: sync ${items.length} from the dashboard`, content: btoa(unescape(encodeURIComponent(JSON.stringify(doc, null, 1)))), branch: "main", ...(sha ? {sha} : {})};
+    const r = await fetch(url, {method: "PUT", headers: {...H, "Content-Type": "application/json"}, body: JSON.stringify(body)});
+    if (r.ok) { store.set("bets-sig", sig); store.set("bets-err", ""); return true; }
+    if (r.status !== 409 && r.status !== 422) { store.set("bets-err", "GitHub said " + r.status); return false; }
+    await new Promise(x => setTimeout(x, 1200));
+  }
+  return false;
+}
+function syncManual() { D.manual = {book: L.book, stats: statsOf(L.book)}; syncBetsRepo().catch(() => {}); }
 function histPoint(ev) { const h = {ts: new Date().toISOString(), eq: equityOf(L.book)}; if (ev) h.ev = ev; L.hist.push(h); L.hist = L.hist.slice(-2000); }
 
 function placeBet(legs, stake, note) {
