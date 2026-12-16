@@ -338,8 +338,8 @@ catch (e) { bad("city map: " + ((e.stderr || "") + (e.stdout || "")).trim().repl
       } catch (e) { bad("5s: " + e.message); }
       console.log("5t. the game behind the game (spots)");
       try {
-        const gid = await p.evaluate(() => { const S = D.situ || {}; const g = (D.players.games || []).find(x => (S.tonight || {})[x.espn_id]); return g && g.espn_id; });
-        if (!gid) ok("no spots for tonight's games (skipped)");
+        const gid = await p.evaluate(() => { const S = D.situ || {}; const g = (D.players.games || []).find(x => (S.tonight || {})[x.espn_id] && x.state === "pre" && new Date(x.start) > Date.now()); return g && g.espn_id; });
+        if (!gid) ok("no pre-game spots tonight (skipped)");
         else {
           await p.evaluate(g => { go("games"); openGame(g, "game"); }, gid); await p.waitForTimeout(1500);
           const s = await p.evaluate(() => { const c = document.querySelector("#gBody .spg"); return c ? {rows: c.querySelectorAll(".spr").length, tags: c.querySelectorAll(".spt").length, both: [...c.querySelectorAll(".spr")].every(r => r.querySelectorAll(".spq").length === 2), gold: c.querySelectorAll(".spt.y").length, proven: Object.values((D.situ || {}).study || {}).filter(x => x.proven).length} : null; });
