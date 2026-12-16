@@ -93,14 +93,36 @@
      "score": 1.02
     },
     {
+     "id": "total:h2h_over_run",
+     "mkt": "total",
+     "bet": "over",
+     "team": null,
+     "fam": "h2h",
+     "x": "Over is 3-1 in the last 4 lined WSH-BOS meetings (avg +12 vs the total)",
+     "label": "Over hit 3 of 4 or more in the last meetings (continuation)",
+     "pick": "Over 217.5",
+     "proof": {
+      "label": "No edge yet",
+      "cls": "dim",
+      "txt": "21-20 (51%) in 41 past games, 4 since it was registered. Head-to-head records tested on 285 games: no sign it predicts anything the line misses",
+      "n": 41,
+      "hit": 0.5121951219512195
+     },
+     "model": {
+      "txt": "model total 218.9 leans over",
+      "agree": true
+     },
+     "score": 0.94
+    },
+    {
      "id": "total:tot_steam_over",
      "mkt": "total",
      "bet": "over",
      "team": null,
      "fam": "market",
-     "x": "Total moved up 3 since the open (215.5 \u2192 218.5)",
+     "x": "Total moved up 2 since the open (215.5 \u2192 217.5)",
      "label": "Total moved up 1.5+ since the open",
-     "pick": "Over 218.5",
+     "pick": "Over 217.5",
      "proof": {
       "label": "Watching \u00b7 small sample",
       "cls": "gold",
@@ -109,10 +131,10 @@
       "hit": 0.6666666666666666
      },
      "model": {
-      "txt": "model total 218.9: no lean",
-      "agree": null
+      "txt": "model total 218.9 leans over",
+      "agree": true
      },
-     "score": 0.85
+     "score": 0.9
     },
     {
      "id": "side:opp_3in4",
@@ -157,28 +179,6 @@
       "agree": false
      },
      "score": 0.73
-    },
-    {
-     "id": "side:win_streak4",
-     "mkt": "side",
-     "bet": "team",
-     "team": "BOS",
-     "fam": "streak",
-     "x": "BOS has won 7 straight",
-     "label": "Team on a 4+ game winning streak",
-     "pick": "BOS -11.5",
-     "proof": {
-      "label": "No edge yet",
-      "cls": "dim",
-      "txt": "112-144 (44%) in 256 past games, 7 since it was registered",
-      "n": 256,
-      "hit": 0.4375
-     },
-     "model": {
-      "txt": "model has BOS by 14.4 vs a -11.5 line",
-      "agree": true
-     },
-     "score": 0.7
     }
    ],
    "n": 15,
@@ -642,6 +642,28 @@
      "score": 1.24
     },
     {
+     "id": "total:tot_steam_under",
+     "mkt": "total",
+     "bet": "under",
+     "team": null,
+     "fam": "market",
+     "x": "Total moved down 4 since the open (233.5 \u2192 229.5)",
+     "label": "Total moved down 1.5+ since the open",
+     "pick": "Under 229.5",
+     "proof": {
+      "label": "Watching \u00b7 small sample",
+      "cls": "gold",
+      "txt": "9-13 (41%) in 22 past games, 13 since it was registered",
+      "n": 22,
+      "hit": 0.4090909090909091
+     },
+     "model": {
+      "txt": "model total 232.8 leans over",
+      "agree": false
+     },
+     "score": 0.8
+    },
+    {
      "id": "side:steam_against",
      "mkt": "side",
      "bet": "team",
@@ -662,28 +684,6 @@
       "agree": true
      },
      "score": 0.75
-    },
-    {
-     "id": "total:tot_steam_under",
-     "mkt": "total",
-     "bet": "under",
-     "team": null,
-     "fam": "market",
-     "x": "Total moved down 3 since the open (233.5 \u2192 230.5)",
-     "label": "Total moved down 1.5+ since the open",
-     "pick": "Under 230.5",
-     "proof": {
-      "label": "Watching \u00b7 small sample",
-      "cls": "gold",
-      "txt": "9-13 (41%) in 22 past games, 13 since it was registered",
-      "n": 22,
-      "hit": 0.4090909090909091
-     },
-     "model": {
-      "txt": "model total 232.8 leans over",
-      "agree": false
-     },
-     "score": 0.55
     },
     {
      "id": "side:revenge",
@@ -1198,7 +1198,7 @@
      "fam": "schedule",
      "x": "TOR on 2 days rest, SA on back-to-back",
      "label": "Home team against a road team on its third game in four nights",
-     "pick": "TOR +1.5",
+     "pick": "TOR -1.5",
      "proof": {
       "label": "No edge yet",
       "cls": "dim",
@@ -1207,7 +1207,7 @@
       "hit": 0.5398230088495575
      },
      "model": {
-      "txt": "model has TOR losing by 2.8 vs a +1.5 line",
+      "txt": "model has TOR losing by 2.8 vs a -1.5 line",
       "agree": false
      },
      "score": 1.77,
@@ -1219,6 +1219,28 @@
      ]
     },
     {
+     "id": "side:steam_with",
+     "mkt": "side",
+     "bet": "team",
+     "team": "TOR",
+     "fam": "market",
+     "x": "Line moved 3 toward TOR since the open",
+     "label": "Team the line moved toward by 1+ point since the open (steam)",
+     "pick": "TOR -1.5",
+     "proof": {
+      "label": "No edge yet",
+      "cls": "dim",
+      "txt": "31-22 (58%) in 53 past games, 33 since it was registered",
+      "n": 53,
+      "hit": 0.5849056603773585
+     },
+     "model": {
+      "txt": "model has TOR losing by 2.8 vs a -1.5 line",
+      "agree": false
+     },
+     "score": 1.74
+    },
+    {
      "id": "side:opp_ats_hot",
      "mkt": "side",
      "bet": "team",
@@ -1226,7 +1248,7 @@
      "fam": "streak",
      "x": "TOR covered 7 of its last 10",
      "label": "Team facing an opponent that covered 70%+ of its last 10",
-     "pick": "SA -1.5",
+     "pick": "SA +1.5",
      "proof": {
       "label": "No edge yet",
       "cls": "dim",
@@ -1235,10 +1257,32 @@
       "hit": 0.516042780748663
      },
      "model": {
-      "txt": "model has SA by 2.8 vs a -1.5 line",
+      "txt": "model has SA by 2.8 vs a +1.5 line",
       "agree": true
      },
      "score": 1.32
+    },
+    {
+     "id": "side:steam_against",
+     "mkt": "side",
+     "bet": "team",
+     "team": "SA",
+     "fam": "market",
+     "x": "Line moved 3 away from SA since the open",
+     "label": "Team the line moved against by 1+ point since the open (contrarian)",
+     "pick": "SA +1.5",
+     "proof": {
+      "label": "No edge yet",
+      "cls": "dim",
+      "txt": "22-31 (42%) in 53 past games, 33 since it was registered",
+      "n": 53,
+      "hit": 0.41509433962264153
+     },
+     "model": {
+      "txt": "model has SA by 2.8 vs a +1.5 line",
+      "agree": true
+     },
+     "score": 1.25
     },
     {
      "id": "side:ats_cold",
@@ -1248,7 +1292,7 @@
      "fam": "streak",
      "x": "SA covered 3 of its last 10",
      "label": "Team that covered 30% or less of its last 10",
-     "pick": "SA -1.5",
+     "pick": "SA +1.5",
      "proof": {
       "label": "No edge yet",
       "cls": "dim",
@@ -1257,7 +1301,7 @@
       "hit": 0.5127020785219399
      },
      "model": {
-      "txt": "model has SA by 2.8 vs a -1.5 line",
+      "txt": "model has SA by 2.8 vs a +1.5 line",
       "agree": true
      },
      "score": 1.23
@@ -1270,7 +1314,7 @@
      "fam": "lead",
      "x": "SA on back-to-back, TOR on 2 days rest",
      "label": "Road team on 1 day of rest against a host on 2 days of rest",
-     "pick": "SA -1.5",
+     "pick": "SA +1.5",
      "proof": {
       "label": "No edge yet",
       "cls": "dim",
@@ -1279,79 +1323,57 @@
       "hit": 0.5378151260504201
      },
      "model": {
-      "txt": "model has SA by 2.8 vs a -1.5 line",
+      "txt": "model has SA by 2.8 vs a +1.5 line",
       "agree": true
      },
      "score": 0.95
     },
     {
-     "id": "side:revenge",
+     "id": "side:vs_fav_off_l2",
+     "mkt": "side",
+     "bet": "team",
+     "team": "SA",
+     "fam": "situation",
+     "x": "TOR has lost 2 straight \u00b7 SA is a 1.5-point underdog tonight",
+     "label": "Underdog facing a favorite that lost its last 2+",
+     "pick": "SA +1.5",
+     "proof": {
+      "label": "No edge yet",
+      "cls": "dim",
+      "txt": "122-124 (50%) in 246 past games, 11 since it was registered",
+      "n": 246,
+      "hit": 0.4959349593495935
+     },
+     "model": {
+      "txt": "model has SA by 2.8 vs a +1.5 line",
+      "agree": true
+     },
+     "score": 0.77
+    },
+    {
+     "id": "side:fav_off_l2",
      "mkt": "side",
      "bet": "team",
      "team": "TOR",
-     "fam": "h2h",
-     "x": "TOR lost the last meeting 109-120 (2026-12-03)",
-     "label": "Team that lost the last meeting (revenge spot)",
-     "pick": "TOR +1.5",
+     "fam": "situation",
+     "x": "TOR has lost 2 straight \u00b7 TOR is a 1.5-point favorite tonight",
+     "label": "Favorite coming off 2+ straight losses",
+     "pick": "TOR -1.5",
      "proof": {
       "label": "No edge yet",
       "cls": "dim",
-      "txt": "692-669 (51%) in 1361 past games, 43 since it was registered. Head-to-head records tested on 285 games: no sign it predicts anything the line misses",
-      "n": 1361,
-      "hit": 0.5084496693607642
+      "txt": "124-122 (50%) in 246 past games, 11 since it was registered",
+      "n": 246,
+      "hit": 0.5040650406504065
      },
      "model": {
-      "txt": "model has TOR losing by 2.8 vs a +1.5 line",
+      "txt": "model has TOR losing by 2.8 vs a -1.5 line",
       "agree": false
      },
-     "score": 0.42
-    },
-    {
-     "id": "side:ats_hot",
-     "mkt": "side",
-     "bet": "team",
-     "team": "TOR",
-     "fam": "streak",
-     "x": "TOR covered 7 of its last 10",
-     "label": "Team that covered 70%+ of its last 10",
-     "pick": "TOR +1.5",
-     "proof": {
-      "label": "No edge yet",
-      "cls": "dim",
-      "txt": "181-193 (48%) in 374 past games, 26 since it was registered",
-      "n": 374,
-      "hit": 0.4839572192513369
-     },
-     "model": {
-      "txt": "model has TOR losing by 2.8 vs a +1.5 line",
-      "agree": false
-     },
-     "score": -0.22
-    },
-    {
-     "id": "total:under_b2b",
-     "mkt": "total",
-     "bet": "under",
-     "team": null,
-     "fam": "schedule",
-     "x": "At least one team on the second night of a back-to-back",
-     "label": "At least one team on the second night of a back-to-back",
-     "pick": "Under 218.5",
-     "proof": {
-      "label": "No edge yet",
-      "cls": "dim",
-      "txt": "228-241 (49%) in 469 past games, 15 since it was registered",
-      "n": 469,
-      "hit": 0.4861407249466951
-     },
-     "model": {
-      "txt": "model total 220.8 leans over",
-      "agree": false
-     },
-     "score": -0.3
+     "score": 0.73
     }
    ],
-   "n": 7,
+   "n": 12,
    "conflict": "Trends split on the side: SA vs TOR",
    "head": {
     "id": "side:home_vs_3in4",
@@ -1361,7 +1383,7 @@
     "fam": "schedule",
     "x": "TOR on 2 days rest, SA on back-to-back",
     "label": "Home team against a road team on its third game in four nights",
-    "pick": "TOR +1.5",
+    "pick": "TOR -1.5",
     "proof": {
      "label": "No edge yet",
      "cls": "dim",
@@ -1370,7 +1392,7 @@
      "hit": 0.5398230088495575
     },
     "model": {
-     "txt": "model has TOR losing by 2.8 vs a +1.5 line",
+     "txt": "model has TOR losing by 2.8 vs a -1.5 line",
      "agree": false
     },
     "score": 1.77,
