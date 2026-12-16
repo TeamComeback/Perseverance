@@ -4228,14 +4228,17 @@ async function moveOf(b) {
   const last = pts.at(-1), closed = new Date(l.commence) <= Date.now(), sd = kind === "prop" ? SD_STAT[l.stat] || 4 : kind === "spread" ? 11 : 17;
   // points gained: for an over (and a total over) a lower number is better, for an under or a spread a higher number is better
   const gained = kind === "spread" || !over ? mine - last[1] : last[1] - mine;
-  // price CLV: your price against DraftKings' price on your side now/at the close. When the number moved, the close price at
-  // your number is estimated: each point is worth about 0.4/sd of win probability.
-  let clv = null, est = false;
+  // CLV is about the NUMBER first (Dec 15 owner call: winning is the goal, not the cents). Same number: your price against the
+  // close price. Number moved: the win-probability your number is worth over the closing one (each point is about 0.4/sd of win
+  // probability), so a better number is always positive and a worse one always negative. The price difference is kept apart as
+  // priceGap (your implied probability minus the close's, no-vig) for the later look at what the cents cost.
+  let clv = null, est = false, priceGap = null;
   if (!alt && last[2] > 1) {
+    const io = 1 / last[2], iu = last[3] > 1 ? 1 / last[3] : null, pc = iu ? io / (io + iu) : io;
     if (last[1] === mine) clv = l.price / last[2] - 1;
-    else { clv = l.price * Math.min(0.97, Math.max(0.03, 1 / last[2] - gained * 0.4 / sd)) - 1; est = true; }
+    else { clv = Math.max(-0.5, Math.min(0.5, gained * 0.4 / sd)); est = true; priceGap = pc - 1 / l.price; }
   }
-  return {kind, pts, mine, price: l.price, at, inferred, last, closed, gained: alt ? null : gained, clv, est, over, stat: l.stat, alt};
+  return {kind, pts, mine, price: l.price, at, inferred, last, closed, gained: alt ? null : gained, clv, est, priceGap, over, stat: l.stat, alt};
 }
 const moveTitle = l => /[+-]?\d/.test(String(l.outcome || "")) && l.point != null && String(l.outcome).includes(String(Math.abs(l.point))) ? esc(l.outcome) + " " + (MK[l.market] || "").toLowerCase() : legText(l);
 const fmtLine = (m, p) => `${m.kind === "prop" || m.kind === "total" ? (m.over ? "O " : "U ") : ""}${m.kind === "spread" && p[1] > 0 ? "+" : ""}${f1(p[1])} ${am(p[2])}`;
@@ -4288,7 +4291,7 @@ async function fillMoveSummary() {
   if (meta) meta.textContent = `beat ${nb}/${nT}`;
   el.innerHTML = `<div class="card" style="padding:9px 12px;margin-bottom:8px">You beat the closing number on <b>${nb} of ${nT}</b> tracked bets${ms.length > nT ? ` <span class="dim">(+${ms.length - nT} alternate lines, not scored)</span>` : ""}${avg != null ? ` · average CLV <b class="${cls(avg)}">${pct(avg)}</b>` : ""}.
       <div class="row" style="margin-top:6px">${grp(x => x.m.kind === "prop" ? "Props" : x.m.kind === "spread" ? "Spreads" : "Totals")}${grp(x => x.m.kind === "prop" || x.m.kind === "total" ? (x.m.over ? "Overs" : "Unders") : "Sides")}${grp(x => x.m.stat ? STATN[x.m.stat] || "Game" : "Game")}</div>
-      <div class="desc" style="margin-top:6px">CLV = your price against DraftKings' price on your side now or at the close. Beating the close = the number moved your way, or (same number) you got the better price. * = estimated, because the number moved. Tap a bet for its day.</div></div>` +
+      <div class="desc" style="margin-top:6px">CLV counts the NUMBER first: a better number than the close is always positive, a worse one always negative, whatever the price. * = the win-chance your number is worth over the closing one (about 0.4 ÷ the stat's spread per point), estimated. With the same number it compares prices. The cents come later, once the model has proven itself. Tap a bet for its day. Tap a bet for its day.</div></div>` +
     ms.slice(0, 40).map(({b, m}) => `<div class="bet lmrow" data-id="${b.id}"><div class="what">${moveTitle(b.legs[0])}</div><div class="amt ${m.clv != null ? cls(m.clv) : m.alt ? "dim" : cls(m.gained)}">${m.alt ? "alt" : m.clv != null ? pct(m.clv) + (m.est ? "*" : "") : (m.gained > 0 ? "+" : "") + f1(m.gained) + " pts"}</div>
       <div class="sub" style="grid-column:1/-1">${moveLine(m)}</div><div class="mvdet" hidden style="grid-column:1/-1"></div></div>`).join("");
   el.querySelectorAll(".lmrow").forEach(r => r.onclick = () => { const x = ms.find(z => z.b.id === r.dataset.id), det = r.querySelector(".mvdet"); if (det.hidden) det.innerHTML = moveDetail(x.m); det.hidden = !det.hidden; });

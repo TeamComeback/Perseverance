@@ -440,6 +440,19 @@ console.log("5w. whole words: no number, score, date, time or word splits across
         for (const v of ["today", "games", "players", "bets"]) { await p.evaluate(v => go(v), v); await p.waitForTimeout(900); const o = await split(); if (o.length) bad5w.push(v + ": " + o.join(" ")); }
         bad5w.length ? bad("words split across lines: " + bad5w.join("; ")) : ok("no word or number is split across two lines");
       } catch (e) { bad("5w: " + e.message); }
+console.log("5x. CLV follows the number: a better number than the close is positive, a worse one negative, price aside");
+      try {
+        const r = await p.evaluate(async () => {
+          const day = "2026-12-20", t = day + "T20:00:00Z", out = {};
+          D.lh = D.lh || {}; D.lh[day] = Promise.resolve({h: {props: {"k1|pra": [["2026-12-20T10:00:00Z", 30.5, 1.85, 1.95], ["2026-12-20T11:00:00Z", 36.5, 2.2, 1.7], ["2026-12-20T15:00:00Z", 33.5, 1.90, 1.90]]}}, d: {props: {"k1": {stat: "pra", name: "Test Player"}}}});
+          const mk = (side, point, price) => ({id: "x", status: "open", placed: "2026-12-20T14:00:00Z", legs: [{market: "player_points_rebounds_assists", stat: "pra", player_id: "k1", player: "Test Player", side, outcome: side, point, price, commence: t}]});
+          const cases = {overBetter: mk("Over", 30.5, 1.85), overWorse: mk("Over", 36.5, 2.2), underBetter: mk("Under", 36.5, 1.85), underWorse: mk("Under", 30.5, 2.2)};
+          for (const [k, b] of Object.entries(cases)) { const m = await moveOf(b); out[k] = m && m.clv; }
+          return out; });
+        r.overBetter > 0 && r.underBetter > 0 && r.overWorse < 0 && r.underWorse < 0
+          ? ok(`CLV sign follows the number (over 3 pts better ${(r.overBetter * 100).toFixed(1)}%, worse ${(r.overWorse * 100).toFixed(1)}%)`)
+          : bad("CLV sign wrong: " + JSON.stringify(r));
+      } catch (e) { bad("5x: " + e.message); }
 console.log("5d. color rules and line history");
       try {
         const cr = await p.evaluate(async () => { const cs = getComputedStyle(document.documentElement), v = k => cs.getPropertyValue(k).trim().toLowerCase();
