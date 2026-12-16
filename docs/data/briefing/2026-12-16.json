@@ -206,7 +206,7 @@
    "p": 0.513,
    "p_sim": 0.59,
    "p_mkt": 0.488,
-   "p_kalshi": 0.497,
+   "p_kalshi": 0.496,
    "ev": -0.009,
    "verdict": "Pass \u00b7 Form story: recent form and cushion line up; main risk: game script.",
    "home": "CHA",
@@ -303,7 +303,7 @@
    "market": {
     "open": 20.5,
     "now": 20.5,
-    "kalshi": 0.497
+    "kalshi": 0.496
    },
    "started": false,
    "published": {
@@ -1264,14 +1264,14 @@
    "start": "2026-12-17T00:00Z",
    "side": "Under",
    "point": 22.5,
-   "dec": 1.87,
-   "am": -115,
-   "conv": 36,
+   "dec": 1.91,
+   "am": -110,
+   "conv": 37,
    "tier": "Pass",
-   "p": 0.529,
+   "p": 0.518,
    "p_sim": 0.646,
-   "p_mkt": 0.504,
-   "p_kalshi": 0.532,
+   "p_mkt": 0.493,
+   "p_kalshi": 0.517,
    "ev": -0.011,
    "verdict": "Pass \u00b7 Form story: recent form carries it; main risk: game script.",
    "home": "IND",
@@ -1338,8 +1338,8 @@
     "risk": "Game script: the sim has IND even on average. He goes under in 77% of sims where IND loses by 10+ (27% of games) but 60% when it stays within 9 (44%)."
    },
    "play_to": {
-    "floor_dec": 1.89,
-    "floor_am": -112,
+    "floor_dec": 1.931,
+    "floor_am": -107,
     "line": null,
     "next": 21.5
    },
@@ -1355,14 +1355,14 @@
    ],
    "kill": [
     "The line reaching 21.5",
-    "The price at 22.5 going past \u2212112",
+    "The price at 22.5 going past \u2212107",
     "A change in Tyrese Haliburton (questionable): the model re-prices on the next run",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 22.5,
     "now": 22.5,
-    "kalshi": 0.532
+    "kalshi": 0.517
    },
    "started": false,
    "published": {
@@ -1383,7 +1383,7 @@
    },
    "first_seen": "2026-12-16T14:47:18Z",
    "removed": null,
-   "status": "Past play-to"
+   "status": "New"
   }
  },
  "leans": {
@@ -1552,8 +1552,11 @@
     }
    },
    "first_seen": "2026-12-16T11:45:28Z",
-   "removed": null,
-   "status": "Holding"
+   "removed": {
+    "at": "2026-12-16T15:02:55Z",
+    "why": "other plays ranked higher"
+   },
+   "status": "Removed"
   },
   "g|401910121|spread|away": {
    "key": "g|401910121|spread|away",
@@ -2089,6 +2092,113 @@
    "first_seen": "2026-12-16T14:47:18Z",
    "removed": null,
    "status": "Past play-to"
+  },
+  "g|401910120|spread|away": {
+   "key": "g|401910120|spread|away",
+   "kind": "spread",
+   "label": "GS +3.5 (GS @ IND)",
+   "espn_id": "401910120",
+   "game": "GS @ IND",
+   "start": "2026-12-17T00:00Z",
+   "side": "away",
+   "point": 3.5,
+   "dec": 1.95,
+   "am": -105,
+   "conv": 30,
+   "tier": "Pass",
+   "p": 0.496,
+   "p_sim": 0.564,
+   "p_mkt": 0.488,
+   "p_kalshi": null,
+   "ev": -0.033,
+   "verdict": "Pass \u00b7 Model story: team model carries it; main risk: line move.",
+   "home": "IND",
+   "away": "GS",
+   "why": "Sim: IND by 0.8 on average (GS 116.0, IND 116.8) \u00b7 GS +3.5 covers in 56% of sims vs 49% DraftKings",
+   "for": [
+    {
+     "tag": "team model",
+     "t": "Team ratings with tonight's lineups make it IND by 0.6, 2.9 better than this number.",
+     "rec": null
+    }
+   ],
+   "against": [
+    {
+     "tag": "line move",
+     "t": "The line has moved against this side since it opened (-1.5 to -3.5).",
+     "rec": [
+      341,
+      320
+     ]
+    }
+   ],
+   "story": {
+    "angle": "Model",
+    "lead": "Team ratings with tonight's lineups make it IND by 0.6, 2.9 better than this number.",
+    "risk": "The line has moved against this side since it opened (-1.5 to -3.5)."
+   },
+   "play_to": {
+    "floor_dec": 2.016,
+    "floor_am": 102,
+    "line": null,
+    "next": 2.5
+   },
+   "watch": [
+    {
+     "pid": "3975",
+     "name": "Stephen Curry",
+     "team": "GS",
+     "status": "Questionable",
+     "self": false,
+     "min": 26.4
+    },
+    {
+     "pid": "6589",
+     "name": "Draymond Green",
+     "team": "GS",
+     "status": "Questionable",
+     "self": false,
+     "min": 25.8
+    },
+    {
+     "pid": "4396993",
+     "name": "Tyrese Haliburton",
+     "team": "IND",
+     "status": "Questionable",
+     "self": false,
+     "min": 24.4
+    }
+   ],
+   "kill": [
+    "The line reaching 2.5",
+    "The price at 3.5 going past +102",
+    "A change in Stephen Curry (questionable), Draymond Green (questionable), Tyrese Haliburton (questionable): the model re-prices on the next run"
+   ],
+   "market": {
+    "open": null,
+    "now": 3.5,
+    "kalshi": null
+   },
+   "started": false,
+   "published": {
+    "at": "2026-12-16T15:02:55Z",
+    "edition": "update",
+    "point": 3.5,
+    "dec": 1.95,
+    "am": -105,
+    "conv": 30,
+    "tier": "Pass",
+    "p": 0.496,
+    "play_to": {
+     "floor_dec": 2.016,
+     "floor_am": 102,
+     "line": null,
+     "next": 2.5
+    }
+   },
+   "first_seen": "2026-12-16T15:02:55Z",
+   "removed": null,
+   "status": "Past play-to"
   }
  },
  "changes": [
@@ -2231,6 +2341,27 @@
    "kind": "removed",
    "text": "Removed: SAC +13.5 (SAC @ OKC) \u2014 other plays ranked higher",
    "alert": false
+  },
+  {
+   "at": "2026-12-16T15:02:55Z",
+   "key": "p|3149673|pts|Under",
+   "kind": "line",
+   "text": "Pascal Siakam: line 22.5 at \u2212115 \u2192 22.5 at \u2212110",
+   "alert": false
+  },
+  {
+   "at": "2026-12-16T15:02:55Z",
+   "key": "g|401910120|spread|away",
+   "kind": "added",
+   "text": "Added: GS +3.5 (GS @ IND) at \u2212105, conviction 30",
+   "alert": false
+  },
+  {
+   "at": "2026-12-16T15:02:55Z",
+   "key": "g|401910118|total|Under",
+   "kind": "removed",
+   "text": "Removed: LAC @ CHA Under 212.5 \u2014 other plays ranked higher",
+   "alert": false
   }
  ],
  "narratives": [
@@ -2361,5 +2492,5 @@
   "stacks": []
  },
  "patterns_n": 11670,
- "updated": "2026-12-16T14:47:18Z"
+ "updated": "2026-12-16T15:02:55Z"
 }
