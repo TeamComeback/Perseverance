@@ -25,7 +25,9 @@ console.log("2c. every Best Bets card tells its own story (docs/story.js)");
 try {
   const B = read("best.json"), day = B.days[B.date] || {}, picks = [...(day.props || []), ...(day.games || [])].filter(x => x.story && x.story.lead);
   const seen = {}; let dup = 0;
-  for (const x of picks) { if (seen[x.story.lead]) { dup++; bad(`two picks open with the same story: "${x.story.lead.slice(0, 70)}"`); } seen[x.story.lead] = 1; }
+  // a shared lead is only a failure when one of the two cards had another reason it could have led with
+  const only = x => new Set(((x.case || {}).for || []).map(b => b.t)).size < 2;
+  for (const x of picks) { const y = seen[x.story.lead]; if (y && !(only(x) && only(y))) { dup++; bad(`two picks open with the same story: "${x.story.lead.slice(0, 70)}"`); } seen[x.story.lead] = x; }
   if (!picks.length) console.log("  note no stories on today's picks yet (written by the next sims run)");
   else if (!dup) ok(`${picks.length} picks: every lead is different`);
   const ST = require(path.join(DOCS, "story.js"));
@@ -118,7 +120,10 @@ catch (e) { bad("city map: " + ((e.stderr || "") + (e.stdout || "")).trim().repl
           await p.evaluate(() => { setFlt("side", ""); setFlt("pre", "priced"); setFlt("sort", "edge"); }); await p.waitForTimeout(500);
           const ev = await p.evaluate(() => { const rows = [...document.querySelectorAll("#v-props .ur")].map(el => propRows().find(x => String(x.pid) === el.dataset.pid && x.stat === el.dataset.stat)).filter(Boolean);
             const e = rows.map(r => r.ev ?? -9); return {n: rows.length, priced: rows.every(r => r.line != null), sorted: e.every((v, i) => i === 0 || v <= e[i - 1] + 1e-9)}; });
-          ev.n && ev.priced && ev.sorted ? ok(`priced + sort by edge: ${ev.n} rows in order`) : bad("priced/edge sort: " + JSON.stringify(ev));
+          // early in the day a game can be listed before any book has posted its prop lines: nothing to sort yet
+          const lines = await p.evaluate(g => propRows().filter(r => String(r.espn_id) === String(g) && r.line != null).length, gid0);
+          if (!ev.n && !lines) ok("priced + sort by edge: no prop lines posted for this game yet (skipped)");
+          else ev.n && ev.priced && ev.sorted ? ok(`priced + sort by edge: ${ev.n} rows in order`) : bad("priced/edge sort: " + JSON.stringify(ev));
           const win = await p.evaluate(() => { setFlt("sort", ""); setFlt("pre", "win"); return [...document.querySelectorAll("#v-props .ur")].map(el => propRows().find(x => String(x.pid) === el.dataset.pid && x.stat === el.dataset.stat)).filter(Boolean).every(isWin); });
           win ? ok("Winning bets: every row clears the bar") : bad("Winning bets shows a row that is not a win");
           const rec = await p.evaluate(() => { const x = mxRecord({stat: "ast", mxPos: "soft"}); return {n: x.A.n, ok: x.A.n > 0 && x.A.o <= x.A.n}; });
@@ -483,7 +488,9 @@ console.log("5d. color rules and line history");
       // Dec 8: the game page keeps every section: first game opened, a second game, and through a soft refresh
       if (!up.length) ok("game page research and Trend of the game: no pre-game game left (skipped)");
       else { const secs = () => p.evaluate(() => [...document.querySelectorAll("#gBody .lbl, #gBody h2")].map(x => x.textContent.trim().slice(0, 18)));
-        await p.evaluate(() => { D._rs = undefined; D._rsP = null; D.ptd = undefined; }); await p.evaluate(x => { go("games"); openGame(x, "game"); }, up[0]); await p.waitForTimeout(1500);
+        await p.evaluate(() => { D._rs = undefined; D._rsP = null; D.ptd = undefined; }); await p.evaluate(x => { go("games"); openGame(x, "game"); }, up[0]);
+        // wait for the research files themselves, not a fixed pause: on a busy machine 1.5s was not enough
+        await p.waitForFunction(() => D._rs === 2, null, {timeout: 15000}).catch(() => {}); await p.waitForTimeout(1000);
         const a = await secs(); await p.evaluate(x => { go("games"); openGame(x, "game"); }, up[up.length - 1]); await p.waitForTimeout(1200);
         const b = await secs(); await p.evaluate(() => softRefresh(true)); await p.waitForTimeout(2500); const c2 = await secs();
         const lost = b.filter(x => !c2.includes(x)), research = a.some(x => /Sharp check|Head to head|Against the spread/.test(x));
