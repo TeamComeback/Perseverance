@@ -976,22 +976,22 @@
   "p|3936299|pts|Under": {
    "key": "p|3936299|pts|Under",
    "kind": "prop",
-   "label": "Jamal Murray Under 25.5 points",
+   "label": "Jamal Murray Under 24.5 points",
    "espn_id": "401910116",
    "game": "DEN @ POR",
    "start": "2026-12-16T04:00Z",
    "side": "Under",
-   "point": 25.5,
-   "dec": 1.83,
-   "am": -120,
-   "conv": 35,
+   "point": 24.5,
+   "dec": 1.97,
+   "am": -103,
+   "conv": 36,
    "tier": "Pass",
-   "p": 0.539,
-   "p_sim": 0.583,
-   "p_mkt": 0.515,
-   "p_kalshi": 0.517,
-   "ev": -0.014,
-   "verdict": "Pass \u00b7 Spot story: tonight's spot and cushion line up; main risk: history.",
+   "p": 0.501,
+   "p_sim": 0.49,
+   "p_mkt": 0.479,
+   "p_kalshi": 0.485,
+   "ev": -0.013,
+   "verdict": "Pass \u00b7 Model story: projection and cushion line up; main risk: game script.",
    "home": "POR",
    "away": "DEN",
    "pid": "3936299",
@@ -1000,58 +1000,45 @@
    "opp": "POR",
    "stat": "pts",
    "proj": 22.8,
-   "sim": 24.1,
+   "sim": 24.7,
    "ob_ind": 22.5,
    "avg10": 25.6,
    "minutes": 33.1,
    "for": [
     {
      "tag": "recent form",
-     "t": "Stayed under 25.5 in 6 of his last 10 (3 of the last 5).",
+     "t": "Stayed under 24.5 in 6 of his last 10 (3 of the last 5).",
      "rec": [
       2966,
       2628
      ]
     },
     {
+     "tag": "projection",
+     "t": "Model projects 22.8 points against a line of 24.5.",
+     "rec": [
+      3219,
+      2857
+     ]
+    },
+    {
      "tag": "cushion",
-     "t": "Room to spare: he stayed under even 23.5 in 6 of his last 10.",
+     "t": "Room to spare: he stayed under even 22.5 in 6 of his last 10.",
      "rec": [
       794,
       725
      ]
     },
     {
-     "tag": "tonight's spot",
-     "t": "Against POR: 7 of 9 under 25.5 (78% vs 55% lately).",
-     "rec": [
-      1397,
-      1298
-     ]
-    },
-    {
      "tag": "blowout",
-     "t": "Blowout risk: 37% of sims end 15+ points apart, when starters sit late.",
+     "t": "Blowout risk: 38% of sims end 15+ points apart, when starters sit late.",
      "rec": [
       1995,
       1878
      ]
-    },
-    {
-     "tag": "the numbers",
-     "t": "Sim average 24.1, projection 22.8 against a line of 25.5; under in 58% of 10,000 simulated games.",
-     "rec": null
     }
    ],
    "against": [
-    {
-     "tag": "line move",
-     "t": "The line moved against it (24.5 to 25.5), though you now get a higher number than the opener's would have been.",
-     "rec": [
-      339,
-      315
-     ]
-    },
     {
      "tag": "history",
      "t": "His history vs POR: 24.8 points/g in 5 games (+6%).",
@@ -1070,20 +1057,20 @@
     },
     {
      "tag": "game script",
-     "t": "Game script: the sim has DEN winning by 1.2 on average. He goes under in 72% of sims where DEN loses by 10+ (25% of games) but 52% when DEN wins by 10+ (31%).",
+     "t": "Game script: the sim has DEN winning by 1.6 on average. He goes under in 64% of sims where DEN loses by 10+ (25% of games) but 44% when DEN wins by 10+ (32%).",
      "rec": null
     }
    ],
    "story": {
-    "angle": "Spot",
-    "lead": "Against POR: 7 of 9 under 25.5 (78% vs 55% lately).",
-    "risk": "His history vs POR: 24.8 points/g in 5 games (+6%)."
+    "angle": "Model",
+    "lead": "Model projects 22.8 points against a line of 24.5.",
+    "risk": "Game script: the sim has DEN winning by 1.6 on average. He goes under in 64% of sims where DEN loses by 10+ (25% of games) but 44% when DEN wins by 10+ (32%)."
    },
    "play_to": {
-    "floor_dec": 1.855,
-    "floor_am": -117,
-    "line": 25.5,
-    "next": 24.5
+    "floor_dec": 1.996,
+    "floor_am": -100,
+    "line": null,
+    "next": 23.5
    },
    "watch": [
     {
@@ -1112,15 +1099,15 @@
     }
    ],
    "kill": [
-    "The line reaching 24.5",
-    "The price at 25.5 going past \u2212117",
+    "The line reaching 23.5",
+    "The price at 24.5 going past \u2212100",
     "A change in Toumani Camara (questionable), Damian Lillard (doubtful): the model re-prices on the next run",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 24.5,
-    "now": 25.5,
-    "kalshi": 0.517
+    "now": 24.5,
+    "kalshi": 0.485
    },
    "started": false,
    "published": {
@@ -1140,11 +1127,8 @@
     }
    },
    "first_seen": "2026-12-15T15:01:11Z",
-   "removed": {
-    "at": "2026-12-15T18:30:57Z",
-    "why": "no longer +EV at tonight's line (25.5 at -112)"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "New"
   },
   "p|5105565|pts|Under": {
    "key": "p|5105565|pts|Under",
@@ -1305,8 +1289,11 @@
     }
    },
    "first_seen": "2026-12-15T15:09:16Z",
-   "removed": null,
-   "status": "New"
+   "removed": {
+    "at": "2026-12-16T00:31:14Z",
+    "why": "no longer +EV at tonight's line (12.5 at -105)"
+   },
+   "status": "Removed"
   },
   "p|4066328|pts|Under": {
    "key": "p|4066328|pts|Under",
@@ -1454,8 +1441,11 @@
     }
    },
    "first_seen": "2026-12-15T15:09:16Z",
-   "removed": null,
-   "status": "New"
+   "removed": {
+    "at": "2026-12-16T00:31:14Z",
+    "why": "no longer +EV at tonight's line (10.5 at -115)"
+   },
+   "status": "Removed"
   },
   "p|3112335|reb|Under": {
    "key": "p|3112335|reb|Under",
@@ -1918,22 +1908,22 @@
   "p|3908809|pts|Under": {
    "key": "p|3908809|pts|Under",
    "kind": "prop",
-   "label": "Donovan Mitchell Under 25.5 points",
+   "label": "Donovan Mitchell Under 24.5 points",
    "espn_id": "401910115",
    "game": "SA @ CLE",
    "start": "2026-12-16T01:00Z",
    "side": "Under",
-   "point": 25.5,
-   "dec": 1.85,
-   "am": -118,
-   "conv": 36,
+   "point": 24.5,
+   "dec": 1.96,
+   "am": -104,
+   "conv": 35,
    "tier": "Pass",
-   "p": 0.533,
-   "p_sim": 0.589,
-   "p_mkt": 0.509,
-   "p_kalshi": 0.508,
-   "ev": -0.013,
-   "verdict": "Pass \u00b7 Model story: simulation and game script line up; main risk: recent form.",
+   "p": 0.502,
+   "p_sim": 0.522,
+   "p_mkt": 0.48,
+   "p_kalshi": 0.46,
+   "ev": -0.017,
+   "verdict": "Pass \u00b7 Script story: game script and history line up; main risk: recent form.",
    "home": "CLE",
    "away": "SA",
    "pid": "3908809",
@@ -1942,19 +1932,11 @@
    "opp": "SA",
    "stat": "pts",
    "proj": 24.3,
-   "sim": 23.9,
+   "sim": 24.3,
    "ob_ind": 24.5,
    "avg10": 27.7,
    "minutes": 33.2,
    "for": [
-    {
-     "tag": "simulation",
-     "t": "Goes under in 59% of 10,000 simulated games (sim average 23.9).",
-     "rec": [
-      3111,
-      2762
-     ]
-    },
     {
      "tag": "history",
      "t": "His history vs SA: 19.0 points/g in 2 games (-6%).",
@@ -1965,7 +1947,7 @@
     },
     {
      "tag": "blowout",
-     "t": "Blowout risk: 45% of sims end 15+ points apart, when starters sit late.",
+     "t": "Blowout risk: 43% of sims end 15+ points apart, when starters sit late.",
      "rec": [
       1995,
       1878
@@ -1973,7 +1955,7 @@
     },
     {
      "tag": "Vegas",
-     "t": "Vegas team total -4 vs model.",
+     "t": "Vegas team total -3 vs model.",
      "rec": [
       596,
       588
@@ -1981,7 +1963,7 @@
     },
     {
      "tag": "game script",
-     "t": "Game script: the sim has CLE losing by 9.1 on average. He goes under in 72% of sims where CLE loses by 10+ (49% of games) but 45% when CLE wins by 10+ (13%).",
+     "t": "Game script: the sim has CLE losing by 6.6 on average. He goes under in 68% of sims where CLE loses by 10+ (43% of games) but 40% when it stays within 9 (40%).",
      "rec": null
     }
    ],
@@ -1995,24 +1977,24 @@
      ]
     },
     {
-     "tag": "line move",
-     "t": "The line moved against it (24.5 to 25.5), though you now get a higher number than the opener's would have been.",
+     "tag": "tonight's spot",
+     "t": "Against SA: 1 of 4 under 24.5 (25% vs 45% lately).",
      "rec": [
-      339,
-      315
+      1835,
+      1733
      ]
     },
     {
-     "tag": "minutes",
-     "t": "It misses when he plays long: 35.7 minutes in the games he went over vs 31.2 otherwise. He's projected for 33.2 tonight.",
+     "tag": "average",
+     "t": "Averaging 27.7 points over his last 10; the line is 24.5.",
      "rec": [
-      3066,
-      2890
+      478,
+      452
      ]
     },
     {
      "tag": "recent form",
-     "t": "Only 3 of his last 10 went under 25.5 (2 of the last 5).",
+     "t": "Only 3 of his last 10 went under 24.5 (2 of the last 5).",
      "rec": [
       1626,
       1698
@@ -2020,15 +2002,15 @@
     }
    ],
    "story": {
-    "angle": "Model",
-    "lead": "Goes under in 59% of 10,000 simulated games (sim average 23.9).",
-    "risk": "Only 3 of his last 10 went under 25.5 (2 of the last 5)."
+    "angle": "Script",
+    "lead": "Game script: the sim has CLE losing by 6.6 on average. He goes under in 68% of sims where CLE loses by 10+ (43% of games) but 40% when it stays within 9 (40%).",
+    "risk": "Only 3 of his last 10 went under 24.5 (2 of the last 5)."
    },
    "play_to": {
-    "floor_dec": 1.876,
-    "floor_am": -114,
+    "floor_dec": 1.992,
+    "floor_am": -101,
     "line": null,
-    "next": 24.5
+    "next": 23.5
    },
    "watch": [
     {
@@ -2049,15 +2031,15 @@
     }
    ],
    "kill": [
-    "The line reaching 24.5",
-    "The price at 25.5 going past \u2212114",
+    "The line reaching 23.5",
+    "The price at 24.5 going past \u2212101",
     "A change in Evan Mobley (questionable): the model re-prices on the next run",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 24.5,
-    "now": 25.5,
-    "kalshi": 0.508
+    "now": 24.5,
+    "kalshi": 0.46
    },
    "started": false,
    "published": {
@@ -2077,11 +2059,8 @@
     }
    },
    "first_seen": "2026-12-15T18:01:25Z",
-   "removed": {
-    "at": "2026-12-16T00:16:17Z",
-    "why": "no longer +EV at tonight's line (25.5 at -119)"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "Past play-to"
   },
   "p|5081727|pts|Under": {
    "key": "p|5081727|pts|Under",
@@ -2272,7 +2251,7 @@
    "p": 0.528,
    "p_sim": 0.753,
    "p_mkt": 0.503,
-   "p_kalshi": 0.502,
+   "p_kalshi": 0.476,
    "ev": -0.013,
    "verdict": "Pass \u00b7 Form story: recent form and tonight's spot line up; main risk: usage.",
    "home": "CLE",
@@ -2398,7 +2377,7 @@
    "market": {
     "open": 6.5,
     "now": 6.5,
-    "kalshi": 0.502
+    "kalshi": 0.476
    },
    "started": false,
    "published": {
@@ -3679,6 +3658,48 @@
    "kind": "line",
    "text": "SA @ CLE Over 222.5: line 222.5 at \u2212116 \u2192 222.5 at \u2212111",
    "alert": false
+  },
+  {
+   "at": "2026-12-16T00:31:14Z",
+   "key": "p|3936299|pts|Under",
+   "kind": "back",
+   "text": "Back on the board: Jamal Murray Under 24.5 points at \u2212103",
+   "alert": false
+  },
+  {
+   "at": "2026-12-16T00:31:14Z",
+   "key": "p|3936299|pts|Under",
+   "kind": "line",
+   "text": "Jamal Murray: line 25.5 at \u2212120 \u2192 24.5 at \u2212103",
+   "alert": false
+  },
+  {
+   "at": "2026-12-16T00:31:14Z",
+   "key": "p|3908809|pts|Under",
+   "kind": "back",
+   "text": "Back on the board: Donovan Mitchell Under 24.5 points at \u2212104",
+   "alert": false
+  },
+  {
+   "at": "2026-12-16T00:31:14Z",
+   "key": "p|3908809|pts|Under",
+   "kind": "line",
+   "text": "Donovan Mitchell: line 25.5 at \u2212118 \u2192 24.5 at \u2212104",
+   "alert": false
+  },
+  {
+   "at": "2026-12-16T00:31:14Z",
+   "key": "p|5105565|pts|Under",
+   "kind": "removed",
+   "text": "Removed: Donovan Clingan Under 13.5 points \u2014 no longer +EV at tonight's line (12.5 at -105)",
+   "alert": true
+  },
+  {
+   "at": "2026-12-16T00:31:14Z",
+   "key": "p|4066328|pts|Under",
+   "kind": "removed",
+   "text": "Removed: Jarrett Allen Under 11.5 points \u2014 no longer +EV at tonight's line (10.5 at -115)",
+   "alert": true
   }
  ],
  "narratives": [
@@ -3891,5 +3912,5 @@
   ]
  },
  "patterns_n": 11716,
- "updated": "2026-12-16T00:16:17Z"
+ "updated": "2026-12-16T00:31:14Z"
 }
