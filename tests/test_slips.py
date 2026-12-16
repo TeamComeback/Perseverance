@@ -58,3 +58,57 @@ def test_unreadable_is_not_guessed(monkeypatch, tmp_path):
                             {"stake": 5, "odds": "-110", "legs": [{"player": "Nobody", "stat": "Points", "side": "Over",
                                                                   "line": 9.5, "teams": ["BOS", "LAL"]}]}]}, today=date(2026, 12, 14))
     assert not r["logged"] and len(r["issues"]) == 2
+
+
+SIGNED = "https://private-user-images.githubusercontent.com/1/2-a1a79073-5f12-46b0-be0b-c3a267f892cb.jpeg?jwt=abc&amp;x=1"
+ASSET = "https://github.com/user-attachments/assets/a1a79073-5f12-46b0-be0b-c3a267f892cb"
+JPEG = b"\xff\xd8\xff\xe0" + b"0" * 20
+
+
+def _issue(monkeypatch, body_html=f'<img src="{SIGNED}">', body=f"<img src=\"{ASSET}\">", comments=()):
+    import json
+
+    def gh(*a):
+        return json.dumps([{"body": c, "body_html": c, "user": {"type": "User"}} for c in comments] if a[1].endswith("comments")
+                          else {"body": body, "body_html": body_html})
+    monkeypatch.setattr(slips, "_gh", gh)
+
+
+def test_image_kind():
+    assert slips.image_kind(JPEG) == ".jpg" and slips.image_kind(b"\x89PNG\r\n") == ".png"
+    assert slips.image_kind(b"<html>403</html>") is None and slips.image_kind(b"") is None
+
+
+def test_signed_link_preferred_and_unescaped(monkeypatch, tmp_path):
+    _issue(monkeypatch)
+    assert slips.image_sources(63) == [[SIGNED.replace("&amp;", "&"), ASSET]]
+    got = []
+    slips.images(63, str(tmp_path), fetch=lambda u, t: got.append(u) or JPEG)
+    assert got == [SIGNED.replace("&amp;", "&")]                      # signed worked: no fallback call
+    assert (tmp_path / "slip-63-1.jpg").exists()
+
+
+def test_falls_back_when_signed_fails_and_rejects_non_images(monkeypatch, tmp_path):
+    import pytest
+    _issue(monkeypatch)
+    calls = []
+
+    def fetch(u, t):
+        calls.append(u)
+        if "private-user-images" in u:
+            raise OSError("403")
+        return JPEG
+    assert slips.images(63, str(tmp_path), fetch=fetch) and len(calls) == 2
+    with pytest.raises(slips.ImageDownloadError) as e:                # an error page is never saved as a screenshot
+        slips.images(63, str(tmp_path / "b"), fetch=lambda u, t: b"<html>Forbidden</html>")
+    assert "not an image" in str(e.value)
+
+
+def test_comment_screenshots_included_and_failure_reported(monkeypatch, tmp_path):
+    import pytest
+    other = "https://github.com/user-attachments/assets/11111111-2222-3333-4444-555555555555"
+    _issue(monkeypatch, comments=[f'<img src="{other}">'])
+    assert len(slips.image_sources(63)) == 2
+    with pytest.raises(slips.ImageDownloadError) as e:
+        slips.images(63, str(tmp_path), fetch=lambda u, t: (_ for _ in ()).throw(OSError("403")) if "1111" in u else JPEG)
+    assert '"image": 2' in str(e.value) and "slip-63-1.jpg" in str(e.value)
