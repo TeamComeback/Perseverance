@@ -963,7 +963,7 @@
    "p": 0.533,
    "p_sim": 0.594,
    "p_mkt": 0.507,
-   "p_kalshi": 0.525,
+   "p_kalshi": 0.535,
    "ev": -0.009,
    "verdict": "Pass \u00b7 Script story: game script and tonight's spot line up.",
    "home": "OKC",
@@ -1034,7 +1034,7 @@
      "pid": "4594327",
      "name": "Keegan Murray",
      "team": "SAC",
-     "status": "Questionable",
+     "status": "Ques",
      "self": false,
      "min": 31.5
     }
@@ -1042,13 +1042,13 @@
    "kill": [
     "The line reaching 23.5",
     "The price at 24.5 going past \u2212114",
-    "A change in Keegan Murray (questionable): the model re-prices on the next run",
+    "A change in Keegan Murray (ques): the model re-prices on the next run",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 24.5,
     "now": 24.5,
-    "kalshi": 0.525
+    "kalshi": 0.535
    },
    "started": false,
    "published": {
@@ -1983,8 +1983,11 @@
     }
    },
    "first_seen": "2026-12-16T18:02:56Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-12-16T18:31:42Z",
+    "why": "no longer +EV at tonight's line (2.5 at -192)"
+   },
+   "status": "Removed"
   },
   "p|2595516|pts|Under": {
    "key": "p|2595516|pts|Under",
@@ -2002,7 +2005,7 @@
    "p": 0.517,
    "p_sim": 0.571,
    "p_mkt": 0.493,
-   "p_kalshi": 0.528,
+   "p_kalshi": 0.517,
    "ev": -0.013,
    "verdict": "Pass \u00b7 Form story: cushion and recent form line up; main risk: similar players.",
    "home": "CHI",
@@ -2107,7 +2110,7 @@
    "market": {
     "open": 19.5,
     "now": 22.5,
-    "kalshi": 0.528
+    "kalshi": 0.517
    },
    "started": false,
    "published": {
@@ -2127,6 +2130,151 @@
     }
    },
    "first_seen": "2026-12-16T18:17:24Z",
+   "removed": null,
+   "status": "Past play-to"
+  },
+  "p|4576087|pts|Under": {
+   "key": "p|4576087|pts|Under",
+   "kind": "prop",
+   "label": "Peyton Watson Under 11.5 points",
+   "espn_id": "401910121",
+   "game": "CLE @ ORL",
+   "start": "2026-12-17T00:00Z",
+   "side": "Under",
+   "point": 11.5,
+   "dec": 1.83,
+   "am": -120,
+   "conv": 36,
+   "tier": "Pass",
+   "p": 0.54,
+   "p_sim": 0.681,
+   "p_mkt": 0.515,
+   "p_kalshi": null,
+   "ev": -0.012,
+   "verdict": "Pass \u00b7 Spot story: venue and game script line up; main risk: history.",
+   "home": "ORL",
+   "away": "CLE",
+   "pid": "4576087",
+   "name": "Peyton Watson",
+   "team": "CLE",
+   "opp": "ORL",
+   "stat": "pts",
+   "proj": 9.7,
+   "sim": 9.5,
+   "ob_ind": 9.5,
+   "avg10": 11.4,
+   "minutes": 24.4,
+   "for": [
+    {
+     "tag": "venue",
+     "t": "Away split -5%.",
+     "rec": [
+      124,
+      99
+     ]
+    },
+    {
+     "tag": "recent form",
+     "t": "Stayed under 11.5 in 6 of his last 10 (3 of the last 5).",
+     "rec": [
+      2941,
+      2618
+     ]
+    },
+    {
+     "tag": "matchup",
+     "t": "ORL gives shooting guards -4% points vs their norm (#8 toughest of 30).",
+     "rec": [
+      2037,
+      2019
+     ]
+    },
+    {
+     "tag": "the numbers",
+     "t": "Sim average 9.5, projection 9.7 against a line of 11.5; under in 68% of 10,000 simulated games.",
+     "rec": null
+    },
+    {
+     "tag": "game script",
+     "t": "Game script: the sim has CLE losing by 1.2 on average. He goes under in 72% of sims where it stays within 9 (45% of games) but 58% when CLE wins by 10+ (26%).",
+     "rec": null
+    }
+   ],
+   "against": [
+    {
+     "tag": "similar players",
+     "t": "Players with his profile: +4% points vs ORL (31 close comps).",
+     "rec": [
+      1277,
+      1088
+     ]
+    },
+    {
+     "tag": "history",
+     "t": "His history vs ORL: 16.5 points/g in 2 games (+6%).",
+     "rec": [
+      958,
+      967
+     ]
+    },
+    {
+     "tag": "shot volume",
+     "t": "Depends on shot volume: 12.1 shots in the misses vs 8.3 in the hits.",
+     "rec": [
+      324,
+      336
+     ]
+    }
+   ],
+   "story": {
+    "angle": "Spot",
+    "lead": "Away split -5%.",
+    "risk": "His history vs ORL: 16.5 points/g in 2 games (+6%)."
+   },
+   "play_to": {
+    "floor_dec": 1.852,
+    "floor_am": -117,
+    "line": 11.5,
+    "next": 10.5
+   },
+   "watch": [
+    {
+     "pid": "4566434",
+     "name": "Franz Wagner",
+     "team": "ORL",
+     "status": "Out",
+     "self": false,
+     "min": 31.3
+    }
+   ],
+   "kill": [
+    "The line reaching 10.5",
+    "The price at 11.5 going past \u2212117",
+    "His minutes projection falling 15% or more"
+   ],
+   "market": {
+    "open": 11.5,
+    "now": 11.5,
+    "kalshi": null
+   },
+   "started": false,
+   "published": {
+    "at": "2026-12-16T18:31:42Z",
+    "edition": "update",
+    "point": 11.5,
+    "dec": 1.83,
+    "am": -120,
+    "conv": 36,
+    "tier": "Pass",
+    "p": 0.54,
+    "play_to": {
+     "floor_dec": 1.852,
+     "floor_am": -117,
+     "line": 11.5,
+     "next": 10.5
+    }
+   },
+   "first_seen": "2026-12-16T18:31:42Z",
    "removed": null,
    "status": "Past play-to"
   }
@@ -2727,29 +2875,29 @@
   "g|401910123|spread|away": {
    "key": "g|401910123|spread|away",
    "kind": "spread",
-   "label": "SA +1.5 (SA @ TOR)",
+   "label": "SA +2.5 (SA @ TOR)",
    "espn_id": "401910123",
    "game": "SA @ TOR",
    "start": "2026-12-17T00:30Z",
    "side": "away",
-   "point": 1.5,
-   "dec": 1.86,
-   "am": -116,
-   "conv": 30,
+   "point": 2.5,
+   "dec": 1.87,
+   "am": -115,
+   "conv": 29,
    "tier": "Pass",
-   "p": 0.52,
-   "p_sim": 0.587,
-   "p_mkt": 0.513,
+   "p": 0.516,
+   "p_sim": 0.575,
+   "p_mkt": 0.509,
    "p_kalshi": null,
-   "ev": -0.032,
-   "verdict": "Pass \u00b7 Model story: simulation and team model line up; main risk: schedule.",
+   "ev": -0.035,
+   "verdict": "Pass \u00b7 Model story: team model and simulation line up; main risk: schedule.",
    "home": "TOR",
    "away": "SA",
-   "why": "Sim: SA by 2.3 on average (SA 111.5, TOR 109.3) \u00b7 SA +1.5 covers in 59% of sims vs 51% DraftKings",
+   "why": "Sim: SA by 0.7 on average (SA 110.9, TOR 110.2) \u00b7 SA +2.5 covers in 58% of sims vs 51% DraftKings",
    "for": [
     {
      "tag": "simulation",
-     "t": "Covers in 59% of 10,000 simulated games.",
+     "t": "Covers in 58% of 10,000 simulated games.",
      "rec": [
       3077,
       2741
@@ -2757,14 +2905,14 @@
     },
     {
      "tag": "team model",
-     "t": "Team ratings with tonight's lineups make it SA by 2.1, 3.6 better than this number.",
+     "t": "Team ratings with tonight's lineups make it SA by 1.4, 3.9 better than this number.",
      "rec": null
     }
    ],
    "against": [
     {
      "tag": "line move",
-     "t": "The line has moved against this side since it opened (1.5 to -1.5).",
+     "t": "The line has moved against this side since it opened (1.5 to -2.5).",
      "rec": [
       341,
       320
@@ -2783,16 +2931,24 @@
    ],
    "story": {
     "angle": "Model",
-    "lead": "Covers in 59% of 10,000 simulated games.",
+    "lead": "Team ratings with tonight's lineups make it SA by 1.4, 3.9 better than this number.",
     "risk": "Schedule spot favors TOR by 0.8 (rest and travel)."
    },
    "play_to": {
-    "floor_dec": 1.923,
-    "floor_am": -108,
+    "floor_dec": 1.938,
+    "floor_am": -107,
     "line": null,
-    "next": 0.5
+    "next": 1.5
    },
    "watch": [
+    {
+     "pid": "5104157",
+     "name": "Victor Wembanyama",
+     "team": "SA",
+     "status": "Questionable",
+     "self": false,
+     "min": 38.3
+    },
     {
      "pid": "4066259",
      "name": "De'Aaron Fox",
@@ -2802,30 +2958,38 @@
      "min": 28.6
     },
     {
+     "pid": "6440",
+     "name": "Tobias Harris",
+     "team": "SA",
+     "status": "Out",
+     "self": false,
+     "min": 25.2
+    },
+    {
      "pid": "5037871",
      "name": "Dylan Harper",
      "team": "SA",
-     "status": "Day-To-Day",
+     "status": "Questionable",
      "self": false,
-     "min": 25.0
+     "min": 22.4
     },
     {
-     "pid": "5093267",
-     "name": "Collin Murray-Boyles",
+     "pid": "4431893",
+     "name": "Jamison Battle",
      "team": "TOR",
-     "status": "Day-To-Day",
+     "status": "Questionable",
      "self": false,
-     "min": 20.4
+     "min": 21.4
     }
    ],
    "kill": [
-    "The line reaching 0.5",
-    "The price at 1.5 going past \u2212108",
-    "A change in Dylan Harper (day-to-day), Collin Murray-Boyles (day-to-day): the model re-prices on the next run"
+    "The line reaching 1.5",
+    "The price at 2.5 going past \u2212107",
+    "A change in Victor Wembanyama (questionable), Dylan Harper (questionable), Jamison Battle (questionable): the model re-prices on the next run"
    ],
    "market": {
     "open": null,
-    "now": 1.5,
+    "now": 2.5,
     "kalshi": null
    },
    "started": false,
@@ -2846,11 +3010,8 @@
     }
    },
    "first_seen": "2026-12-16T14:47:18Z",
-   "removed": {
-    "at": "2026-12-16T18:02:56Z",
-    "why": "confidence fell 30 \u2192 29"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "New"
   },
   "g|401910120|spread|away": {
    "key": "g|401910120|spread|away",
@@ -3265,35 +3426,38 @@
     }
    },
    "first_seen": "2026-12-16T17:47:33Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-12-16T18:31:42Z",
+    "why": "other plays ranked higher"
+   },
+   "status": "Removed"
   },
   "g|401910121|total|Under": {
    "key": "g|401910121|total|Under",
    "kind": "total",
-   "label": "CLE @ ORL Under 219.5",
+   "label": "CLE @ ORL Under 220.5",
    "espn_id": "401910121",
    "game": "CLE @ ORL",
    "start": "2026-12-17T00:00Z",
    "side": "Under",
-   "point": 219.5,
-   "dec": 1.92,
-   "am": -109,
+   "point": 220.5,
+   "dec": 1.9,
+   "am": -111,
    "conv": 31,
    "tier": "Pass",
-   "p": 0.506,
-   "p_sim": 0.6,
-   "p_mkt": 0.496,
+   "p": 0.512,
+   "p_sim": 0.618,
+   "p_mkt": 0.5,
    "p_kalshi": null,
    "ev": -0.028,
    "verdict": "Pass \u00b7 Model story: simulation carries it; main risk: team model.",
    "home": "ORL",
    "away": "CLE",
-   "why": "Sim total 215.9 vs 219.5 \u00b7 under in 60% of sims vs 50% DraftKings",
+   "why": "Sim total 215.9 vs 220.5 \u00b7 under in 62% of sims vs 50% DraftKings",
    "for": [
     {
      "tag": "simulation",
-     "t": "Goes under in 60% of 10,000 simulated games.",
+     "t": "Goes under in 62% of 10,000 simulated games.",
      "rec": [
       3077,
       2741
@@ -3303,7 +3467,7 @@
    "against": [
     {
      "tag": "line move",
-     "t": "The line has moved against this side since it opened (217.5 to 219.5).",
+     "t": "The line has moved against this side since it opened (217.5 to 220.5).",
      "rec": [
       341,
       320
@@ -3311,20 +3475,20 @@
     },
     {
      "tag": "team model",
-     "t": "Team ratings project 224.3 points, 4.8 the wrong side of 219.5.",
+     "t": "Team ratings project 224.3 points, 3.8 the wrong side of 220.5.",
      "rec": null
     }
    ],
    "story": {
     "angle": "Model",
-    "lead": "Goes under in 60% of 10,000 simulated games.",
-    "risk": "Team ratings project 224.3 points, 4.8 the wrong side of 219.5."
+    "lead": "Goes under in 62% of 10,000 simulated games.",
+    "risk": "Team ratings project 224.3 points, 3.8 the wrong side of 220.5."
    },
    "play_to": {
-    "floor_dec": 1.976,
-    "floor_am": -102,
+    "floor_dec": 1.953,
+    "floor_am": -105,
     "line": null,
-    "next": 218.5
+    "next": 219.5
    },
    "watch": [
     {
@@ -3337,12 +3501,12 @@
     }
    ],
    "kill": [
-    "The line reaching 218.5",
-    "The price at 219.5 going past \u2212102"
+    "The line reaching 219.5",
+    "The price at 220.5 going past \u2212105"
    ],
    "market": {
     "open": null,
-    "now": 219.5,
+    "now": 220.5,
     "kalshi": null
    },
    "started": false,
@@ -3364,7 +3528,7 @@
    },
    "first_seen": "2026-12-16T18:02:56Z",
    "removed": null,
-   "status": "Past play-to"
+   "status": "New"
   },
   "g|401910123|total|Over": {
    "key": "g|401910123|total|Over",
@@ -3478,6 +3642,129 @@
     }
    },
    "first_seen": "2026-12-16T18:02:56Z",
+   "removed": {
+    "at": "2026-12-16T18:31:42Z",
+    "why": "confidence fell 30 \u2192 28"
+   },
+   "status": "Removed"
+  },
+  "g|401910128|spread|away": {
+   "key": "g|401910128|spread|away",
+   "kind": "spread",
+   "label": "MIL +15.5 (MIL @ HOU)",
+   "espn_id": "401910128",
+   "game": "MIL @ HOU",
+   "start": "2026-12-17T01:30Z",
+   "side": "away",
+   "point": 15.5,
+   "dec": 1.86,
+   "am": -116,
+   "conv": 28,
+   "tier": "Pass",
+   "p": 0.518,
+   "p_sim": 0.559,
+   "p_mkt": 0.513,
+   "p_kalshi": null,
+   "ev": -0.037,
+   "verdict": "Pass \u00b7 Model story: team model carries it; main risk: who's out.",
+   "home": "HOU",
+   "away": "MIL",
+   "why": "Sim: HOU by 13.1 on average (MIL 107.8, HOU 120.9) \u00b7 MIL +15.5 covers in 56% of sims vs 51% DraftKings",
+   "for": [
+    {
+     "tag": "team model",
+     "t": "Team ratings with tonight's lineups make it HOU by 14.0, 1.5 better than this number.",
+     "rec": null
+    }
+   ],
+   "against": [
+    {
+     "tag": "who's out",
+     "t": "MIL without Jaime Jaquez Jr.: worth about 1.1 points.",
+     "rec": null
+    }
+   ],
+   "story": {
+    "angle": "Model",
+    "lead": "Team ratings with tonight's lineups make it HOU by 14.0, 1.5 better than this number.",
+    "risk": "MIL without Jaime Jaquez Jr.: worth about 1.1 points."
+   },
+   "play_to": {
+    "floor_dec": 1.931,
+    "floor_am": -107,
+    "line": null,
+    "next": 14.5
+   },
+   "watch": [
+    {
+     "pid": "4871144",
+     "name": "Alperen Sengun",
+     "team": "HOU",
+     "status": "Questionable",
+     "self": false,
+     "min": 30.0
+    },
+    {
+     "pid": "4432848",
+     "name": "Jaime Jaquez Jr.",
+     "team": "MIL",
+     "status": "Out",
+     "self": false,
+     "min": 29.2
+    },
+    {
+     "pid": "3134907",
+     "name": "Kyle Kuzma",
+     "team": "MIL",
+     "status": "Questionable",
+     "self": false,
+     "min": 28.0
+    },
+    {
+     "pid": "3133628",
+     "name": "Myles Turner",
+     "team": "MIL",
+     "status": "Out",
+     "self": false,
+     "min": 23.5
+    },
+    {
+     "pid": "5164559",
+     "name": "Nate Ament",
+     "team": "MIL",
+     "status": "Out",
+     "self": false,
+     "min": 22.9
+    }
+   ],
+   "kill": [
+    "The line reaching 14.5",
+    "The price at 15.5 going past \u2212107",
+    "A change in Alperen Sengun (questionable), Kyle Kuzma (questionable): the model re-prices on the next run"
+   ],
+   "market": {
+    "open": null,
+    "now": 15.5,
+    "kalshi": null
+   },
+   "started": false,
+   "published": {
+    "at": "2026-12-16T18:31:42Z",
+    "edition": "update",
+    "point": 15.5,
+    "dec": 1.86,
+    "am": -116,
+    "conv": 28,
+    "tier": "Pass",
+    "p": 0.518,
+    "play_to": {
+     "floor_dec": 1.931,
+     "floor_am": -107,
+     "line": null,
+     "next": 14.5
+    }
+   },
+   "first_seen": "2026-12-16T18:31:42Z",
    "removed": null,
    "status": "Past play-to"
   }
@@ -3895,6 +4182,83 @@
    "kind": "line",
    "text": "CLE @ ORL Under 219.5: line 219.5 at \u2212111 \u2192 219.5 at \u2212109",
    "alert": false
+  },
+  {
+   "at": "2026-12-16T18:31:42Z",
+   "key": "p|5142620|pts|Under",
+   "kind": "injury",
+   "text": "Keegan Murray questionable \u2192 ques (Darius Acuff Jr. Under 24.5 points re-priced: 24.5 at \u2212116, conviction 37)",
+   "alert": false
+  },
+  {
+   "at": "2026-12-16T18:31:42Z",
+   "key": "p|4576087|pts|Under",
+   "kind": "added",
+   "text": "Added: Peyton Watson Under 11.5 points at \u2212120, conviction 36",
+   "alert": true
+  },
+  {
+   "at": "2026-12-16T18:31:42Z",
+   "key": "p|2991070|reb|Under",
+   "kind": "removed",
+   "text": "Removed: Jerami Grant Under 2.5 rebounds \u2014 no longer +EV at tonight's line (2.5 at -192)",
+   "alert": true
+  },
+  {
+   "at": "2026-12-16T18:31:42Z",
+   "key": "g|401910121|total|Under",
+   "kind": "line",
+   "text": "CLE @ ORL Under 220.5: line 219.5 at \u2212109 \u2192 220.5 at \u2212111",
+   "alert": false
+  },
+  {
+   "at": "2026-12-16T18:31:42Z",
+   "key": "g|401910123|spread|away",
+   "kind": "back",
+   "text": "Back on the board: SA +2.5 (SA @ TOR) at \u2212115",
+   "alert": false
+  },
+  {
+   "at": "2026-12-16T18:31:42Z",
+   "key": "g|401910123|spread|away",
+   "kind": "line",
+   "text": "SA +2.5 (SA @ TOR): line 1.5 at \u2212116 \u2192 2.5 at \u2212115",
+   "alert": false
+  },
+  {
+   "at": "2026-12-16T18:31:42Z",
+   "key": "g|401910123|spread|away",
+   "kind": "injury",
+   "text": "Tobias Harris ruled out (SA +2.5 (SA @ TOR) re-priced: 2.5 at \u2212115, conviction 29)",
+   "alert": false
+  },
+  {
+   "at": "2026-12-16T18:31:42Z",
+   "key": "g|401910123|spread|away",
+   "kind": "injury",
+   "text": "Dylan Harper day-to-day \u2192 questionable (SA +2.5 (SA @ TOR) re-priced: 2.5 at \u2212115, conviction 29)",
+   "alert": false
+  },
+  {
+   "at": "2026-12-16T18:31:42Z",
+   "key": "g|401910128|spread|away",
+   "kind": "added",
+   "text": "Added: MIL +15.5 (MIL @ HOU) at \u2212116, conviction 28",
+   "alert": false
+  },
+  {
+   "at": "2026-12-16T18:31:42Z",
+   "key": "g|401910117|total|Over",
+   "kind": "removed",
+   "text": "Removed: WSH @ BOS Over 216.5 \u2014 other plays ranked higher",
+   "alert": false
+  },
+  {
+   "at": "2026-12-16T18:31:42Z",
+   "key": "g|401910123|total|Over",
+   "kind": "removed",
+   "text": "Removed: SA @ TOR Over 217.5 \u2014 confidence fell 30 \u2192 28",
+   "alert": false
   }
  ],
  "narratives": [
@@ -3963,6 +4327,11 @@
   "first": "2026-12-17T00:00Z",
   "questionable": [
    {
+    "name": "Victor Wembanyama",
+    "team": "SA",
+    "status": "Questionable"
+   },
+   {
     "name": "Luka Doncic",
     "team": "LAL",
     "status": "Questionable"
@@ -3975,7 +4344,7 @@
    {
     "name": "Keegan Murray",
     "team": "SAC",
-    "status": "Questionable"
+    "status": "Ques"
    },
    {
     "name": "Alperen Sengun",
@@ -3988,11 +4357,6 @@
     "status": "Questionable"
    },
    {
-    "name": "Day'Ron Sharpe",
-    "team": "BKN",
-    "status": "Prob"
-   },
-   {
     "name": "Stephen Curry",
     "team": "GS",
     "status": "Questionable"
@@ -4003,7 +4367,7 @@
     "status": "Questionable"
    }
   ],
-  "picks": 14
+  "picks": 15
  },
  "leans_record": {
   "w": 68,
@@ -4013,7 +4377,7 @@
  },
  "patterns_agent": {
   "day": "2026-12-16",
-  "updated": "2026-12-16T18:15:53Z",
+  "updated": "2026-12-16T18:30:42Z",
   "counts": {
    "Confident": 0,
    "Consider": 0,
@@ -4025,5 +4389,5 @@
   "stacks": []
  },
  "patterns_n": 11670,
- "updated": "2026-12-16T18:17:24Z"
+ "updated": "2026-12-16T18:31:42Z"
 }
