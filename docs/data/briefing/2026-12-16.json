@@ -963,7 +963,7 @@
    "p": 0.533,
    "p_sim": 0.595,
    "p_mkt": 0.507,
-   "p_kalshi": 0.525,
+   "p_kalshi": 0.52,
    "ev": -0.009,
    "verdict": "Pass \u00b7 Script story: game script and tonight's spot line up.",
    "home": "OKC",
@@ -1048,7 +1048,7 @@
    "market": {
     "open": 24.5,
     "now": 24.5,
-    "kalshi": 0.525
+    "kalshi": 0.52
    },
    "started": false,
    "published": {
@@ -1379,8 +1379,11 @@
     }
    },
    "first_seen": "2026-12-16T14:47:18Z",
-   "removed": null,
-   "status": "New"
+   "removed": {
+    "at": "2026-12-16T17:47:33Z",
+    "why": "no longer +EV at tonight's line (22.5 at -114)"
+   },
+   "status": "Removed"
   },
   "p|3032977|pts|Under": {
    "key": "p|3032977|pts|Under",
@@ -1543,7 +1546,7 @@
    "p": 0.534,
    "p_sim": 0.713,
    "p_mkt": 0.508,
-   "p_kalshi": 0.515,
+   "p_kalshi": 0.51,
    "ev": -0.012,
    "verdict": "Pass \u00b7 Spot story: venue and Vegas line up; main risk: recent form.",
    "home": "NO",
@@ -1583,14 +1586,6 @@
    ],
    "against": [
     {
-     "tag": "minutes",
-     "t": "It misses when he plays long: 33.8 minutes in the games he went over vs 29.4 otherwise. He's projected for 30 tonight.",
-     "rec": [
-      3035,
-      2885
-     ]
-    },
-    {
      "tag": "tonight's spot",
      "t": "Against NO: 0 of 3 under 9.5 (0% vs 60% lately).",
      "rec": [
@@ -1604,6 +1599,14 @@
      "rec": [
       1927,
       1839
+     ]
+    },
+    {
+     "tag": "shot volume",
+     "t": "Depends on shot volume: 10.1 shots in the misses vs 6.1 in the hits.",
+     "rec": [
+      324,
+      336
      ]
     },
     {
@@ -1644,7 +1647,7 @@
    "market": {
     "open": 9.5,
     "now": 9.5,
-    "kalshi": 0.515
+    "kalshi": 0.51
    },
    "started": false,
    "published": {
@@ -1664,6 +1667,160 @@
     }
    },
    "first_seen": "2026-12-16T17:16:53Z",
+   "removed": null,
+   "status": "Past play-to"
+  },
+  "p|4395712|pts|Under": {
+   "key": "p|4395712|pts|Under",
+   "kind": "prop",
+   "label": "Andrew Nembhard Under 13.5 points",
+   "espn_id": "401910120",
+   "game": "GS @ IND",
+   "start": "2026-12-17T00:00Z",
+   "side": "Under",
+   "point": 13.5,
+   "dec": 1.93,
+   "am": -108,
+   "conv": 36,
+   "tier": "Pass",
+   "p": 0.511,
+   "p_sim": 0.612,
+   "p_mkt": 0.488,
+   "p_kalshi": 0.488,
+   "ev": -0.014,
+   "verdict": "Pass \u00b7 Form story: recent form and cushion line up; main risk: game script.",
+   "home": "IND",
+   "away": "GS",
+   "pid": "4395712",
+   "name": "Andrew Nembhard",
+   "team": "IND",
+   "opp": "GS",
+   "stat": "pts",
+   "proj": 12.2,
+   "sim": 12.1,
+   "ob_ind": 11.5,
+   "avg10": 10.1,
+   "minutes": 30.9,
+   "for": [
+    {
+     "tag": "recent form",
+     "t": "Stayed under 13.5 in 7 of his last 10 (5 of the last 5).",
+     "rec": [
+      2941,
+      2618
+     ]
+    },
+    {
+     "tag": "cushion",
+     "t": "Room to spare: he stayed under even 11.5 in 6 of his last 10.",
+     "rec": [
+      782,
+      716
+     ]
+    },
+    {
+     "tag": "vs his lines",
+     "t": "Has gone under his posted line in 8 of 10 tracked games.",
+     "rec": [
+      460,
+      480
+     ]
+    },
+    {
+     "tag": "trend",
+     "t": "Trending the right way: 5 of his last 5, better than his last 10.",
+     "rec": [
+      265,
+      291
+     ]
+    },
+    {
+     "tag": "the numbers",
+     "t": "Sim average 12.1, projection 12.2, last-10 average 10.1 against a line of 13.5; under in 61% of 10,000 simulated games.",
+     "rec": null
+    }
+   ],
+   "against": [
+    {
+     "tag": "season",
+     "t": "Season: 10 of 21 under this number.",
+     "rec": [
+      58,
+      47
+     ]
+    },
+    {
+     "tag": "Vegas",
+     "t": "Vegas team total +3 vs model.",
+     "rec": [
+      310,
+      286
+     ]
+    },
+    {
+     "tag": "shot volume",
+     "t": "Depends on shot volume: 13.4 shots in the misses vs 10 in the hits.",
+     "rec": [
+      324,
+      336
+     ]
+    },
+    {
+     "tag": "game script",
+     "t": "Game script: the sim has IND winning by 3.7 on average. He goes under in 74% of sims where IND loses by 10+ (22% of games) but 56% when IND wins by 10+ (36%).",
+     "rec": null
+    }
+   ],
+   "story": {
+    "angle": "Form",
+    "lead": "Stayed under 13.5 in 7 of his last 10 (5 of the last 5).",
+    "risk": "Game script: the sim has IND winning by 3.7 on average. He goes under in 74% of sims where IND loses by 10+ (22% of games) but 56% when IND wins by 10+ (36%)."
+   },
+   "play_to": {
+    "floor_dec": 1.957,
+    "floor_am": -104,
+    "line": null,
+    "next": 12.5
+   },
+   "watch": [
+    {
+     "pid": "4396993",
+     "name": "Tyrese Haliburton",
+     "team": "IND",
+     "status": "Questionable",
+     "self": false,
+     "min": 24.4
+    }
+   ],
+   "kill": [
+    "The line reaching 12.5",
+    "The price at 13.5 going past \u2212104",
+    "A change in Tyrese Haliburton (questionable): the model re-prices on the next run",
+    "His minutes projection falling 15% or more"
+   ],
+   "market": {
+    "open": 13.5,
+    "now": 13.5,
+    "kalshi": 0.488
+   },
+   "started": false,
+   "published": {
+    "at": "2026-12-16T17:47:33Z",
+    "edition": "update",
+    "point": 13.5,
+    "dec": 1.93,
+    "am": -108,
+    "conv": 36,
+    "tier": "Pass",
+    "p": 0.511,
+    "play_to": {
+     "floor_dec": 1.957,
+     "floor_am": -104,
+     "line": null,
+     "next": 12.5
+    }
+   },
+   "first_seen": "2026-12-16T17:47:33Z",
    "removed": null,
    "status": "Past play-to"
   }
@@ -1759,8 +1916,11 @@
     }
    },
    "first_seen": "2026-12-16T11:45:28Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-12-16T17:47:33Z",
+    "why": "line moved 235.5 \u2192 236.5"
+   },
+   "status": "Removed"
   },
   "g|401910118|total|Under": {
    "key": "g|401910118|total|Under",
@@ -1834,8 +1994,11 @@
     }
    },
    "first_seen": "2026-12-16T11:45:28Z",
-   "removed": null,
-   "status": "Holding"
+   "removed": {
+    "at": "2026-12-16T17:47:33Z",
+    "why": "other plays ranked higher"
+   },
+   "status": "Removed"
   },
   "g|401910121|spread|away": {
    "key": "g|401910121|spread|away",
@@ -2170,26 +2333,18 @@
    "point": 224.5,
    "dec": 1.95,
    "am": -105,
-   "conv": 31,
+   "conv": 28,
    "tier": "Pass",
-   "p": 0.497,
-   "p_sim": 0.577,
+   "p": 0.493,
+   "p_sim": 0.534,
    "p_mkt": 0.488,
    "p_kalshi": null,
-   "ev": -0.031,
-   "verdict": "Pass \u00b7 Market story: line move and simulation line up.",
+   "ev": -0.039,
+   "verdict": "Pass \u00b7 Market story: line move carries it.",
    "home": "MIN",
    "away": "LAL",
-   "why": "Sim total 228.3 vs 224.5 \u00b7 over in 58% of sims vs 49% DraftKings",
+   "why": "Sim total 226.8 vs 224.5 \u00b7 over in 53% of sims vs 49% DraftKings",
    "for": [
-    {
-     "tag": "simulation",
-     "t": "Goes over in 58% of 10,000 simulated games.",
-     "rec": [
-      3077,
-      2741
-     ]
-    },
     {
      "tag": "line move",
      "t": "The line has moved this way since it opened (223.5 to 224.5): you're with the money, at a worse number.",
@@ -2206,8 +2361,8 @@
     "risk": null
    },
    "play_to": {
-    "floor_dec": 2.012,
-    "floor_am": 101,
+    "floor_dec": 2.028,
+    "floor_am": 103,
     "line": null,
     "next": 225.5
    },
@@ -2226,12 +2381,12 @@
      "team": "MIN",
      "status": "Questionable",
      "self": false,
-     "min": 27.1
+     "min": 23.1
     }
    ],
    "kill": [
     "The line reaching 225.5",
-    "The price at 224.5 going past +101",
+    "The price at 224.5 going past +103",
     "A change in Luka Doncic (questionable), Terrence Shannon Jr. (questionable): the model re-prices on the next run"
    ],
    "market": {
@@ -2257,11 +2412,8 @@
     }
    },
    "first_seen": "2026-12-16T14:17:43Z",
-   "removed": {
-    "at": "2026-12-16T17:16:53Z",
-    "why": "confidence fell 31 \u2192 28"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "Past play-to"
   },
   "g|401910123|spread|away": {
    "key": "g|401910123|spread|away",
@@ -2281,7 +2433,7 @@
    "p_mkt": 0.513,
    "p_kalshi": null,
    "ev": -0.032,
-   "verdict": "Pass \u00b7 Model story: team model and simulation line up; main risk: schedule.",
+   "verdict": "Pass \u00b7 Model story: simulation and team model line up; main risk: schedule.",
    "home": "TOR",
    "away": "SA",
    "why": "Sim: SA by 2.3 on average (SA 111.5, TOR 109.3) \u00b7 SA +1.5 covers in 59% of sims vs 51% DraftKings",
@@ -2322,7 +2474,7 @@
    ],
    "story": {
     "angle": "Model",
-    "lead": "Team ratings with tonight's lineups make it SA by 2.1, 3.6 better than this number.",
+    "lead": "Covers in 59% of 10,000 simulated games.",
     "risk": "Schedule spot favors TOR by 0.8 (rest and travel)."
    },
    "play_to": {
@@ -2602,6 +2754,201 @@
     }
    },
    "first_seen": "2026-12-16T17:16:53Z",
+   "removed": {
+    "at": "2026-12-16T17:47:33Z",
+    "why": "confidence fell 28 \u2192 27"
+   },
+   "status": "Removed"
+  },
+  "g|401910124|spread|away": {
+   "key": "g|401910124|spread|away",
+   "kind": "spread",
+   "label": "UTAH +1.5 (UTAH @ CHI)",
+   "espn_id": "401910124",
+   "game": "UTAH @ CHI",
+   "start": "2026-12-17T01:00Z",
+   "side": "away",
+   "point": 1.5,
+   "dec": 1.84,
+   "am": -119,
+   "conv": 29,
+   "tier": "Pass",
+   "p": 0.525,
+   "p_sim": 0.599,
+   "p_mkt": 0.517,
+   "p_kalshi": null,
+   "ev": -0.034,
+   "verdict": "Pass \u00b7 Model story: simulation carries it; main risk: who's out.",
+   "home": "CHI",
+   "away": "UTAH",
+   "why": "Sim: UTAH by 3.1 on average (UTAH 121.3, CHI 118.1) \u00b7 UTAH +1.5 covers in 60% of sims vs 52% DraftKings",
+   "for": [
+    {
+     "tag": "simulation",
+     "t": "Covers in 60% of 10,000 simulated games.",
+     "rec": [
+      3077,
+      2741
+     ]
+    }
+   ],
+   "against": [
+    {
+     "tag": "who's out",
+     "t": "UTAH without Darryn Peterson, Kyle Filipowski, Isaiah Collier: worth about 1.9 points.",
+     "rec": null
+    }
+   ],
+   "story": {
+    "angle": "Model",
+    "lead": "Covers in 60% of 10,000 simulated games.",
+    "risk": "UTAH without Darryn Peterson, Kyle Filipowski, Isaiah Collier: worth about 1.9 points."
+   },
+   "play_to": {
+    "floor_dec": 1.905,
+    "floor_am": -111,
+    "line": null,
+    "next": 0.5
+   },
+   "watch": [
+    {
+     "pid": "5041955",
+     "name": "Darryn Peterson",
+     "team": "UTAH",
+     "status": "Out",
+     "self": false,
+     "min": 27.5
+    }
+   ],
+   "kill": [
+    "The line reaching 0.5",
+    "The price at 1.5 going past \u2212111"
+   ],
+   "market": {
+    "open": null,
+    "now": 1.5,
+    "kalshi": null
+   },
+   "started": false,
+   "published": {
+    "at": "2026-12-16T17:47:33Z",
+    "edition": "update",
+    "point": 1.5,
+    "dec": 1.84,
+    "am": -119,
+    "conv": 29,
+    "tier": "Pass",
+    "p": 0.525,
+    "play_to": {
+     "floor_dec": 1.905,
+     "floor_am": -111,
+     "line": null,
+     "next": 0.5
+    }
+   },
+   "first_seen": "2026-12-16T17:47:33Z",
+   "removed": null,
+   "status": "Past play-to"
+  },
+  "g|401910117|total|Over": {
+   "key": "g|401910117|total|Over",
+   "kind": "total",
+   "label": "WSH @ BOS Over 216.5",
+   "espn_id": "401910117",
+   "game": "WSH @ BOS",
+   "start": "2026-12-17T00:00Z",
+   "side": "Over",
+   "point": 216.5,
+   "dec": 1.92,
+   "am": -109,
+   "conv": 28,
+   "tier": "Pass",
+   "p": 0.5,
+   "p_sim": 0.538,
+   "p_mkt": 0.496,
+   "p_kalshi": null,
+   "ev": -0.039,
+   "verdict": "Pass \u00b7 Market story: line move carries it; main risk: blowout.",
+   "home": "BOS",
+   "away": "WSH",
+   "why": "Sim total 218.8 vs 216.5 \u00b7 over in 54% of sims vs 50% DraftKings",
+   "for": [
+    {
+     "tag": "line move",
+     "t": "The line has moved this way since it opened (215.5 to 216.5): you're with the money, at a worse number.",
+     "rec": [
+      443,
+      503
+     ]
+    }
+   ],
+   "against": [
+    {
+     "tag": "blowout",
+     "t": "53% of sims are blowouts, and benches slow the scoring late.",
+     "rec": [
+      1355,
+      1225
+     ]
+    }
+   ],
+   "story": {
+    "angle": "Market",
+    "lead": "The line has moved this way since it opened (215.5 to 216.5): you're with the money, at a worse number.",
+    "risk": "53% of sims are blowouts, and benches slow the scoring late."
+   },
+   "play_to": {
+    "floor_dec": 2.0,
+    "floor_am": 100,
+    "line": null,
+    "next": 217.5
+   },
+   "watch": [
+    {
+     "pid": "3078576",
+     "name": "Derrick White",
+     "team": "BOS",
+     "status": "Doubtful",
+     "self": false,
+     "min": 32.7
+    },
+    {
+     "pid": "4066354",
+     "name": "Payton Pritchard",
+     "team": "BOS",
+     "status": "Probable",
+     "self": false,
+     "min": 31.3
+    }
+   ],
+   "kill": [
+    "The line reaching 217.5",
+    "The price at 216.5 going past +100",
+    "A change in Derrick White (doubtful), Payton Pritchard (probable): the model re-prices on the next run"
+   ],
+   "market": {
+    "open": null,
+    "now": 216.5,
+    "kalshi": null
+   },
+   "started": false,
+   "published": {
+    "at": "2026-12-16T17:47:33Z",
+    "edition": "update",
+    "point": 216.5,
+    "dec": 1.92,
+    "am": -109,
+    "conv": 28,
+    "tier": "Pass",
+    "p": 0.5,
+    "play_to": {
+     "floor_dec": 2.0,
+     "floor_am": 100,
+     "line": null,
+     "next": 217.5
+    }
+   },
+   "first_seen": "2026-12-16T17:47:33Z",
    "removed": null,
    "status": "Past play-to"
   }
@@ -2886,6 +3233,62 @@
    "kind": "removed",
    "text": "Removed: GS +3.5 (GS @ IND) \u2014 confidence fell 30 \u2192 26",
    "alert": false
+  },
+  {
+   "at": "2026-12-16T17:47:33Z",
+   "key": "p|4395712|pts|Under",
+   "kind": "added",
+   "text": "Added: Andrew Nembhard Under 13.5 points at \u2212108, conviction 36",
+   "alert": true
+  },
+  {
+   "at": "2026-12-16T17:47:33Z",
+   "key": "p|3149673|pts|Under",
+   "kind": "removed",
+   "text": "Removed: Pascal Siakam Under 21.5 points \u2014 no longer +EV at tonight's line (22.5 at -114)",
+   "alert": true
+  },
+  {
+   "at": "2026-12-16T17:47:33Z",
+   "key": "g|401910124|spread|away",
+   "kind": "added",
+   "text": "Added: UTAH +1.5 (UTAH @ CHI) at \u2212119, conviction 29",
+   "alert": false
+  },
+  {
+   "at": "2026-12-16T17:47:33Z",
+   "key": "g|401910129|total|Over",
+   "kind": "back",
+   "text": "Back on the board: LAL @ MIN Over 224.5 at \u2212105",
+   "alert": false
+  },
+  {
+   "at": "2026-12-16T17:47:33Z",
+   "key": "g|401910117|total|Over",
+   "kind": "added",
+   "text": "Added: WSH @ BOS Over 216.5 at \u2212109, conviction 28",
+   "alert": false
+  },
+  {
+   "at": "2026-12-16T17:47:33Z",
+   "key": "g|401910124|total|Over",
+   "kind": "removed",
+   "text": "Removed: UTAH @ CHI Over 235.5 \u2014 line moved 235.5 \u2192 236.5",
+   "alert": false
+  },
+  {
+   "at": "2026-12-16T17:47:33Z",
+   "key": "g|401910118|total|Under",
+   "kind": "removed",
+   "text": "Removed: LAC @ CHA Under 212.5 \u2014 other plays ranked higher",
+   "alert": false
+  },
+  {
+   "at": "2026-12-16T17:47:33Z",
+   "key": "g|401910129|spread|away",
+   "kind": "removed",
+   "text": "Removed: LAL +3.5 (LAL @ MIN) \u2014 confidence fell 28 \u2192 27",
+   "alert": false
   }
  ],
  "narratives": [
@@ -2959,11 +3362,6 @@
     "status": "Questionable"
    },
    {
-    "name": "Kyrie Irving",
-    "team": "DAL",
-    "status": "Questionable"
-   },
-   {
     "name": "Derrick White",
     "team": "BOS",
     "status": "Doubtful"
@@ -2979,22 +3377,27 @@
     "status": "Probable"
    },
    {
-    "name": "P.J. Washington",
-    "team": "DAL",
-    "status": "Doubtful"
-   },
-   {
     "name": "Alperen Sengun",
     "team": "HOU",
     "status": "Questionable"
    },
    {
-    "name": "Terrence Shannon Jr.",
-    "team": "MIN",
+    "name": "Day'Ron Sharpe",
+    "team": "BKN",
+    "status": "Probable"
+   },
+   {
+    "name": "Stephen Curry",
+    "team": "GS",
+    "status": "Questionable"
+   },
+   {
+    "name": "Isaiah Hartenstein",
+    "team": "OKC",
     "status": "Questionable"
    }
   ],
-  "picks": 11
+  "picks": 12
  },
  "leans_record": {
   "w": 68,
@@ -3004,7 +3407,7 @@
  },
  "patterns_agent": {
   "day": "2026-12-16",
-  "updated": "2026-12-16T17:15:47Z",
+  "updated": "2026-12-16T17:45:56Z",
   "counts": {
    "Confident": 0,
    "Consider": 0,
@@ -3016,5 +3419,5 @@
   "stacks": []
  },
  "patterns_n": 11670,
- "updated": "2026-12-16T17:30:30Z"
+ "updated": "2026-12-16T17:47:33Z"
 }
