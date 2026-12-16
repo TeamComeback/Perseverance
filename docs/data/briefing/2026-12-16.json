@@ -206,7 +206,7 @@
    "p": 0.513,
    "p_sim": 0.59,
    "p_mkt": 0.488,
-   "p_kalshi": 0.496,
+   "p_kalshi": 0.497,
    "ev": -0.009,
    "verdict": "Pass \u00b7 Form story: recent form and cushion line up; main risk: game script.",
    "home": "CHA",
@@ -303,7 +303,7 @@
    "market": {
     "open": 20.5,
     "now": 20.5,
-    "kalshi": 0.496
+    "kalshi": 0.497
    },
    "started": false,
    "published": {
@@ -411,11 +411,11 @@
      ]
     },
     {
-     "tag": "shot volume",
-     "t": "Depends on shot volume: 12.3 shots in the misses vs 5.4 in the hits.",
+     "tag": "minutes",
+     "t": "It misses when he plays long: 33.9 minutes in the games he went over vs 28 otherwise. He's projected for 23.4 tonight.",
      "rec": [
-      324,
-      336
+      3035,
+      2885
      ]
     },
     {
@@ -660,7 +660,7 @@
    "p": 0.54,
    "p_sim": 0.688,
    "p_mkt": 0.515,
-   "p_kalshi": 0.499,
+   "p_kalshi": 0.503,
    "ev": -0.012,
    "verdict": "Pass \u00b7 Spot story: tonight's spot and matchup line up; main risk: game script.",
    "home": "MIN",
@@ -759,7 +759,7 @@
    "market": {
     "open": 25.5,
     "now": 25.5,
-    "kalshi": 0.499
+    "kalshi": 0.503
    },
    "started": false,
    "published": {
@@ -870,19 +870,19 @@
      ]
     },
     {
+     "tag": "minutes",
+     "t": "It misses when he plays long: 22 minutes in the games he went over vs 17.3 otherwise. He's projected for 23.7 tonight.",
+     "rec": [
+      3035,
+      2885
+     ]
+    },
+    {
      "tag": "teammate out",
      "t": "Wagner out: points +6% tonight. With him off the floor (914 possessions) his usage goes 12% \u2192 13%; 88% of his recent games were next to Wagner.",
      "rec": [
       143,
       148
-     ]
-    },
-    {
-     "tag": "shot volume",
-     "t": "Depends on shot volume: 6.3 shots in the misses vs 3.1 in the hits.",
-     "rec": [
-      324,
-      336
      ]
     }
    ],
@@ -1249,6 +1249,139 @@
     }
    },
    "first_seen": "2026-12-16T14:17:43Z",
+   "removed": {
+    "at": "2026-12-16T14:47:18Z",
+    "why": "no longer +EV at tonight's line (21.5 at -120)"
+   },
+   "status": "Removed"
+  },
+  "p|3149673|pts|Under": {
+   "key": "p|3149673|pts|Under",
+   "kind": "prop",
+   "label": "Pascal Siakam Under 22.5 points",
+   "espn_id": "401910120",
+   "game": "GS @ IND",
+   "start": "2026-12-17T00:00Z",
+   "side": "Under",
+   "point": 22.5,
+   "dec": 1.87,
+   "am": -115,
+   "conv": 36,
+   "tier": "Pass",
+   "p": 0.529,
+   "p_sim": 0.646,
+   "p_mkt": 0.504,
+   "p_kalshi": 0.532,
+   "ev": -0.011,
+   "verdict": "Pass \u00b7 Form story: recent form carries it; main risk: game script.",
+   "home": "IND",
+   "away": "GS",
+   "pid": "3149673",
+   "name": "Pascal Siakam",
+   "team": "IND",
+   "opp": "GS",
+   "stat": "pts",
+   "proj": 20.1,
+   "sim": 20.1,
+   "ob_ind": 19.5,
+   "avg10": 21.4,
+   "minutes": 28.0,
+   "for": [
+    {
+     "tag": "recent form",
+     "t": "Stayed under 22.5 in 7 of his last 10 (3 of the last 5).",
+     "rec": [
+      2941,
+      2618
+     ]
+    },
+    {
+     "tag": "the numbers",
+     "t": "Sim average 20.1, projection 20.1 against a line of 22.5; under in 65% of 10,000 simulated games.",
+     "rec": null
+    }
+   ],
+   "against": [
+    {
+     "tag": "Vegas",
+     "t": "Vegas team total +3 vs model.",
+     "rec": [
+      310,
+      286
+     ]
+    },
+    {
+     "tag": "minutes",
+     "t": "It misses when he plays long: 33.2 minutes in the games he went over vs 30 otherwise. He's projected for 28 tonight.",
+     "rec": [
+      3035,
+      2885
+     ]
+    },
+    {
+     "tag": "tonight's spot",
+     "t": "Against GS: 1 of 3 under 22.5 (33% vs 55% lately).",
+     "rec": [
+      1816,
+      1729
+     ]
+    },
+    {
+     "tag": "game script",
+     "t": "Game script: the sim has IND even on average. He goes under in 77% of sims where IND loses by 10+ (27% of games) but 60% when it stays within 9 (44%).",
+     "rec": null
+    }
+   ],
+   "story": {
+    "angle": "Form",
+    "lead": "Stayed under 22.5 in 7 of his last 10 (3 of the last 5).",
+    "risk": "Game script: the sim has IND even on average. He goes under in 77% of sims where IND loses by 10+ (27% of games) but 60% when it stays within 9 (44%)."
+   },
+   "play_to": {
+    "floor_dec": 1.89,
+    "floor_am": -112,
+    "line": null,
+    "next": 21.5
+   },
+   "watch": [
+    {
+     "pid": "4396993",
+     "name": "Tyrese Haliburton",
+     "team": "IND",
+     "status": "Questionable",
+     "self": false,
+     "min": 24.4
+    }
+   ],
+   "kill": [
+    "The line reaching 21.5",
+    "The price at 22.5 going past \u2212112",
+    "A change in Tyrese Haliburton (questionable): the model re-prices on the next run",
+    "His minutes projection falling 15% or more"
+   ],
+   "market": {
+    "open": 22.5,
+    "now": 22.5,
+    "kalshi": 0.532
+   },
+   "started": false,
+   "published": {
+    "at": "2026-12-16T14:47:18Z",
+    "edition": "update",
+    "point": 22.5,
+    "dec": 1.87,
+    "am": -115,
+    "conv": 36,
+    "tier": "Pass",
+    "p": 0.529,
+    "play_to": {
+     "floor_dec": 1.89,
+     "floor_am": -112,
+     "line": null,
+     "next": 21.5
+    }
+   },
+   "first_seen": "2026-12-16T14:47:18Z",
    "removed": null,
    "status": "Past play-to"
   }
@@ -1628,8 +1761,11 @@
     }
    },
    "first_seen": "2026-12-16T11:45:28Z",
-   "removed": null,
-   "status": "Holding"
+   "removed": {
+    "at": "2026-12-16T14:47:18Z",
+    "why": "other plays ranked higher"
+   },
+   "status": "Removed"
   },
   "g|401910117|spread|home": {
    "key": "g|401910117|spread|home",
@@ -1841,6 +1977,118 @@
    "first_seen": "2026-12-16T14:17:43Z",
    "removed": null,
    "status": "Past play-to"
+  },
+  "g|401910123|spread|away": {
+   "key": "g|401910123|spread|away",
+   "kind": "spread",
+   "label": "SA -1.5 (SA @ TOR)",
+   "espn_id": "401910123",
+   "game": "SA @ TOR",
+   "start": "2026-12-17T00:30Z",
+   "side": "away",
+   "point": -1.5,
+   "dec": 1.99,
+   "am": -101,
+   "conv": 30,
+   "tier": "Pass",
+   "p": 0.486,
+   "p_sim": 0.553,
+   "p_mkt": 0.479,
+   "p_kalshi": null,
+   "ev": -0.032,
+   "verdict": "Pass \u00b7 Model story: simulation carries it; main risk: who's out.",
+   "home": "TOR",
+   "away": "SA",
+   "why": "Sim: SA by 2.8 on average (SA 111.8, TOR 109.0) \u00b7 SA -1.5 covers in 55% of sims vs 48% DraftKings",
+   "for": [
+    {
+     "tag": "simulation",
+     "t": "Covers in 55% of 10,000 simulated games.",
+     "rec": [
+      3077,
+      2741
+     ]
+    }
+   ],
+   "against": [
+    {
+     "tag": "who's out",
+     "t": "SA without Dylan Harper, De'Aaron Fox, Keldon Johnson: worth about 2.3 points.",
+     "rec": null
+    },
+    {
+     "tag": "schedule",
+     "t": "Schedule spot favors TOR by 0.8 (rest and travel).",
+     "rec": null
+    }
+   ],
+   "story": {
+    "angle": "Model",
+    "lead": "Covers in 55% of 10,000 simulated games.",
+    "risk": "SA without Dylan Harper, De'Aaron Fox, Keldon Johnson: worth about 2.3 points."
+   },
+   "play_to": {
+    "floor_dec": 2.058,
+    "floor_am": 106,
+    "line": null,
+    "next": -2.5
+   },
+   "watch": [
+    {
+     "pid": "4066259",
+     "name": "De'Aaron Fox",
+     "team": "SA",
+     "status": "Out",
+     "self": false,
+     "min": 28.6
+    },
+    {
+     "pid": "5037871",
+     "name": "Dylan Harper",
+     "team": "SA",
+     "status": "Out",
+     "self": false,
+     "min": 26.6
+    },
+    {
+     "pid": "5093267",
+     "name": "Collin Murray-Boyles",
+     "team": "TOR",
+     "status": "Day-To-Day",
+     "self": false,
+     "min": 20.4
+    }
+   ],
+   "kill": [
+    "The line reaching -2.5",
+    "The price at -1.5 going past +106",
+    "A change in Collin Murray-Boyles (day-to-day): the model re-prices on the next run"
+   ],
+   "market": {
+    "open": null,
+    "now": -1.5,
+    "kalshi": null
+   },
+   "started": false,
+   "published": {
+    "at": "2026-12-16T14:47:18Z",
+    "edition": "update",
+    "point": -1.5,
+    "dec": 1.99,
+    "am": -101,
+    "conv": 30,
+    "tier": "Pass",
+    "p": 0.486,
+    "play_to": {
+     "floor_dec": 2.058,
+     "floor_am": 106,
+     "line": null,
+     "next": -2.5
+    }
+   },
+   "first_seen": "2026-12-16T14:47:18Z",
+   "removed": null,
+   "status": "Past play-to"
   }
  },
  "changes": [
@@ -1955,6 +2203,34 @@
    "kind": "removed",
    "text": "Removed: BOS -12.5 (WSH @ BOS) \u2014 other plays ranked higher",
    "alert": false
+  },
+  {
+   "at": "2026-12-16T14:47:18Z",
+   "key": "p|3149673|pts|Under",
+   "kind": "added",
+   "text": "Added: Pascal Siakam Under 22.5 points at \u2212115, conviction 36",
+   "alert": true
+  },
+  {
+   "at": "2026-12-16T14:47:18Z",
+   "key": "p|4395725|pts|Under",
+   "kind": "removed",
+   "text": "Removed: Tyler Herro Under 21.5 points \u2014 no longer +EV at tonight's line (21.5 at -120)",
+   "alert": true
+  },
+  {
+   "at": "2026-12-16T14:47:18Z",
+   "key": "g|401910123|spread|away",
+   "kind": "added",
+   "text": "Added: SA -1.5 (SA @ TOR) at \u2212101, conviction 30",
+   "alert": false
+  },
+  {
+   "at": "2026-12-16T14:47:18Z",
+   "key": "g|401910127|spread|away",
+   "kind": "removed",
+   "text": "Removed: SAC +13.5 (SAC @ OKC) \u2014 other plays ranked higher",
+   "alert": false
   }
  ],
  "narratives": [
@@ -2063,7 +2339,7 @@
     "status": "Questionable"
    }
   ],
-  "picks": 8
+  "picks": 9
  },
  "leans_record": {
   "w": 68,
@@ -2073,7 +2349,7 @@
  },
  "patterns_agent": {
   "day": "2026-12-16",
-  "updated": "2026-12-16T14:16:07Z",
+  "updated": "2026-12-16T14:45:47Z",
   "counts": {
    "Confident": 0,
    "Consider": 0,
@@ -2085,5 +2361,5 @@
   "stacks": []
  },
  "patterns_n": 11670,
- "updated": "2026-12-16T14:30:40Z"
+ "updated": "2026-12-16T14:47:18Z"
 }
