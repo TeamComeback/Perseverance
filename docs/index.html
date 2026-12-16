@@ -997,29 +997,48 @@ function watchPayload() {
   return {updated: null, bets: bets.map(b => ({id: b.id, dec: b.dec, legs: b.legs.filter(l => l.sport === "basketball_nba").map(l => ({market: l.market, stat: l.stat || null, side: l.side || null,
     point: l.point ?? null, dec: l.price || b.dec, player_id: l.player_id || null, player: l.player || null, espn_id: l.espn_id || null, outcome: l.outcome || null, home: l.home || null, away: l.away || null, commence: l.commence || null}))}))};
 }
-async function syncWatch(force) {
-  let tok = null; try { tok = localStorage.getItem(OW_TOKEN); } catch (e) {}
-  if (!tok) return false;
-  const P = watchPayload(), sig = JSON.stringify(P.bets);
-  if (!force && store.get("ow-sig", "") === sig) return true;
-  const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/docs/data/orion_watch.json`, H = {Authorization: "Bearer " + tok, Accept: "application/vnd.github+json"};
+// Dec 16 2026 (owner): every bet in the app's ledger must reach the repo, so the slip reader can check each one against a
+// real screenshot. The same token and the same quiet sync write docs/data/app_ledger.json next to orion_watch.json.
+function ledgerPayload() {
+  const bets = (L ? L.book.bets : []).filter(b => b.status !== "cancelled");
+  return {updated: null, run: L ? L.book.run : null, cash: L ? L.book.cash : null, bets: bets.map(b => ({id: b.id, placed: b.placed || null, placed_unknown: !!b.placed_unknown,
+    stake: b.stake, dec: b.dec, status: b.status, payout: b.payout ?? null, run: b.run ?? (L ? L.book.run : null), source: b.source || null, imported: b.imported || null,
+    legs: (b.legs || []).map(l => ({sport: l.sport || null, market: l.market || null, stat: l.stat || null, side: l.side || null, point: l.point ?? null, price: l.price || null,
+      book: l.book || null, player: l.player || null, outcome: l.outcome || null, espn_id: l.espn_id || null, home: l.home || null, away: l.away || null,
+      commence: l.commence || null, result: l.result || null}))}))};
+}
+async function putRepoJson(tok, path, P, message) {
+  const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${path}`, H = {Authorization: "Bearer " + tok, Accept: "application/vnd.github+json"};
   for (let i = 0; i < 3; i++) {
     const cur = await fetch(url + "?ref=main", {headers: H, cache: "no-store"});
     if (cur.status === 401 || cur.status === 403) { store.set("ow-err", "GitHub refused the token (" + cur.status + ")"); return false; }
     const sha = cur.ok ? (await cur.json()).sha : undefined;
     P.updated = new Date().toISOString();
-    const body = {message: `orion watch: ${P.bets.length} open NBA bet${P.bets.length === 1 ? "" : "s"}`, content: btoa(unescape(encodeURIComponent(JSON.stringify(P, null, 1)))), branch: "main", ...(sha ? {sha} : {})};
+    const body = {message, content: btoa(unescape(encodeURIComponent(JSON.stringify(P, null, 1)))), branch: "main", ...(sha ? {sha} : {})};
     const r = await fetch(url, {method: "PUT", headers: {...H, "Content-Type": "application/json"}, body: JSON.stringify(body)});
-    if (r.ok) { store.set("ow-sig", sig); store.set("ow-at", P.updated); store.set("ow-err", ""); return true; }
+    if (r.ok) { store.set("ow-at", P.updated); store.set("ow-err", ""); return true; }
     if (r.status !== 409 && r.status !== 422) { store.set("ow-err", "GitHub said " + r.status); return false; }
     await new Promise(x => setTimeout(x, 1200));                 // the agent just pushed: read the new version and try again
   }
   return false;
 }
+async function syncWatch(force) {
+  let tok = null; try { tok = localStorage.getItem(OW_TOKEN); } catch (e) {}
+  if (!tok) return false;
+  const P = watchPayload(), sig = JSON.stringify(P.bets), LP = ledgerPayload(), lsig = JSON.stringify(LP.bets) + "|" + LP.run + "|" + LP.cash;
+  let ok = true;
+  if (force || store.get("ow-sig", "") !== sig) {
+    if (await putRepoJson(tok, "docs/data/orion_watch.json", P, `orion watch: ${P.bets.length} open NBA bet${P.bets.length === 1 ? "" : "s"}`)) store.set("ow-sig", sig); else ok = false;
+  }
+  if (L && (force || store.get("ledger-sig", "") !== lsig)) {
+    if (await putRepoJson(tok, "docs/data/app_ledger.json", LP, `app ledger: ${LP.bets.length} bet${LP.bets.length === 1 ? "" : "s"}`)) store.set("ledger-sig", lsig); else ok = false;
+  }
+  return ok;
+}
 function orionWatchHtml() {
   let tok = null; try { tok = localStorage.getItem(OW_TOKEN); } catch (e) {}
   const n = watchPayload().bets.length, at = store.get("ow-at", null), err = store.get("ow-err", "");
-  if (!tok) return `<div class="card" style="padding:10px 12px"><b>Orion · better live numbers</b><div class="desc" style="margin-top:4px">Orion watches your open NBA bets during games and alerts your phone when a better live number shows up on the same player or team that the live model still likes. Your bets are saved on this phone, so Orion needs one-time access to the repository to see them: a GitHub fine-grained token for ${esc(OWNER)}/${esc(REPO)} only, with <b>Contents: Read and write</b>. It stays on this phone. The live cards work without it.</div><button class="btn" style="margin-top:8px" onclick="connectOrion()">Connect Orion</button></div>`;
+  if (!tok) return `<div class="card" style="padding:10px 12px"><b>Orion · better live numbers</b><div class="desc" style="margin-top:4px">Orion watches your open NBA bets during games and alerts your phone when a better live number shows up on the same player or team that the live model still likes. Your bets are saved on this phone, so Orion needs one-time access to the repository to see them (the same access also shares your bet ledger so the slip reader can check each bet against a screenshot): a GitHub fine-grained token for ${esc(OWNER)}/${esc(REPO)} only, with <b>Contents: Read and write</b>. It stays on this phone. The live cards work without it.</div><button class="btn" style="margin-top:8px" onclick="connectOrion()">Connect Orion</button></div>`;
   return `<div class="card" style="padding:10px 12px"><div class="row" style="justify-content:space-between"><b>Orion is watching ${n} open NBA bet${n === 1 ? "" : "s"}</b><button class="btn ghost sm" onclick="disconnectOrion()">Disconnect</button></div><div class="desc" style="margin-top:4px">${err ? `<span class="neg">${esc(err)}</span> · ` : ""}${at ? "last shared " + ago(at) : "not shared yet"}. Alerts only for a better live number the model likes, on the same player and side, or the same team.</div></div>`;
 }
 async function connectOrion() {

@@ -10,6 +10,11 @@ you never place, size or change a bet, a setting or a book.
    slip issue; a bet only in the app has no screenshot and the reader cannot see it.
    **Book: DraftKings** unless the screenshot names another (owner, Dec 16 2026, until he says otherwise); the code defaults
    to it, so never leave a bet's book blank or ask for it.
+   Also run `python3 -m agent.slips ledger` every run (even when `pending` is empty). The phone shares its whole ledger in
+   docs/data/app_ledger.json; `unmatched` lists bets typed into the app that no screenshot backs. If any: do not log them
+   yourself; comment once on the newest slip issue (reopen nothing) naming each bet and asking for its screenshot in a new
+   "Slip" issue, unless an earlier comment already asked about that same bet id. `synced: false` means the phone has not
+   shared yet: say so in your run summary and stop.
 2. For each issue: `python3 -m agent.slips images <issue> /tmp/slips/<issue>`, then open every image with the Read tool.
    The download uses GitHub's signed image links (from the rendered issue body) because the scheduled run's sandbox
    blocks github.com/user-attachments links with a 403; the links expire in about 5 minutes, so open the images right away.

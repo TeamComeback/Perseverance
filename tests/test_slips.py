@@ -144,3 +144,19 @@ def test_pending_picks_up_owner_follow_ups(monkeypatch):
     got = {p["issue"]: p for p in slips.pending()}
     assert set(got) == {63, 71}                      # 70 is answered with nothing new
     assert got[63]["images"] == [img] and "DraftKings" in got[63]["new_comments"][0]
+
+
+def test_ledger_check_flags_bets_without_a_slip(monkeypatch, tmp_path):
+    import json
+    from agent import config
+    monkeypatch.setattr(config, "DATA", tmp_path)
+    leg = {"espn_id": "1", "player": "A B", "stat": "reb", "side": "Over", "point": 7.5}
+    other = {"espn_id": "2", "player": "C D", "stat": "pts", "side": "Over", "point": 20.5}
+    (tmp_path / "manual_import.json").write_text(json.dumps({"items": [{"id": "slip-1", "stake": 5, "leg": leg},
+                                                                       {"id": "slip-2", "stake": 5, "leg": {**leg, "espn_id": "9"}}]}))
+    assert slips.ledger_check()["synced"] is False
+    (tmp_path / "app_ledger.json").write_text(json.dumps({"run": 1, "bets": [
+        {"id": "a", "stake": 5, "source": "you", "imported": "slip-1", "run": 1, "legs": [leg]},
+        {"id": "b", "stake": 5, "source": "you", "run": 1, "legs": [other]}]}))
+    out = slips.ledger_check()
+    assert [u["id"] for u in out["unmatched"]] == ["b"] and out["waiting"] == ["slip-2"]

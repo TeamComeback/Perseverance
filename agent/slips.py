@@ -9,6 +9,7 @@ settled ones arrive with their result.
 
   python3 -m agent.slips pending                 open slip issues and their image links (JSON)
   python3 -m agent.slips images <issue> <dir> [--new]  download that issue's screenshots (--new: only those added since the agent's last reply)
+  python3 -m agent.slips ledger                  app ledger vs slips: bets in the app with no screenshot (JSON)
   python3 -m agent.slips add <slip.json>         resolve and log; prints a summary for the issue comment (JSON)
 
 Slip JSON (what the reader writes; every field it can see, null when it can't):
@@ -503,6 +504,37 @@ def images(issue, folder, fetch=_fetch, new_only=False):
     return paths
 
 
+# ---------------------------------------------------------------------------------------------- ledger cross-check
+LEDGER = "app_ledger.json"
+
+
+def _lk(stake, legs):
+    return json.dumps([round(float(stake or 0), 2), sorted((str(l.get("espn_id")), _norm(l.get("player") or l.get("outcome")),
+                       str(l.get("stat") or l.get("market")), str(l.get("side")), l.get("point")) for l in legs)])
+
+
+def ledger_check():
+    """Compare the app's ledger (docs/data/app_ledger.json, written by the phone) with the slip imports.
+
+    Owner rule (Dec 16 2026): every bet in the ledger must come from a screenshot the reader has seen.
+      unmatched: bets the app holds that no slip logged (he typed them in himself): ask for the screenshot.
+      waiting:   slip bets not in the app yet (the phone imports them on its next open).
+    {"synced": False} when the phone has not shared its ledger yet (no token connected, or never opened since)."""
+    led = store.load(LEDGER, None)
+    imp = store.load(IMPORT, None) or {"items": []}
+    if not led:
+        return {"synced": False, "unmatched": [], "waiting": []}
+    slip_keys = {_lk(i.get("stake"), i.get("legs") or [i.get("leg") or {}]) for i in imp["items"]}
+    app = [b for b in led.get("bets") or [] if (b.get("run") is None or b.get("run") == led.get("run"))]
+    app_keys = {_lk(b.get("stake"), b.get("legs") or []) for b in app}
+    unmatched = [{"id": b["id"], "placed": b.get("placed"), "stake": b.get("stake"), "status": b.get("status"),
+                  "what": "; ".join(f"{l.get('player') or l.get('outcome')} {l.get('side') or ''} {l.get('point') if l.get('point') is not None else ''} {l.get('stat') or l.get('market')}".replace("  ", " ").strip()
+                                    for l in b.get("legs") or [])}
+                 for b in app if b.get("source") == "you" and not b.get("imported") and _lk(b.get("stake"), b.get("legs") or []) not in slip_keys]
+    waiting = [i["id"] for i in imp["items"] if _lk(i.get("stake"), i.get("legs") or [i.get("leg") or {}]) not in app_keys]
+    return {"synced": True, "updated": led.get("updated"), "app_bets": len(app), "unmatched": unmatched, "waiting": waiting}
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "pending"
     if cmd == "pending":
@@ -514,5 +546,7 @@ if __name__ == "__main__":
         except ImageDownloadError as e:                 # SLIPS.md step 2: ask the owner to re-attach, do not stall
             print(json.dumps({"error": "screenshot download failed", **json.loads(str(e))}))
             sys.exit(2)
+    elif cmd == "ledger":
+        print(json.dumps(ledger_check(), indent=1))
     elif cmd == "add":
         print(json.dumps(add(json.load(open(sys.argv[2]))), indent=1))
