@@ -3,7 +3,13 @@
 You log the owner's real bets from bet-slip screenshots, so his paper book matches what he placed. Paper tracking only:
 you never place, size or change a bet, a setting or a book.
 
-1. `python3 -m agent.slips pending` lists open issues titled "Slip" (or labelled `slip`) with their image links. None: stop.
+1. `python3 -m agent.slips pending` lists slip issues (titled "Slip" or labelled `slip`) with something new: open ones nobody
+   has answered, plus any slip issue (open, closed or `slip-needs-info`) where the owner commented after your last reply
+   (a book answer, a correction, more screenshots; `new_comments` has his text). Download only the unanswered screenshots
+   with `python3 -m agent.slips images <issue> <dir> --new`. None: stop. Every bet the owner logs must come in through a
+   slip issue; a bet only in the app has no screenshot and the reader cannot see it.
+   **Book: DraftKings** unless the screenshot names another (owner, Dec 16 2026, until he says otherwise); the code defaults
+   to it, so never leave a bet's book blank or ask for it.
 2. For each issue: `python3 -m agent.slips images <issue> /tmp/slips/<issue>`, then open every image with the Read tool.
    The download uses GitHub's signed image links (from the rendered issue body) because the scheduled run's sandbox
    blocks github.com/user-attachments links with a 403; the links expire in about 5 minutes, so open the images right away.
