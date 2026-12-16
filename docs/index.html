@@ -1196,14 +1196,16 @@ function statsOf(book) {
 // Upserts by id and leaves every other row (slip-reader rows) alone. Uses the token saved by Orion (Contents: read and write).
 async function syncBetsRepo() {
   let tok = null; try { tok = localStorage.getItem(OW_TOKEN); } catch (e) {}
-  if (!tok || !L || !L.book) return false;
+  if (!L || !L.book) return false;
+  if (!tok) { store.set("bets-err", "No GitHub token on this phone"); return false; }
   const RES = {won: "win", lost: "loss", push: "push", cancelled: "void"};
-  const items = L.book.bets.filter(b => b.source === "you" && !b.imported).map(b => ({id: "dash-" + b.id,
+  // Only what the widget needs: open bets and anything settled in the last 3 days (keeps the file small all season).
+  const keepAfter = Date.now() - 3 * 864e5;
+  const items = L.book.bets.filter(b => b.source === "you" && !b.imported && (b.status === "open" || Date.parse(b.settled || b.placed) > keepAfter)).map(b => ({id: "dash-" + b.id,
     ...(b.legs.length === 1 ? {leg: {...b.legs[0]}} : {legs: b.legs.map(l => ({...l}))}), dec: b.dec, result: RES[b.status] || null, actual: null,
     stake: b.stake, placed: b.placed, settled: b.settled || null, note: b.note || "", source: "dashboard"}));
-  if (!items.length) return true;
   const sig = JSON.stringify(items);
-  if (store.get("bets-sig", "") === sig) return true;
+  if (store.get("bets-sig", "") === sig && !store.get("bets-err", "")) return true;
   const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/docs/data/manual_import.json`, H = {Authorization: "Bearer " + tok, Accept: "application/vnd.github+json"};
   for (let i = 0; i < 3; i++) {
     const cur = await fetch(url + "?ref=main", {headers: H, cache: "no-store"});
@@ -1211,17 +1213,25 @@ async function syncBetsRepo() {
     let doc = {updated: null, items: []}, sha;
     if (cur.ok) { const j = await cur.json(); sha = j.sha; try { doc = JSON.parse(decodeURIComponent(escape(atob(j.content)))); } catch (e) { return false; } }
     const byId = new Map((doc.items || []).map(x => [x.id, x]));
+    for (const [k, x] of byId) if (x.source === "dashboard" && !items.some(it => it.id === k) && Date.parse(x.settled || x.placed) < keepAfter && x.result) byId.delete(k);   // prune old settled dashboard rows
     for (const it of items) byId.set(it.id, it);
     doc.items = [...byId.values()]; doc.updated = new Date().toISOString();
     const body = {message: `Bets: sync ${items.length} from the dashboard`, content: btoa(unescape(encodeURIComponent(JSON.stringify(doc, null, 1)))), branch: "main", ...(sha ? {sha} : {})};
     const r = await fetch(url, {method: "PUT", headers: {...H, "Content-Type": "application/json"}, body: JSON.stringify(body)});
-    if (r.ok) { store.set("bets-sig", sig); store.set("bets-err", ""); return true; }
+    if (r.ok) { store.set("bets-sig", sig); store.set("bets-err", ""); store.set("bets-at", doc.updated); return true; }
     if (r.status !== 409 && r.status !== 422) { store.set("bets-err", "GitHub said " + r.status); return false; }
     await new Promise(x => setTimeout(x, 1200));
   }
+  store.set("bets-err", "GitHub was busy, try again");
   return false;
 }
-function syncManual() { D.manual = {book: L.book, stats: statsOf(L.book)}; syncBetsRepo().catch(() => {}); }
+function widgetSyncHtml() {
+  const err = store.get("bets-err", "");
+  if (!err) return "";
+  return `<div class="card" style="padding:10px 12px;border:1px solid var(--red,#e05561)"><div class="row" style="justify-content:space-between"><b style="color:var(--red,#e05561)">Not sent to your widget</b><button class="btn sm" onclick="retryWidgetSync()">Retry</button></div><div class="desc" style="margin-top:4px">${esc(err)}. Bets you log stay on this phone, but the widget can't see them until this is fixed.</div></div>`;
+}
+async function retryWidgetSync() { store.set("bets-sig", ""); const ok = await syncBetsRepo().catch(() => false); toast(ok ? "Sent to your widget" : "Still failing: " + (store.get("bets-err", "") || "check the token")); betList(); }
+function syncManual() { D.manual = {book: L.book, stats: statsOf(L.book)}; syncBetsRepo().catch(e => { store.set("bets-err", "Network problem: " + (e && e.message || e)); }); }
 function histPoint(ev) { const h = {ts: new Date().toISOString(), eq: equityOf(L.book)}; if (ev) h.ev = ev; L.hist.push(h); L.hist = L.hist.slice(-2000); }
 
 function placeBet(legs, stake, note) {
@@ -4381,7 +4391,7 @@ function betList() {
   const all = sum(xs);
   const openDays = D.bfOpen || (D.bfOpen = new Set());          // every date starts closed
   const seg = (id, opts, cur) => `<div class="seg" id="${id}" style="display:flex;gap:4px">${opts.map(([k, l]) => `<button data-k="${k}" class="${String(cur) === String(k) ? "on" : ""}" style="flex:1">${l}</button>`).join("")}</div>`;
-  $("betList").innerHTML = (F.who !== "agent" ? orionWatchHtml() : "") + `
+  $("betList").innerHTML = (F.who !== "agent" ? widgetSyncHtml() + orionWatchHtml() : "") + `
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
       <b style="font-size:15px">Bets</b><span><a class="btn ghost" style="margin:0 6px 0 0" href="${SLIP_URL}" target="_blank" rel="noopener">📷 Screenshot</a><button class="btn" style="border:0;font:inherit;font-weight:700;cursor:pointer;margin:0" onclick="openLogBet()">+ Log a bet</button></span></div>
     ${seg("bfWho", [["you", "Mine"], ["agent", "Agent"], ["both", "Both"]], F.who)}
