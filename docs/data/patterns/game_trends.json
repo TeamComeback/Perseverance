@@ -100,7 +100,7 @@
      "fam": "h2h",
      "x": "Over is 3-1 in the last 4 lined WSH-BOS meetings (avg +12 vs the total)",
      "label": "Over hit 3 of 4 or more in the last meetings (continuation)",
-     "pick": "Over 217.5",
+     "pick": "Over 216.5",
      "proof": {
       "label": "No edge yet",
       "cls": "dim",
@@ -113,28 +113,6 @@
       "agree": true
      },
      "score": 0.94
-    },
-    {
-     "id": "total:tot_steam_over",
-     "mkt": "total",
-     "bet": "over",
-     "team": null,
-     "fam": "market",
-     "x": "Total moved up 2 since the open (215.5 \u2192 217.5)",
-     "label": "Total moved up 1.5+ since the open",
-     "pick": "Over 217.5",
-     "proof": {
-      "label": "Watching \u00b7 small sample",
-      "cls": "gold",
-      "txt": "12-6 (67%) in 18 past games, 13 since it was registered",
-      "n": 18,
-      "hit": 0.6666666666666666
-     },
-     "model": {
-      "txt": "model total 218.9 leans over",
-      "agree": true
-     },
-     "score": 0.9
     },
     {
      "id": "side:opp_3in4",
@@ -179,9 +157,31 @@
       "agree": false
      },
      "score": 0.73
+    },
+    {
+     "id": "side:win_streak4",
+     "mkt": "side",
+     "bet": "team",
+     "team": "BOS",
+     "fam": "streak",
+     "x": "BOS has won 7 straight",
+     "label": "Team on a 4+ game winning streak",
+     "pick": "BOS -11.5",
+     "proof": {
+      "label": "No edge yet",
+      "cls": "dim",
+      "txt": "112-144 (44%) in 256 past games, 7 since it was registered",
+      "n": 256,
+      "hit": 0.4375
+     },
+     "model": {
+      "txt": "model has BOS by 14.4 vs a -11.5 line",
+      "agree": true
+     },
+     "score": 0.7
     }
    ],
-   "n": 15,
+   "n": 14,
    "conflict": null,
    "head": {
     "id": "side:bounce_back",
@@ -1207,7 +1207,7 @@
       "hit": 0.5398230088495575
      },
      "model": {
-      "txt": "model has TOR losing by 2.8 vs a -1.5 line",
+      "txt": "model has TOR losing by 5 vs a -1.5 line",
       "agree": false
      },
      "score": 1.77,
@@ -1235,7 +1235,7 @@
       "hit": 0.5849056603773585
      },
      "model": {
-      "txt": "model has TOR losing by 2.8 vs a -1.5 line",
+      "txt": "model has TOR losing by 5 vs a -1.5 line",
       "agree": false
      },
      "score": 1.74
@@ -1257,7 +1257,7 @@
       "hit": 0.516042780748663
      },
      "model": {
-      "txt": "model has SA by 2.8 vs a +1.5 line",
+      "txt": "model has SA by 5 vs a +1.5 line",
       "agree": true
      },
      "score": 1.32
@@ -1279,7 +1279,7 @@
       "hit": 0.41509433962264153
      },
      "model": {
-      "txt": "model has SA by 2.8 vs a +1.5 line",
+      "txt": "model has SA by 5 vs a +1.5 line",
       "agree": true
      },
      "score": 1.25
@@ -1301,7 +1301,7 @@
       "hit": 0.5127020785219399
      },
      "model": {
-      "txt": "model has SA by 2.8 vs a +1.5 line",
+      "txt": "model has SA by 5 vs a +1.5 line",
       "agree": true
      },
      "score": 1.23
@@ -1323,7 +1323,7 @@
       "hit": 0.5378151260504201
      },
      "model": {
-      "txt": "model has SA by 2.8 vs a +1.5 line",
+      "txt": "model has SA by 5 vs a +1.5 line",
       "agree": true
      },
      "score": 0.95
@@ -1345,7 +1345,7 @@
       "hit": 0.4959349593495935
      },
      "model": {
-      "txt": "model has SA by 2.8 vs a +1.5 line",
+      "txt": "model has SA by 5 vs a +1.5 line",
       "agree": true
      },
      "score": 0.77
@@ -1367,7 +1367,7 @@
       "hit": 0.5040650406504065
      },
      "model": {
-      "txt": "model has TOR losing by 2.8 vs a -1.5 line",
+      "txt": "model has TOR losing by 5 vs a -1.5 line",
       "agree": false
      },
      "score": 0.73
@@ -1392,7 +1392,7 @@
      "hit": 0.5398230088495575
     },
     "model": {
-     "txt": "model has TOR losing by 2.8 vs a -1.5 line",
+     "txt": "model has TOR losing by 5 vs a -1.5 line",
      "agree": false
     },
     "score": 1.77,
