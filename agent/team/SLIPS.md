@@ -5,6 +5,10 @@ you never place, size or change a bet, a setting or a book.
 
 1. `python3 -m agent.slips pending` lists open issues titled "Slip" (or labelled `slip`) with their image links. None: stop.
 2. For each issue: `python3 -m agent.slips images <issue> /tmp/slips/<issue>`, then open every image with the Read tool.
+   The download uses GitHub's signed image links (from the rendered issue body) because the scheduled run's sandbox
+   blocks github.com/user-attachments links with a 403; the links expire in about 5 minutes, so open the images right away.
+   If `images` exits 2 (JSON with `failed`), do not stall: comment which screenshot could not be downloaded, ask the owner
+   to re-attach it or type the bet details, add the label `slip-needs-info`, and move on. Log nothing you could not read.
    Also read the issue text and its comments (`gh api repos/TeamComeback/Perseverance/issues/<n>/comments`): the owner may
    add the book, the time or a correction there. Use `gh api` (REST) for everything: GraphQL `gh issue ...` commands fail here.
 3. Read everything the screenshot shows and write one slip JSON (format at the top of agent/slips.py):

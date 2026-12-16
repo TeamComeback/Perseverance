@@ -367,24 +367,108 @@ def pending():
     return out
 
 
-def images(issue, folder):
-    import os
-    import urllib.request
-    os.makedirs(folder, exist_ok=True)
-    body = json.loads(_gh("api", f"repos/{REPO}/issues/{issue}"))["body"] or ""
-    for c in json.loads(_gh("api", f"repos/{REPO}/issues/{issue}/comments")):
+class ImageDownloadError(Exception):
+    """A screenshot could not be downloaded (or what came back is not an image)."""
+
+
+UUID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
+HTML_SRC = re.compile(r'<img[^>]+src="([^"]+)"')
+HTML_HREF = re.compile(r'<a[^>]+href="(https://(?:private-user-images|user-images)\.githubusercontent\.com/[^"]+)"')
+FULL = ["-H", "Accept: application/vnd.github.full+json"]
+
+
+def image_kind(data):
+    """File extension when the bytes are a real image, else None (an error page or an empty reply is not one)."""
+    if data[:4] == b"\x89PNG":
+        return ".png"
+    if data[:3] == b"\xff\xd8\xff":
+        return ".jpg"
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        return ".webp"
+    if data[:4] == b"GIF8":
+        return ".gif"
+    if data[4:8] == b"ftyp":
+        return ".heic"
+    return None
+
+
+def image_sources(issue):
+    """Where to fetch each screenshot, in order: [[signed link, asset link], ...] (best first).
+
+    The scheduled run's sandbox only reaches repo-scoped GitHub API paths, so a github.com/user-attachments/assets link
+    answers 403 there. GitHub's rendered issue body (Accept: ...full+json -> body_html) carries a signed
+    private-user-images link that downloads without a token; it expires in about 5 minutes, so fetch right away.
+    The plain asset link stays as the fallback for GitHub Actions and local runs."""
+    bodies = [json.loads(_gh("api", f"repos/{REPO}/issues/{issue}", *FULL))]
+    for c in json.loads(_gh("api", f"repos/{REPO}/issues/{issue}/comments", *FULL)):
         if c.get("user", {}).get("type") != "Bot":
-            body += "\n" + (c.get("body") or "")      # screenshots added later in a comment count too
-    tok = _gh("auth", "token").strip()
-    paths = []
-    for i, u in enumerate(IMG.findall(body)):
-        req = urllib.request.Request(u, headers={"Authorization": f"token {tok}", "User-Agent": "Perseverance-slips"})
-        with urllib.request.urlopen(req, timeout=60) as r:
-            data = r.read()
-            ext = ".png" if data[:4] == b"\x89PNG" else ".jpg"
-        p = os.path.join(folder, f"slip-{issue}-{i + 1}{ext}")
-        open(p, "wb").write(data)
-        paths.append(p)
+            bodies.append(c)                          # screenshots added later in a comment count too
+    out, seen = [], set()
+    for x in bodies:
+        signed = {}
+        for u in HTML_SRC.findall(x.get("body_html") or "") + HTML_HREF.findall(x.get("body_html") or ""):
+            u = html_unescape(u)
+            if "githubusercontent.com" in u:
+                m = UUID.search(u.split("?")[0])
+                signed.setdefault(m.group(0) if m else u, u)
+        assets = IMG.findall(x.get("body") or "")
+        for u in assets:
+            m = UUID.search(u)
+            key = m.group(0) if m else u
+            if key not in seen:
+                seen.add(key)
+                out.append([c for c in (signed.get(key), u) if c])
+        for key, u in signed.items():                  # in the HTML but not in the raw text
+            if key not in seen and not any(key in str(o) for o in out):
+                seen.add(key)
+                out.append([u])
+    return out
+
+
+def html_unescape(u):
+    import html
+    return html.unescape(u)
+
+
+def _fetch(url, token):
+    import urllib.request
+    headers = {"User-Agent": "Perseverance-slips"}
+    if token and "github.com/" in url:                 # the token goes to github.com only, never to the signed host
+        headers["Authorization"] = f"token {token}"
+    with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=60) as r:
+        return r.read()
+
+
+def images(issue, folder, fetch=_fetch):
+    """Download every screenshot. Raises ImageDownloadError (with what was saved) if any cannot be fetched as an image."""
+    import os
+    os.makedirs(folder, exist_ok=True)
+    tok = None
+    try:
+        tok = _gh("auth", "token").strip()
+    except Exception:
+        pass
+    paths, failed = [], []
+    for i, cands in enumerate(image_sources(issue)):
+        why = []
+        for u in cands:
+            try:
+                data = fetch(u, tok)
+            except Exception as e:
+                why.append(f"{u.split('?')[0].split('/')[2]}: {e}")
+                continue
+            ext = image_kind(data)
+            if not ext:
+                why.append(f"{u.split('?')[0].split('/')[2]}: not an image ({len(data)} bytes)")
+                continue
+            p = os.path.join(folder, f"slip-{issue}-{i + 1}{ext}")
+            open(p, "wb").write(data)
+            paths.append(p)
+            break
+        else:
+            failed.append({"image": i + 1, "why": why})
+    if failed:
+        raise ImageDownloadError(json.dumps({"downloaded": paths, "failed": failed}))
     return paths
 
 
@@ -393,6 +477,10 @@ if __name__ == "__main__":
     if cmd == "pending":
         print(json.dumps(pending(), indent=1))
     elif cmd == "images":
-        print(json.dumps(images(sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else f"/tmp/slips/{sys.argv[2]}")))
+        try:
+            print(json.dumps(images(sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else f"/tmp/slips/{sys.argv[2]}")))
+        except ImageDownloadError as e:                 # SLIPS.md step 2: ask the owner to re-attach, do not stall
+            print(json.dumps({"error": "screenshot download failed", **json.loads(str(e))}))
+            sys.exit(2)
     elif cmd == "add":
         print(json.dumps(add(json.load(open(sys.argv[2]))), indent=1))
