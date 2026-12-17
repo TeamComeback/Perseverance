@@ -156,8 +156,9 @@ def run(log=print):
 
     # 6. run log: no test runs or bursts of runs minutes apart
     sd = _load("sims_day.json", {}) or {}
-    runs = sorted(r["ts"] for r in sd.get("runs") or [] if sd.get("date") == today)
-    burst = sum(1 for a_, b_ in zip(runs, runs[1:]) if (store.parse(b_.replace(".000Z", "Z")) - store.parse(a_.replace(".000Z", "Z"))).total_seconds() < 180)
+    runs = sorted((r["ts"], r.get("job")) for r in sd.get("runs") or [] if sd.get("date") == today)
+    burst = sum(1 for (a_, ja), (b_, jb) in zip(runs, runs[1:]) if not (ja and ja == jb)      # same agent pass: not a test run
+                and (store.parse(b_.replace(".000Z", "Z")) - store.parse(a_.replace(".000Z", "Z"))).total_seconds() < 180)
     add("Sim run log", "ok" if not burst else "warn", f"{len(runs)} runs today" + (f"; {burst} within 3 minutes of another (test runs?)" if burst else ""))
 
     # 7. odds credits will last the billing cycle
