@@ -1062,7 +1062,7 @@
    "p": 0.552,
    "p_sim": 0.541,
    "p_mkt": 0.524,
-   "p_kalshi": 0.509,
+   "p_kalshi": 0.517,
    "ev": -0.006,
    "verdict": "Pass \u00b7 Model story: projection and recent form line up; main risk: history.",
    "home": "PHI",
@@ -1188,7 +1188,7 @@
    "market": {
     "open": 23.5,
     "now": 23.5,
-    "kalshi": 0.509
+    "kalshi": 0.517
    },
    "started": false,
    "published": {
@@ -1804,22 +1804,22 @@
   "p|4278355|pts|Under": {
    "key": "p|4278355|pts|Under",
    "kind": "prop",
-   "label": "Obi Toppin Under 10.5 points",
+   "label": "Obi Toppin Under 9.5 points",
    "espn_id": "401910130",
    "game": "POR @ IND",
    "start": "2026-12-18T00:00Z",
    "side": "Under",
-   "point": 10.5,
-   "dec": 1.78,
-   "am": -128,
-   "conv": 38,
+   "point": 9.5,
+   "dec": 1.98,
+   "am": -102,
+   "conv": 37,
    "tier": "Pass",
-   "p": 0.558,
-   "p_sim": 0.582,
-   "p_mkt": 0.529,
-   "p_kalshi": 0.515,
-   "ev": -0.006,
-   "verdict": "Pass \u00b7 Script story: game script and recent form line up; main risk: minutes.",
+   "p": 0.5,
+   "p_sim": 0.501,
+   "p_mkt": 0.476,
+   "p_kalshi": 0.455,
+   "ev": -0.01,
+   "verdict": "Pass \u00b7 Model story: projection and recent form line up; main risk: thin margin.",
    "home": "IND",
    "away": "POR",
    "pid": "4278355",
@@ -1834,8 +1834,16 @@
    "minutes": 16.4,
    "for": [
     {
+     "tag": "projection",
+     "t": "Model projects 8.7 points against a line of 9.5.",
+     "rec": [
+      3280,
+      2897
+     ]
+    },
+    {
      "tag": "recent form",
-     "t": "Stayed under 10.5 in 6 of his last 10 (3 of the last 5).",
+     "t": "Stayed under 9.5 in 6 of his last 10 (3 of the last 5).",
      "rec": [
       3044,
       2689
@@ -1843,7 +1851,7 @@
     },
     {
      "tag": "tonight's spot",
-     "t": "Against POR: 3 of 3 under 10.5 (100% vs 60% lately).",
+     "t": "Against POR: 3 of 3 under 9.5 (100% vs 50% lately).",
      "rec": [
       1460,
       1353
@@ -1859,35 +1867,54 @@
     },
     {
      "tag": "game script",
-     "t": "Game script: the sim has IND losing by 2.8 on average. He goes under in 62% of sims where it stays within 9 (43% of games) but 49% when IND wins by 10+ (23%).",
-     "rec": null
-    },
-    {
-     "tag": "the numbers",
-     "t": "Sim average 9.7, projection 8.7 against a line of 10.5; under in 58% of 10,000 simulated games.",
+     "t": "Game script: the sim has IND losing by 2.8 on average. He goes under in 54% of sims where it stays within 9 (43% of games) but 41% when IND wins by 10+ (23%).",
      "rec": null
     }
    ],
    "against": [
     {
+     "tag": "thin margin",
+     "t": "Thin margin: 5 of his last 10 finished within 2 of this number, so it often comes down to one play.",
+     "rec": [
+      1515,
+      1397
+     ]
+    },
+    {
+     "tag": "model record",
+     "t": "The market has out-predicted the model on points this season, so lean on the price here.",
+     "rec": [
+      1913,
+      1796
+     ]
+    },
+    {
      "tag": "minutes",
-     "t": "It misses when he plays long: 23 minutes in the games he went over vs 17.8 otherwise. He's projected for 16.4 tonight.",
+     "t": "It misses when he plays long: 22.5 minutes in the games he went over vs 17.2 otherwise. He's projected for 16.4 tonight.",
      "rec": [
       3127,
       2971
      ]
+    },
+    {
+     "tag": "shot volume",
+     "t": "Depends on shot volume: 9.5 shots in the misses vs 6.4 in the hits.",
+     "rec": [
+      335,
+      335
+     ]
     }
    ],
    "story": {
-    "angle": "Script",
-    "lead": "Game script: the sim has IND losing by 2.8 on average. He goes under in 62% of sims where it stays within 9 (43% of games) but 49% when IND wins by 10+ (23%).",
-    "risk": "It misses when he plays long: 23 minutes in the games he went over vs 17.8 otherwise. He's projected for 16.4 tonight."
+    "angle": "Model",
+    "lead": "Model projects 8.7 points against a line of 9.5.",
+    "risk": "Thin margin: 5 of his last 10 finished within 2 of this number, so it often comes down to one play."
    },
    "play_to": {
-    "floor_dec": 1.792,
-    "floor_am": -126,
-    "line": 10.5,
-    "next": 9.5
+    "floor_dec": 2.0,
+    "floor_am": 100,
+    "line": null,
+    "next": 8.5
    },
    "watch": [
     {
@@ -1916,15 +1943,15 @@
     }
    ],
    "kill": [
-    "The line reaching 9.5",
-    "The price at 10.5 going past \u2212126",
+    "The line reaching 8.5",
+    "The price at 9.5 going past +100",
     "A change in Jrue Holiday (doubtful): the model re-prices on the next run",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 11.5,
-    "now": 10.5,
-    "kalshi": 0.515
+    "now": 9.5,
+    "kalshi": 0.455
    },
    "started": false,
    "published": {
@@ -2117,22 +2144,22 @@
   "p|3149673|pts|Under": {
    "key": "p|3149673|pts|Under",
    "kind": "prop",
-   "label": "Pascal Siakam Under 22.5 points",
+   "label": "Pascal Siakam Under 21.5 points",
    "espn_id": "401910130",
    "game": "POR @ IND",
    "start": "2026-12-18T00:00Z",
    "side": "Under",
-   "point": 22.5,
-   "dec": 1.84,
-   "am": -119,
-   "conv": 38,
+   "point": 21.5,
+   "dec": 1.94,
+   "am": -106,
+   "conv": 37,
    "tier": "Pass",
-   "p": 0.54,
-   "p_sim": 0.536,
-   "p_mkt": 0.512,
-   "p_kalshi": 0.55,
-   "ev": -0.007,
-   "verdict": "Pass \u00b7 Model story: projection and recent form line up; main risk: game script.",
+   "p": 0.51,
+   "p_sim": 0.473,
+   "p_mkt": 0.485,
+   "p_kalshi": 0.493,
+   "ev": -0.01,
+   "verdict": "Pass \u00b7 Model story: projection and recent form line up; main risk: simulation.",
    "home": "IND",
    "away": "POR",
    "pid": "3149673",
@@ -2148,7 +2175,7 @@
    "for": [
     {
      "tag": "projection",
-     "t": "Model projects 19.9 points against a line of 22.5.",
+     "t": "Model projects 19.9 points against a line of 21.5.",
      "rec": [
       3280,
       2897
@@ -2156,18 +2183,10 @@
     },
     {
      "tag": "recent form",
-     "t": "Stayed under 22.5 in 7 of his last 10 (4 of the last 5).",
+     "t": "Stayed under 21.5 in 6 of his last 10 (3 of the last 5).",
      "rec": [
       3044,
       2689
-     ]
-    },
-    {
-     "tag": "cushion",
-     "t": "Room to spare: he stayed under even 20.5 in 6 of his last 10.",
-     "rec": [
-      803,
-      728
      ]
     },
     {
@@ -2181,45 +2200,45 @@
    ],
    "against": [
     {
-     "tag": "minutes",
-     "t": "It misses when he plays long: 33.1 minutes in the games he went over vs 29.4 otherwise. He's projected for 28.4 tonight.",
+     "tag": "tonight's spot",
+     "t": "Against POR: 1 of 3 under 21.5 (33% vs 55% lately).",
      "rec": [
-      3127,
-      2971
-     ]
-    },
-    {
-     "tag": "line move",
-     "t": "The line moved against it (21.5 to 22.5), though you now get a higher number than the opener's would have been.",
-     "rec": [
-      339,
-      324
+      1847,
+      1763
      ]
     },
     {
      "tag": "shot volume",
-     "t": "Depends on shot volume: 18.8 shots in the misses vs 14.5 in the hits.",
+     "t": "Depends on shot volume: 18 shots in the misses vs 14.7 in the hits.",
      "rec": [
       335,
       335
      ]
     },
     {
+     "tag": "simulation",
+     "t": "The simulation disagrees: only 47% of 10,000 games go under.",
+     "rec": [
+      1446,
+      1591
+     ]
+    },
+    {
      "tag": "game script",
-     "t": "Game script: the sim has IND losing by 2.8 on average. He goes under in 67% of sims where IND loses by 10+ (34% of games) but 43% when IND wins by 10+ (23%).",
+     "t": "Game script: the sim has IND losing by 2.8 on average. He goes under in 61% of sims where IND loses by 10+ (34% of games) but 36% when IND wins by 10+ (23%).",
      "rec": null
     }
    ],
    "story": {
     "angle": "Model",
-    "lead": "Model projects 19.9 points against a line of 22.5.",
-    "risk": "Game script: the sim has IND losing by 2.8 on average. He goes under in 67% of sims where IND loses by 10+ (34% of games) but 43% when IND wins by 10+ (23%)."
+    "lead": "Model projects 19.9 points against a line of 21.5.",
+    "risk": "The simulation disagrees: only 47% of 10,000 games go under."
    },
    "play_to": {
-    "floor_dec": 1.852,
-    "floor_am": -117,
-    "line": 22.5,
-    "next": 21.5
+    "floor_dec": 1.961,
+    "floor_am": -104,
+    "line": null,
+    "next": 20.5
    },
    "watch": [
     {
@@ -2248,15 +2267,15 @@
     }
    ],
    "kill": [
-    "The line reaching 21.5",
-    "The price at 22.5 going past \u2212117",
+    "The line reaching 20.5",
+    "The price at 21.5 going past \u2212104",
     "A change in Jrue Holiday (doubtful): the model re-prices on the next run",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 21.5,
-    "now": 22.5,
-    "kalshi": 0.55
+    "now": 21.5,
+    "kalshi": 0.493
    },
    "started": false,
    "published": {
@@ -2277,7 +2296,7 @@
    },
    "first_seen": "2026-12-17T18:38:21Z",
    "removed": null,
-   "status": "New"
+   "status": "Past play-to"
   },
   "p|4278039|pts|Under": {
    "key": "p|4278039|pts|Under",
@@ -2295,9 +2314,9 @@
    "p": 0.512,
    "p_sim": 0.642,
    "p_mkt": 0.484,
-   "p_kalshi": 0.475,
+   "p_kalshi": 0.481,
    "ev": -0.006,
-   "verdict": "Pass \u00b7 Form story: recent form and game script line up; main risk: teammate out.",
+   "verdict": "Pass \u00b7 Form story: recent form and game script line up; main risk: tonight's spot.",
    "home": "DEN",
    "away": "ATL",
    "pid": "4278039",
@@ -2383,7 +2402,7 @@
    "story": {
     "angle": "Form",
     "lead": "Stayed under 21.5 in 8 of his last 10 (4 of the last 5).",
-    "risk": "Johnson out: points +6% tonight. With him off the floor (1,270 possessions) his usage goes 24% \u2192 26%; 86% of his recent games were next to Johnson."
+    "risk": "Without Jalen Johnson: 3 of 9 under 21.5 (33% vs 70% lately)."
    },
    "play_to": {
     "floor_dec": 1.953,
@@ -2409,7 +2428,7 @@
    "market": {
     "open": 21.5,
     "now": 21.5,
-    "kalshi": 0.475
+    "kalshi": 0.481
    },
    "started": false,
    "published": {
@@ -3845,6 +3864,20 @@
    "kind": "line",
    "text": "Pascal Siakam: line 21.5 at \u2212108 \u2192 22.5 at \u2212119",
    "alert": false
+  },
+  {
+   "at": "2026-12-17T20:46:25Z",
+   "key": "p|4278355|pts|Under",
+   "kind": "line",
+   "text": "Obi Toppin: line 10.5 at \u2212128 \u2192 9.5 at \u2212102",
+   "alert": false
+  },
+  {
+   "at": "2026-12-17T20:46:25Z",
+   "key": "p|3149673|pts|Under",
+   "kind": "line",
+   "text": "Pascal Siakam: line 22.5 at \u2212119 \u2192 21.5 at \u2212106 \u2014 past the play-to line; don't add at this number",
+   "alert": true
   }
  ],
  "narratives": [
@@ -4001,7 +4034,7 @@
  },
  "patterns_agent": {
   "day": "2026-12-17",
-  "updated": "2026-12-17T20:16:00Z",
+  "updated": "2026-12-17T20:46:02Z",
   "counts": {
    "Confident": 0,
    "Consider": 1,
@@ -4047,5 +4080,5 @@
   "stacks": []
  },
  "patterns_n": 12109,
- "updated": "2026-12-17T20:30:43Z"
+ "updated": "2026-12-17T20:46:25Z"
 }
