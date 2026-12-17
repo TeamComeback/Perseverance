@@ -556,7 +556,8 @@ def orion_params(now, prev=None):
     rem, day = b.get("remaining"), b.get("day_budget") or 0
     # Dec 14 (owner: "budget credits if it requires more for Orion to run live"): 30% of today's budget, at most 250,
     # held back from the paced scan so the evening still has them (odds.Budget.start_run); none when the cycle is short.
-    credits = int(min(250, 0.30 * day)) if (rem or 0) > 1200 and not credit_held("orion") else 0
+    ceil = 1500 if config.boost_on() else 250                  # Dec 17: the 100,000-credit window (config.boost_on)
+    credits = int(min(ceil, 0.30 * day)) if (rem or 0) > 1200 and not credit_held("orion") else 0
     try:                                             # Dec 15: the credit planner may trim this, or open it at cycle end with spare credits
         from . import credits as CR
         credits = CR.cap("orion", credits, held=credit_held("orion"))
@@ -580,8 +581,9 @@ def orion_params(now, prev=None):
             bar = max(0.05, round(bar - 0.005, 3))
         prev["tuned_n"] = r["n"]
     prev.update(credits_day=credits, gap_s=prev.get("gap_s", 150), loop_min=prev.get("loop_min", 9), edge_min=bar,
-                alert_edge=prev.get("alert_edge", 0.05), dk_checks=max(6, prev.get("dk_checks", 6)), on=True, set=store.iso(now),
-                pick_edge=pe, pick_cap=prev.get("pick_cap", 20), dk_gap_s=prev.get("dk_gap_s", 360), resim=prev.get("resim", True))
+                alert_edge=prev.get("alert_edge", 0.05), dk_checks=12 if config.boost_on() else 6, on=True, set=store.iso(now),
+                pick_edge=pe, pick_cap=prev.get("pick_cap", 20), dk_gap_s=180 if config.boost_on() else 360,
+                resim=prev.get("resim", True))
     return prev
 
 

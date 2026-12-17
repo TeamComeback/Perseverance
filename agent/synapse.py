@@ -683,7 +683,7 @@ def shadow_pull(ctx, log=print):
         from . import credits as CR
         room = CR.cap("shadowmk", SHADOW_MK_DAILY) - used
     except Exception:
-        room = SHADOW_MK_DAILY - used
+        room = (config.BOOST_SHADOWMK_DAILY if config.boost_on() else SHADOW_MK_DAILY) - used
     if room < 2:
         return 0
     budget.allowance = min(budget.allowance, room)
@@ -708,6 +708,8 @@ def shadow_pull(ctx, log=print):
         want = "open" if "open" not in rec else (
             "close" if "close" not in rec and (start - now).total_seconds() <= 3 * 3600
             and (now - store.parse(rec["open_at"])).total_seconds() >= 3600 else None)
+        if want is None and config.boost_on() and "late" not in rec and "close" in rec and 0 < (start - now).total_seconds() <= 40 * 60:
+            want = "late"                                       # boost window: a last look 40 min out, after the injury report
         if not want or not budget.can(len(markets)):
             continue
         try:

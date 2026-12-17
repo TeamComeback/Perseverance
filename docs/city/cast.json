@@ -722,6 +722,18 @@
   "credit_plan.json": {
    "name": "Credit plan: caps, return per credit, waste, cycle end",
    "fresh_h": 3
+  },
+  "tape.json": {
+   "name": "Odds-movement tape report",
+   "fresh_h": 30
+  },
+  "latemove.json": {
+   "name": "Late-move study (historical)",
+   "fresh_h": 200
+  },
+  "tape/*": {
+   "name": "Odds-movement tape by day",
+   "fresh_h": 30
   }
  },
  "desks": [
@@ -2302,6 +2314,24 @@
    ],
    "writes": [
     "credit_plan.json"
+   ]
+  },
+  {
+   "id": "tape",
+   "company": "audit",
+   "title": "Odds-Movement Tape",
+   "code": [
+    "agent/tape.py"
+   ],
+   "job": "Records where the line goes in the last hours before every NBA tip: the ten bettable books together on every Scout scan, and the sharp-book consensus on every sharp snapshot (about every 7 minutes near tip while the credit boost is on). Measures how far lines move in the last hour, how often DraftKings follows the sharp books, and what buying DraftKings' number an hour out on the sharp side was worth. Merges the one-time historical study of this season. Research only: nothing here bets.",
+   "reads": [
+    "board.json",
+    "sharp.json",
+    "latemove.json"
+   ],
+   "writes": [
+    "tape.json",
+    "tape/*"
    ]
   }
  ],

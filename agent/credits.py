@@ -25,6 +25,12 @@ from . import config, store
 FILE = "credit_plan.json"
 # Per ET day (floor, ceiling) for the jobs the planner may steer. Ceilings equal today's fixed caps, so the planner can only trim.
 RANGES = {"orion": (0, 250), "shadowmk": (30, 120), "sharp": (60, 150)}
+# Boost window (config.boost_on, Dec 17 2026): the same jobs get ceilings sized for the 100,000-credit plan. Floors stay put.
+BOOST_RANGES = {"orion": (0, 1500), "shadowmk": (30, 500), "sharp": (60, 300)}
+
+
+def ranges():
+    return BOOST_RANGES if config.boost_on() else RANGES
 BET_JOBS = ("scan", "props", "closer")
 JOB_NAMES = {"scan": "Scout", "props": "Prop Pricer", "closer": "Closer", "orion": "Orion", "sharp": "Sharp reference",
              "backtest": "Backtester", "shadowmk": "Steals/blocks lines"}
@@ -65,6 +71,13 @@ def plan(now=None, holds=None):
     bt_left = max(0, (b.get("backtest_cap") or 0) - (b.get("backtest_used") or 0))
     sh_left = max(0, (b.get("sharp_cap") or 0) - (b.get("sharp_used") or 0))
     out = {"updated": store.iso(now), "cycle": cyc, "issues": [], "suggest": []}
+    boost = config.boost_on()
+    ev_limit = dict(EVENT_LIMIT)
+    if boost:                                   # the early prop look and the late steals/blocks look are by design while boosted
+        ev_limit.update(props=5, shadowmk=3)
+        out["boost"] = {"on": True, "plan": b.get("plan"), "ends": b.get("cycle_end"),
+                        "caps": {"run": config.BOOST_RUN_CAP, "backtest": config.BOOST_BACKTEST, "sharp_day": config.BOOST_SHARP_DAILY,
+                                 "orion_day": config.BOOST_ORION_DAILY, "shadowmk_day": config.BOOST_SHADOWMK_DAILY}}
 
     # ---- the cycle: what the bet jobs normally use, and what is left over
     if rem is not None:
@@ -97,16 +110,16 @@ def plan(now=None, holds=None):
     per_event = defaultdict(lambda: [0, 0])
     for e in b.get("paid") or []:
         job, ep = e.get("job"), e.get("ep", "")
-        if job in EVENT_LIMIT and "/events/" in ep and e.get("cost"):
+        if job in ev_limit and "/events/" in ep and e.get("cost"):
             k = (job, ep, e["ts"][:10])
             per_event[k][0] += 1
             per_event[k][1] += e["cost"]
     waste = defaultdict(lambda: {"calls": 0, "credits": 0, "games": 0})
     for (job, ep, day), (n, cost) in per_event.items():
-        if n > EVENT_LIMIT[job]:
+        if n > ev_limit[job]:
             w = waste[job]
-            w["calls"] += n - EVENT_LIMIT[job]
-            w["credits"] += round(cost * (n - EVENT_LIMIT[job]) / n)
+            w["calls"] += n - ev_limit[job]
+            w["credits"] += round(cost * (n - ev_limit[job]) / n)
             w["games"] += 1
     out["waste"] = {j: v for j, v in waste.items() if v["credits"] >= 10}
     for j, v in out["waste"].items():
@@ -166,7 +179,7 @@ def plan(now=None, holds=None):
     caps["orion"] = {"factor": f, "boost": boost}
     why["orion"] = ("cycle ends soon with spare credits: ceiling open" if boost else
                     "record is negative over 150+ calls: half" if f < 1 else "earning or unproven: full share")
-    lo, hi = RANGES["shadowmk"]
+    lo, hi = ranges()["shadowmk"]
     sm = hi
     if lines >= LINES_TARGET:
         sm, why["shadowmk"] = lo, f"{lines} lines graded (target {LINES_TARGET}): maintenance only"
@@ -175,7 +188,7 @@ def plan(now=None, holds=None):
     else:
         why["shadowmk"] = f"{lines} of {LINES_TARGET} graded lines: collecting at full cap"
     caps["shadowmk"] = {"day": sm}
-    lo, hi = RANGES["sharp"]
+    lo, hi = ranges()["sharp"]
     sh = lo if ("sharp" in holds and (holds["sharp"] or {}).get("kind") == "flags") else hi
     caps["sharp"] = {"day": sh}
     why["sharp"] = "its flags are held while the data looks wrong: floor" if sh == lo else "feeds the sharp flags and the sharp team-total link: full cap"
@@ -189,8 +202,8 @@ def plan(now=None, holds=None):
             "orion": (f"{orec.get('n', 0)} graded calls, ROI {orec['roi'] * 100:+.1f}%, z {orec.get('z', 0):+.1f}" if orec.get("n") else "no graded calls yet"),
             "shadowmk": f"{lines} graded lines", "sharp": "reference books (never bet)"}
     for j in ("scan", "props", "closer", "orion", "sharp", "backtest", "shadowmk"):
-        jobs.append({"job": j, "name": JOB_NAMES[j], "today": jd.get(j, 0), "cycle": jc.get(j, 0), "steered": j in RANGES,
-                     "range": list(RANGES[j]) if j in RANGES else None, "earns": earn[j], "why": why.get(j)})
+        jobs.append({"job": j, "name": JOB_NAMES[j], "today": jd.get(j, 0), "cycle": jc.get(j, 0), "steered": j in ranges(),
+                     "range": list(ranges()[j]) if j in ranges() else None, "earns": earn[j], "why": why.get(j)})
     out["jobs"] = jobs
     out["headline"] = (f"{rem} left, {dl} day(s), {out['cycle_view']['surplus']:+d} spare after the bet jobs' normal use" if rem is not None else "no budget reading yet")
     store.save(FILE, {k: v for k, v in out.items()}, compact=True)
@@ -200,9 +213,11 @@ def plan(now=None, holds=None):
 def cap(job, base, held=False):
     """The planner's daily cap for a steerable job, always inside RANGES. `base` is what the job would use without the planner.
     Missing or unreadable plan: base, unchanged."""
-    if job not in RANGES:
+    if job not in ranges():
         return base
-    lo, hi = RANGES[job]
+    lo, hi = ranges()[job]
+    if config.boost_on() and job != "orion":
+        base = max(base if base is not None else 0, hi)      # the caller's ordinary cap is the 20,000-credit one: lift it to the ceiling
     try:
         p = ((store.load(FILE, {}) or {}).get("caps") or {}).get(job)
     except Exception:

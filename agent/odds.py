@@ -42,7 +42,7 @@ class Budget:
     Nov 17 billing date only charges the card). What's left above the reserve and the Backtester's untouched allotment is divided by the days left in the
     cycle to give today's budget. Within the day a scan may be at most a little ahead of an even pace from 9am to 1am
     ET (config.PACE_HEADROOM), so the morning can't eat the evening; prop and closing-line runs are only held to the
-    day's budget. Every run is capped at config.RUN_CAP credits as a runaway guard.
+    day's budget. Every run is capped at config.run_cap() credits as a runaway guard.
 
     Old free key: the API reports used + remaining on every call, which is the key's plan size. If that is under
     config.PAID_MIN_PLAN, the secret still holds the old free key, whose balance now belongs to the 2H-Comeback bot
@@ -65,7 +65,7 @@ class Budget:
                       "own_month": 0, "external_month": 0, "monthly": config.MONTHLY_CREDITS,
                       "reserve": config.RESERVE_CREDITS, "jobs_cycle": {}, "backtest_used": 0, **carry}
         self.b.update(cycle_start=store.iso(c0), cycle_end=store.iso(c1), monthly=config.MONTHLY_CREDITS,
-                      reserve=config.RESERVE_CREDITS, backtest_cap=config.BACKTEST_MONTHLY)
+                      reserve=config.RESERVE_CREDITS, backtest_cap=config.backtest_monthly())
         for k, v in (("paid", []), ("ext", []), ("own_month", 0), ("external_month", 0), ("ext_days", {}),
                      ("jobs_cycle", {}), ("jobs_day", {}), ("backtest_used", 0)):
             self.b.setdefault(k, v)
@@ -76,7 +76,7 @@ class Budget:
         led = store.load("sharp_state.json", {}) or {}
         self.sh_before = (led.get("credits") or {}).get(cyc, 0)
         self.sh_day_before = (led.get("days") or {}).get(_et().strftime("%Y-%m-%d"), 0)
-        self.b["sharp_used"], self.b["sharp_cap"] = self.sh_before, config.SHARP_MONTHLY
+        self.b["sharp_used"], self.b["sharp_cap"] = self.sh_before, config.sharp_monthly()
         self.spent_this_run = 0
         self.allowance = 0
         self.job = "scan"
@@ -101,15 +101,15 @@ class Budget:
 
     def backtest_left(self):
         mine = self.spent_this_run if self.job == "backtest" else 0
-        return max(0, config.BACKTEST_MONTHLY - self.bt_before - mine)
+        return max(0, config.backtest_monthly() - self.bt_before - mine)
 
     def sharp_left(self):
         mine = self.spent_this_run if self.job == "sharp" else 0
-        return max(0, config.SHARP_MONTHLY - self.sh_before - mine)
+        return max(0, config.sharp_monthly() - self.sh_before - mine)
 
     def sharp_day_left(self):
         mine = self.spent_this_run if self.job == "sharp" else 0
-        daily = config.SHARP_DAILY
+        daily = config.sharp_daily()
         try:                                                    # the credit planner may trim this (fixed range 60-150 a day)
             from . import credits
             daily = credits.cap("sharp", daily)
@@ -148,16 +148,16 @@ class Budget:
         if self.locked():
             self.allowance = 0
         elif self.job == "backtest":
-            self.allowance = min(self.backtest_left(), config.RUN_CAP * 10)
+            self.allowance = min(self.backtest_left(), config.run_cap() * 10)
         elif self.job == "sharp":
-            self.allowance = int(min(self.sharp_left(), self.sharp_day_left(), config.RUN_CAP))
+            self.allowance = int(min(self.sharp_left(), self.sharp_day_left(), config.run_cap()))
         elif self.job == "orion":                          # live props: the Overseer's daily allowance, inside today's budget
             try:
                 from . import orion
                 cap = orion.params()["credits_day"]
             except Exception:
                 cap = 0
-            self.allowance = int(max(0, min(config.RUN_CAP, left_today, cap - b.get("jobs_day", {}).get("orion", 0))))
+            self.allowance = int(max(0, min(config.run_cap(), left_today, cap - b.get("jobs_day", {}).get("orion", 0))))
         elif self.job == "scan":
             # Dec 14: hold Orion's live allowance back from the paced scan, so the evening's live games still have it
             try:
@@ -167,9 +167,9 @@ class Budget:
                 hold = 0
             left_today = max(0, left_today - hold)
             ahead = (b["day_budget"] - hold) * min(1.0, self.pace() + config.PACE_HEADROOM) - b["spent_today"]
-            self.allowance = int(max(0, min(config.RUN_CAP, left_today, ahead)))
+            self.allowance = int(max(0, min(config.run_cap(), left_today, ahead)))
         else:
-            self.allowance = int(min(config.RUN_CAP, left_today))
+            self.allowance = int(min(config.run_cap(), left_today))
         rem = b["remaining"] if b.get("remaining") is not None else config.MONTHLY_CREDITS
         self.allowance = min(self.allowance, max(0, rem - config.RESERVE_CREDITS))
         b["runs"] = b.get("runs", 0) + 1
@@ -184,7 +184,7 @@ class Budget:
         rem = self.b["remaining"]
         if rem is not None and rem - cost < config.RESERVE_CREDITS:
             return False
-        if self.job != "backtest" and self.spent_this_run + cost > config.RUN_CAP:
+        if self.job != "backtest" and self.spent_this_run + cost > config.run_cap():
             return False
         if self.job == "backtest" and cost > self.backtest_left():
             return False

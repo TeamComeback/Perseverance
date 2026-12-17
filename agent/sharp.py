@@ -236,12 +236,13 @@ def due(now, last_ts, games):
     gap = (now - store.parse(last_ts)).total_seconds() / 60 if last_ts else 9999
     live = any(g["state"] == "in" for g in games)
     pre = [g["start"] for g in games if g["state"] == "pre"]
-    soon = any(timedelta(0) <= s - now <= timedelta(minutes=75) for s in pre)
-    if live and gap >= 25:
+    boost = config.boost_on()                                 # Dec 17: the 100,000-credit window records a sharp series into the tape
+    soon = any(timedelta(0) <= s - now <= timedelta(minutes=240 if boost else 75) for s in pre)
+    if live and gap >= (12 if boost else 25):
         return "live"
-    if soon and gap >= 12:
+    if soon and gap >= (7 if boost else 12):
         return "close"
-    if pre and gap >= 180:
+    if pre and gap >= (60 if boost else 180):
         return "pre"
     return None
 
@@ -251,6 +252,12 @@ def run_snapshot(client, budget, day, now, reason):
     rows = snapshot_games(events, day, now)
     f = record(day, rows, now)
     store.save("sharp.json", view(day, f), compact=True)
+    try:                                                          # the movement tape (agent/tape.py): research only, free
+        from . import tape
+        tape.sharp_snap(rows, now)
+        tape.report(now)
+    except Exception as e:
+        print(f"[tape] failed: {e}")
     return len(rows)
 
 
@@ -263,7 +270,7 @@ def bump_ledger(budget, day, now):
     days = led.setdefault("days", {})
     days[day] = budget.sh_day_before + budget.spent_this_run
     led["days"] = dict(sorted(days.items())[-14:])
-    led["cap"], led["daily_cap"] = config.SHARP_MONTHLY, config.SHARP_DAILY
+    led["cap"], led["daily_cap"] = config.sharp_monthly(), config.sharp_daily()
     return led
 
 
