@@ -246,3 +246,11 @@ def test_new_agent_is_not_missing_before_its_first_run(data):
     (data / "agents" / "professor.json").unlink()
     st = run()
     assert not any(i["component"] == "professor" for i in st["issues"]), st["issues"]
+
+
+def test_our_book_is_not_late_across_the_overnight_grading_gap(data):
+    # graded only by scans, props and nightly runs: the last evening scan to the nightly run is 9.5 hours by design
+    (data / "ourbook_track.json").write_text(json.dumps({"updated": iso(10)}))
+    assert "stale-ourbook" not in ids(run())
+    (data / "ourbook_track.json").write_text(json.dumps({"updated": iso(13)}))
+    assert "stale-ourbook" in ids(run())
