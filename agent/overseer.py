@@ -63,7 +63,7 @@ REGISTRY = [
     ("calibrator", "Calibration", "program", "calibrator", [("calibration.json", 36, 36)], None),
     ("anchor", "Anchor", "program", "anchor", [("anchor.json", 36, 36)], None),
     ("conviction", "Conviction switch", "program", "conviction", [("conv_switch.json", 36, 36)], None),
-    ("ourbook", "Our book", "program", "setter", [("ourbook_track.json", 6, 30)], None),
+    ("ourbook", "Our book", "program", "setter", [("ourbook_track.json", 12, 30)], None),      # graded only by scans, props and nightly: 23:35Z to 09:10Z is 9.5h
     ("briefing", "Daily Briefing", "program", "writer", [("briefing_track.json", 30, 30)], None),
     ("edgelab", "Edge Lab", "program", "edgelab", [("edgelab.json", 6, 30)], None),
     ("matchtop", "Matchup top 5", "program", "matchtop", [("matchtop.json", 6, 30)], None),
