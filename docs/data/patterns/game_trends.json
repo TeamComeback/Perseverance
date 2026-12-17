@@ -534,7 +534,7 @@
      "fam": "streak",
      "x": "the two teams' last 10 went over 35% of the time",
      "label": "Both teams' last 10 hit the over 35% or less (continuation)",
-     "pick": "Under 233.5",
+     "pick": "Under 234.5",
      "proof": {
       "label": "No edge yet",
       "cls": "dim",
@@ -571,6 +571,28 @@
      "score": 0.8
     },
     {
+     "id": "total:tot_steam_over",
+     "mkt": "total",
+     "bet": "over",
+     "team": null,
+     "fam": "market",
+     "x": "Total moved up 2 since the open (232.5 \u2192 234.5)",
+     "label": "Total moved up 1.5+ since the open",
+     "pick": "Over 234.5",
+     "proof": {
+      "label": "Watching \u00b7 small sample",
+      "cls": "gold",
+      "txt": "16-6 (73%) in 22 past games, 17 since it was registered",
+      "n": 22,
+      "hit": 0.7272727272727273
+     },
+     "model": {
+      "txt": "model total 230.7 leans under",
+      "agree": false
+     },
+     "score": 0.77
+    },
+    {
      "id": "total:over_cold",
      "mkt": "total",
      "bet": "over",
@@ -578,7 +600,7 @@
      "fam": "streak",
      "x": "the two teams' last 10 went over 35% of the time",
      "label": "Both teams' last 10 hit the over 35% or less (fade it)",
-     "pick": "Over 233.5",
+     "pick": "Over 234.5",
      "proof": {
       "label": "No edge yet",
       "cls": "dim",
@@ -591,31 +613,9 @@
       "agree": false
      },
      "score": -0.01
-    },
-    {
-     "id": "total:over_high_total",
-     "mkt": "total",
-     "bet": "over",
-     "team": null,
-     "fam": "market",
-     "x": "Total of 232+",
-     "label": "Total of 232+",
-     "pick": "Over 233.5",
-     "proof": {
-      "label": "No edge yet",
-      "cls": "dim",
-      "txt": "252-264 (49%) in 516 past games, 15 since it was registered",
-      "n": 516,
-      "hit": 0.4883720930232558
-     },
-     "model": {
-      "txt": "model total 230.7 leans under",
-      "agree": false
-     },
-     "score": -0.23
     }
    ],
-   "n": 10,
+   "n": 11,
    "conflict": "Trends split on the side: ATL vs DEN",
    "head": {
     "id": "side:steam_with",
