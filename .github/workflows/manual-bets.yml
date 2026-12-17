@@ -40,6 +40,9 @@ jobs:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: python -m agent.run manual-issue
+      - name: Widget feed (a bet just logged shows on the phone widget)
+        continue-on-error: true
+        run: node tools/widget_feed.js
       - name: Save books
         run: |
           git config user.name "perseverance-bot"

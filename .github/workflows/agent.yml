@@ -87,6 +87,13 @@ jobs:
           export CITY_COMMITS=$(gh api -i "repos/${{ github.repository }}/commits?per_page=1" 2>/dev/null | grep -i '^link:' | sed -E 's/.*[?&]page=([0-9]+)>; rel="last".*/\1/')
           node tools/orgmap.js 2>/tmp/orgmap.err && rc=0 || rc=$?
           python3 tools/stepstat.py city_map $rc /tmp/orgmap.err || true      # the Overseer reads this: no more silent failures (Dec 15)
+      - name: Widget feed (the owner's open bets, already worked out)
+        # Dec 16 2026: the phone widget reads this ONE small file (docs/data/widget_bets.json) instead of downloading ~2 MB of
+        # box scores and histories itself. Free: local files + ESPN. If ESPN can't be reached the file is left as it was.
+        continue-on-error: true
+        run: |
+          node tools/widget_feed.js 2>/tmp/widgetfeed.err && rc=0 || rc=$?
+          python3 tools/stepstat.py widget_feed $rc /tmp/widgetfeed.err || true
       - name: Save books
         run: |
           git config user.name "perseverance-bot"

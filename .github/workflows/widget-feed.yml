@@ -1,0 +1,42 @@
+name: Widget feed
+# Dec 16 2026: re-works out docs/data/widget_bets.json (the one small file the phone widget reads) as soon as the owner's
+# bets file changes, so a bet logged from the dashboard shows on the widget within a couple of minutes instead of waiting
+# for the next agent run. The agent runs and the slip reader refresh it too. Free: local files + ESPN. Touches only that file.
+on:
+  push:
+    branches: [main]
+    paths:
+      - docs/data/manual_import.json
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Its own group: it never queues behind (or cancels) the agent's runs. A newer change replaces an older waiting one.
+concurrency:
+  group: widget-feed
+  cancel-in-progress: true
+
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Work out the widget file
+        run: node tools/widget_feed.js
+      - name: Save
+        run: |
+          git config user.name "perseverance-bot"
+          git config user.email "perseverance-bot@users.noreply.github.com"
+          git add docs/data/widget_bets.json
+          git diff --cached --quiet || git commit -m "widget feed: $(date -u +%FT%RZ)"
+          # only this one file changes, so a replay on the newest main (this run's file wins) is safe; retry on a concurrent push
+          for i in 1 2 3 4; do
+            if git pull --rebase -q -X theirs && git push -q; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 4))
+          done
+          echo "could not push after 4 tries"; exit 1
