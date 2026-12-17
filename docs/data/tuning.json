@@ -1,15 +1,15 @@
 {
  "stat_factor": {
-  "pts": 0.9491,
-  "reb": 0.9538,
-  "ast": 0.956,
-  "pra": 0.956,
-  "ra": 0.9605,
+  "pts": 0.9459,
+  "reb": 0.9475,
+  "ast": 0.9481,
+  "pra": 0.951,
+  "ra": 0.9537,
   "tpm": 0.9929
  },
  "min_delta": {
-  "starter": -1.62,
-  "bench": -1.55
+  "starter": -1.83,
+  "bench": -1.66
  },
  "sim_anchor": 0.75,
  "factor_w": {
@@ -17,8 +17,8 @@
   "agree": 1.06,
   "rest": 1.33,
   "bump": 0.42,
-  "vegas": 1.32,
-  "blowout": 1.06
+  "vegas": 1.37,
+  "blowout": 1.12
  },
  "history": [
   {
@@ -432,9 +432,23 @@
    "changes": [
     "TPM raw projections ran +0.8% vs actual over 3810 player-games: level x0.993 (was x0.998)"
    ]
+  },
+  {
+   "ts": "2026-12-17T15:58:48Z",
+   "changes": [
+    "PTS raw projections ran +6.6% vs actual over 3967 player-games: level x0.946 (was x0.949)",
+    "REB raw projections ran +6.4% vs actual over 3967 player-games: level x0.948 (was x0.954)",
+    "AST raw projections ran +6.4% vs actual over 3967 player-games: level x0.948 (was x0.956)",
+    "PRA raw projections ran +6.0% vs actual over 3967 player-games: level x0.951 (was x0.956)",
+    "RA raw projections ran +5.6% vs actual over 3967 player-games: level x0.954 (was x0.961)",
+    "starter minutes (raw) were off by +2.2 on average over 2068 player-games: correction -1.8 min (was -1.6)",
+    "bench minutes (raw) were off by +2.0 on average over 1899 player-games: correction -1.7 min (was -1.6)",
+    "conviction factor 'vegas' helped by +3.9 pts of hit rate over 8933 plays: weight 1.32 -> 1.37",
+    "conviction factor 'blowout' helped by +1.7 pts of hit rate over 1443 plays: weight 1.06 -> 1.12"
+   ]
   }
  ],
- "updated": "2026-12-16T19:41:13Z",
+ "updated": "2026-12-17T15:58:48Z",
  "applied": {
   "2026-11-23": {
    "stat_factor": {
@@ -742,6 +756,20 @@
    "min_delta": {
     "starter": -1.62,
     "bench": -1.55
+   }
+  },
+  "2026-12-17": {
+   "stat_factor": {
+    "pts": 0.9459,
+    "reb": 0.9475,
+    "ast": 0.9481,
+    "pra": 0.951,
+    "ra": 0.9537,
+    "tpm": 0.9929
+   },
+   "min_delta": {
+    "starter": -1.83,
+    "bench": -1.66
    }
   }
  }
