@@ -50,7 +50,10 @@ def run(log=print):
     for p in (pj.get("players") or {}).values():
         if p.get("out") or not p.get("minutes") or p.get("state", "pre") != "pre":
             continue
-        tm[p["team"]] = tm.get(p["team"], 0) + p["minutes"] * (p.get("pplay") if p.get("pplay") is not None else 1)
+        # counted the way the minutes model fills the 240 (research._fit_240): a player still given minutes counts for at
+        # least 0.3 of them (Dec 17: a Questionable starter at 0% recent games counted as 0, so PHI read 214 instead of 222)
+        pp = p.get("pplay") if p.get("pplay") is not None else 1
+        tm[p["team"]] = tm.get(p["team"], 0) + p["minutes"] * min(1.0, max(0.3, pp))
     # expected minutes (projected minutes × chance he plays) of the players who get projections. The minutes model
     # shares 240 among every eligible player and leaves a few for the end of the bench (players under 10 minutes aren't
     # projected), so a healthy team lands about 215-245 here. Well short means minutes went missing (Nov 12: a player
