@@ -20,7 +20,7 @@ API_BASE = "https://api.the-odds-api.com/v4"
 API_KEY = os.environ.get("ODDS_API_KEY", "")
 MOCK = os.environ.get("ODDS_MOCK") == "1"
 MONTHLY_CREDITS = int(os.environ.get("ODDS_MONTHLY_CREDITS", "20000"))
-RESET_DAY = int(os.environ.get("ODDS_RESET_DAY", "17"))   # the paid plan renews on the billing date (UTC), not the 1st
+RESET_DAY = int(os.environ.get("ODDS_RESET_DAY", "1"))    # credits refill on the 1st of the month, whatever day is billed (seen Dec 1; the-odds-api.com FAQ)
 PAID_MIN_PLAN = 1000       # a key whose plan (used + remaining) is smaller is the old free key: that balance now
                            # belongs to the 2H-Comeback bot (owner, Nov 17), so the agent spends nothing on it
 RESERVE_CREDITS = 300      # never spend below this — the hard floor

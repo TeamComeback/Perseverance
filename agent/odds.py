@@ -22,7 +22,7 @@ def _et():
 
 
 def cycle_bounds(now=None):
-    """The billing cycle: the paid plan renews on config.RESET_DAY at 00:00 UTC each month (Nov 17 2026 purchase)."""
+    """The credit cycle: the balance refills on config.RESET_DAY at 00:00 UTC each month."""
     from datetime import datetime, timezone
     n = now or store.now()
 
@@ -38,8 +38,8 @@ def cycle_bounds(now=None):
 class Budget:
     """Tracks credits. Rules: never drop below the reserve, never touch the old free key, spread the rest evenly.
 
-    Paid plan (Nov 17 2026): 20,000 credits a billing cycle, renewing on the billing date (config.RESET_DAY), not the
-    1st. What's left above the reserve and the Backtester's untouched allotment is divided by the days left in the
+    Paid plan (Nov 17 2026): 20,000 credits a billing cycle, refilling on config.RESET_DAY (the 1st; the
+    Nov 17 billing date only charges the card). What's left above the reserve and the Backtester's untouched allotment is divided by the days left in the
     cycle to give today's budget. Within the day a scan may be at most a little ahead of an even pace from 9am to 1am
     ET (config.PACE_HEADROOM), so the morning can't eat the evening; prop and closing-line runs are only held to the
     day's budget. Every run is capped at config.RUN_CAP credits as a runaway guard.
@@ -57,6 +57,10 @@ class Budget:
         cyc = c0.strftime("%Y-%m-%d")
         if self.b.get("month") != cyc:
             carry = {k: self.b[k] for k in ("ext_days", "plan") if k in self.b}
+            # a balance read inside this credit cycle still stands when only the cycle's label changes: without it the
+            # day would be budgeted as if the plan were full
+            if (self.b.get("updated") or "") >= store.iso(c0):
+                carry.update({k: self.b[k] for k in ("remaining", "used") if self.b.get(k) is not None})
             self.b = {"month": cyc, "remaining": None, "used": None, "runs": 0, "log": [], "paid": [], "ext": [],
                       "own_month": 0, "external_month": 0, "monthly": config.MONTHLY_CREDITS,
                       "reserve": config.RESERVE_CREDITS, "jobs_cycle": {}, "backtest_used": 0, **carry}
