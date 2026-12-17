@@ -252,6 +252,11 @@ def _scan(state, manual, client, budget, want=None):
         scanned.append(f"{sport} ({len(evs)})")
         state["sports"].setdefault(sport, {})["last_scanned"] = store.iso(store.now())
 
+    try:                                                        # the movement tape records every NBA board scan (research only)
+        from . import tape
+        tape.soft_scan([e for e in events if e.get("sport_key") == "basketball_nba"])
+    except Exception as e:
+        print(f"[tape] soft scan failed: {e}")
     market.closing_update(bk.open_bets(state["book"]) + bk.open_bets(manual["book"]), events)
     citynow.mark("trader", f"Reading {len(events)} games for bets that clear the bar", quiet=not events)
     placed = brain.bet_on_board(state, events) if events else []
@@ -392,7 +397,10 @@ def prop_waves_due(games, now):
     for g in pre:
         mins = (store.parse(g["start"]) - now).total_seconds() / 60
         st = per.get(g["espn_id"]) or {}
-        if ilo < mins <= ihi and "inj" not in st:
+        elo, ehi = config.PROP_EARLY_WINDOW
+        if config.boost_on() and elo <= mins <= ehi and "early" not in st:
+            ids.add(g["espn_id"]); looks.add("early")           # boost window: 70-100 min out, before the injury report
+        elif ilo < mins <= ihi and "inj" not in st:
             ids.add(g["espn_id"]); looks.add("inj")
         elif llo <= mins <= lhi and "late" not in st:
             ids.add(g["espn_id"]); looks.add("late")
@@ -678,6 +686,8 @@ def props_run(backup=False, slot=None, only=None, look=None):
                     st[k] = t_now
             if "late" in st and "inj" not in st:
                 st["inj"] = t_now                      # the last look also saw the final injury report
+            if "inj" in st and "early" not in st:
+                st["early"] = t_now                    # a later look makes the early one moot
             gstamp[gid] = st
     store.save("props_ran.json", {"date": today, "at": store.iso(store.now()), "slots": sorted(set(slots)), "games": gstamp})
     budget = Budget()
@@ -812,7 +822,8 @@ def backtest_due(rep, now, hour_et):
     if hour_et < BACKTEST_AFTER_ET:
         return False
     rep = rep or {}
-    for key, hrs in (("tried", BACKTEST_RETRY_H), ("updated", BACKTEST_EVERY_H)):
+    every = config.BOOST_BACKTEST_EVERY_H if config.boost_on() else BACKTEST_EVERY_H      # nightly in the 100,000-credit window
+    for key, hrs in (("tried", BACKTEST_RETRY_H), ("updated", every)):
         ts = rep.get(key)
         if ts and (now - store.parse(ts)).total_seconds() < hrs * 3600:
             return False

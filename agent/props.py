@@ -190,7 +190,9 @@ def run(state, manual, client, budget, ctx=None, only=None, look=None):
         rank = {"edge": 0, "watch": 1, "skip": 2}
         edge_first = [st for st in nm.ODDS_KEY if FOCUS.get(st, {}).get("status") == "edge" and any(x["stat"] == st for x in by_game[g["espn_id"]])]
         stats = sorted(dict.fromkeys(edge_first + stats), key=lambda st: rank.get(FOCUS.get(st, {}).get("status", "watch"), 1))
-        plan.append({"g": g, "e": e, "score": sum(x["strength"] for x in top[:5]), "stats": stats[:config.PROP_STATS_PER_GAME]})
+        if config.boost_on():                       # Dec 17 boost window: every stat market the model prices, projected-strong ones first
+            stats = list(dict.fromkeys(stats + [st for st in nm.ODDS_KEY if any(x["stat"] == st for x in by_game[g["espn_id"]])]))
+        plan.append({"g": g, "e": e, "score": sum(x["strength"] for x in top[:5]), "stats": stats[:config.prop_stats_per_game()]})
     plan.sort(key=lambda x: -x["score"])
 
     lines, bought, tt_events = {}, [], []

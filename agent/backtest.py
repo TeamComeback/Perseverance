@@ -256,6 +256,143 @@ def prop_study(client, budget, log=print, max_games=None):
     return closes, ldb
 
 
+# ------------------------------------------------------------------ 3. late-move study (boost window, Dec 17 2026)
+LATE = config.ROOT / "data" / "backtest" / "late-moves.json"
+LATE_MARKETS = ["spreads", "totals"]            # 10 credits each per snapshot; the board snapshot covers every game at that tip time
+
+
+def _soft_point(ev):
+    """(fair spread, fair total, DK spread, DK total, books) from one historical event's ten-book board."""
+    from . import sharp
+    sp, tot, dk = [], [], {}
+    for bk in ev.get("bookmakers", []):
+        pb = sharp.parse_book(ev, bk)
+        if not pb:
+            continue
+        sp.append(sharp.fair_sp(pb)); tot.append(sharp.fair_tot(pb))
+        if bk.get("key") == "draftkings":
+            dk = pb
+    from .tape import _mean
+    return _mean(sp), _mean(tot), dk.get("sp"), dk.get("tot"), len(sp)
+
+
+def late_move_study(client, budget, log=print, max_snaps=160):
+    """For every finished NBA game this season: the ten-book spread and total 60 minutes before tip and 3 minutes before tip, from
+    the historical feed (20 credits per snapshot, every game at that tip time at once). Bought once per game, newest first. The
+    point is the base rate of late moves and what they were worth, in the same shape the live tape records (agent/tape.py)."""
+    LATE.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        doc = json.loads(LATE.read_text())
+    except Exception:
+        doc = {"games": {}, "days_done": {}}
+    espn = _espn_games()
+    by_day = {}
+    for gid, g in espn.items():
+        if g.get("st") == 2 and g.get("d") and g["d"] >= "2026-10-20":
+            by_day.setdefault(g["d"], []).append((gid, g))
+    snaps = 0
+    cost = 10 * len(LATE_MARKETS)
+    for day in sorted(by_day, reverse=True):
+        if day in doc["days_done"]:
+            continue
+        if snaps >= max_snaps or not budget.can(cost * 2 + 1):
+            break
+        d0 = store.parse(day + "T16:00:00Z")
+        try:
+            evs = hist_events(client, SPORT, d0)
+        except Exception as e:
+            log(f"[backtest] late-move events {day}: {e}")
+            continue
+        tips = {}
+        for e in evs:
+            ct = store.parse(e["commence_time"])
+            from . import nba_data as nd_
+            if ct.astimezone(nd_.ET).date().isoformat() != day:
+                continue
+            tips.setdefault(e["commence_time"], []).append(e)
+        ok = True
+        for tip, group in sorted(tips.items()):
+            tt = store.parse(tip)
+            pts = {}
+            for tag, mins in (("60", 60), ("3", CLOSE_BEFORE_MIN)):
+                if not budget.can(cost):
+                    ok = False
+                    break
+                try:
+                    ts, data = hist_odds(client, SPORT, tt - timedelta(minutes=mins), LATE_MARKETS)
+                except Exception as e:
+                    log(f"[backtest] late-move odds {day} {tip}: {e}")
+                    ok = False
+                    break
+                snaps += 1
+                pts[tag] = {x["id"]: x for x in data}
+            if not ok:
+                break
+            for e in group:
+                a, b = pts["60"].get(e["id"]), pts["3"].get(e["id"])
+                if not a or not b:
+                    continue
+                p0, p1 = _soft_point(a), _soft_point(b)
+                if p0[0] is None or p1[0] is None:
+                    continue
+                res = next((g for gid, g in by_day[day]
+                            if _nick(e["home_team"]) in {t["nick"].lower() for t in g["teams"].values() if t.get("home")}
+                            and _nick(e["away_team"]) in {t["nick"].lower() for t in g["teams"].values() if not t.get("home")}), None)
+                final = None
+                if res:
+                    hs = [t["score"] for t in res["teams"].values() if t.get("home")]
+                    as_ = [t["score"] for t in res["teams"].values() if not t.get("home")]
+                    final = [hs[0], as_[0]] if hs and as_ else None
+                doc["games"][e["id"]] = {"day": day, "home": e["home_team"], "away": e["away_team"], "tip": tip,
+                                         "soft": [[60, p0[0], p0[1], None, p0[2], p0[3], p0[4]], [CLOSE_BEFORE_MIN, p1[0], p1[1], None, p1[2], p1[3], p1[4]]],
+                                         "final": final}
+        if not ok:
+            break
+        doc["days_done"][day] = store.iso(store.now())
+    LATE.write_text(json.dumps(doc, separators=(",", ":")))
+    rep = late_report(doc)
+    store.save("latemove.json", {"updated": store.iso(store.now()), "report": rep, "days_done": len(doc["days_done"]), "snaps_this_run": snaps}, compact=True)
+    log(f"[backtest] late-move study: {snaps} snapshots, {len(doc['days_done'])} nights, {rep.get('games')} games")
+    return doc
+
+
+def late_report(doc):
+    """tape.analyze on the historical games, plus how the side the market moved toward fared at the T-60 number."""
+    from . import tape
+    games = {gid: g for gid, g in doc["games"].items()}
+    rep = tape.analyze({"history": {"games": games}})
+    res = {}
+    for name, col, thr in (("sp", 1, tape.STEAM_SP), ("tot", 2, tape.STEAM_TOT)):
+        rows = []
+        for g in games.values():
+            if not g.get("final"):
+                continue
+            a, b = g["soft"][0][col], g["soft"][1][col]
+            if a is None or b is None or abs(b - a) < thr:
+                continue
+            h, aw = g["final"]
+            if name == "sp":
+                # fair home spread falls when the market moved toward the home side; the home side covers the T-60 number if margin + spread > 0
+                toward_home = b < a
+                margin = h - aw
+                diff = margin + a
+                cover = diff > 0 if toward_home else diff < 0
+                push = diff == 0
+                gain = abs(b - a)
+            else:
+                toward_over = b > a
+                diff = (h + aw) - a
+                cover = diff > 0 if toward_over else diff < 0
+                push = diff == 0
+                gain = abs(b - a)
+            if not push:
+                rows.append((cover, gain))
+        res[name] = {"n": len(rows), "follow_cover": round(sum(1 for c, _ in rows if c) / len(rows), 3) if rows else None,
+                     "avg_pts_gained": round(sum(x for _, x in rows) / len(rows), 2) if rows else None}
+    rep["steam_result"] = res
+    return rep
+
+
 def analyze_props(closes, ldb):
     from . import props as P
     rows = []
@@ -346,11 +483,18 @@ def run(client, budget, state, manual, log=print):
     backfill_bets(client, budget, [state["book"], manual["book"]], log=log)
     merge_backfill([state["book"], manual["book"]], state)
     closes, ldb = prop_study(client, budget, log=log)
+    if config.boost_on():                                      # the late-move study is bought only in the 100,000-credit window
+        try:
+            late_move_study(client, budget, log=log)
+            from . import tape
+            tape.report()
+        except Exception as e:
+            log(f"[backtest] late-move study failed: {e}")
     rep = store.load(FILE, {}) or {}
     cyc = budget.b["month"]
     cred = rep.get("credits", {})
     cred[cyc] = cred.get(cyc, 0) + (budget.spent_this_run - t0)
-    rep.update(updated=store.iso(store.now()), credits=cred, cap=config.BACKTEST_MONTHLY,
+    rep.update(updated=store.iso(store.now()), credits=cred, cap=config.backtest_monthly(),
                bets=bets_report(state), props=analyze_props(closes, ldb),
                prop_games=sum(1 for g in closes["games"].values() if "lines" in g))
     rep["verdict"] = verdict(rep)

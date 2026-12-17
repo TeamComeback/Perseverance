@@ -20,7 +20,7 @@ API_BASE = "https://api.the-odds-api.com/v4"
 API_KEY = os.environ.get("ODDS_API_KEY", "")
 MOCK = os.environ.get("ODDS_MOCK") == "1"
 MONTHLY_CREDITS = int(os.environ.get("ODDS_MONTHLY_CREDITS", "20000"))
-RESET_DAY = int(os.environ.get("ODDS_RESET_DAY", "17"))   # the paid plan renews on the billing date (UTC), not the 1st
+RESET_DAY = int(os.environ.get("ODDS_RESET_DAY", "1"))    # credits refill on the 1st of the month, whatever day is billed (seen Dec 1; the-odds-api.com FAQ)
 PAID_MIN_PLAN = 1000       # a key whose plan (used + remaining) is smaller is the old free key: that balance now
                            # belongs to the 2H-Comeback bot (owner, Nov 17), so the agent spends nothing on it
 RESERVE_CREDITS = 300      # never spend below this — the hard floor
@@ -45,6 +45,62 @@ PROP_INJ_WINDOW = (30, 50)             # minutes before a game's tip: a look aft
 PROP_LATE_WINDOW = (15, 30)            # minutes before its tip: the last look, when the sharp money has come in (props.run skips games under 15 min)
 PROP_PRE_TIP_H = 1.0                   # legacy, no longer used
 PROP_STATS_PER_GAME = 5      # Prop Pricer: stat markets bought per game (was 3 on the free key)
+
+# ---- Boost window (owner, Dec 17 2026): the Odds API plan is 100,000 credits until Jan 1, then back to the smaller plan ----
+# While the key's plan (used + remaining, recorded by odds.Budget on every call) is at least BOOST_MIN_PLAN, the research and
+# live jobs run at BOOST_* sizes and the throttles built for 20,000 credits are lifted. The moment the plan reads smaller
+# again every function below returns the ordinary constant, with no deploy and no one remembering to switch it off.
+# Bet rules are untouched: edge bars, stakes, the $5 minimum, the ten books. More credits buy more looks, not more bets.
+BOOST_MIN_PLAN = 50000
+BOOST_RUN_CAP = 400            # most one run may spend
+BOOST_BACKTEST = 20000         # Backtester allotment for the cycle (late-move study, closing lines, prop closes)
+BOOST_SHARP_MONTHLY = 3000     # sharp reference, per cycle
+BOOST_SHARP_DAILY = 300        # and per ET day
+BOOST_ORION_DAILY = 1500       # Orion live confirmations a day (ordinary: 250)
+BOOST_SHADOWMK_DAILY = 500     # steals/blocks lines a day (ordinary: 120)
+BOOST_BACKTEST_EVERY_H = 20    # Backtester nightly instead of weekly while boosted
+_boost_cache = {"at": 0.0, "v": False}
+
+
+def boost_on():
+    """True while the odds key's plan is the big one. Reads budget.json at most once a minute; any problem reads as False."""
+    import time as _t
+    if _t.time() - _boost_cache["at"] < 60:
+        return _boost_cache["v"]
+    v = False
+    try:
+        from . import store
+        b = store.load("budget.json", {}) or {}
+        plan = b.get("plan") or ((b.get("remaining") or 0) + (b.get("used") or 0))
+        v = plan >= BOOST_MIN_PLAN
+    except Exception:
+        v = False
+    _boost_cache.update(at=_t.time(), v=v)
+    return v
+
+
+def run_cap():
+    return BOOST_RUN_CAP if boost_on() else RUN_CAP
+
+
+def backtest_monthly():
+    return BOOST_BACKTEST if boost_on() else BACKTEST_MONTHLY
+
+
+def sharp_monthly():
+    return BOOST_SHARP_MONTHLY if boost_on() else SHARP_MONTHLY
+
+
+def sharp_daily():
+    return BOOST_SHARP_DAILY if boost_on() else SHARP_DAILY
+
+
+def prop_stats_per_game():
+    return 6 if boost_on() else PROP_STATS_PER_GAME
+
+
+# Prop Pricer's early look (boost only): 70-100 min before tip, before the injury report, so the move into the report is on record
+PROP_EARLY_WINDOW = (70, 100)
 ANCHOR_MIN_EDGE = 0.03       # prop bar once probabilities are market-anchored (agent/anchor.py): honest edges are small.
                              # prop_min_edge (strategy param) still applies if the anchor has no fit.
 RUNS_PER_DAY = 3           # (legacy unit pacing, kept for old budget files)
@@ -193,6 +249,6 @@ def thin_other(sport, essential=False, now=None):
     """True when this run should skip a non-NBA board: from THIN_OTHER_FROM, on odd quarter-hour slots, never a closing line."""
     import datetime as _d
     now = now or _d.datetime.now(_d.timezone.utc)
-    if essential or sport == "basketball_nba" or now.strftime("%Y-%m-%d") < THIN_OTHER_FROM:
-        return False
+    if essential or sport == "basketball_nba" or now.strftime("%Y-%m-%d") < THIN_OTHER_FROM or boost_on():
+        return False                                     # boost window: every board every run
     return ((now.hour * 60 + now.minute) // 15) % 2 == 1
