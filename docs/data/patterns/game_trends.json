@@ -5,28 +5,6 @@
    "game": "POR@IND",
    "items": [
     {
-     "id": "side:steam_with",
-     "mkt": "side",
-     "bet": "team",
-     "team": "POR",
-     "fam": "market",
-     "x": "Line moved 1 toward POR since the open",
-     "label": "Team the line moved toward by 1+ point since the open (steam)",
-     "pick": "POR -2.5",
-     "proof": {
-      "label": "Holding \u00b7 Consider",
-      "cls": "pos",
-      "txt": "38-24 (61%) in 62 past games, 42 since it was registered",
-      "n": 62,
-      "hit": 0.6129032258064516
-     },
-     "model": {
-      "txt": "model has POR by 2.8: right on the number",
-      "agree": null
-     },
-     "score": 4.05
-    },
-    {
      "id": "side:loss_streak4",
      "mkt": "side",
      "bet": "team",
@@ -34,7 +12,7 @@
      "fam": "streak",
      "x": "POR has lost 4 straight",
      "label": "Team on a 4+ game losing streak",
-     "pick": "POR -2.5",
+     "pick": "POR -1.5",
      "proof": {
       "label": "No edge yet",
       "cls": "dim",
@@ -43,32 +21,10 @@
       "hit": 0.525
      },
      "model": {
-      "txt": "model has POR by 2.8: right on the number",
-      "agree": null
+      "txt": "model has POR by 2.8 vs a -1.5 line",
+      "agree": true
      },
-     "score": 1.29
-    },
-    {
-     "id": "side:vs_fav_off_l2",
-     "mkt": "side",
-     "bet": "team",
-     "team": "IND",
-     "fam": "situation",
-     "x": "POR has lost 4 straight \u00b7 IND is a 2.5-point underdog tonight",
-     "label": "Underdog facing a favorite that lost its last 2+",
-     "pick": "IND +2.5",
-     "proof": {
-      "label": "No edge yet",
-      "cls": "dim",
-      "txt": "124-124 (50%) in 248 past games, 13 since it was registered",
-      "n": 248,
-      "hit": 0.5
-     },
-     "model": {
-      "txt": "model has IND by -2.8: right on the number",
-      "agree": null
-     },
-     "score": 1.27
+     "score": 1.59
     },
     {
      "id": "side:fav_off_l2",
@@ -76,9 +32,9 @@
      "bet": "team",
      "team": "POR",
      "fam": "situation",
-     "x": "POR has lost 4 straight \u00b7 POR is a 2.5-point favorite tonight",
+     "x": "POR has lost 4 straight \u00b7 POR is a 1.5-point favorite tonight",
      "label": "Favorite coming off 2+ straight losses",
-     "pick": "POR -2.5",
+     "pick": "POR -1.5",
      "proof": {
       "label": "No edge yet",
       "cls": "dim",
@@ -87,10 +43,10 @@
       "hit": 0.5
      },
      "model": {
-      "txt": "model has POR by 2.8: right on the number",
-      "agree": null
+      "txt": "model has POR by 2.8 vs a -1.5 line",
+      "agree": true
      },
-     "score": 1.27,
+     "score": 1.57,
      "also": [
       {
        "label": "Road favorite on a 4+ game losing streak",
@@ -106,7 +62,7 @@
      "fam": "streak",
      "x": "POR covered 3 of its last 10",
      "label": "Team that covered 30% or less of its last 10",
-     "pick": "POR -2.5",
+     "pick": "POR -1.5",
      "proof": {
       "label": "No edge yet",
       "cls": "dim",
@@ -115,10 +71,32 @@
       "hit": 0.5148741418764302
      },
      "model": {
-      "txt": "model has POR by 2.8: right on the number",
-      "agree": null
+      "txt": "model has POR by 2.8 vs a -1.5 line",
+      "agree": true
      },
-     "score": 1.02
+     "score": 1.32
+    },
+    {
+     "id": "side:vs_fav_off_l2",
+     "mkt": "side",
+     "bet": "team",
+     "team": "IND",
+     "fam": "situation",
+     "x": "POR has lost 4 straight \u00b7 IND is a 1.5-point underdog tonight",
+     "label": "Underdog facing a favorite that lost its last 2+",
+     "pick": "IND +1.5",
+     "proof": {
+      "label": "No edge yet",
+      "cls": "dim",
+      "txt": "124-124 (50%) in 248 past games, 13 since it was registered",
+      "n": 248,
+      "hit": 0.5
+     },
+     "model": {
+      "txt": "model has IND losing by 2.8 vs a +1.5 line",
+      "agree": false
+     },
+     "score": 1.27
     },
     {
      "id": "total:tot_steam_over",
@@ -143,6 +121,28 @@
      "score": 0.77
     },
     {
+     "id": "side:pickem_rested_road",
+     "mkt": "side",
+     "bet": "team",
+     "team": "POR",
+     "fam": "schedule",
+     "x": "POR is a 1.5-point favorite tonight \u00b7 POR on 2 days rest, IND on back-to-back",
+     "label": "Rested road team in a pick'em (spread within 2)",
+     "pick": "POR -1.5",
+     "proof": {
+      "label": "Watching \u00b7 small sample",
+      "cls": "gold",
+      "txt": "19-15 (56%) in 34 past games, 7 since it was registered",
+      "n": 34,
+      "hit": 0.5588235294117647
+     },
+     "model": {
+      "txt": "model has POR by 2.8 vs a -1.5 line",
+      "agree": true
+     },
+     "score": 0.75
+    },
+    {
      "id": "side:revenge",
      "mkt": "side",
      "bet": "team",
@@ -150,7 +150,7 @@
      "fam": "h2h",
      "x": "IND lost the last meeting 119-127 (2026-03-18)",
      "label": "Team that lost the last meeting (revenge spot)",
-     "pick": "IND +2.5",
+     "pick": "IND +1.5",
      "proof": {
       "label": "No edge yet",
       "cls": "dim",
@@ -159,8 +159,8 @@
       "hit": 0.5094614264919942
      },
      "model": {
-      "txt": "model has IND by -2.8: right on the number",
-      "agree": null
+      "txt": "model has IND losing by 2.8 vs a +1.5 line",
+      "agree": false
      },
      "score": 0.5
     },
@@ -172,7 +172,7 @@
      "fam": "situation",
      "x": "IND won by 23.0 last game",
      "label": "Team facing an opponent coming off a 15+ point win",
-     "pick": "POR -2.5",
+     "pick": "POR -1.5",
      "proof": {
       "label": "No edge yet",
       "cls": "dim",
@@ -181,35 +181,35 @@
       "hit": 0.46586345381526106
      },
      "model": {
-      "txt": "model has POR by 2.8: right on the number",
-      "agree": null
+      "txt": "model has POR by 2.8 vs a -1.5 line",
+      "agree": true
      },
-     "score": 0.13
+     "score": 0.43
     }
    ],
-   "n": 11,
+   "n": 10,
    "conflict": "Trends split on the side: IND vs POR",
    "head": {
-    "id": "side:steam_with",
+    "id": "side:loss_streak4",
     "mkt": "side",
     "bet": "team",
     "team": "POR",
-    "fam": "market",
-    "x": "Line moved 1 toward POR since the open",
-    "label": "Team the line moved toward by 1+ point since the open (steam)",
-    "pick": "POR -2.5",
+    "fam": "streak",
+    "x": "POR has lost 4 straight",
+    "label": "Team on a 4+ game losing streak",
+    "pick": "POR -1.5",
     "proof": {
-     "label": "Holding \u00b7 Consider",
-     "cls": "pos",
-     "txt": "38-24 (61%) in 62 past games, 42 since it was registered",
-     "n": 62,
-     "hit": 0.6129032258064516
+     "label": "No edge yet",
+     "cls": "dim",
+     "txt": "168-152 (52%) in 320 past games, 5 since it was registered",
+     "n": 320,
+     "hit": 0.525
     },
     "model": {
-     "txt": "model has POR by 2.8: right on the number",
-     "agree": null
+     "txt": "model has POR by 2.8 vs a -1.5 line",
+     "agree": true
     },
-    "score": 4.05
+    "score": 1.59
    }
   },
   "401910131": {
