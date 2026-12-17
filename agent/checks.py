@@ -57,8 +57,12 @@ def run(log=print):
     # ruled out by RotoWire only kept his minutes in the fit, so Charlotte came up at 204).
     warn_ = {t: round(v) for t, v in tm.items() if not 215 <= v <= 250}
     fail_ = {t: round(v) for t, v in tm.items() if not 200 <= v <= 265}
-    add("Team minutes ≈ 240", "fail" if fail_ else "warn" if warn_ or not tm else "ok",
-        f"{len(tm)} teams checked" + (f"; outside 215-250: {', '.join(f'{t} {v}' for t, v in sorted(warn_.items(), key=lambda x: x[1]))}" if warn_ else "; all within 215-250"))
+    if not tm and games and not pre:    # every game has tipped, so there are no pregame minutes to add up
+        add("Team minutes ≈ 240", "ok", "no games still to tip")
+    else:
+        add("Team minutes ≈ 240", "fail" if fail_ else "warn" if warn_ or not tm else "ok",
+            "no projected minutes to check" if not tm else
+            f"{len(tm)} teams checked" + (f"; outside 215-250: {', '.join(f'{t} {v}' for t, v in sorted(warn_.items(), key=lambda x: x[1]))}" if warn_ else "; all within 215-250"))
 
     # 3. sims: every game still to tip has today's sims, and the sim total is within a sane band of the line
     sims = _load("sims.json", {}) or {}
