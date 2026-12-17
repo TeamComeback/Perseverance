@@ -7,6 +7,13 @@
    "detail": "Two merged fixes (#70, #71) removed two causes; POR and PHI still read 212 against a 215 floor. It may be a short-handed reading; the threshold and minutes model were not changed.",
    "approved": "2026-12-17T16:48:53Z",
    "issue": 73
+  },
+  {
+   "id": "eng-stale-scout",
+   "title": "Engineer could not fix: Scout (odds board): stopped",
+   "detail": "Credit pacing, not a code fault: day budget is 0, so the Scout buys nothing and board.json has not saved since 07:15 UTC. It depends on the credit refill.",
+   "approved": "2026-12-17T16:49:54Z",
+   "issue": 75
   }
  ],
  "log": [
@@ -53,7 +60,16 @@
    "by": "owner",
    "issue": 73,
    "applied": false
+  },
+  {
+   "at": "2026-12-17T16:49:54Z",
+   "id": "eng-stale-scout",
+   "action": "approve",
+   "title": "Engineer could not fix: Scout (odds board): stopped",
+   "by": "owner",
+   "issue": 75,
+   "applied": false
   }
  ],
- "updated": "2026-12-17T16:48:53Z"
+ "updated": "2026-12-17T16:49:54Z"
 }
