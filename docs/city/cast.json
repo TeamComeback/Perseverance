@@ -457,6 +457,14 @@
    "name": "Chairman's sportsbook slips",
    "fresh_h": 720
   },
+  "dkh/*": {
+   "name": "DraftKings line history: every prop and game line through the day",
+   "fresh_h": 30
+  },
+  "widget_bets.json": {
+   "name": "Phone widget feed: the chairman's open bets",
+   "fresh_h": 720
+  },
   "saved.json": {
    "name": "Saved props",
    "fresh_h": 720
@@ -1807,6 +1815,27 @@
     "sims.json",
     "team_model.json",
     "dk/*"
+   ]
+  },
+  {
+   "id": "widgetfeed",
+   "company": "front",
+   "title": "Widget Courier",
+   "code": [
+    "tools/widget_feed.js",
+    ".github/workflows/widget-feed.yml"
+   ],
+   "job": "Works out the chairman's open bets into one small file for the phone widget, on every run and whenever his bets file changes.",
+   "reads": [
+    "manual_import.json",
+    "dkh/*",
+    "proplog/*"
+   ],
+   "sources": [
+    "espn"
+   ],
+   "writes": [
+    "widget_bets.json"
    ]
   },
   {
