@@ -100,3 +100,12 @@ def test_ui_check_that_never_finishes_is_not_a_pass():
     assert engineer._finished("  FAIL x\n\n2 check(s) failed\n")
     assert not engineer._finished("timed out")
     assert not engineer._finished("  ok   x\nError: page crashed\n    at main\n")
+
+
+def test_gate_keeps_uncommitted_city_map_edits(monkeypatch):
+    """The gate tidies up after its real run, but must not throw away a hand edit to the city map that is being tested."""
+    calls = []
+    monkeypatch.setattr(E, "_run", lambda cmd, *a, **k: (calls.append(cmd), (0, "all checks passed"))[1])
+    E.gate()
+    restores = [c for c in calls if c.startswith("git checkout --")]
+    assert restores and all("docs/city " not in c and "cast.json" not in c for c in restores)
