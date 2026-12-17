@@ -21,3 +21,10 @@ def test_minutes_ok_once_every_game_has_tipped(tmp_path, monkeypatch):
 def test_minutes_warn_when_a_game_to_tip_has_none(tmp_path, monkeypatch):
     c = _minutes(tmp_path, monkeypatch, [{"espn_id": "1", "home": "BOS", "away": "NYK", "state": "pre"}], {})
     assert c["status"] == "warn" and "no projected minutes" in c["detail"]
+
+
+def test_minutes_count_a_questionable_player_like_the_model_does(tmp_path, monkeypatch):
+    players = {str(i): {"team": "PHI", "minutes": 26, "pplay": 1.0, "state": "pre"} for i in range(8)}
+    players["q"] = {"team": "PHI", "minutes": 26, "pplay": 0.0, "state": "pre"}
+    c = _minutes(tmp_path, monkeypatch, [{"espn_id": "1", "home": "PHI", "away": "DAL", "state": "pre"}], players)
+    assert c["status"] == "ok"      # 208 + 0.3 x 26 = 216, not 208
