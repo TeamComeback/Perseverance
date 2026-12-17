@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-16T10:34:50Z",
+ "updated": "2026-12-17T10:35:15Z",
  "by": "professor",
- "summary": "Nothing stuck and no card was added: the weekly cap is full (3 of 3), no dry runs, 6 of 7 cards stay rejected and none is in shadow. Bankroll is $98.52 (was $146.21 7 days ago), ROI -12.3% (-10.6%) and CLV +0.88% (+1.03%), both inside tolerance; the prop model gap improved to 0.0288 from 0.0302. The h2_live shadow link (228 rows) shows no help yet, 0.5743 log loss vs 0.568. Next card slot opens Dec 17; similar-players needs a prop dataset first (build request). Needs your OK: fix the Overseer ledger, where every open entry shares one id and commits repeat.",
+ "summary": "Nothing stuck and no card was added: the weekly cap still reads 3 of 3 at this run (the oldest card ages out after today's 11:15 UTC), with no dry runs; 6 of 7 cards are rejected, none is in shadow, and live-stack-total (z 1.17 vs bar 2.33 at its last test) is re-tested Dec 20. Bankroll is $93.52 (was $121.67 7 days ago); ROI -12.6% and CLV +0.92% are inside tolerance, the prop model gap improved to 0.0286 from 0.0302, and agents reporting on time slipped to 93.9% from 97.0%. h2_live (229 rows) shows no help yet, 0.5722 log loss vs 0.5659, and opp_def (111 of 150) has moved the right way only 43% of the time. Needs attention: the Overseer ledger's 25 open entries all share one id and cover only 11 distinct changes, so its verdicts cannot be trusted until fixed.",
  "cards": [],
  "retire": [],
- "strategist_notes": "No lab evidence on any setting. Your two watches (post-Dec-8 CLV -0.65% on 42; under-2% edge -2.4% on 17) were found by cutting past bets, so treat them as hypotheses: fix the rule now and grade it only on bets placed from today before moving min_edge. Do not size up on live edges. Do not cite ledger verdicts: ids and commits repeat.",
- "patterns_notes": "Patterns now shows 0 Confident and 0 Consider cards (81 Building, 13 Watching), so yesterday's two 3PM leads are no longer live leads. Nothing to act on.",
+ "strategist_notes": "No new lab evidence on any setting. Keep the under-2% edge rule frozen as you fixed it (the three playbooks, bets after your report, judged at 30 closes); do not re-cut it. The min_edge revert you describe means a raise may not hold, so say that to the owner before proposing one. No-score voids are a data gap, not a setting: leave knobs alone. Do not size up on live edges. Do not cite ledger verdicts: ids repeat.",
+ "patterns_notes": "One Consider trend (steam_with: PHI -7.5, ATL +4.5 on Dec 17), 61.3% on 62 with 42 live, but it has not passed the multiple-testing correction and its market part scores 0. Treat as a lead only; steam is often priced by the time you take the number. No Confident cards.",
  "hall_notes": []
 }
