@@ -1,6 +1,14 @@
 {
  "live": {},
- "waiting": [],
+ "waiting": [
+  {
+   "id": "eng-78",
+   "title": "Fix waiting for your merge: Sim run log",
+   "detail": "One agent pass simmed twice (injury refresh, then the 1pm prop slot) and the check read it as a test run; the fix tags sim runs with the GitHub run id. Blocked only because tools/sim_all.js is on the core list. PR #78.",
+   "approved": "2026-12-17T22:28:37Z",
+   "issue": 79
+  }
+ ],
  "log": [
   {
    "at": "2026-12-14T05:30:22Z",
@@ -54,7 +62,16 @@
    "by": "owner",
    "issue": 75,
    "applied": false
+  },
+  {
+   "at": "2026-12-17T22:28:37Z",
+   "id": "eng-78",
+   "action": "approve",
+   "title": "Fix waiting for your merge: Sim run log",
+   "by": "owner",
+   "issue": 79,
+   "applied": false
   }
  ],
- "updated": "2026-12-17T16:49:54Z"
+ "updated": "2026-12-17T22:28:37Z"
 }
