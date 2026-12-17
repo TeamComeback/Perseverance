@@ -133,7 +133,7 @@ def gate():
     res["city_check"] = {"ok": rc == 0, "detail": out.strip().splitlines()[-1] if out.strip() else ""}
     rc, out = _run("node tools/orgmap.js", 180)                        # a real run: the crash that froze the map was in this path
     res["city_run"] = {"ok": rc == 0, "detail": ("" if rc == 0 else out.strip().splitlines()[-4:][0] if out.strip() else "")}
-    _run("git checkout -- docs/data docs/city 2>/dev/null; git clean -fdq docs/data")
+    _run("git checkout -- docs/data docs/city/org.json 2>/dev/null; git clean -fdq docs/data")   # only what the run writes: cast.json is hand-edited
     rc, out = _run("node tools/check.js --ui", 900)
     mine = set(_failures(out))
     base = set()
