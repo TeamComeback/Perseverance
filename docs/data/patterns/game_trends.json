@@ -831,28 +831,6 @@
      "score": 0.55
     },
     {
-     "id": "total:tot_steam_under",
-     "mkt": "total",
-     "bet": "under",
-     "team": null,
-     "fam": "market",
-     "x": "Total moved down 2 since the open (215.5 \u2192 213.5)",
-     "label": "Total moved down 1.5+ since the open",
-     "pick": "Under 213.5",
-     "proof": {
-      "label": "Watching \u00b7 small sample",
-      "cls": "gold",
-      "txt": "12-16 (43%) in 28 past games, 19 since it was registered",
-      "n": 28,
-      "hit": 0.42857142857142855
-     },
-     "model": {
-      "txt": "model total 213.4: no lean",
-      "agree": null
-     },
-     "score": 0.28
-    },
-    {
      "id": "side:steam_against",
      "mkt": "side",
      "bet": "team",
@@ -873,6 +851,28 @@
       "agree": true
      },
      "score": 0.17
+    },
+    {
+     "id": "total:under_low_total",
+     "mkt": "total",
+     "bet": "under",
+     "team": null,
+     "fam": "market",
+     "x": "Total of 216 or less",
+     "label": "Total of 216 or less",
+     "pick": "Under 214.5",
+     "proof": {
+      "label": "No edge yet",
+      "cls": "dim",
+      "txt": "35-46 (43%) in 81 past games, 22 since it was registered",
+      "n": 81,
+      "hit": 0.43209876543209874
+     },
+     "model": {
+      "txt": "model total 213.4 leans under",
+      "agree": true
+     },
+     "score": 0.06
     },
     {
      "id": "side:ats_hot",
@@ -897,7 +897,7 @@
      "score": 0.03
     }
    ],
-   "n": 9,
+   "n": 8,
    "conflict": "Trends split on the side: BKN vs ORL",
    "head": {
     "id": "side:steam_with",
