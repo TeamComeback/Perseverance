@@ -1097,11 +1097,8 @@
     }
    },
    "first_seen": "2026-12-18T15:32:02Z",
-   "removed": {
-    "at": "2026-12-18T22:41:40Z",
-    "why": "no longer +EV at tonight's line (12.5 at -110)"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "Past play-to"
   },
   "p|4066320|pts|Under": {
    "key": "p|4066320|pts|Under",
@@ -1866,8 +1863,11 @@
     }
    },
    "first_seen": "2026-12-18T18:24:29Z",
-   "removed": null,
-   "status": "New"
+   "removed": {
+    "at": "2026-12-18T22:47:07Z",
+    "why": "no longer +EV at tonight's line (12.5 at -128)"
+   },
+   "status": "Removed"
   },
   "p|3913176|pts|Under": {
    "key": "p|3913176|pts|Under",
@@ -2710,6 +2710,174 @@
     }
    },
    "first_seen": "2026-12-18T22:41:40Z",
+   "removed": {
+    "at": "2026-12-18T22:47:07Z",
+    "why": "no longer +EV at tonight's line (22.5 at -125)"
+   },
+   "status": "Removed"
+  },
+  "p|4712849|pts|Under": {
+   "key": "p|4712849|pts|Under",
+   "kind": "prop",
+   "label": "Anthony Black Under 15.5 points",
+   "espn_id": "401910137",
+   "game": "ORL @ BKN",
+   "start": "2026-12-19T00:30Z",
+   "side": "Under",
+   "point": 15.5,
+   "dec": 1.81,
+   "am": -123,
+   "conv": 37,
+   "tier": "Pass",
+   "p": 0.547,
+   "p_sim": 0.61,
+   "p_mkt": 0.52,
+   "p_kalshi": 0.55,
+   "ev": -0.01,
+   "verdict": "Pass \u00b7 Form story: recent form and history line up; main risk: teammate out.",
+   "home": "BKN",
+   "away": "ORL",
+   "pid": "4712849",
+   "name": "Anthony Black",
+   "team": "ORL",
+   "opp": "BKN",
+   "stat": "pts",
+   "proj": 12.2,
+   "sim": 14.2,
+   "ob_ind": 14.5,
+   "avg10": 10.6,
+   "minutes": 28.4,
+   "for": [
+    {
+     "tag": "history",
+     "t": "His history vs BKN: 9.5 points/g in 4 games (-10%).",
+     "rec": [
+      1182,
+      1034
+     ]
+    },
+    {
+     "tag": "recent form",
+     "t": "Stayed under 15.5 in 9 of his last 10 (4 of the last 5).",
+     "rec": [
+      2996,
+      2661
+     ]
+    },
+    {
+     "tag": "tonight's spot",
+     "t": "Against BKN: 6 of 7 under 15.5 (86% vs 65% lately).",
+     "rec": [
+      1443,
+      1339
+     ]
+    },
+    {
+     "tag": "cushion",
+     "t": "Room to spare: he stayed under even 13.5 in 8 of his last 10.",
+     "rec": [
+      790,
+      734
+     ]
+    },
+    {
+     "tag": "game script",
+     "t": "Game script: the sim has ORL winning by 1.4 on average. He goes under in 68% of sims where ORL loses by 10+ (25% of games) but 51% when ORL wins by 10+ (31%).",
+     "rec": null
+    }
+   ],
+   "against": [
+    {
+     "tag": "similar players",
+     "t": "Players with his profile: +6% points vs BKN (114 close comps).",
+     "rec": [
+      1309,
+      1103
+     ]
+    },
+    {
+     "tag": "usage",
+     "t": "+40% without Wagner.",
+     "rec": [
+      334,
+      290
+     ]
+    },
+    {
+     "tag": "line move",
+     "t": "The line moved against it (14.5 to 15.5), though you now get a higher number than the opener's would have been.",
+     "rec": [
+      332,
+      319
+     ]
+    },
+    {
+     "tag": "teammate out",
+     "t": "Wagner out: points +9% tonight. With him off the floor (1,895 possessions) his usage goes 19% \u2192 24%; 80% of his recent games were next to Wagner.",
+     "rec": [
+      188,
+      212
+     ]
+    }
+   ],
+   "story": {
+    "angle": "Form",
+    "lead": "Stayed under 15.5 in 9 of his last 10 (4 of the last 5).",
+    "risk": "Wagner out: points +9% tonight. With him off the floor (1,895 possessions) his usage goes 19% \u2192 24%; 80% of his recent games were next to Wagner."
+   },
+   "play_to": {
+    "floor_dec": 1.828,
+    "floor_am": -121,
+    "line": 15.5,
+    "next": 14.5
+   },
+   "watch": [
+    {
+     "pid": "4566434",
+     "name": "Franz Wagner",
+     "team": "ORL",
+     "status": "Out",
+     "self": false,
+     "min": 31.3
+    },
+    {
+     "pid": "4277847",
+     "name": "Wendell Carter Jr.",
+     "team": "ORL",
+     "status": "Questionable",
+     "self": false,
+     "min": 27.0
+    }
+   ],
+   "kill": [
+    "The line reaching 14.5",
+    "The price at 15.5 going past \u2212121",
+    "A change in Wendell Carter Jr. (questionable): the model re-prices on the next run",
+    "His minutes projection falling 15% or more"
+   ],
+   "market": {
+    "open": 14.5,
+    "now": 15.5,
+    "kalshi": 0.55
+   },
+   "started": false,
+   "published": {
+    "at": "2026-12-18T22:47:07Z",
+    "edition": "update",
+    "point": 15.5,
+    "dec": 1.81,
+    "am": -123,
+    "conv": 37,
+    "tier": "Pass",
+    "p": 0.547,
+    "play_to": {
+     "floor_dec": 1.828,
+     "floor_am": -121,
+     "line": 15.5,
+     "next": 14.5
+    }
+   },
+   "first_seen": "2026-12-18T22:47:07Z",
    "removed": null,
    "status": "Past play-to"
   }
@@ -3606,19 +3774,19 @@
    "am": -108,
    "conv": 29,
    "tier": "Pass",
-   "p": 0.499,
-   "p_sim": 0.542,
+   "p": 0.5,
+   "p_sim": 0.545,
    "p_mkt": 0.495,
    "p_kalshi": null,
-   "ev": -0.036,
+   "ev": -0.035,
    "verdict": "Pass \u00b7 Model story: team model and who's out line up; main risk: who's out.",
    "home": "BKN",
    "away": "ORL",
-   "why": "Sim: ORL by 1.3 on average (ORL 107.1, BKN 105.8) \u00b7 BKN +3.5 covers in 54% of sims vs 49% DraftKings",
+   "why": "Sim: ORL by 1.4 on average (ORL 107.4, BKN 106.0) \u00b7 BKN +3.5 covers in 54% of sims vs 49% DraftKings",
    "for": [
     {
      "tag": "team model",
-     "t": "Team ratings with tonight's lineups make it BKN by 0.6, 4.1 better than this number.",
+     "t": "Team ratings with tonight's lineups make it BKN by 0.2, 3.7 better than this number.",
      "rec": null
     },
     {
@@ -3638,17 +3806,17 @@
     },
     {
      "tag": "who's out",
-     "t": "BKN without Michael Porter Jr.: worth about 1.7 points.",
+     "t": "BKN without Michael Porter Jr., Egor Demin: worth about 2.0 points.",
      "rec": null
     }
    ],
    "story": {
     "angle": "Model",
-    "lead": "Team ratings with tonight's lineups make it BKN by 0.6, 4.1 better than this number.",
-    "risk": "BKN without Michael Porter Jr.: worth about 1.7 points."
+    "lead": "Team ratings with tonight's lineups make it BKN by 0.2, 3.7 better than this number.",
+    "risk": "BKN without Michael Porter Jr., Egor Demin: worth about 2.0 points."
    },
    "play_to": {
-    "floor_dec": 2.004,
+    "floor_dec": 2.0,
     "floor_am": 100,
     "line": null,
     "next": 2.5
@@ -3677,6 +3845,14 @@
      "status": "Out",
      "self": false,
      "min": 22.4
+    },
+    {
+     "pid": "5175643",
+     "name": "Egor Demin",
+     "team": "BKN",
+     "status": "Out",
+     "self": false,
+     "min": 20.9
     }
    ],
    "kill": [
@@ -4744,6 +4920,41 @@
    "kind": "removed",
    "text": "Removed: Domantas Sabonis Under 12.5 points \u2014 no longer +EV at tonight's line (12.5 at -110)",
    "alert": true
+  },
+  {
+   "at": "2026-12-18T22:47:07Z",
+   "key": "p|3155942|pts|Under",
+   "kind": "back",
+   "text": "Back on the board: Domantas Sabonis Under 12.5 points at \u2212105",
+   "alert": false
+  },
+  {
+   "at": "2026-12-18T22:47:07Z",
+   "key": "p|4712849|pts|Under",
+   "kind": "added",
+   "text": "Added: Anthony Black Under 15.5 points at \u2212123, conviction 37",
+   "alert": true
+  },
+  {
+   "at": "2026-12-18T22:47:07Z",
+   "key": "p|4397140|pts|Under",
+   "kind": "removed",
+   "text": "Removed: Kevin Porter Jr. Under 12.5 points \u2014 no longer +EV at tonight's line (12.5 at -128)",
+   "alert": true
+  },
+  {
+   "at": "2026-12-18T22:47:07Z",
+   "key": "p|4395625|pts|Under",
+   "kind": "removed",
+   "text": "Removed: RJ Barrett Under 22.5 points \u2014 no longer +EV at tonight's line (22.5 at -125)",
+   "alert": true
+  },
+  {
+   "at": "2026-12-18T22:47:07Z",
+   "key": "g|401910137|spread|home",
+   "kind": "injury",
+   "text": "Egor Demin ruled out (BKN +3.5 (ORL @ BKN) re-priced: 3.5 at \u2212108, conviction 29)",
+   "alert": false
   }
  ],
  "narratives": [
@@ -4869,6 +5080,11 @@
     "status": "Questionable"
    },
    {
+    "name": "Anthony Davis",
+    "team": "WSH",
+    "status": "Questionable"
+   },
+   {
     "name": "Isaiah Joe",
     "team": "DET",
     "status": "Questionable"
@@ -4892,14 +5108,9 @@
     "name": "Rui Hachimura",
     "team": "LAC",
     "status": "Day-To-Day"
-   },
-   {
-    "name": "Alex Sarr",
-    "team": "WSH",
-    "status": "Questionable"
    }
   ],
-  "picks": 17
+  "picks": 18
  },
  "leans_record": {
   "w": 71,
@@ -4909,7 +5120,7 @@
  },
  "patterns_agent": {
   "day": "2026-12-18",
-  "updated": "2026-12-18T22:30:55Z",
+  "updated": "2026-12-18T22:45:56Z",
   "counts": {
    "Confident": 0,
    "Consider": 2,
@@ -4918,6 +5129,17 @@
    "Retired": 0
   },
   "cards": [
+   {
+    "text": "Isaiah Jackson over 0.5 TPM",
+    "tier": "Consider",
+    "mkt": "tpm",
+    "label": "Cleared this line in 2 or fewer of his last 10 (fade it)",
+    "score": 92.6,
+    "n": 287,
+    "hit": 0.445993031358885,
+    "live_n": 83,
+    "mech": "regression"
+   },
    {
     "text": "Dennis Schroder over 1.5 TPM",
     "tier": "Consider",
@@ -4972,20 +5194,13 @@
     "hit": 0.609375,
     "live_n": 44,
     "mech": "market"
-   },
-   {
-    "text": "MIN -2.5 vs LAL",
-    "tier": "Consider",
-    "mkt": "side",
-    "label": "Team the line moved toward by 1+ point since the open (steam)",
-    "score": 80.9,
-    "n": 64,
-    "hit": 0.609375,
-    "live_n": 44,
-    "mech": "market"
    }
   ],
   "stacks": [
+   {
+    "game": "LAC@MIA",
+    "kind": "stack"
+   },
    {
     "game": "OKC@CHA",
     "kind": "stack"
@@ -4995,15 +5210,11 @@
     "kind": "stack"
    },
    {
-    "game": "LAC@MIA",
-    "kind": "stack"
-   },
-   {
     "game": "CHI@SA",
     "kind": "stack"
    }
   ]
  },
  "patterns_n": 11983,
- "updated": "2026-12-18T22:41:40Z"
+ "updated": "2026-12-18T22:47:07Z"
 }
