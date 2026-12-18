@@ -216,13 +216,13 @@
    "start": "2026-12-19T00:00Z",
    "side": "Under",
    "point": 17.5,
-   "dec": 1.9,
-   "am": -111,
+   "dec": 1.91,
+   "am": -110,
    "conv": 39,
    "tier": "Pass",
-   "p": 0.525,
+   "p": 0.522,
    "p_sim": 0.678,
-   "p_mkt": 0.495,
+   "p_mkt": 0.492,
    "p_kalshi": 0.488,
    "ev": -0.003,
    "verdict": "Pass \u00b7 Script story: game script and matchup line up; main risk: teammate out.",
@@ -306,8 +306,8 @@
     "risk": "White out: points +7% tonight. With him off the floor (892 possessions) his usage goes 22% \u2192 30%; 73% of his recent games were next to White."
    },
    "play_to": {
-    "floor_dec": 1.905,
-    "floor_am": -111,
+    "floor_dec": 1.916,
+    "floor_am": -109,
     "line": null,
     "next": 16.5
    },
@@ -323,7 +323,7 @@
    ],
    "kill": [
     "The line reaching 16.5",
-    "The price at 17.5 going past \u2212111",
+    "The price at 17.5 going past \u2212109",
     "His minutes projection falling 15% or more"
    ],
    "market": {
@@ -350,7 +350,7 @@
    },
    "first_seen": "2026-12-18T11:45:32Z",
    "removed": null,
-   "status": "Past play-to"
+   "status": "Holding"
   },
   "p|2595516|pts|Under": {
    "key": "p|2595516|pts|Under",
@@ -1716,16 +1716,16 @@
    "start": "2026-12-19T00:30Z",
    "side": "Under",
    "point": 12.5,
-   "dec": 1.8,
-   "am": -125,
-   "conv": 37,
+   "dec": 1.81,
+   "am": -123,
+   "conv": 38,
    "tier": "Pass",
-   "p": 0.55,
+   "p": 0.549,
    "p_sim": 0.627,
-   "p_mkt": 0.522,
-   "p_kalshi": 0.546,
-   "ev": -0.01,
-   "verdict": "Pass \u00b7 Matchup story: history and game script line up; main risk: similar players.",
+   "p_mkt": 0.521,
+   "p_kalshi": 0.536,
+   "ev": -0.007,
+   "verdict": "Pass \u00b7 Matchup story: history and game script line up; main risk: line move.",
    "home": "BKN",
    "away": "ORL",
    "pid": "4397140",
@@ -1756,13 +1756,13 @@
      ]
     },
     {
-     "tag": "game script",
-     "t": "Game script: the sim has ORL winning by 1.3 on average. He goes under in 67% of sims where it stays within 9 (44% of games) but 53% when ORL wins by 10+ (31%).",
+     "tag": "the numbers",
+     "t": "Sim average 11.1, projection 9.7 against a line of 12.5; under in 63% of 10,000 simulated games.",
      "rec": null
     },
     {
-     "tag": "the numbers",
-     "t": "Sim average 11.1, projection 9.7 against a line of 12.5; under in 63% of 10,000 simulated games.",
+     "tag": "game script",
+     "t": "Game script: the sim has ORL winning by 1.3 on average. He goes under in 67% of sims where it stays within 9 (44% of games) but 53% when ORL wins by 10+ (31%).",
      "rec": null
     }
    ],
@@ -1803,10 +1803,10 @@
    "story": {
     "angle": "Matchup",
     "lead": "His history vs BKN: 9.0 points/g in 2 games (-6%).",
-    "risk": "Players with his profile: +5% points vs BKN (119 close comps)."
+    "risk": "The line moved against it (11.5 to 12.5), though you now get a higher number than the opener's would have been."
    },
    "play_to": {
-    "floor_dec": 1.818,
+    "floor_dec": 1.821,
     "floor_am": -122,
     "line": 12.5,
     "next": 11.5
@@ -1838,7 +1838,7 @@
    "market": {
     "open": 11.5,
     "now": 12.5,
-    "kalshi": 0.546
+    "kalshi": 0.536
    },
    "started": false,
    "published": {
@@ -1859,7 +1859,7 @@
    },
    "first_seen": "2026-12-18T18:24:29Z",
    "removed": null,
-   "status": "Past play-to"
+   "status": "New"
   },
   "p|3913176|pts|Under": {
    "key": "p|3913176|pts|Under",
@@ -2212,11 +2212,11 @@
    "conv": 37,
    "tier": "Pass",
    "p": 0.557,
-   "p_sim": 0.68,
+   "p_sim": 0.692,
    "p_mkt": 0.529,
-   "p_kalshi": 0.57,
+   "p_kalshi": 0.565,
    "ev": -0.008,
-   "verdict": "Pass \u00b7 Market story: second market and recent form line up; main risk: teammate out.",
+   "verdict": "Pass \u00b7 Form story: recent form and cushion line up; main risk: teammate out.",
    "home": "TOR",
    "away": "GS",
    "pid": "5149115",
@@ -2225,19 +2225,11 @@
    "opp": "GS",
    "stat": "pts",
    "proj": 7.5,
-   "sim": 7.7,
+   "sim": 7.5,
    "ob_ind": 7.5,
    "avg10": 7.3,
    "minutes": 23.5,
    "for": [
-    {
-     "tag": "second market",
-     "t": "Kalshi likes it more: 57% there vs 53% at DraftKings. When the two have split by 4+ points, the result went Kalshi's way 1067 of 1924 times.",
-     "rec": [
-      366,
-      287
-     ]
-    },
     {
      "tag": "venue",
      "t": "Home split -5%.",
@@ -2264,7 +2256,12 @@
     },
     {
      "tag": "the numbers",
-     "t": "Sim average 7.7, projection 7.5, last-10 average 7.3 against a line of 9.5; under in 68% of 10,000 simulated games.",
+     "t": "Sim average 7.5, projection 7.5, last-10 average 7.3 against a line of 9.5; under in 69% of 10,000 simulated games.",
+     "rec": null
+    },
+    {
+     "tag": "game script",
+     "t": "Game script: the sim has TOR losing by 8.6 on average. He goes under in 75% of sims where TOR loses by 10+ (49% of games) but 60% when TOR wins by 10+ (13%).",
      "rec": null
     }
    ],
@@ -2303,8 +2300,8 @@
     }
    ],
    "story": {
-    "angle": "Market",
-    "lead": "Kalshi likes it more: 57% there vs 53% at DraftKings. When the two have split by 4+ points, the result went Kalshi's way 1067 of 1924 times.",
+    "angle": "Form",
+    "lead": "Stayed under 9.5 in 8 of his last 10 (5 of the last 5).",
     "risk": "Barnes out: points +6% tonight. With him off the floor (558 possessions) his usage goes 11% \u2192 15%; 78% of his recent games were next to Barnes."
    },
    "play_to": {
@@ -2348,7 +2345,7 @@
    "market": {
     "open": 10.5,
     "now": 9.5,
-    "kalshi": 0.57
+    "kalshi": 0.565
    },
    "started": false,
    "published": {
@@ -2674,21 +2671,21 @@
    "point": -2.5,
    "dec": 1.85,
    "am": -118,
-   "conv": 32,
+   "conv": 34,
    "tier": "Pass",
-   "p": 0.527,
-   "p_sim": 0.625,
+   "p": 0.531,
+   "p_sim": 0.665,
    "p_mkt": 0.516,
    "p_kalshi": null,
-   "ev": -0.026,
+   "ev": -0.018,
    "verdict": "Pass \u00b7 Model story: simulation and who's out line up.",
    "home": "TOR",
    "away": "GS",
-   "why": "Sim: GS by 7.0 on average (GS 116.9, TOR 109.9) \u00b7 GS -2.5 covers in 62% of sims vs 52% DraftKings",
+   "why": "Sim: GS by 8.6 on average (GS 118.0, TOR 109.4) \u00b7 GS -2.5 covers in 66% of sims vs 52% DraftKings",
    "for": [
     {
      "tag": "simulation",
-     "t": "Covers in 62% of 10,000 simulated games.",
+     "t": "Covers in 66% of 10,000 simulated games.",
      "rec": [
       3111,
       2726
@@ -2711,12 +2708,12 @@
    "against": [],
    "story": {
     "angle": "Model",
-    "lead": "Covers in 62% of 10,000 simulated games.",
+    "lead": "Covers in 66% of 10,000 simulated games.",
     "risk": null
    },
    "play_to": {
-    "floor_dec": 1.898,
-    "floor_am": -111,
+    "floor_dec": 1.883,
+    "floor_am": -113,
     "line": null,
     "next": -3.5
    },
@@ -2738,6 +2735,14 @@
      "min": 30.4
     },
     {
+     "pid": "3975",
+     "name": "Stephen Curry",
+     "team": "GS",
+     "status": "Questionable",
+     "self": false,
+     "min": 27.8
+    },
+    {
      "pid": "6589",
      "name": "Draymond Green",
      "team": "GS",
@@ -2746,26 +2751,18 @@
      "min": 26.8
     },
     {
-     "pid": "3975",
-     "name": "Stephen Curry",
-     "team": "GS",
-     "status": "Questionable",
-     "self": false,
-     "min": 25.8
-    },
-    {
      "pid": "4066436",
      "name": "De'Anthony Melton",
      "team": "GS",
-     "status": "Questionable",
+     "status": "Out",
      "self": false,
-     "min": 23.9
+     "min": 25.0
     }
    ],
    "kill": [
     "The line reaching -3.5",
-    "The price at -2.5 going past \u2212111",
-    "A change in Jamison Battle (questionable), Stephen Curry (questionable), De'Anthony Melton (questionable): the model re-prices on the next run"
+    "The price at -2.5 going past \u2212113",
+    "A change in Jamison Battle (questionable), Stephen Curry (questionable): the model re-prices on the next run"
    ],
    "market": {
     "open": null,
@@ -2791,7 +2788,7 @@
    },
    "first_seen": "2026-12-18T11:45:32Z",
    "removed": null,
-   "status": "Holding"
+   "status": "Upgraded"
   },
   "g|401910135|spread|away": {
    "key": "g|401910135|spread|away",
@@ -4499,6 +4496,27 @@
    "kind": "removed",
    "text": "Removed: NY -7.5 (NY @ WSH) \u2014 confidence fell 30 \u2192 29",
    "alert": false
+  },
+  {
+   "at": "2026-12-18T22:17:09Z",
+   "key": "p|4396971|pts|Under",
+   "kind": "line",
+   "text": "Naz Reid: line 17.5 at \u2212111 \u2192 17.5 at \u2212110",
+   "alert": false
+  },
+  {
+   "at": "2026-12-18T22:17:09Z",
+   "key": "p|4397140|pts|Under",
+   "kind": "line",
+   "text": "Kevin Porter Jr.: line 12.5 at \u2212125 \u2192 12.5 at \u2212123",
+   "alert": false
+  },
+  {
+   "at": "2026-12-18T22:17:09Z",
+   "key": "g|401910139|spread|away",
+   "kind": "injury",
+   "text": "De'Anthony Melton questionable \u2192 out (GS -2.5 (GS @ TOR) re-priced: -2.5 at \u2212118, conviction 34)",
+   "alert": false
   }
  ],
  "narratives": [
@@ -4639,6 +4657,11 @@
     "status": "Questionable"
    },
    {
+    "name": "Stephen Curry",
+    "team": "GS",
+    "status": "Questionable"
+   },
+   {
     "name": "Wendell Carter Jr.",
     "team": "ORL",
     "status": "Questionable"
@@ -4647,11 +4670,6 @@
     "name": "Rui Hachimura",
     "team": "LAC",
     "status": "Day-To-Day"
-   },
-   {
-    "name": "Stephen Curry",
-    "team": "GS",
-    "status": "Questionable"
    }
   ],
   "picks": 16
@@ -4664,7 +4682,7 @@
  },
  "patterns_agent": {
   "day": "2026-12-18",
-  "updated": "2026-12-18T22:01:07Z",
+  "updated": "2026-12-18T22:16:03Z",
   "counts": {
    "Confident": 0,
    "Consider": 2,
@@ -4718,7 +4736,7 @@
     "mech": "market"
    },
    {
-    "text": "LAC +10.5 vs MIA",
+    "text": "MIN -2.5 vs LAL",
     "tier": "Consider",
     "mkt": "side",
     "label": "Team the line moved toward by 1+ point since the open (steam)",
@@ -4750,15 +4768,15 @@
     "kind": "stack"
    },
    {
-    "game": "LAC@MIA",
+    "game": "CHI@SA",
     "kind": "stack"
    },
    {
-    "game": "CHI@SA",
+    "game": "LAC@MIA",
     "kind": "stack"
    }
   ]
  },
  "patterns_n": 11983,
- "updated": "2026-12-18T22:02:38Z"
+ "updated": "2026-12-18T22:17:09Z"
 }
