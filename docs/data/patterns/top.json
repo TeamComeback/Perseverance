@@ -1,6 +1,6 @@
 {
  "day": "2026-12-18",
- "updated": "2026-12-18T16:52:54Z",
+ "updated": "2026-12-18T17:01:15Z",
  "counts": {
   "Confident": 0,
   "Consider": 2,
@@ -272,38 +272,50 @@
    "stale": false
   },
   {
-   "trend": "side:steam_with",
-   "mkt": "side",
-   "bet": "team",
-   "label": "Team the line moved toward by 1+ point since the open (steam)",
-   "mech": "market",
-   "key": "2026-12-18 CHI",
-   "eid": "401910144",
-   "text": "CHI +12.5 vs SA",
-   "score": 80.9,
+   "trend": "tpm:over_after_hit2",
+   "mkt": "tpm",
+   "bet": "over",
+   "label": "Cleared this line in 2 or fewer of his last 10 (fade it)",
+   "mech": "regression",
+   "key": "4065778|tpm",
+   "eid": "401910134",
+   "text": "Max Strus over 1.5 TPM",
+   "score": 78.0,
    "tier": "Consider",
    "parts": {
-    "edge": 26.1,
-    "live": 17.8,
+    "edge": 27.6,
+    "live": 25.0,
     "mech": 8,
     "stability": 10.0,
-    "market": 10.0,
+    "market": 0.0,
     "context": 7,
-    "agree": 2
+    "agree": 0.4
    },
-   "why": "Public money leans toward favorites and recent winners, which can inflate a number.",
-   "risk": "Sharp money corrects these quickly; a trend that old is usually priced in.",
-   "n": 64,
-   "hit": 0.609375,
-   "roi": 0.163296875,
-   "live_n": 44,
+   "why": "A hot or cold run against the number tends to pull back toward the team's true level.",
+   "risk": "Streaks are partly real (health, role changes), so regression can be wrong for months.",
+   "n": 287,
+   "hit": 0.445993031358885,
+   "roi": 0.050731707317073174,
+   "live_n": 83,
    "bh": false,
    "lean": false,
    "status": "Consider",
-   "line": 12.5,
-   "price": 1.909,
-   "game": "CHI@SA",
-   "stale": false
+   "line": 1.5,
+   "price": 1.63,
+   "game": "LAC@MIA",
+   "player": "Max Strus",
+   "stale": false,
+   "out": false,
+   "pid": "4065778",
+   "stat": "tpm",
+   "pmo": 0.5744,
+   "now": [
+    1.5,
+    1.66,
+    2.14
+   ],
+   "moved": null,
+   "gate": null
   }
  ],
  "stacks": [
@@ -324,16 +336,6 @@
    "cards": [
     "Kevin Huerter over 1.5 TPM",
     "Duncan Robinson over 3.5 TPM"
-   ],
-   "kind": "stack",
-   "note": "More than one trend points at this game; read them as one script, not as separate edges."
-  },
-  {
-   "eid": "401910144",
-   "game": "CHI@SA",
-   "cards": [
-    "CHI +12.5 vs SA",
-    "Julian Champagnie over 2.5 TPM"
    ],
    "kind": "stack",
    "note": "More than one trend points at this game; read them as one script, not as separate edges."
