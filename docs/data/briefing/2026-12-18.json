@@ -223,7 +223,7 @@
    "p": 0.525,
    "p_sim": 0.678,
    "p_mkt": 0.495,
-   "p_kalshi": 0.502,
+   "p_kalshi": 0.506,
    "ev": -0.003,
    "verdict": "Pass \u00b7 Script story: game script and matchup line up; main risk: teammate out.",
    "home": "CHA",
@@ -329,7 +329,7 @@
    "market": {
     "open": 17.5,
     "now": 17.5,
-    "kalshi": 0.502
+    "kalshi": 0.506
    },
    "started": false,
    "published": {
@@ -643,8 +643,11 @@
     }
    },
    "first_seen": "2026-12-18T11:45:32Z",
-   "removed": null,
-   "status": "Holding"
+   "removed": {
+    "at": "2026-12-18T18:24:29Z",
+    "why": "no longer +EV at tonight's line (16.5 at -116)"
+   },
+   "status": "Removed"
   },
   "p|3032976|pts|Under": {
    "key": "p|3032976|pts|Under",
@@ -1601,8 +1604,11 @@
     }
    },
    "first_seen": "2026-12-18T17:02:47Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-12-18T18:24:29Z",
+    "why": "no longer +EV at tonight's line (18.5 at -115)"
+   },
+   "status": "Removed"
   },
   "p|4871145|pts|Under": {
    "key": "p|4871145|pts|Under",
@@ -1620,7 +1626,7 @@
    "p": 0.561,
    "p_sim": 0.67,
    "p_mkt": 0.532,
-   "p_kalshi": 0.523,
+   "p_kalshi": 0.517,
    "ev": -0.007,
    "verdict": "Pass \u00b7 Script story: game script and tonight's spot line up; main risk: shot volume.",
    "home": "SA",
@@ -1718,7 +1724,7 @@
    "market": {
     "open": 11.5,
     "now": 11.5,
-    "kalshi": 0.523
+    "kalshi": 0.517
    },
    "started": false,
    "published": {
@@ -1738,6 +1744,330 @@
     }
    },
    "first_seen": "2026-12-18T18:05:42Z",
+   "removed": null,
+   "status": "Past play-to"
+  },
+  "p|4397140|pts|Under": {
+   "key": "p|4397140|pts|Under",
+   "kind": "prop",
+   "label": "Kevin Porter Jr. Under 12.5 points",
+   "espn_id": "401910137",
+   "game": "ORL @ BKN",
+   "start": "2026-12-19T00:30Z",
+   "side": "Under",
+   "point": 12.5,
+   "dec": 1.79,
+   "am": -127,
+   "conv": 37,
+   "tier": "Pass",
+   "p": 0.554,
+   "p_sim": 0.615,
+   "p_mkt": 0.526,
+   "p_kalshi": 0.543,
+   "ev": -0.008,
+   "verdict": "Pass \u00b7 Matchup story: history and game script line up; main risk: similar players.",
+   "home": "BKN",
+   "away": "ORL",
+   "pid": "4397140",
+   "name": "Kevin Porter Jr.",
+   "team": "ORL",
+   "opp": "BKN",
+   "stat": "pts",
+   "proj": 9.7,
+   "sim": 11.3,
+   "ob_ind": 11.5,
+   "avg10": 12.5,
+   "minutes": 19.2,
+   "for": [
+    {
+     "tag": "history",
+     "t": "His history vs BKN: 9.0 points/g in 2 games (-6%).",
+     "rec": [
+      1182,
+      1034
+     ]
+    },
+    {
+     "tag": "Vegas",
+     "t": "Vegas team total -6 vs model.",
+     "rec": [
+      645,
+      645
+     ]
+    },
+    {
+     "tag": "game script",
+     "t": "Game script: the sim has ORL winning by 2.0 on average. He goes under in 67% of sims where it stays within 9 (43% of games) but 52% when ORL wins by 10+ (33%).",
+     "rec": null
+    },
+    {
+     "tag": "the numbers",
+     "t": "Sim average 11.3, projection 9.7 against a line of 12.5; under in 61% of 10,000 simulated games.",
+     "rec": null
+    }
+   ],
+   "against": [
+    {
+     "tag": "similar players",
+     "t": "Players with his profile: +5% points vs BKN (119 close comps).",
+     "rec": [
+      1309,
+      1103
+     ]
+    },
+    {
+     "tag": "minutes",
+     "t": "It misses when he plays long: 30.8 minutes in the games he went over vs 24.8 otherwise. He's projected for 19.2 tonight.",
+     "rec": [
+      3094,
+      2909
+     ]
+    },
+    {
+     "tag": "line move",
+     "t": "The line moved against it (11.5 to 12.5), though you now get a higher number than the opener's would have been.",
+     "rec": [
+      332,
+      319
+     ]
+    },
+    {
+     "tag": "shot volume",
+     "t": "Depends on shot volume: 14.2 shots in the misses vs 9 in the hits.",
+     "rec": [
+      337,
+      338
+     ]
+    }
+   ],
+   "story": {
+    "angle": "Matchup",
+    "lead": "His history vs BKN: 9.0 points/g in 2 games (-6%).",
+    "risk": "Players with his profile: +5% points vs BKN (119 close comps)."
+   },
+   "play_to": {
+    "floor_dec": 1.805,
+    "floor_am": -124,
+    "line": 12.5,
+    "next": 11.5
+   },
+   "watch": [
+    {
+     "pid": "4566434",
+     "name": "Franz Wagner",
+     "team": "ORL",
+     "status": "Out",
+     "self": false,
+     "min": 31.3
+    },
+    {
+     "pid": "4277847",
+     "name": "Wendell Carter Jr.",
+     "team": "ORL",
+     "status": "Questionable",
+     "self": false,
+     "min": 27.0
+    }
+   ],
+   "kill": [
+    "The line reaching 11.5",
+    "The price at 12.5 going past \u2212124",
+    "A change in Wendell Carter Jr. (questionable): the model re-prices on the next run",
+    "His minutes projection falling 15% or more"
+   ],
+   "market": {
+    "open": 11.5,
+    "now": 12.5,
+    "kalshi": 0.543
+   },
+   "started": false,
+   "published": {
+    "at": "2026-12-18T18:24:29Z",
+    "edition": "update",
+    "point": 12.5,
+    "dec": 1.79,
+    "am": -127,
+    "conv": 37,
+    "tier": "Pass",
+    "p": 0.554,
+    "play_to": {
+     "floor_dec": 1.805,
+     "floor_am": -124,
+     "line": 12.5,
+     "next": 11.5
+    }
+   },
+   "first_seen": "2026-12-18T18:24:29Z",
+   "removed": null,
+   "status": "Past play-to"
+  },
+  "p|3913176|pts|Under": {
+   "key": "p|3913176|pts|Under",
+   "kind": "prop",
+   "label": "Brandon Ingram Under 20.5 points",
+   "espn_id": "401910134",
+   "game": "LAC @ MIA",
+   "start": "2026-12-19T01:00Z",
+   "side": "Under",
+   "point": 20.5,
+   "dec": 1.96,
+   "am": -104,
+   "conv": 37,
+   "tier": "Pass",
+   "p": 0.506,
+   "p_sim": 0.721,
+   "p_mkt": 0.48,
+   "p_kalshi": 0.52,
+   "ev": -0.009,
+   "verdict": "Pass \u00b7 Form story: recent form and cushion line up; main risk: history.",
+   "home": "MIA",
+   "away": "LAC",
+   "pid": "3913176",
+   "name": "Brandon Ingram",
+   "team": "LAC",
+   "opp": "MIA",
+   "stat": "pts",
+   "proj": 17.4,
+   "sim": 16.9,
+   "ob_ind": 17.5,
+   "avg10": 16.3,
+   "minutes": 30.5,
+   "for": [
+    {
+     "tag": "recent form",
+     "t": "Stayed under 20.5 in 8 of his last 10 (3 of the last 5).",
+     "rec": [
+      2996,
+      2661
+     ]
+    },
+    {
+     "tag": "blowout",
+     "t": "Blowout risk (11.5-pt spread).",
+     "rec": [
+      2110,
+      1931
+     ]
+    },
+    {
+     "tag": "cushion",
+     "t": "Room to spare: he stayed under even 18.5 in 8 of his last 10.",
+     "rec": [
+      790,
+      734
+     ]
+    },
+    {
+     "tag": "the numbers",
+     "t": "Sim average 16.9, projection 17.4, last-10 average 16.3 against a line of 20.5; under in 72% of 10,000 simulated games.",
+     "rec": null
+    },
+    {
+     "tag": "game script",
+     "t": "Game script: the sim has LAC losing by 12.5 on average. He goes under in 81% of sims where LAC loses by 10+ (58% of games) but 61% when it stays within 9 (33%).",
+     "rec": null
+    }
+   ],
+   "against": [
+    {
+     "tag": "similar players",
+     "t": "Players with his profile: +9% points vs MIA (182 close comps).",
+     "rec": [
+      1309,
+      1103
+     ]
+    },
+    {
+     "tag": "matchup",
+     "t": "MIA gives small forwards +5% points vs their norm (#5 softest of 30).",
+     "rec": [
+      1890,
+      1790
+     ]
+    },
+    {
+     "tag": "tonight's spot",
+     "t": "Against MIA: 1 of 4 under 20.5 (25% vs 70% lately).",
+     "rec": [
+      1829,
+      1740
+     ]
+    },
+    {
+     "tag": "history",
+     "t": "His history vs MIA: 25.2 points/g in 4 games (+6%).",
+     "rec": [
+      978,
+      1001
+     ]
+    }
+   ],
+   "story": {
+    "angle": "Form",
+    "lead": "Stayed under 20.5 in 8 of his last 10 (3 of the last 5).",
+    "risk": "His history vs MIA: 25.2 points/g in 4 games (+6%)."
+   },
+   "play_to": {
+    "floor_dec": 1.976,
+    "floor_am": -102,
+    "line": null,
+    "next": 19.5
+   },
+   "watch": [
+    {
+     "pid": "4278053",
+     "name": "Davion Mitchell",
+     "team": "MIA",
+     "status": "Doubtful",
+     "self": false,
+     "min": 35.0
+    },
+    {
+     "pid": "4066648",
+     "name": "Rui Hachimura",
+     "team": "LAC",
+     "status": "Day-To-Day",
+     "self": false,
+     "min": 25.5
+    },
+    {
+     "pid": "3936099",
+     "name": "Derrick Jones Jr.",
+     "team": "LAC",
+     "status": "Day-To-Day",
+     "self": false,
+     "min": 24.4
+    }
+   ],
+   "kill": [
+    "The line reaching 19.5",
+    "The price at 20.5 going past \u2212102",
+    "A change in Davion Mitchell (doubtful), Rui Hachimura (day-to-day), Derrick Jones Jr. (day-to-day): the model re-prices on the next run",
+    "His minutes projection falling 15% or more"
+   ],
+   "market": {
+    "open": 19.5,
+    "now": 20.5,
+    "kalshi": 0.52
+   },
+   "started": false,
+   "published": {
+    "at": "2026-12-18T18:24:29Z",
+    "edition": "update",
+    "point": 20.5,
+    "dec": 1.96,
+    "am": -104,
+    "conv": 37,
+    "tier": "Pass",
+    "p": 0.506,
+    "play_to": {
+     "floor_dec": 1.976,
+     "floor_am": -102,
+     "line": null,
+     "next": 19.5
+    }
+   },
+   "first_seen": "2026-12-18T18:24:29Z",
    "removed": null,
    "status": "Past play-to"
   }
@@ -2202,21 +2532,21 @@
    "point": 224.5,
    "dec": 1.88,
    "am": -114,
-   "conv": 29,
+   "conv": 28,
    "tier": "Pass",
-   "p": 0.513,
-   "p_sim": 0.575,
+   "p": 0.512,
+   "p_sim": 0.56,
    "p_mkt": 0.507,
    "p_kalshi": null,
-   "ev": -0.035,
+   "ev": -0.037,
    "verdict": "Pass \u00b7 Model story: simulation carries it.",
    "home": "MIN",
    "away": "LAL",
-   "why": "Sim total 228.6 vs 224.5 \u00b7 over in 58% of sims vs 51% DraftKings",
+   "why": "Sim total 227.9 vs 224.5 \u00b7 over in 56% of sims vs 51% DraftKings",
    "for": [
     {
      "tag": "simulation",
-     "t": "Goes over in 58% of 10,000 simulated games.",
+     "t": "Goes over in 56% of 10,000 simulated games.",
      "rec": [
       3111,
       2726
@@ -2226,11 +2556,11 @@
    "against": [],
    "story": {
     "angle": "Model",
-    "lead": "Goes over in 58% of 10,000 simulated games.",
+    "lead": "Goes over in 56% of 10,000 simulated games.",
     "risk": null
    },
    "play_to": {
-    "floor_dec": 1.949,
+    "floor_dec": 1.953,
     "floor_am": -105,
     "line": null,
     "next": 225.5
@@ -2245,34 +2575,18 @@
      "min": 34.8
     },
     {
-     "pid": "4433247",
-     "name": "Jonathan Kuminga",
-     "team": "MIN",
-     "status": "Ques",
-     "self": false,
-     "min": 30.9
-    },
-    {
      "pid": "4432847",
      "name": "Terrence Shannon Jr.",
      "team": "MIN",
      "status": "Out",
      "self": false,
      "min": 28.7
-    },
-    {
-     "pid": "4592492",
-     "name": "Bones Hyland",
-     "team": "MIN",
-     "status": "Ques",
-     "self": false,
-     "min": 24.1
     }
    ],
    "kill": [
     "The line reaching 225.5",
     "The price at 224.5 going past \u2212105",
-    "A change in Luka Doncic (questionable), Jonathan Kuminga (ques), Bones Hyland (ques): the model re-prices on the next run"
+    "A change in Luka Doncic (questionable): the model re-prices on the next run"
    ],
    "market": {
     "open": null,
@@ -2297,11 +2611,8 @@
     }
    },
    "first_seen": "2026-12-18T11:45:32Z",
-   "removed": {
-    "at": "2026-12-18T18:05:42Z",
-    "why": "confidence fell 29 \u2192 28"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "Holding"
   },
   "g|401910140|spread|away": {
    "key": "g|401910140|spread|away",
@@ -2411,8 +2722,11 @@
     }
    },
    "first_seen": "2026-12-18T15:03:12Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-12-18T18:24:29Z",
+    "why": "confidence fell 29 \u2192 28"
+   },
+   "status": "Removed"
   },
   "g|401910134|total|Under": {
    "key": "g|401910134|total|Under",
@@ -2926,6 +3240,48 @@
    "kind": "removed",
    "text": "Removed: LAC @ MIA Under 230.5 \u2014 confidence fell 29 \u2192 25",
    "alert": false
+  },
+  {
+   "at": "2026-12-18T18:24:29Z",
+   "key": "p|4397140|pts|Under",
+   "kind": "added",
+   "text": "Added: Kevin Porter Jr. Under 12.5 points at \u2212127, conviction 37",
+   "alert": true
+  },
+  {
+   "at": "2026-12-18T18:24:29Z",
+   "key": "p|3913176|pts|Under",
+   "kind": "added",
+   "text": "Added: Brandon Ingram Under 20.5 points at \u2212104, conviction 37",
+   "alert": true
+  },
+  {
+   "at": "2026-12-18T18:24:29Z",
+   "key": "p|4432158|pts|Under",
+   "kind": "removed",
+   "text": "Removed: Evan Mobley Under 16.5 points \u2014 no longer +EV at tonight's line (16.5 at -116)",
+   "alert": true
+  },
+  {
+   "at": "2026-12-18T18:24:29Z",
+   "key": "p|5037871|pts|Under",
+   "kind": "removed",
+   "text": "Removed: Dylan Harper Under 19.5 points \u2014 no longer +EV at tonight's line (18.5 at -115)",
+   "alert": true
+  },
+  {
+   "at": "2026-12-18T18:24:29Z",
+   "key": "g|401910142|total|Over",
+   "kind": "back",
+   "text": "Back on the board: LAL @ MIN Over 224.5 at \u2212114",
+   "alert": false
+  },
+  {
+   "at": "2026-12-18T18:24:29Z",
+   "key": "g|401910140|spread|away",
+   "kind": "removed",
+   "text": "Removed: HOU -4.5 (HOU @ MEM) \u2014 confidence fell 29 \u2192 28",
+   "alert": false
   }
  ],
  "narratives": [
@@ -3034,7 +3390,7 @@
     "status": "Questionable"
    }
   ],
-  "picks": 11
+  "picks": 13
  },
  "leans_record": {
   "w": 71,
@@ -3044,7 +3400,7 @@
  },
  "patterns_agent": {
   "day": "2026-12-18",
-  "updated": "2026-12-18T18:02:39Z",
+  "updated": "2026-12-18T18:23:08Z",
   "counts": {
    "Confident": 0,
    "Consider": 2,
@@ -3087,7 +3443,18 @@
     "mech": "market"
    },
    {
-    "text": "HOU -4.5 vs MEM",
+    "text": "ORL -3.5 vs BKN",
+    "tier": "Consider",
+    "mkt": "side",
+    "label": "Team the line moved toward by 1+ point since the open (steam)",
+    "score": 80.9,
+    "n": 64,
+    "hit": 0.609375,
+    "live_n": 44,
+    "mech": "market"
+   },
+   {
+    "text": "LAC +10.5 vs MIA",
     "tier": "Consider",
     "mkt": "side",
     "label": "Team the line moved toward by 1+ point since the open (steam)",
@@ -3103,17 +3470,6 @@
     "mkt": "tpm",
     "label": "Cleared this line in 2 or fewer of his last 10 (fade it)",
     "score": 78.4,
-    "n": 287,
-    "hit": 0.445993031358885,
-    "live_n": 83,
-    "mech": "regression"
-   },
-   {
-    "text": "Jared McCain over 2.5 TPM",
-    "tier": "Consider",
-    "mkt": "tpm",
-    "label": "Cleared this line in 2 or fewer of his last 10 (fade it)",
-    "score": 77.6,
     "n": 287,
     "hit": 0.445993031358885,
     "live_n": 83,
@@ -3136,5 +3492,5 @@
   ]
  },
  "patterns_n": 11983,
- "updated": "2026-12-18T18:15:27Z"
+ "updated": "2026-12-18T18:24:29Z"
 }
