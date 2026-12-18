@@ -264,13 +264,13 @@
      ]
     },
     {
-     "tag": "the numbers",
-     "t": "Sim average 15, projection 14.8 against a line of 17.5; under in 68% of 10,000 simulated games.",
+     "tag": "game script",
+     "t": "Game script: the sim has CHA losing by 6.1 on average. He goes under in 78% of sims where CHA loses by 10+ (43% of games) but 58% when CHA wins by 10+ (16%).",
      "rec": null
     },
     {
-     "tag": "game script",
-     "t": "Game script: the sim has CHA losing by 6.1 on average. He goes under in 78% of sims where CHA loses by 10+ (43% of games) but 58% when CHA wins by 10+ (16%).",
+     "tag": "the numbers",
+     "t": "Sim average 15, projection 14.8 against a line of 17.5; under in 68% of 10,000 simulated games.",
      "rec": null
     }
    ],
@@ -784,8 +784,11 @@
     }
    },
    "first_seen": "2026-12-18T11:45:32Z",
-   "removed": null,
-   "status": "Holding"
+   "removed": {
+    "at": "2026-12-18T20:17:35Z",
+    "why": "no longer +EV at tonight's line (8.5 at -102)"
+   },
+   "status": "Removed"
   },
   "p|4396907|pts|Under": {
    "key": "p|4396907|pts|Under",
@@ -1713,14 +1716,14 @@
    "start": "2026-12-19T00:30Z",
    "side": "Under",
    "point": 12.5,
-   "dec": 1.8,
-   "am": -125,
+   "dec": 1.79,
+   "am": -127,
    "conv": 37,
    "tier": "Pass",
-   "p": 0.551,
+   "p": 0.554,
    "p_sim": 0.615,
-   "p_mkt": 0.524,
-   "p_kalshi": 0.536,
+   "p_mkt": 0.526,
+   "p_kalshi": 0.545,
    "ev": -0.008,
    "verdict": "Pass \u00b7 Matchup story: history and game script line up; main risk: similar players.",
    "home": "BKN",
@@ -1803,8 +1806,8 @@
     "risk": "Players with his profile: +5% points vs BKN (119 close comps)."
    },
    "play_to": {
-    "floor_dec": 1.815,
-    "floor_am": -123,
+    "floor_dec": 1.805,
+    "floor_am": -124,
     "line": 12.5,
     "next": 11.5
    },
@@ -1828,14 +1831,14 @@
    ],
    "kill": [
     "The line reaching 11.5",
-    "The price at 12.5 going past \u2212123",
+    "The price at 12.5 going past \u2212124",
     "A change in Wendell Carter Jr. (questionable): the model re-prices on the next run",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 11.5,
     "now": 12.5,
-    "kalshi": 0.536
+    "kalshi": 0.545
    },
    "started": false,
    "published": {
@@ -1855,11 +1858,8 @@
     }
    },
    "first_seen": "2026-12-18T18:24:29Z",
-   "removed": {
-    "at": "2026-12-18T19:17:22Z",
-    "why": "no longer +EV at tonight's line (12.5 at -128)"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "Past play-to"
   },
   "p|3913176|pts|Under": {
    "key": "p|3913176|pts|Under",
@@ -2206,7 +2206,7 @@
    "p": 0.557,
    "p_sim": 0.681,
    "p_mkt": 0.529,
-   "p_kalshi": 0.56,
+   "p_kalshi": 0.555,
    "ev": -0.008,
    "verdict": "Pass \u00b7 Form story: recent form and cushion line up; main risk: teammate out.",
    "home": "TOR",
@@ -2337,7 +2337,7 @@
    "market": {
     "open": 10.5,
     "now": 9.5,
-    "kalshi": 0.56
+    "kalshi": 0.555
    },
    "started": false,
    "published": {
@@ -2827,14 +2827,14 @@
    "conv": 28,
    "tier": "Pass",
    "p": 0.51,
-   "p_sim": 0.56,
+   "p_sim": 0.564,
    "p_mkt": 0.504,
    "p_kalshi": null,
-   "ev": -0.037,
+   "ev": -0.036,
    "verdict": "Pass \u00b7 Model story: simulation carries it.",
    "home": "MIN",
    "away": "LAL",
-   "why": "Sim total 227.9 vs 224.5 \u00b7 over in 56% of sims vs 50% DraftKings",
+   "why": "Sim total 228.1 vs 224.5 \u00b7 over in 56% of sims vs 50% DraftKings",
    "for": [
     {
      "tag": "simulation",
@@ -4013,6 +4013,27 @@
    "kind": "override",
    "text": "Writer flags Allen Graves Under 9.5 points: With Scottie Barnes out, Raptors Republic projects Graves to start at power forward, which could mean more minutes than the model expects.",
    "alert": false
+  },
+  {
+   "at": "2026-12-18T20:17:35Z",
+   "key": "p|4397140|pts|Under",
+   "kind": "back",
+   "text": "Back on the board: Kevin Porter Jr. Under 12.5 points at \u2212127",
+   "alert": false
+  },
+  {
+   "at": "2026-12-18T20:17:35Z",
+   "key": "p|4397140|pts|Under",
+   "kind": "line",
+   "text": "Kevin Porter Jr.: line 12.5 at \u2212125 \u2192 12.5 at \u2212127",
+   "alert": false
+  },
+  {
+   "at": "2026-12-18T20:17:35Z",
+   "key": "p|3032976|pts|Under",
+   "kind": "removed",
+   "text": "Removed: Rudy Gobert Under 9.5 points \u2014 no longer +EV at tonight's line (8.5 at -102)",
+   "alert": true
   }
  ],
  "narratives": [
@@ -4178,7 +4199,7 @@
  },
  "patterns_agent": {
   "day": "2026-12-18",
-  "updated": "2026-12-18T19:46:13Z",
+  "updated": "2026-12-18T20:15:57Z",
   "counts": {
    "Confident": 0,
    "Consider": 2,
@@ -4274,5 +4295,5 @@
   ]
  },
  "patterns_n": 11983,
- "updated": "2026-12-18T19:51:41Z"
+ "updated": "2026-12-18T20:17:35Z"
 }
