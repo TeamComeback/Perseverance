@@ -21,10 +21,32 @@
       "hit": 0.5148063781321185
      },
      "model": {
-      "txt": "model has OKC by 5.8 vs a -3.5 line",
-      "agree": true
+      "txt": "model has OKC by 4.3: right on the number",
+      "agree": null
      },
-     "score": 1.65
+     "score": 1.35
+    },
+    {
+     "id": "total:tot_steam_under",
+     "mkt": "total",
+     "bet": "under",
+     "team": null,
+     "fam": "market",
+     "x": "Total moved down 3 since the open (213.5 \u2192 210.5)",
+     "label": "Total moved down 1.5+ since the open",
+     "pick": "Under 210.5",
+     "proof": {
+      "label": "Watching \u00b7 small sample",
+      "cls": "gold",
+      "txt": "12-16 (43%) in 28 past games, 19 since it was registered",
+      "n": 28,
+      "hit": 0.42857142857142855
+     },
+     "model": {
+      "txt": "model total 211.8 leans over",
+      "agree": false
+     },
+     "score": 0.53
     },
     {
      "id": "side:revenge",
@@ -43,54 +65,10 @@
       "hit": 0.5090777051561365
      },
      "model": {
-      "txt": "model has OKC by 5.8 vs a -3.5 line",
-      "agree": true
-     },
-     "score": 0.77
-    },
-    {
-     "id": "side:opp_letdown",
-     "mkt": "side",
-     "bet": "team",
-     "team": "OKC",
-     "fam": "situation",
-     "x": "CHA won by 23.0 last game",
-     "label": "Team facing an opponent coming off a 15+ point win",
-     "pick": "OKC -3.5",
-     "proof": {
-      "label": "No edge yet",
-      "cls": "dim",
-      "txt": "233-266 (47%) in 499 past games, 24 since it was registered",
-      "n": 499,
-      "hit": 0.46693386773547096
-     },
-     "model": {
-      "txt": "model has OKC by 5.8 vs a -3.5 line",
-      "agree": true
-     },
-     "score": 0.43
-    },
-    {
-     "id": "total:tot_steam_under",
-     "mkt": "total",
-     "bet": "under",
-     "team": null,
-     "fam": "market",
-     "x": "Total moved down 2 since the open (213.5 \u2192 211.5)",
-     "label": "Total moved down 1.5+ since the open",
-     "pick": "Under 211.5",
-     "proof": {
-      "label": "Watching \u00b7 small sample",
-      "cls": "gold",
-      "txt": "12-16 (43%) in 28 past games, 19 since it was registered",
-      "n": 28,
-      "hit": 0.42857142857142855
-     },
-     "model": {
-      "txt": "model total 210.8: no lean",
+      "txt": "model has OKC by 4.3: right on the number",
       "agree": null
      },
-     "score": 0.28
+     "score": 0.47
     },
     {
      "id": "side:home_dog",
@@ -109,8 +87,8 @@
       "hit": 0.4988179669030733
      },
      "model": {
-      "txt": "model has CHA losing by 5.8 vs a +3.5 line",
-      "agree": false
+      "txt": "model has CHA by -4.3: right on the number",
+      "agree": null
      },
      "score": 0.25
     },
@@ -131,10 +109,54 @@
       "hit": 0.47794117647058826
      },
      "model": {
-      "txt": "model has CHA losing by 5.8 vs a +3.5 line",
-      "agree": false
+      "txt": "model has CHA by -4.3: right on the number",
+      "agree": null
      },
      "score": 0.13
+    },
+    {
+     "id": "side:opp_letdown",
+     "mkt": "side",
+     "bet": "team",
+     "team": "OKC",
+     "fam": "situation",
+     "x": "CHA won by 23.0 last game",
+     "label": "Team facing an opponent coming off a 15+ point win",
+     "pick": "OKC -3.5",
+     "proof": {
+      "label": "No edge yet",
+      "cls": "dim",
+      "txt": "233-266 (47%) in 499 past games, 24 since it was registered",
+      "n": 499,
+      "hit": 0.46693386773547096
+     },
+     "model": {
+      "txt": "model has OKC by 4.3: right on the number",
+      "agree": null
+     },
+     "score": 0.13
+    },
+    {
+     "id": "total:over_low_gap",
+     "mkt": "total",
+     "bet": "over",
+     "team": null,
+     "fam": "pace",
+     "x": "the total is 9.4 below their recent scoring",
+     "label": "Total 6+ below the two teams' recent scoring",
+     "pick": "Over 210.5",
+     "proof": {
+      "label": "No edge yet",
+      "cls": "dim",
+      "txt": "86-98 (47%) in 184 past games, 16 since it was registered",
+      "n": 184,
+      "hit": 0.4673913043478261
+     },
+     "model": {
+      "txt": "model total 211.8 leans over",
+      "agree": true
+     },
+     "score": -0.01
     },
     {
      "id": "total:under_low_total",
@@ -144,7 +166,7 @@
      "fam": "market",
      "x": "Total of 216 or less",
      "label": "Total of 216 or less",
-     "pick": "Under 211.5",
+     "pick": "Under 210.5",
      "proof": {
       "label": "No edge yet",
       "cls": "dim",
@@ -153,36 +175,14 @@
       "hit": 0.43209876543209874
      },
      "model": {
-      "txt": "model total 210.8: no lean",
-      "agree": null
+      "txt": "model total 211.8 leans over",
+      "agree": false
      },
      "score": -0.24
-    },
-    {
-     "id": "total:over_low_gap",
-     "mkt": "total",
-     "bet": "over",
-     "team": null,
-     "fam": "pace",
-     "x": "the total is 8.4 below their recent scoring",
-     "label": "Total 6+ below the two teams' recent scoring",
-     "pick": "Over 211.5",
-     "proof": {
-      "label": "No edge yet",
-      "cls": "dim",
-      "txt": "86-98 (47%) in 184 past games, 16 since it was registered",
-      "n": 184,
-      "hit": 0.4673913043478261
-     },
-     "model": {
-      "txt": "model total 210.8: no lean",
-      "agree": null
-     },
-     "score": -0.48
     }
    ],
    "n": 8,
-   "conflict": null,
+   "conflict": "Trends split on the side: CHA vs OKC",
    "head": {
     "id": "side:ats_cold",
     "mkt": "side",
@@ -200,10 +200,10 @@
      "hit": 0.5148063781321185
     },
     "model": {
-     "txt": "model has OKC by 5.8 vs a -3.5 line",
-     "agree": true
+     "txt": "model has OKC by 4.3: right on the number",
+     "agree": null
     },
-    "score": 1.65
+    "score": 1.35
    }
   },
   "401910135": {
@@ -226,7 +226,7 @@
       "hit": 0.609375
      },
      "model": {
-      "txt": "model has NY by 12.3 vs a -9.5 line",
+      "txt": "model has NY by 12.5 vs a -9.5 line",
       "agree": true
      },
      "score": 4.86
@@ -239,7 +239,7 @@
      "fam": "h2h",
      "x": "Over is 3-0 in the last 3 lined NY-WSH meetings (avg +14.8 vs the total)",
      "label": "Over hit 3 of 4 or more in the last meetings (continuation)",
-     "pick": "Over 219.5",
+     "pick": "Over 220.5",
      "proof": {
       "label": "No edge yet",
       "cls": "dim",
@@ -248,8 +248,8 @@
       "hit": 0.5238095238095238
      },
      "model": {
-      "txt": "model total 219.1: no lean",
-      "agree": null
+      "txt": "model total 219.2 leans under",
+      "agree": false
      },
      "score": 1.69
     },
@@ -270,7 +270,7 @@
       "hit": 0.6
      },
      "model": {
-      "txt": "model has WSH losing by 12.3 vs a +9.5 line",
+      "txt": "model has WSH losing by 12.5 vs a +9.5 line",
       "agree": false
      },
      "score": 1.39
@@ -292,7 +292,7 @@
       "hit": 0.5148063781321185
      },
      "model": {
-      "txt": "model has NY by 12.3 vs a -9.5 line",
+      "txt": "model has NY by 12.5 vs a -9.5 line",
       "agree": true
      },
      "score": 1.32
@@ -314,7 +314,7 @@
       "hit": 0.5260663507109005
      },
      "model": {
-      "txt": "model has WSH losing by 12.3 vs a +9.5 line",
+      "txt": "model has WSH losing by 12.5 vs a +9.5 line",
       "agree": false
      },
      "score": 1.06,
@@ -342,7 +342,7 @@
       "hit": 0.5090777051561365
      },
      "model": {
-      "txt": "model has NY by 12.3 vs a -9.5 line",
+      "txt": "model has NY by 12.5 vs a -9.5 line",
       "agree": true
      },
      "score": 0.77
@@ -364,7 +364,7 @@
       "hit": 0.390625
      },
      "model": {
-      "txt": "model has WSH losing by 12.3 vs a +9.5 line",
+      "txt": "model has WSH losing by 12.5 vs a +9.5 line",
       "agree": false
      },
      "score": 0.37
@@ -389,7 +389,7 @@
      "hit": 0.609375
     },
     "model": {
-     "txt": "model has NY by 12.3 vs a -9.5 line",
+     "txt": "model has NY by 12.5 vs a -9.5 line",
      "agree": true
     },
     "score": 4.86
@@ -415,7 +415,7 @@
       "hit": 0.609375
      },
      "model": {
-      "txt": "model has GS by 11.3 vs a -3.5 line",
+      "txt": "model has GS by 10.2 vs a -3.5 line",
       "agree": true
      },
      "score": 5.36
@@ -437,7 +437,7 @@
       "hit": 0.5281124497991968
      },
      "model": {
-      "txt": "model has GS by 11.3 vs a -3.5 line",
+      "txt": "model has GS by 10.2 vs a -3.5 line",
       "agree": true
      },
      "score": 2.69
@@ -448,9 +448,9 @@
      "bet": "over",
      "team": null,
      "fam": "market",
-     "x": "Total moved up 3 since the open (222.5 \u2192 225.5)",
+     "x": "Total moved up 5 since the open (222.5 \u2192 227.5)",
      "label": "Total moved up 1.5+ since the open",
-     "pick": "Over 225.5",
+     "pick": "Over 227.5",
      "proof": {
       "label": "Watching \u00b7 small sample",
       "cls": "gold",
@@ -459,10 +459,16 @@
       "hit": 0.6956521739130435
      },
      "model": {
-      "txt": "model total 225.8: no lean",
-      "agree": null
+      "txt": "model total 225.8 leans under",
+      "agree": false
      },
-     "score": 0.98
+     "score": 1.48,
+     "also": [
+      {
+       "label": "Total moved up 4+ points since the open",
+       "proof": "6-1 (86%) in 7 past games, 5 since it was registered"
+      }
+     ]
     },
     {
      "id": "side:fav_off_l2",
@@ -481,7 +487,7 @@
       "hit": 0.5
      },
      "model": {
-      "txt": "model has GS by 11.3 vs a -3.5 line",
+      "txt": "model has GS by 10.2 vs a -3.5 line",
       "agree": true
      },
      "score": 0.9
@@ -503,7 +509,7 @@
       "hit": 0.390625
      },
      "model": {
-      "txt": "model has TOR losing by 11.3 vs a +3.5 line",
+      "txt": "model has TOR losing by 10.2 vs a +3.5 line",
       "agree": false
      },
      "score": 0.87
@@ -525,7 +531,7 @@
       "hit": 0.5090777051561365
      },
      "model": {
-      "txt": "model has GS by 11.3 vs a -3.5 line",
+      "txt": "model has GS by 10.2 vs a -3.5 line",
       "agree": true
      },
      "score": 0.77
@@ -547,7 +553,7 @@
       "hit": 0.5
      },
      "model": {
-      "txt": "model has TOR losing by 11.3 vs a +3.5 line",
+      "txt": "model has TOR losing by 10.2 vs a +3.5 line",
       "agree": false
      },
      "score": 0.6
@@ -569,7 +575,7 @@
       "hit": 0.4988179669030733
      },
      "model": {
-      "txt": "model has TOR losing by 11.3 vs a +3.5 line",
+      "txt": "model has TOR losing by 10.2 vs a +3.5 line",
       "agree": false
      },
      "score": 0.25
@@ -594,7 +600,7 @@
      "hit": 0.609375
     },
     "model": {
-     "txt": "model has GS by 11.3 vs a -3.5 line",
+     "txt": "model has GS by 10.2 vs a -3.5 line",
      "agree": true
     },
     "score": 5.36
@@ -609,9 +615,9 @@
      "bet": "team",
      "team": "UTAH",
      "fam": "market",
-     "x": "Line moved 2 toward UTAH since the open",
+     "x": "Line moved 1 toward UTAH since the open",
      "label": "Team the line moved toward by 1+ point since the open (steam)",
-     "pick": "UTAH +11.5",
+     "pick": "UTAH +12.5",
      "proof": {
       "label": "Holding \u00b7 Consider",
       "cls": "pos",
@@ -620,10 +626,10 @@
       "hit": 0.609375
      },
      "model": {
-      "txt": "model has UTAH losing by 6.3 vs a +11.5 line",
+      "txt": "model has UTAH losing by 8.8 vs a +12.5 line",
       "agree": true
      },
-     "score": 4.86
+     "score": 4.36
     },
     {
      "id": "side:bounce_back",
@@ -633,7 +639,7 @@
      "fam": "situation",
      "x": "UTAH lost by 35.0 last game",
      "label": "Team coming off a 15+ point loss",
-     "pick": "UTAH +11.5",
+     "pick": "UTAH +12.5",
      "proof": {
       "label": "No edge yet",
       "cls": "dim",
@@ -642,7 +648,7 @@
       "hit": 0.5281124497991968
      },
      "model": {
-      "txt": "model has UTAH losing by 6.3 vs a +11.5 line",
+      "txt": "model has UTAH losing by 8.8 vs a +12.5 line",
       "agree": true
      },
      "score": 3.16
@@ -653,9 +659,9 @@
      "bet": "team",
      "team": "UTAH",
      "fam": "lead",
-     "x": "BOS has won 8 straight \u00b7 UTAH is a 11.5-point underdog tonight",
+     "x": "BOS has won 8 straight \u00b7 UTAH is a 12.5-point underdog tonight",
      "label": "Road underdog of 10+ against a home favorite that has won 4+ straight",
-     "pick": "UTAH +11.5",
+     "pick": "UTAH +12.5",
      "proof": {
       "label": "Watching \u00b7 small sample",
       "cls": "gold",
@@ -664,10 +670,38 @@
       "hit": 0.5897435897435898
      },
      "model": {
-      "txt": "model has UTAH losing by 6.3 vs a +11.5 line",
+      "txt": "model has UTAH losing by 8.8 vs a +12.5 line",
       "agree": true
      },
      "score": 1.59
+    },
+    {
+     "id": "total:tot_steam_over",
+     "mkt": "total",
+     "bet": "over",
+     "team": null,
+     "fam": "market",
+     "x": "Total moved up 4 since the open (221.5 \u2192 225.5)",
+     "label": "Total moved up 1.5+ since the open",
+     "pick": "Over 225.5",
+     "proof": {
+      "label": "Watching \u00b7 small sample",
+      "cls": "gold",
+      "txt": "16-7 (70%) in 23 past games, 18 since it was registered",
+      "n": 23,
+      "hit": 0.6956521739130435
+     },
+     "model": {
+      "txt": "model total 228.9 leans over",
+      "agree": true
+     },
+     "score": 1.53,
+     "also": [
+      {
+       "label": "Total moved up 4+ points since the open",
+       "proof": "6-1 (86%) in 7 past games, 5 since it was registered"
+      }
+     ]
     },
     {
      "id": "side:lead:fade_win_streak7",
@@ -677,7 +711,7 @@
      "fam": "lead",
      "x": "BOS has won 8 straight",
      "label": "Team facing an opponent on a 7+ game winning streak",
-     "pick": "UTAH +11.5",
+     "pick": "UTAH +12.5",
      "proof": {
       "label": "No edge yet",
       "cls": "dim",
@@ -686,32 +720,10 @@
       "hit": 0.6
      },
      "model": {
-      "txt": "model has UTAH losing by 6.3 vs a +11.5 line",
+      "txt": "model has UTAH losing by 8.8 vs a +12.5 line",
       "agree": true
      },
      "score": 1.42
-    },
-    {
-     "id": "total:tot_steam_over",
-     "mkt": "total",
-     "bet": "over",
-     "team": null,
-     "fam": "market",
-     "x": "Total moved up 3 since the open (221.5 \u2192 224.5)",
-     "label": "Total moved up 1.5+ since the open",
-     "pick": "Over 224.5",
-     "proof": {
-      "label": "Watching \u00b7 small sample",
-      "cls": "gold",
-      "txt": "16-7 (70%) in 23 past games, 18 since it was registered",
-      "n": 23,
-      "hit": 0.6956521739130435
-     },
-     "model": {
-      "txt": "model total 226.3 leans over",
-      "agree": true
-     },
-     "score": 1.28
     },
     {
      "id": "side:revenge",
@@ -721,7 +733,7 @@
      "fam": "h2h",
      "x": "UTAH lost the last meeting 119-129 (2025-12-31)",
      "label": "Team that lost the last meeting (revenge spot)",
-     "pick": "UTAH +11.5",
+     "pick": "UTAH +12.5",
      "proof": {
       "label": "No edge yet",
       "cls": "dim",
@@ -730,7 +742,7 @@
       "hit": 0.5090777051561365
      },
      "model": {
-      "txt": "model has UTAH losing by 6.3 vs a +11.5 line",
+      "txt": "model has UTAH losing by 8.8 vs a +12.5 line",
       "agree": true
      },
      "score": 0.77
@@ -743,7 +755,7 @@
      "fam": "streak",
      "x": "BOS has won 8 straight",
      "label": "Team on a 4+ game winning streak",
-     "pick": "BOS -11.5",
+     "pick": "BOS -12.5",
      "proof": {
       "label": "No edge yet",
       "cls": "dim",
@@ -752,32 +764,32 @@
       "hit": 0.4357976653696498
      },
      "model": {
-      "txt": "model has BOS by 6.3 vs a -11.5 line",
+      "txt": "model has BOS by 8.8 vs a -12.5 line",
       "agree": false
      },
      "score": 0.4
     },
     {
-     "id": "side:steam_against",
+     "id": "side:lead:road_dog",
      "mkt": "side",
      "bet": "team",
-     "team": "BOS",
-     "fam": "market",
-     "x": "Line moved 2 away from BOS since the open",
-     "label": "Team the line moved against by 1+ point since the open (contrarian)",
-     "pick": "BOS -11.5",
+     "team": "UTAH",
+     "fam": "lead",
+     "x": "UTAH is a 12.5-point underdog tonight",
+     "label": "Road underdog (fading the home favorite)",
+     "pick": "UTAH +12.5",
      "proof": {
       "label": "No edge yet",
       "cls": "dim",
-      "txt": "25-39 (39%) in 64 past games, 44 since it was registered",
-      "n": 64,
-      "hit": 0.390625
+      "txt": "411-393 (51%) in 804 past games, 43 since it was registered",
+      "n": 804,
+      "hit": 0.5111940298507462
      },
      "model": {
-      "txt": "model has BOS by 6.3 vs a -11.5 line",
-      "agree": false
+      "txt": "model has UTAH losing by 8.8 vs a +12.5 line",
+      "agree": true
      },
-     "score": 0.37
+     "score": 0.13
     }
    ],
    "n": 10,
@@ -788,9 +800,9 @@
     "bet": "team",
     "team": "UTAH",
     "fam": "market",
-    "x": "Line moved 2 toward UTAH since the open",
+    "x": "Line moved 1 toward UTAH since the open",
     "label": "Team the line moved toward by 1+ point since the open (steam)",
-    "pick": "UTAH +11.5",
+    "pick": "UTAH +12.5",
     "proof": {
      "label": "Holding \u00b7 Consider",
      "cls": "pos",
@@ -799,10 +811,10 @@
      "hit": 0.609375
     },
     "model": {
-     "txt": "model has UTAH losing by 6.3 vs a +11.5 line",
+     "txt": "model has UTAH losing by 8.8 vs a +12.5 line",
      "agree": true
     },
-    "score": 4.86
+    "score": 4.36
    }
   },
   "401910137": {
@@ -1569,7 +1581,7 @@
       "hit": 0.5248447204968945
      },
      "model": {
-      "txt": "model has MIL by -6.1: right on the number",
+      "txt": "model has MIL by -7: right on the number",
       "agree": null
      },
      "score": 1.62
@@ -1591,7 +1603,7 @@
       "hit": 0.5148063781321185
      },
      "model": {
-      "txt": "model has PHX by 6.1: right on the number",
+      "txt": "model has PHX by 7: right on the number",
       "agree": null
      },
      "score": 1.02
@@ -1613,7 +1625,7 @@
       "hit": 0.5090777051561365
      },
      "model": {
-      "txt": "model has PHX by 6.1: right on the number",
+      "txt": "model has PHX by 7: right on the number",
       "agree": null
      },
      "score": 0.47
@@ -1635,7 +1647,7 @@
       "hit": 0.4988179669030733
      },
      "model": {
-      "txt": "model has MIL by -6.1: right on the number",
+      "txt": "model has MIL by -7: right on the number",
       "agree": null
      },
      "score": 0.25
@@ -1660,7 +1672,7 @@
      "hit": 0.5248447204968945
     },
     "model": {
-     "txt": "model has MIL by -6.1: right on the number",
+     "txt": "model has MIL by -7: right on the number",
      "agree": null
     },
     "score": 1.62
