@@ -45898,7 +45898,7 @@
       "book": "betrivers",
       "fair_p": 0.3592,
       "close_p": 0.3531,
-      "result": null,
+      "result": "void",
       "shop": {
        "median": 2.7,
        "gain": 0.0556,
@@ -45915,10 +45915,10 @@
     "note": "2.4% edge vs 3-book consensus",
     "group": null,
     "issue": null,
-    "status": "open",
-    "payout": null,
-    "profit": null,
-    "settled": null,
+    "status": "push",
+    "payout": 5.0,
+    "profit": 0.0,
+    "settled": "2026-12-18T18:04:14Z",
     "shadow": {
      "newsroom": {
       "hold": false,
@@ -45928,7 +45928,33 @@
       "hold": false,
       "final": true
      }
-    }
+    },
+    "review": {
+     "headline": "PUSH: Voided (no final score)",
+     "final": null,
+     "legs": [
+      {
+       "outcome": "Kiekko-Espoo",
+       "result": "void",
+       "headline": "Voided (no final score)",
+       "final": null,
+       "why": [
+        "No final score was found within the grading window, so the stake was returned.",
+        "We priced it at 36% to hit vs 35% needed to break even at 2.85x (+2.4% expected edge).",
+        "Closing consensus 35% vs 35% implied by our price: we beat the closing line."
+       ],
+       "tags": [
+        "void",
+        "beat-closing-line"
+       ]
+      }
+     ],
+     "tags": [
+      "beat-closing-line",
+      "void"
+     ]
+    },
+    "recap_tried": 1
    },
    {
     "id": "f7ecbc4a",
@@ -47577,6 +47603,84 @@
       "final": false
      }
     }
+   },
+   {
+    "id": "fec0731e",
+    "placed": "2026-12-18T18:04:32Z",
+    "run": 3,
+    "source": "agent",
+    "playbook": "matchup_over",
+    "legs": [
+     {
+      "event_id": "f8d1f260b9ff6b176b16106428da0105",
+      "sport": "basketball_nba",
+      "commence": "2026-12-19T00:40:00Z",
+      "home": "Boston Celtics",
+      "away": "Utah Jazz",
+      "market": "player_threes",
+      "outcome": "Brice Sensabaugh Over",
+      "side": "Over",
+      "player": "Brice Sensabaugh",
+      "player_id": "5105839",
+      "stat": "tpm",
+      "espn_id": "401910136",
+      "point": 1.5,
+      "price": 1.92,
+      "book": "betrivers",
+      "fair_p": 0.5275,
+      "close_p": null,
+      "result": null,
+      "shop": {
+       "median": 1.77,
+       "gain": 0.0847,
+       "n": 8
+      },
+      "look": "day",
+      "model": {
+       "proj": 2.42,
+       "base": 2.49,
+       "minutes": 25.1,
+       "mult": 0.971,
+       "sd": 1.5,
+       "p_model": 0.6371,
+       "p_mkt": 0.5275,
+       "signals": [
+        {
+         "k": "dvp",
+         "v": 1.014,
+         "txt": "BOS gives small forwards +1% threes vs their norm (#11 softest of 30)"
+        },
+        {
+         "k": "sim",
+         "v": 0.964,
+         "txt": "Players with his profile: -4% threes vs BOS (178 close comps)"
+        },
+        {
+         "k": "h2h",
+         "v": 0.929,
+         "txt": "His history vs BOS: 1.0 threes/g in 1 games (-7%)"
+        },
+        {
+         "k": "chances",
+         "v": 0.981,
+         "txt": "BOS games have -2% rebounds up for grabs vs the league (missed shots and extra possessions)"
+        }
+       ]
+      }
+     }
+    ],
+    "dec": 1.92,
+    "stake": 5.0,
+    "ev": 0.0553,
+    "p": 0.5496,
+    "note": "Proj 2.4 vs line 1.5 (norm 2.5, 25 min). Model 64% vs market 53%. BOS gives small forwards +1% threes vs their norm (#11 softest of 30) \u00b7 Players with his profile: -4% threes vs BOS (178 close comps) \u00b7 His history vs BOS: 1.0 threes/g in 1 games (-7%)",
+    "group": null,
+    "issue": null,
+    "status": "open",
+    "payout": null,
+    "profit": null,
+    "settled": null,
+    "shadow": {}
    }
   ],
   "runs": [
@@ -47672,11 +47776,11 @@
    "clv_gate": false
   },
   "value_dog": {
-   "bets": 50,
-   "staked": 250.0,
+   "bets": 51,
+   "staked": 255.0,
    "profit": 0.8899999999999988,
-   "clv_n": 50,
-   "clv_sum": 0.39874269999999934,
+   "clv_n": 51,
+   "clv_sum": 0.40507769999999954,
    "tags": {
     "blowout": {
      "n": 7,
@@ -47694,7 +47798,7 @@
      "lost": 23
     },
     "beat-closing-line": {
-     "n": 27,
+     "n": 28,
      "won": 9,
      "lost": 16
     },
@@ -47709,7 +47813,7 @@
      "lost": 0
     },
     "void": {
-     "n": 6,
+     "n": 7,
      "won": 0,
      "lost": 0
     },
@@ -47959,19 +48063,19 @@
  },
  "sports": {
   "basketball_nba": {
-   "last_scanned": "2026-12-18T17:00:58Z",
+   "last_scanned": "2026-12-18T18:03:50Z",
    "bets": 95.0,
    "staked": 496.16999999999996,
    "profit": -51.02
   },
   "icehockey_nhl": {
-   "last_scanned": "2026-12-18T17:00:59Z",
+   "last_scanned": "2026-12-18T18:03:51Z",
    "bets": 10.0,
    "staked": 59.01,
    "profit": -28.98
   },
   "americanfootball_nfl": {
-   "last_scanned": "2026-12-18T17:00:59Z",
+   "last_scanned": "2026-12-18T18:03:51Z",
    "bets": 1.0,
    "staked": 5.0,
    "profit": -5.0
@@ -47980,13 +48084,13 @@
    "last_scanned": "2026-10-28T20:12:46Z"
   },
   "americanfootball_ncaaf": {
-   "last_scanned": "2026-12-18T17:01:00Z",
+   "last_scanned": "2026-12-18T18:03:52Z",
    "bets": 8.0,
    "staked": 42.629999999999995,
    "profit": -29.89
   },
   "soccer_italy_serie_a": {
-   "last_scanned": "2026-12-18T17:00:58Z",
+   "last_scanned": "2026-12-18T18:03:50Z",
    "bets": 2.0,
    "staked": 10.0,
    "profit": 29.229999999999997
@@ -48004,7 +48108,7 @@
    "last_scanned": "2026-12-18T15:00:50Z"
   },
   "soccer_usa_mls": {
-   "last_scanned": "2026-12-18T17:01:00Z",
+   "last_scanned": "2026-12-18T18:03:52Z",
    "bets": 3.0,
    "staked": 15.0,
    "profit": -15.0
@@ -48031,10 +48135,10 @@
    "last_scanned": "2026-12-18T17:47:24Z"
   },
   "mma_mixed_martial_arts": {
-   "last_scanned": "2026-12-18T17:00:59Z"
+   "last_scanned": "2026-12-18T18:03:51Z"
   },
   "soccer_spain_la_liga": {
-   "last_scanned": "2026-12-18T17:00:59Z",
+   "last_scanned": "2026-12-18T18:03:51Z",
    "bets": 4.0,
    "staked": 20.0,
    "profit": 6.289999999999999
@@ -48046,7 +48150,7 @@
    "profit": 0.0
   },
   "soccer_germany_bundesliga": {
-   "last_scanned": "2026-12-18T17:00:58Z",
+   "last_scanned": "2026-12-18T18:03:51Z",
    "bets": 2.0,
    "staked": 10.0,
    "profit": 11.5
@@ -48061,13 +48165,13 @@
    "last_scanned": "2026-10-29T23:54:28Z"
   },
   "soccer_epl": {
-   "last_scanned": "2026-12-18T17:00:59Z",
+   "last_scanned": "2026-12-18T18:03:51Z",
    "bets": 6.0,
    "staked": 30.0,
    "profit": -8.0
   },
   "basketball_ncaab": {
-   "last_scanned": "2026-12-18T17:00:58Z",
+   "last_scanned": "2026-12-18T18:03:51Z",
    "bets": 76.0,
    "staked": 437.69000000000005,
    "profit": -27.27
@@ -48115,7 +48219,7 @@
    "last_scanned": "2026-12-18T13:45:53Z"
   },
   "cricket_test_match": {
-   "last_scanned": "2026-12-18T17:00:59Z"
+   "last_scanned": "2026-12-18T18:03:52Z"
   },
   "soccer_spain_copa_del_rey": {
    "last_scanned": "2026-12-17T03:38:20Z"
@@ -48125,8 +48229,8 @@
   },
   "icehockey_liiga": {
    "last_scanned": "2026-12-18T17:30:54Z",
-   "bets": 7.0,
-   "staked": 35.0,
+   "bets": 8.0,
+   "staked": 40.0,
    "profit": 0.0
   },
   "soccer_uefa_champs_league_women": {
@@ -48184,7 +48288,7 @@
    "last_scanned": "2026-12-07T17:00:38Z"
   },
   "soccer_england_league2": {
-   "last_scanned": "2026-12-18T16:45:32Z"
+   "last_scanned": "2026-12-18T18:03:51Z"
   },
   "soccer_greece_super_league": {
    "last_scanned": "2026-12-18T15:57:16Z",
@@ -48281,21 +48385,6 @@
   }
  },
  "journal": [
-  {
-   "ts": "2026-12-12T07:37:51Z",
-   "kind": "result",
-   "text": "LOST -$5.00: Lamar Cardinals @ +685 (Polymarket) \u2014 LOST: Lamar Cardinals lost by 27 [blowout, lost-closing-line, underdog-lost]"
-  },
-  {
-   "ts": "2026-12-12T07:37:51Z",
-   "kind": "result",
-   "text": "LOST -$5.00: New York Islanders @ +350 (BetMGM) \u2014 LOST: New York Islanders lost by 1 [beat-closing-line, near-miss, underdog-lost]"
-  },
-  {
-   "ts": "2026-12-12T07:37:58Z",
-   "kind": "scan",
-   "text": "Scanned soccer_germany_bundesliga (8), soccer_italy_serie_a (6), americanfootball_nfl (9), soccer_epl (9), basketball_nba (8), soccer_spain_la_liga (7), basketball_ncaab (91), icehockey_nhl (13), mma_mixed_martial_arts (24), soccer_austria_bundesliga (5), americanfootball_ncaaf (1), soccer_usa_mls (2), cricket_odi (1) for 39 credits. Placed 1: UCF Knights @ +685 (Kalshi) Equity $108.67."
-  },
   {
    "ts": "2026-12-12T10:02:07Z",
    "kind": "props",
@@ -49780,6 +49869,21 @@
    "ts": "2026-12-18T17:45:49Z",
    "kind": "research",
    "text": "Research refresh for Fri Dec 18: 12 games, 286 players projected, lineups for 12 games."
+  },
+  {
+   "ts": "2026-12-18T18:02:35Z",
+   "kind": "research",
+   "text": "Research refresh for Fri Dec 18: 12 games, 286 players projected, lineups for 12 games."
+  },
+  {
+   "ts": "2026-12-18T18:04:14Z",
+   "kind": "result",
+   "text": "PUSH $0.00: Kiekko-Espoo -1.5 @ +185 (BetRivers) \u2014 PUSH: Voided (no final score) [beat-closing-line, void]"
+  },
+  {
+   "ts": "2026-12-18T18:04:32Z",
+   "kind": "props",
+   "text": "NBA matchups: 12 games, strongest spots: Karl-Anthony Towns ra +17% vs WSH; Karl-Anthony Towns pra +16% vs WSH; Jalen Brunson ast +16% vs WSH. Bought prop odds for NY@WSH (ra, pra, ast, tpm, team totals), SAC@NO (ast, ra, pra, tpm, team totals), HOU@MEM (ra, tpm, pra, ast, team totals), OKC@CHA (ra, pra, ast, tpm, team totals), CHI@SA (ast, pra, ra, tpm, team totals), LAC@MIA (ast, ra, pra, tpm, team totals), PHX@MIL (ast, ra, pra, tpm, team totals), UTAH@BOS (pra, ast, ra, tpm, team totals), LAL@MIN (ast, tpm, pra, ra, team totals), CLE@DET (ra, ast, pra, tpm, team totals), ORL@BKN (ra, pra, ast, tpm, team totals), GS@TOR (ra, ast, pra, tpm, team totals) (62 credits). Placed 1: Brice Sensabaugh Over 1.5 @ -109 (BetRivers)"
   }
  ],
  "learned_ids": [
@@ -50018,20 +50122,21 @@
   "63a5cef9",
   "bc12068c",
   "89a2b2cf",
-  "5d7514ea"
+  "5d7514ea",
+  "7f3ea654"
  ],
  "strategist": null,
- "updated": "2026-12-18T17:47:25Z",
+ "updated": "2026-12-18T18:05:40Z",
  "stats": {
-  "bets": 236,
+  "bets": 237,
   "won": 70,
   "lost": 152,
-  "shop_n": 181,
+  "shop_n": 182,
   "shop_avg": 0.0762,
-  "push": 14,
-  "staked": 1292.6,
+  "push": 15,
+  "staked": 1297.6,
   "profit": -152.87,
-  "roi": -0.1183,
+  "roi": -0.1178,
   "clv": 0.0094,
   "clv_n": 228,
   "clv_no_close": 12,
@@ -50041,7 +50146,7 @@
  },
  "weights": {
   "value_fav": 1.074,
-  "value_dog": 1.03,
+  "value_dog": 1.029,
   "longshot": 0.844,
   "arb": 1.098,
   "parlay_ev": 1.0,
@@ -50051,7 +50156,7 @@
  "paused": [
   "matchup_under"
  ],
- "dry_scans": 84,
+ "dry_scans": 85,
  "scorecard": {
   "run": 3,
   "current": {
@@ -50088,19 +50193,19 @@
     "profit": -28.5,
     "roi": -0.4385,
     "clv": -0.0035,
-    "open": 2,
+    "open": 3,
     "paused": false
    },
    "value_dog": {
-    "bets": 38,
+    "bets": 39,
     "won": 12,
     "lost": 20,
-    "push": 6,
-    "staked": 190.0,
+    "push": 7,
+    "staked": 195.0,
     "profit": 35.99,
-    "roi": 0.1894,
+    "roi": 0.1846,
     "clv": 0.014,
-    "open": 2,
+    "open": 1,
     "paused": false
    },
    "value_fav": {
@@ -50150,7 +50255,7 @@
     "profit": -9.3,
     "roi": -0.0775,
     "clv": -0.009,
-    "open": 2,
+    "open": 3,
     "paused": false
    },
    "matchup_under": {
@@ -50166,15 +50271,15 @@
     "paused": true
    },
    "value_dog": {
-    "bets": 50,
+    "bets": 51,
     "won": 14,
     "lost": 30,
-    "push": 6,
-    "staked": 250.0,
+    "push": 7,
+    "staked": 255.0,
     "profit": 0.89,
-    "roi": 0.0036,
+    "roi": 0.0035,
     "clv": 0.0083,
-    "open": 2,
+    "open": 1,
     "paused": false
    },
    "value_fav": {
