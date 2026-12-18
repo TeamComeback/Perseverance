@@ -1,72 +1,9 @@
 {
  "month": "2026-12-01",
- "remaining": 95234,
- "used": 4766,
- "runs": 82,
+ "remaining": 95227,
+ "used": 4773,
+ "runs": 84,
  "log": [
-  {
-   "ts": "2026-12-18T05:45:26Z",
-   "ep": "/sports",
-   "cost": 0,
-   "rem": 95283,
-   "job": "scan"
-  },
-  {
-   "ts": "2026-12-18T05:45:26Z",
-   "ep": "/sports/americanfootball_ncaaf/events",
-   "cost": 0,
-   "rem": 95283,
-   "job": "scan"
-  },
-  {
-   "ts": "2026-12-18T05:45:26Z",
-   "ep": "/sports/americanfootball_nfl/events",
-   "cost": 0,
-   "rem": 95283,
-   "job": "scan"
-  },
-  {
-   "ts": "2026-12-18T05:45:26Z",
-   "ep": "/sports/basketball_nba/events",
-   "cost": 0,
-   "rem": 95283,
-   "job": "scan"
-  },
-  {
-   "ts": "2026-12-18T05:45:27Z",
-   "ep": "/sports/basketball_ncaab/events",
-   "cost": 0,
-   "rem": 95283,
-   "job": "scan"
-  },
-  {
-   "ts": "2026-12-18T05:45:27Z",
-   "ep": "/sports/handball_germany_bundesliga/events",
-   "cost": 0,
-   "rem": 95283,
-   "job": "scan"
-  },
-  {
-   "ts": "2026-12-18T05:45:27Z",
-   "ep": "/sports/icehockey_mestis/events",
-   "cost": 0,
-   "rem": 95283,
-   "job": "scan"
-  },
-  {
-   "ts": "2026-12-18T05:45:27Z",
-   "ep": "/sports/icehockey_nhl/events",
-   "cost": 0,
-   "rem": 95283,
-   "job": "scan"
-  },
-  {
-   "ts": "2026-12-18T05:45:27Z",
-   "ep": "/sports/mma_mixed_martial_arts/events",
-   "cost": 0,
-   "rem": 95283,
-   "job": "scan"
-  },
   {
    "ts": "2026-12-18T05:45:27Z",
    "ep": "/sports/rugbyleague_nrl/events",
@@ -422,6 +359,69 @@
    "ep": "/sports/icehockey_ahl/odds",
    "cost": 3,
    "rem": 95234,
+   "job": "scan"
+  },
+  {
+   "ts": "2026-12-18T06:30:54Z",
+   "ep": "/sports/basketball_nba/odds",
+   "cost": 3,
+   "rem": 95231,
+   "job": "sharp"
+  },
+  {
+   "ts": "2026-12-18T06:30:55Z",
+   "ep": "/sports",
+   "cost": 0,
+   "rem": 95231,
+   "job": "scan"
+  },
+  {
+   "ts": "2026-12-18T06:30:55Z",
+   "ep": "/sports",
+   "cost": 0,
+   "rem": 95231,
+   "job": "scan"
+  },
+  {
+   "ts": "2026-12-18T06:30:55Z",
+   "ep": "/sports/americanfootball_nfl/events",
+   "cost": 0,
+   "rem": 95231,
+   "job": "scan"
+  },
+  {
+   "ts": "2026-12-18T06:30:55Z",
+   "ep": "/sports/soccer_france_coupe_de_france/events",
+   "cost": 0,
+   "rem": 95231,
+   "job": "scan"
+  },
+  {
+   "ts": "2026-12-18T06:30:55Z",
+   "ep": "/sports/soccer_spl/events",
+   "cost": 0,
+   "rem": 95231,
+   "job": "scan"
+  },
+  {
+   "ts": "2026-12-18T06:30:56Z",
+   "ep": "/sports/soccer_uefa_champs_league/events",
+   "cost": 0,
+   "rem": 95231,
+   "job": "scan"
+  },
+  {
+   "ts": "2026-12-18T06:30:56Z",
+   "ep": "/sports/soccer_france_coupe_de_france/odds",
+   "cost": 2,
+   "rem": 95229,
+   "job": "scan"
+  },
+  {
+   "ts": "2026-12-18T06:30:56Z",
+   "ep": "/sports/soccer_spl/odds",
+   "cost": 2,
+   "rem": 95227,
    "job": "scan"
   }
  ],
@@ -4170,17 +4170,38 @@
    "cost": 3,
    "rem": 95234,
    "job": "scan"
+  },
+  {
+   "ts": "2026-12-18T06:30:54Z",
+   "ep": "/sports/basketball_nba/odds",
+   "cost": 3,
+   "rem": 95231,
+   "job": "sharp"
+  },
+  {
+   "ts": "2026-12-18T06:30:56Z",
+   "ep": "/sports/soccer_france_coupe_de_france/odds",
+   "cost": 2,
+   "rem": 95229,
+   "job": "scan"
+  },
+  {
+   "ts": "2026-12-18T06:30:56Z",
+   "ep": "/sports/soccer_spl/odds",
+   "cost": 2,
+   "rem": 95227,
+   "job": "scan"
   }
  ],
  "ext": [],
- "own_month": 4666,
+ "own_month": 4673,
  "external_month": 0,
  "monthly": 20000,
  "reserve": 300,
  "jobs_cycle": {
   "backtest": 3982,
-  "sharp": 66,
-  "scan": 442,
+  "sharp": 69,
+  "scan": 446,
   "props": 35,
   "orion": 137,
   "shadowmk": 4
@@ -4214,19 +4235,19 @@
  "cycle_end": "2027-01-01T00:00:00Z",
  "backtest_cap": 20000,
  "jobs_day": {
-  "scan": 61,
-  "sharp": 3
+  "scan": 65,
+  "sharp": 6
  },
- "sharp_used": 66,
+ "sharp_used": 69,
  "sharp_cap": 3000,
  "day": "2026-12-18",
  "days_left": 14,
  "day_budget": 5431,
- "spent_today": 61,
- "units_today": 8,
+ "spent_today": 65,
+ "units_today": 10,
  "set_aside": 0,
  "ext_rate": 0.0,
  "allowance": 400,
  "locked": false,
- "updated": "2026-12-18T06:15:33Z"
+ "updated": "2026-12-18T06:30:56Z"
 }
