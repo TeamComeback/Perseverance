@@ -588,6 +588,24 @@
    "source": "VSiN, Steve Makinen NBA trends, 2026-11-11 (https://vsin.com/nba/steve-makinens-nba-betting-trends-and-best-bets-for-wednesday-november-11/); condition read from a page summary, streak wording unverified",
    "why": "Nobody wants to back a team in freefall, so the number gets inflated past its real gap",
    "added": "2026-12-13"
+  },
+  {
+   "id": "total:lead:tot_up_fade_under",
+   "mkt": "total",
+   "bet": "under",
+   "when": [
+    [
+     "tot_move",
+     "ge",
+     0.5
+    ]
+   ],
+   "label": "Total raised at least half a point since the open (fade the move, bet the under)",
+   "mech": "market",
+   "fam": "lead",
+   "source": "VSiN, Steve Makinen NBA trends Saturday December 20 (https://vsin.com/nba/steve-makinens-nba-betting-trends-and-best-bets-for-saturday-december-20/); line-movement condition read from a page summary, 0.5 threshold is my reading of 'raised'",
+   "why": "Late total increases can overshoot true scoring expectation, so the posted number carries inflated inside-the-move value for the under.",
+   "added": "2026-12-19"
   }
  ]
 }
