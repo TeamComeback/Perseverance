@@ -34,6 +34,9 @@ try {
   const S = ST.slate([1, 2, 3].map(i => ({espn_id: "g" + i, case: {for: [{tag: "league pattern", t: "Same everywhere.", w: 1}, {tag: "recent form", t: "Form " + i, w: 2}], against: []}})));
   const t = ST.tell({espn_id: "g1", case: {for: [{tag: "league pattern", t: "Same everywhere.", w: 1}, {tag: "recent form", t: "Form 1", w: 2}], against: []}}, S);
   S.notes.length === 1 && t.case.for.length === 1 && t.lead === "Form 1" ? ok("story.js: repeats become slate notes") : bad("story.js: slate notes");
+  const S2 = ST.slate([]), card = i => ({espn_id: "g" + i, case: {for: [{tag: "second market", t: "Same opener.", w: 3}, {tag: "recent form", t: "Form " + i, w: 1}], against: []}});
+  const two = [ST.apply(card(1), S2), ST.apply(card(2), S2)];
+  two[0].story.lead === "Same opener." && two[1].story.lead === "Form 2" ? ok("story.js: a taken opener is not repeated") : bad("story.js: repeated opener");
 } catch (e) { bad("2c: " + e.message); }
 
 console.log("2b. settled-bet analysis is unique per leg");

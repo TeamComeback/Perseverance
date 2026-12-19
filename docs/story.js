@@ -89,6 +89,8 @@ function recMult(R, s, tag) {
   return Math.max(0.75, Math.min(1.3, 1 + 4 * d));
 }
 
+const LEADS = new WeakMap();   // slate -> opening lines already taken by an earlier card (kept out of best.json)
+
 function tell(c, S) {
   if (!c || !c.case) return null;
   S = S || {n: 0, share: {}, notes: []};
@@ -99,7 +101,9 @@ function tell(c, S) {
   }).sort((a, b) => (a.common - b.common) || (b.s - a.s));
   // up to 5 for and 4 against are shown, as before; reasons most cards share go last and are the first to fold
   const F = prep("f", all(c, "for")).slice(0, 5), A = prep("a", all(c, "against")).slice(0, 4);
-  const top = F.find(b => !b.common && b.tag !== "the numbers") || F.find(b => !b.common) || F[0] || null;
+  // no two cards open with the same line while the later one has another reason to lead with
+  const used = LEADS.get(S), free = b => !used || !used.has(b.t);
+  const top = F.find(b => free(b) && !b.common && b.tag !== "the numbers") || F.find(b => free(b) && !b.common) || F.find(free) || F[0] || null;
   const risk = A.find(b => !b.common) || A[0] || null;
   const angle = top ? (ANGLE[top.tag] || "Model") : "Price";
   const shared = all(c, "for").concat(all(c, "against")).filter(b => notes.has(b.t)).length;
@@ -120,6 +124,7 @@ function verdict(st, tier) {
 function apply(x, S, tier) {
   const st = tell(x, S);
   if (!st) return x;
+  if (S && st.lead) LEADS.set(S, (LEADS.get(S) || new Set()).add(st.lead));
   x.case = st.case;
   x.story = {angle: st.angle, lead: st.lead, lead_tag: st.lead_tag, risk: st.risk, risk_tag: st.risk_tag, shared: st.shared};
   x.verdict = verdict(st, tier || x.tier);
