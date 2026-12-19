@@ -458,6 +458,7 @@ function corrTable(M, mar, tot, n) {
   // why this run happened (set by the agent), and SIM_TEST=1 keeps test runs out of the day's log
   const TEST = !!process.env.SIM_TEST;
   const run = {ts: out.updated, why: process.env.SIM_REASON || "scheduled refresh", games: {}};
+  if (process.env.GITHUB_RUN_ID) run.job = process.env.GITHUB_RUN_ID;   // one agent pass can sim twice (refresh, then the prop wave)
   const lastRun = (day.runs || []).slice(-1)[0] || null;
   const log = read("sims_log.json", {pending: {}, graded: {}, agg: {}});
   // today's market: game lines from the agent's last scan, prop lines it priced (line history)
