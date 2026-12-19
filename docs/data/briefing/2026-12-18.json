@@ -221,9 +221,9 @@
    "conv": 40,
    "tier": "Pass",
    "p": 0.529,
-   "p_sim": 0.652,
+   "p_sim": 0.669,
    "p_mkt": 0.499,
-   "p_kalshi": 0.487,
+   "p_kalshi": null,
    "ev": -0.001,
    "verdict": "Pass \u00b7 Matchup story: matchup and Vegas line up; main risk: teammate out.",
    "home": "CHA",
@@ -234,14 +234,14 @@
    "opp": "OKC",
    "stat": "pts",
    "proj": 14.8,
-   "sim": 15.3,
+   "sim": 15,
    "ob_ind": 15.5,
    "avg10": 15.9,
    "minutes": 30.0,
    "for": [
     {
      "tag": "blowout",
-     "t": "Blowout risk: 40% of sims end 15+ points apart, when starters sit late.",
+     "t": "Blowout risk: 39% of sims end 15+ points apart, when starters sit late.",
      "rec": [
       2110,
       1931
@@ -273,7 +273,7 @@
     },
     {
      "tag": "the numbers",
-     "t": "Sim average 15.3, projection 14.8 against a line of 17.5; under in 65% of 10,000 simulated games.",
+     "t": "Sim average 15, projection 14.8 against a line of 17.5; under in 67% of 10,000 simulated games.",
      "rec": null
     }
    ],
@@ -304,7 +304,7 @@
     },
     {
      "tag": "game script",
-     "t": "Game script: the sim has CHA losing by 5.4 on average. He goes under in 77% of sims where CHA loses by 10+ (41% of games) but 53% when CHA wins by 10+ (18%).",
+     "t": "Game script: the sim has CHA losing by 5.4 on average. He goes under in 78% of sims where CHA loses by 10+ (41% of games) but 56% when CHA wins by 10+ (17%).",
      "rec": null
     }
    ],
@@ -337,7 +337,7 @@
    "market": {
     "open": 17.5,
     "now": 17.5,
-    "kalshi": 0.487
+    "kalshi": null
    },
    "started": false,
    "published": {
@@ -1279,9 +1279,9 @@
    "conv": 37,
    "tier": "Pass",
    "p": 0.535,
-   "p_sim": 0.618,
+   "p_sim": 0.643,
    "p_mkt": 0.508,
-   "p_kalshi": 0.536,
+   "p_kalshi": 0.544,
    "ev": -0.01,
    "verdict": "Pass \u00b7 Spot story: tonight's spot and Vegas line up; main risk: game script.",
    "home": "DET",
@@ -1291,20 +1291,12 @@
    "team": "DET",
    "opp": "CLE",
    "stat": "pts",
-   "proj": 14.5,
-   "sim": 14.9,
+   "proj": 14.4,
+   "sim": 14.5,
    "ob_ind": 15.5,
    "avg10": 16.5,
-   "minutes": 31.3,
+   "minutes": 31.0,
    "for": [
-    {
-     "tag": "blowout",
-     "t": "Blowout risk: 37% of sims end 15+ points apart, when starters sit late.",
-     "rec": [
-      2110,
-      1931
-     ]
-    },
     {
      "tag": "tonight's spot",
      "t": "Against CLE: 8 of 10 under 16.5 (80% vs 50% lately).",
@@ -1315,7 +1307,7 @@
     },
     {
      "tag": "Vegas",
-     "t": "Vegas team total -5 vs model.",
+     "t": "Vegas team total -6 vs model.",
      "rec": [
       645,
       645
@@ -1323,7 +1315,7 @@
     },
     {
      "tag": "the numbers",
-     "t": "Sim average 14.9, projection 14.5 against a line of 16.5; under in 62% of 10,000 simulated games.",
+     "t": "Sim average 14.5, projection 14.4 against a line of 16.5; under in 64% of 10,000 simulated games.",
      "rec": null
     }
    ],
@@ -1354,14 +1346,14 @@
     },
     {
      "tag": "game script",
-     "t": "Game script: the sim has DET winning by 1.9 on average. He goes under in 74% of sims where DET loses by 10+ (24% of games) but 56% when DET wins by 10+ (32%).",
+     "t": "Game script: the sim has DET even on average. He goes under in 77% of sims where DET loses by 10+ (30% of games) but 58% when DET wins by 10+ (27%).",
      "rec": null
     }
    ],
    "story": {
     "angle": "Spot",
     "lead": "Against CLE: 8 of 10 under 16.5 (80% vs 50% lately).",
-    "risk": "Game script: the sim has DET winning by 1.9 on average. He goes under in 74% of sims where DET loses by 10+ (24% of games) but 56% when DET wins by 10+ (32%)."
+    "risk": "Game script: the sim has DET even on average. He goes under in 77% of sims where DET loses by 10+ (30% of games) but 58% when DET wins by 10+ (27%)."
    },
    "play_to": {
     "floor_dec": 1.869,
@@ -1382,9 +1374,9 @@
      "pid": "4395702",
      "name": "Isaiah Joe",
      "team": "DET",
-     "status": "Questionable",
+     "status": "Ques",
      "self": false,
-     "min": 31.3
+     "min": 31.0
     },
     {
      "pid": "4278562",
@@ -1398,13 +1390,13 @@
    "kill": [
     "The line reaching 15.5",
     "The price at 16.5 going past \u2212115",
-    "A change in Isaiah Joe (questionable): the model re-prices on the next run",
+    "A change in Isaiah Joe (ques): the model re-prices on the next run",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 16.5,
     "now": 16.5,
-    "kalshi": 0.536
+    "kalshi": 0.544
    },
    "started": false,
    "published": {
@@ -2939,14 +2931,6 @@
      ]
     },
     {
-     "tag": "blowout",
-     "t": "Blowout risk: 38% of sims end 15+ points apart, when starters sit late.",
-     "rec": [
-      2110,
-      1931
-     ]
-    },
-    {
      "tag": "cushion",
      "t": "Room to spare: he stayed under even 12.5 in 7 of his last 10.",
      "rec": [
@@ -3073,9 +3057,9 @@
    "conv": 37,
    "tier": "Pass",
    "p": 0.502,
-   "p_sim": 0.533,
+   "p_sim": 0.538,
    "p_mkt": 0.479,
-   "p_kalshi": 0.484,
+   "p_kalshi": null,
    "ev": -0.011,
    "verdict": "Pass \u00b7 Form story: recent form and game script line up; main risk: teammate out.",
    "home": "TOR",
@@ -3086,7 +3070,7 @@
    "opp": "GS",
    "stat": "pts",
    "proj": 16.4,
-   "sim": 18.1,
+   "sim": 18,
    "ob_ind": 18.5,
    "avg10": 15,
    "minutes": 30.3,
@@ -3117,7 +3101,7 @@
     },
     {
      "tag": "game script",
-     "t": "Game script: the sim has TOR losing by 10.9 on average. He goes under in 65% of sims where TOR loses by 10+ (55% of games) but 40% when it stays within 9 (35%).",
+     "t": "Game script: the sim has TOR losing by 9.4 on average. He goes under in 65% of sims where TOR loses by 10+ (50% of games) but 44% when it stays within 9 (38%).",
      "rec": null
     },
     {
@@ -3197,7 +3181,7 @@
    "market": {
     "open": 18.5,
     "now": 18.5,
-    "kalshi": 0.484
+    "kalshi": null
    },
    "started": false,
    "published": {
@@ -3236,7 +3220,7 @@
    "p": 0.497,
    "p_sim": 0.63,
    "p_mkt": 0.473,
-   "p_kalshi": 0.462,
+   "p_kalshi": 0.46,
    "ev": -0.01,
    "verdict": "Pass \u00b7 Form story: recent form and cushion line up; main risk: matchup.",
    "home": "MIA",
@@ -3345,7 +3329,7 @@
      "pid": "4066648",
      "name": "Rui Hachimura",
      "team": "LAC",
-     "status": "Day-To-Day",
+     "status": "Questionable",
      "self": false,
      "min": 25.6
     },
@@ -3353,7 +3337,7 @@
      "pid": "3936099",
      "name": "Derrick Jones Jr.",
      "team": "LAC",
-     "status": "Day-To-Day",
+     "status": "Questionable",
      "self": false,
      "min": 24.5
     }
@@ -3361,13 +3345,13 @@
    "kill": [
     "The line reaching 7.5",
     "The price at 8.5 going past +101",
-    "A change in Rui Hachimura (day-to-day), Derrick Jones Jr. (day-to-day): the model re-prices on the next run",
+    "A change in Rui Hachimura (questionable), Derrick Jones Jr. (questionable): the model re-prices on the next run",
     "His minutes projection falling 15% or more"
    ],
    "market": {
     "open": 9.5,
     "now": 8.5,
-    "kalshi": 0.462
+    "kalshi": 0.46
    },
    "started": false,
    "published": {
@@ -3515,29 +3499,29 @@
   "g|401910139|spread|away": {
    "key": "g|401910139|spread|away",
    "kind": "spread",
-   "label": "GS -3.5 (GS @ TOR)",
+   "label": "GS -2.5 (GS @ TOR)",
    "espn_id": "401910139",
    "game": "GS @ TOR",
    "start": "2026-12-19T00:00Z",
    "side": "away",
-   "point": -3.5,
-   "dec": 1.97,
-   "am": -103,
-   "conv": 38,
+   "point": -2.5,
+   "dec": 1.86,
+   "am": -116,
+   "conv": 35,
    "tier": "Pass",
-   "p": 0.505,
-   "p_sim": 0.692,
-   "p_mkt": 0.484,
+   "p": 0.53,
+   "p_sim": 0.681,
+   "p_mkt": 0.513,
    "p_kalshi": null,
-   "ev": -0.005,
-   "verdict": "Pass \u00b7 Model story: simulation and who's out line up.",
+   "ev": -0.014,
+   "verdict": "Pass \u00b7 Role story: who's out and simulation line up.",
    "home": "TOR",
    "away": "GS",
-   "why": "Sim: GS by 10.9 on average (GS 119.4, TOR 108.5) \u00b7 GS -3.5 covers in 69% of sims vs 48% DraftKings",
+   "why": "Sim: GS by 9.4 on average (GS 117.9, TOR 108.5) \u00b7 GS -2.5 covers in 68% of sims vs 51% DraftKings",
    "for": [
     {
      "tag": "simulation",
-     "t": "Covers in 69% of 10,000 simulated games.",
+     "t": "Covers in 68% of 10,000 simulated games.",
      "rec": [
       3111,
       2726
@@ -3545,7 +3529,7 @@
     },
     {
      "tag": "line move",
-     "t": "The line has moved this way since it opened (-1.5 to 3.5): you're with the money, at a worse number.",
+     "t": "The line has moved this way since it opened (-1.5 to 2.5): you're with the money, at a worse number.",
      "rec": [
       492,
       541
@@ -3559,15 +3543,15 @@
    ],
    "against": [],
    "story": {
-    "angle": "Model",
-    "lead": "Covers in 69% of 10,000 simulated games.",
+    "angle": "Role",
+    "lead": "TOR without Scottie Barnes, Jamison Battle, Collin Murray-Boyles: worth about 4.3 points.",
     "risk": null
    },
    "play_to": {
-    "floor_dec": 1.98,
-    "floor_am": -102,
+    "floor_dec": 1.887,
+    "floor_am": -113,
     "line": null,
-    "next": -4.5
+    "next": -3.5
    },
    "watch": [
     {
@@ -3604,12 +3588,12 @@
     }
    ],
    "kill": [
-    "The line reaching -4.5",
-    "The price at -3.5 going past \u2212102"
+    "The line reaching -3.5",
+    "The price at -2.5 going past \u2212113"
    ],
    "market": {
     "open": null,
-    "now": -3.5,
+    "now": -2.5,
     "kalshi": null
    },
    "started": false,
@@ -3651,7 +3635,7 @@
    "p_mkt": 0.491,
    "p_kalshi": null,
    "ev": -0.031,
-   "verdict": "Pass \u00b7 Model story: simulation and who's out line up.",
+   "verdict": "Pass \u00b7 Role story: who's out and simulation line up.",
    "home": "WSH",
    "away": "NY",
    "why": "Sim: NY by 12.5 on average (NY 115.9, WSH 103.4) \u00b7 NY -9.5 covers in 58% of sims vs 49% DraftKings",
@@ -3680,8 +3664,8 @@
    ],
    "against": [],
    "story": {
-    "angle": "Model",
-    "lead": "Covers in 58% of 10,000 simulated games.",
+    "angle": "Role",
+    "lead": "WSH without Anthony Davis: worth about 3.3 points.",
     "risk": null
    },
    "play_to": {
@@ -4181,7 +4165,7 @@
    "p_mkt": 0.496,
    "p_kalshi": null,
    "ev": -0.035,
-   "verdict": "Pass \u00b7 Model story: simulation carries it; main risk: team model.",
+   "verdict": "Pass \u00b7 Model story: simulation carries it; main risk: who's out.",
    "home": "MIA",
    "away": "LAC",
    "why": "Sim: MIA by 12.9 on average (LAC 108.7, MIA 121.6) \u00b7 MIA -10.5 covers in 56% of sims vs 50% DraftKings",
@@ -4205,20 +4189,20 @@
      ]
     },
     {
-     "tag": "team model",
-     "t": "Team ratings with tonight's lineups make it MIA by 5.1, 5.4 worse than this number.",
+     "tag": "who's out",
+     "t": "MIA without Davion Mitchell, Andrew Wiggins: worth about 2.1 points.",
      "rec": null
     },
     {
-     "tag": "who's out",
-     "t": "MIA without Davion Mitchell, Andrew Wiggins: worth about 2.1 points.",
+     "tag": "team model",
+     "t": "Team ratings with tonight's lineups make it MIA by 5.1, 5.4 worse than this number.",
      "rec": null
     }
    ],
    "story": {
     "angle": "Model",
     "lead": "Covers in 56% of 10,000 simulated games.",
-    "risk": "Team ratings with tonight's lineups make it MIA by 5.1, 5.4 worse than this number."
+    "risk": "MIA without Davion Mitchell, Andrew Wiggins: worth about 2.1 points."
    },
    "play_to": {
     "floor_dec": 1.988,
@@ -4239,7 +4223,7 @@
      "pid": "4066648",
      "name": "Rui Hachimura",
      "team": "LAC",
-     "status": "Day-To-Day",
+     "status": "Questionable",
      "self": false,
      "min": 25.6
     },
@@ -4247,7 +4231,7 @@
      "pid": "3936099",
      "name": "Derrick Jones Jr.",
      "team": "LAC",
-     "status": "Day-To-Day",
+     "status": "Questionable",
      "self": false,
      "min": 24.5
     }
@@ -4255,7 +4239,7 @@
    "kill": [
     "The line reaching -11.5",
     "The price at -10.5 going past \u2212101",
-    "A change in Rui Hachimura (day-to-day), Derrick Jones Jr. (day-to-day): the model re-prices on the next run"
+    "A change in Rui Hachimura (questionable), Derrick Jones Jr. (questionable): the model re-prices on the next run"
    ],
    "market": {
     "open": null,
@@ -4540,15 +4524,15 @@
    "am": -106,
    "conv": 31,
    "tier": "Pass",
-   "p": 0.5,
-   "p_sim": 0.585,
+   "p": 0.501,
+   "p_sim": 0.59,
    "p_mkt": 0.491,
    "p_kalshi": null,
    "ev": -0.029,
-   "verdict": "Pass \u00b7 Model story: simulation and line move line up; main risk: team model.",
+   "verdict": "Pass \u00b7 Model story: simulation and line move line up; main risk: blowout.",
    "home": "BOS",
    "away": "UTAH",
-   "why": "Sim total 230.0 vs 225.5 \u00b7 over in 59% of sims vs 49% DraftKings",
+   "why": "Sim total 230.6 vs 225.5 \u00b7 over in 59% of sims vs 49% DraftKings",
    "for": [
     {
      "tag": "simulation",
@@ -4570,7 +4554,7 @@
    "against": [
     {
      "tag": "blowout",
-     "t": "45% of sims are blowouts, and benches slow the scoring late.",
+     "t": "46% of sims are blowouts, and benches slow the scoring late.",
      "rec": [
       1363,
       1234
@@ -4585,11 +4569,11 @@
    "story": {
     "angle": "Model",
     "lead": "Goes over in 59% of 10,000 simulated games.",
-    "risk": "Team ratings project 219.6 points, 5.9 the wrong side of 225.5."
+    "risk": "46% of sims are blowouts, and benches slow the scoring late."
    },
    "play_to": {
-    "floor_dec": 2.0,
-    "floor_am": 100,
+    "floor_dec": 1.996,
+    "floor_am": -100,
     "line": null,
     "next": 226.5
    },
@@ -4613,7 +4597,7 @@
    ],
    "kill": [
     "The line reaching 226.5",
-    "The price at 225.5 going past +100"
+    "The price at 225.5 going past \u2212100"
    ],
    "market": {
     "open": null,
@@ -5902,6 +5886,48 @@
    "kind": "removed",
    "text": "Removed: BKN +3.5 (ORL @ BKN) \u2014 line moved 3.5 \u2192 4.5",
    "alert": false
+  },
+  {
+   "at": "2026-12-19T00:05:29Z",
+   "key": "p|5107199|pts|Under",
+   "kind": "injury",
+   "text": "Isaiah Joe questionable \u2192 ques (Daniss Jenkins Under 16.5 points re-priced: 16.5 at \u2212118, conviction 37)",
+   "alert": false
+  },
+  {
+   "at": "2026-12-19T00:05:29Z",
+   "key": "p|4702352|pts|Under",
+   "kind": "injury",
+   "text": "Rui Hachimura day-to-day \u2192 questionable (Kobe Sanders Under 8.5 points re-priced: 8.5 at \u2212101, conviction 37)",
+   "alert": false
+  },
+  {
+   "at": "2026-12-19T00:05:29Z",
+   "key": "p|4702352|pts|Under",
+   "kind": "injury",
+   "text": "Derrick Jones Jr. day-to-day \u2192 questionable (Kobe Sanders Under 8.5 points re-priced: 8.5 at \u2212101, conviction 37)",
+   "alert": false
+  },
+  {
+   "at": "2026-12-19T00:05:29Z",
+   "key": "g|401910139|spread|away",
+   "kind": "line",
+   "text": "GS -2.5 (GS @ TOR): line -3.5 at \u2212103 \u2192 -2.5 at \u2212116",
+   "alert": false
+  },
+  {
+   "at": "2026-12-19T00:05:29Z",
+   "key": "g|401910134|spread|home",
+   "kind": "injury",
+   "text": "Rui Hachimura day-to-day \u2192 questionable (MIA -10.5 (LAC @ MIA) re-priced: -10.5 at \u2212109, conviction 29)",
+   "alert": false
+  },
+  {
+   "at": "2026-12-19T00:05:29Z",
+   "key": "g|401910134|spread|home",
+   "kind": "injury",
+   "text": "Derrick Jones Jr. day-to-day \u2192 questionable (MIA -10.5 (LAC @ MIA) re-priced: -10.5 at \u2212109, conviction 29)",
+   "alert": false
   }
  ],
  "narratives": [
@@ -6083,22 +6109,17 @@
    {
     "name": "Isaiah Joe",
     "team": "DET",
-    "status": "Questionable"
-   },
-   {
-    "name": "Tyler Herro",
-    "team": "MIL",
-    "status": "Questionable"
+    "status": "Ques"
    },
    {
     "name": "Rui Hachimura",
     "team": "LAC",
-    "status": "Day-To-Day"
+    "status": "Questionable"
    },
    {
     "name": "Derrick Jones Jr.",
     "team": "LAC",
-    "status": "Day-To-Day"
+    "status": "Questionable"
    }
   ],
   "picks": 21
@@ -6111,7 +6132,7 @@
  },
  "patterns_agent": {
   "day": "2026-12-18",
-  "updated": "2026-12-18T23:56:48Z",
+  "updated": "2026-12-19T00:01:22Z",
   "counts": {
    "Confident": 0,
    "Consider": 2,
@@ -6132,22 +6153,22 @@
     "mech": "regression"
    },
    {
-    "text": "Dennis Schroder over 1.5 TPM",
+    "text": "Kevin Huerter over 1.5 TPM",
     "tier": "Consider",
     "mkt": "tpm",
     "label": "Cleared this line in 2 or fewer of his last 10 (fade it)",
-    "score": 91.4,
+    "score": 87.7,
     "n": 287,
     "hit": 0.445993031358885,
     "live_n": 83,
     "mech": "regression"
    },
    {
-    "text": "Kevin Huerter over 1.5 TPM",
+    "text": "Dennis Schroder over 1.5 TPM",
     "tier": "Consider",
     "mkt": "tpm",
     "label": "Cleared this line in 2 or fewer of his last 10 (fade it)",
-    "score": 87.7,
+    "score": 87.4,
     "n": 287,
     "hit": 0.445993031358885,
     "live_n": 83,
@@ -6193,11 +6214,11 @@
     "kind": "stack"
    },
    {
-    "game": "OKC@CHA",
+    "game": "CLE@DET",
     "kind": "stack"
    },
    {
-    "game": "CLE@DET",
+    "game": "OKC@CHA",
     "kind": "stack"
    },
    {
@@ -6207,5 +6228,5 @@
   ]
  },
  "patterns_n": 11983,
- "updated": "2026-12-18T23:58:14Z"
+ "updated": "2026-12-19T00:05:29Z"
 }
