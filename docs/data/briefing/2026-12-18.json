@@ -339,7 +339,7 @@
     "now": 17.5,
     "kalshi": null
    },
-   "started": false,
+   "started": true,
    "published": {
     "at": "2026-12-18T11:45:32Z",
     "edition": "morning",
@@ -358,7 +358,7 @@
    },
    "first_seen": "2026-12-18T11:45:32Z",
    "removed": null,
-   "status": "Past play-to"
+   "status": "Started"
   },
   "p|2595516|pts|Under": {
    "key": "p|2595516|pts|Under",
@@ -1398,7 +1398,7 @@
     "now": 16.5,
     "kalshi": 0.544
    },
-   "started": false,
+   "started": true,
    "published": {
     "at": "2026-12-18T17:02:47Z",
     "edition": "update",
@@ -1417,7 +1417,7 @@
    },
    "first_seen": "2026-12-18T17:02:47Z",
    "removed": null,
-   "status": "New"
+   "status": "Started"
   },
   "p|5037871|pts|Under": {
    "key": "p|5037871|pts|Under",
@@ -3022,7 +3022,7 @@
     "now": 14.5,
     "kalshi": 0.485
    },
-   "started": false,
+   "started": true,
    "published": {
     "at": "2026-12-18T23:19:18Z",
     "edition": "update",
@@ -3041,7 +3041,7 @@
    },
    "first_seen": "2026-12-18T23:19:18Z",
    "removed": null,
-   "status": "Past play-to"
+   "status": "Started"
   },
   "p|4395724|pts|Under": {
    "key": "p|4395724|pts|Under",
@@ -3183,7 +3183,7 @@
     "now": 18.5,
     "kalshi": null
    },
-   "started": false,
+   "started": true,
    "published": {
     "at": "2026-12-18T23:49:38Z",
     "edition": "update",
@@ -3202,7 +3202,7 @@
    },
    "first_seen": "2026-12-18T23:49:38Z",
    "removed": null,
-   "status": "Past play-to"
+   "status": "Started"
   },
   "p|4702352|pts|Under": {
    "key": "p|4702352|pts|Under",
@@ -3371,6 +3371,157 @@
     }
    },
    "first_seen": "2026-12-18T23:58:14Z",
+   "removed": {
+    "at": "2026-12-19T00:54:27Z",
+    "why": "no longer passes the checks (minutes, injury tag, or the sim and the line too far apart)"
+   },
+   "status": "Removed"
+  },
+  "p|4066993|pts|Under": {
+   "key": "p|4066993|pts|Under",
+   "kind": "prop",
+   "label": "Dru Smith Under 6.5 points",
+   "espn_id": "401910134",
+   "game": "LAC @ MIA",
+   "start": "2026-12-19T01:00Z",
+   "side": "Under",
+   "point": 6.5,
+   "dec": 2.04,
+   "am": 104,
+   "conv": 39,
+   "tier": "Pass",
+   "p": 0.488,
+   "p_sim": 0.659,
+   "p_mkt": 0.462,
+   "p_kalshi": null,
+   "ev": -0.004,
+   "verdict": "Pass \u00b7 Form story: recent form and similar players line up; main risk: tonight's spot.",
+   "home": "MIA",
+   "away": "LAC",
+   "pid": "4066993",
+   "name": "Dru Smith",
+   "team": "MIA",
+   "opp": "LAC",
+   "stat": "pts",
+   "proj": 5.5,
+   "sim": 5.2,
+   "ob_ind": 4.5,
+   "avg10": 1.5,
+   "minutes": 24.2,
+   "for": [
+    {
+     "tag": "recent form",
+     "t": "Stayed under 6.5 in 10 of his last 10 (5 of the last 5).",
+     "rec": [
+      2996,
+      2661
+     ]
+    },
+    {
+     "tag": "cushion",
+     "t": "Room to spare: he stayed under even 4.5 in 9 of his last 10.",
+     "rec": [
+      790,
+      734
+     ]
+    },
+    {
+     "tag": "similar players",
+     "t": "Players with his profile: -11% points vs LAC (54 close comps).",
+     "rec": [
+      1345,
+      1299
+     ]
+    },
+    {
+     "tag": "the numbers",
+     "t": "Sim average 5.2, projection 5.5, last-10 average 1.5 against a line of 6.5; under in 66% of 10,000 simulated games.",
+     "rec": null
+    }
+   ],
+   "against": [
+    {
+     "tag": "role tonight",
+     "t": "Minutes up tonight: +2.0 min with Wiggins out.",
+     "rec": [
+      318,
+      241
+     ]
+    },
+    {
+     "tag": "usage",
+     "t": "+25% without Mitchell.",
+     "rec": [
+      334,
+      290
+     ]
+    },
+    {
+     "tag": "tonight's spot",
+     "t": "Without Davion Mitchell: 6 of 11 under 6.5 (55% vs 95% lately).",
+     "rec": [
+      1829,
+      1740
+     ]
+    },
+    {
+     "tag": "teammate out",
+     "t": "Wiggins out: points +4% tonight. With him off the floor (955 possessions) his usage goes 14% \u2192 15%; 88% of his recent games were next to Wiggins.",
+     "rec": [
+      188,
+      212
+     ]
+    }
+   ],
+   "story": {
+    "angle": "Form",
+    "lead": "Stayed under 6.5 in 10 of his last 10 (5 of the last 5).",
+    "risk": "Without Davion Mitchell: 6 of 11 under 6.5 (55% vs 95% lately)."
+   },
+   "play_to": {
+    "floor_dec": 2.049,
+    "floor_am": 105,
+    "line": null,
+    "next": 5.5
+   },
+   "watch": [
+    {
+     "pid": "4278053",
+     "name": "Davion Mitchell",
+     "team": "MIA",
+     "status": "Out",
+     "self": false,
+     "min": 35.0
+    }
+   ],
+   "kill": [
+    "The line reaching 5.5",
+    "The price at 6.5 going past +105",
+    "His minutes projection falling 15% or more"
+   ],
+   "market": {
+    "open": 6.5,
+    "now": 6.5,
+    "kalshi": null
+   },
+   "started": false,
+   "published": {
+    "at": "2026-12-19T00:54:27Z",
+    "edition": "update",
+    "point": 6.5,
+    "dec": 2.04,
+    "am": 104,
+    "conv": 39,
+    "tier": "Pass",
+    "p": 0.488,
+    "play_to": {
+     "floor_dec": 2.049,
+     "floor_am": 105,
+     "line": null,
+     "next": 5.5
+    }
+   },
+   "first_seen": "2026-12-19T00:54:27Z",
    "removed": null,
    "status": "Past play-to"
   }
@@ -3596,7 +3747,7 @@
     "now": -2.5,
     "kalshi": null
    },
-   "started": false,
+   "started": true,
    "published": {
     "at": "2026-12-18T11:45:32Z",
     "edition": "morning",
@@ -3615,7 +3766,7 @@
    },
    "first_seen": "2026-12-18T11:45:32Z",
    "removed": null,
-   "status": "Upgraded"
+   "status": "Started"
   },
   "g|401910135|spread|away": {
    "key": "g|401910135|spread|away",
@@ -3709,7 +3860,7 @@
     "now": -9.5,
     "kalshi": null
    },
-   "started": false,
+   "started": true,
    "published": {
     "at": "2026-12-18T11:45:32Z",
     "edition": "morning",
@@ -3728,7 +3879,7 @@
    },
    "first_seen": "2026-12-18T11:45:32Z",
    "removed": null,
-   "status": "Holding"
+   "status": "Started"
   },
   "g|401910133|spread|away": {
    "key": "g|401910133|spread|away",
@@ -3844,23 +3995,23 @@
    "start": "2026-12-19T01:00Z",
    "side": "Over",
    "point": 225.5,
-   "dec": 1.92,
-   "am": -109,
-   "conv": 30,
+   "dec": 1.87,
+   "am": -115,
+   "conv": 29,
    "tier": "Pass",
-   "p": 0.504,
-   "p_sim": 0.575,
-   "p_mkt": 0.496,
+   "p": 0.517,
+   "p_sim": 0.588,
+   "p_mkt": 0.509,
    "p_kalshi": null,
    "ev": -0.033,
    "verdict": "Pass \u00b7 Model story: simulation and line move line up.",
    "home": "MIN",
    "away": "LAL",
-   "why": "Sim total 229.5 vs 225.5 \u00b7 over in 57% of sims vs 50% DraftKings",
+   "why": "Sim total 230.3 vs 225.5 \u00b7 over in 59% of sims vs 51% DraftKings",
    "for": [
     {
      "tag": "simulation",
-     "t": "Goes over in 57% of 10,000 simulated games.",
+     "t": "Goes over in 59% of 10,000 simulated games.",
      "rec": [
       3111,
       2726
@@ -3878,24 +4029,16 @@
    "against": [],
    "story": {
     "angle": "Model",
-    "lead": "Goes over in 57% of 10,000 simulated games.",
+    "lead": "Goes over in 59% of 10,000 simulated games.",
     "risk": null
    },
    "play_to": {
-    "floor_dec": 1.984,
-    "floor_am": -102,
+    "floor_dec": 1.934,
+    "floor_am": -107,
     "line": null,
     "next": 226.5
    },
    "watch": [
-    {
-     "pid": "3945274",
-     "name": "Luka Doncic",
-     "team": "LAL",
-     "status": "Questionable",
-     "self": false,
-     "min": 34.8
-    },
     {
      "pid": "4432847",
      "name": "Terrence Shannon Jr.",
@@ -3907,8 +4050,7 @@
    ],
    "kill": [
     "The line reaching 226.5",
-    "The price at 225.5 going past \u2212102",
-    "A change in Luka Doncic (questionable): the model re-prices on the next run"
+    "The price at 225.5 going past \u2212107"
    ],
    "market": {
     "open": null,
@@ -3947,17 +4089,17 @@
    "point": -5.5,
    "dec": 1.96,
    "am": -104,
-   "conv": 29,
+   "conv": 28,
    "tier": "Pass",
-   "p": 0.491,
-   "p_sim": 0.54,
+   "p": 0.489,
+   "p_sim": 0.525,
    "p_mkt": 0.486,
    "p_kalshi": null,
-   "ev": -0.037,
+   "ev": -0.041,
    "verdict": "Pass \u00b7 Role story: who's out and line move line up; main risk: team model.",
    "home": "MEM",
    "away": "HOU",
-   "why": "Sim: HOU by 7.0 on average (HOU 114.8, MEM 107.8) \u00b7 HOU -5.5 covers in 54% of sims vs 49% DraftKings",
+   "why": "Sim: HOU by 6.5 on average (HOU 115.0, MEM 108.5) \u00b7 HOU -5.5 covers in 53% of sims vs 49% DraftKings",
    "for": [
     {
      "tag": "line move",
@@ -3976,17 +4118,17 @@
    "against": [
     {
      "tag": "team model",
-     "t": "Team ratings with tonight's lineups make it HOU by 0.4, 5.1 worse than this number.",
+     "t": "Team ratings with tonight's lineups make it HOU by 0.2, 5.3 worse than this number.",
      "rec": null
     }
    ],
    "story": {
     "angle": "Role",
     "lead": "MEM without Ty Jerome, Olivier-Maxence Prosper: worth about 1.7 points.",
-    "risk": "Team ratings with tonight's lineups make it HOU by 0.4, 5.1 worse than this number."
+    "risk": "Team ratings with tonight's lineups make it HOU by 0.2, 5.3 worse than this number."
    },
    "play_to": {
-    "floor_dec": 2.037,
+    "floor_dec": 2.045,
     "floor_am": 104,
     "line": null,
     "next": -6.5
@@ -4036,11 +4178,8 @@
     }
    },
    "first_seen": "2026-12-18T15:03:12Z",
-   "removed": {
-    "at": "2026-12-18T23:04:43Z",
-    "why": "confidence fell 29 \u2192 28"
-   },
-   "status": "Removed"
+   "removed": null,
+   "status": "New"
   },
   "g|401910134|total|Under": {
    "key": "g|401910134|total|Under",
@@ -4264,8 +4403,11 @@
     }
    },
    "first_seen": "2026-12-18T18:32:23Z",
-   "removed": null,
-   "status": "Past play-to"
+   "removed": {
+    "at": "2026-12-19T00:54:27Z",
+    "why": "confidence fell 29 \u2192 28"
+   },
+   "status": "Removed"
   },
   "g|401910137|spread|home": {
    "key": "g|401910137|spread|home",
@@ -4604,7 +4746,7 @@
     "now": 225.5,
     "kalshi": null
    },
-   "started": false,
+   "started": true,
    "published": {
     "at": "2026-12-18T23:33:57Z",
     "edition": "update",
@@ -4623,7 +4765,7 @@
    },
    "first_seen": "2026-12-18T23:33:57Z",
    "removed": null,
-   "status": "New"
+   "status": "Started"
   }
  },
  "changes": [
@@ -5928,6 +6070,41 @@
    "kind": "injury",
    "text": "Derrick Jones Jr. day-to-day \u2192 questionable (MIA -10.5 (LAC @ MIA) re-priced: -10.5 at \u2212109, conviction 29)",
    "alert": false
+  },
+  {
+   "at": "2026-12-19T00:54:27Z",
+   "key": "p|4066993|pts|Under",
+   "kind": "added",
+   "text": "Added: Dru Smith Under 6.5 points at +104, conviction 39",
+   "alert": true
+  },
+  {
+   "at": "2026-12-19T00:54:27Z",
+   "key": "p|4702352|pts|Under",
+   "kind": "removed",
+   "text": "Removed: Kobe Sanders Under 8.5 points \u2014 no longer passes the checks (minutes, injury tag, or the sim and the line too far apart)",
+   "alert": true
+  },
+  {
+   "at": "2026-12-19T00:54:27Z",
+   "key": "g|401910142|total|Over",
+   "kind": "line",
+   "text": "LAL @ MIN Over 225.5: line 225.5 at \u2212109 \u2192 225.5 at \u2212115",
+   "alert": false
+  },
+  {
+   "at": "2026-12-19T00:54:27Z",
+   "key": "g|401910140|spread|away",
+   "kind": "back",
+   "text": "Back on the board: HOU -5.5 (HOU @ MEM) at \u2212104",
+   "alert": false
+  },
+  {
+   "at": "2026-12-19T00:54:27Z",
+   "key": "g|401910134|spread|home",
+   "kind": "removed",
+   "text": "Removed: MIA -10.5 (LAC @ MIA) \u2014 confidence fell 29 \u2192 28",
+   "alert": false
   }
  ],
  "narratives": [
@@ -6098,14 +6275,9 @@
  "alerts": 6,
  "slate": {
   "games": 12,
-  "to_tip": 12,
+  "to_tip": 6,
   "first": "2026-12-19T00:00Z",
   "questionable": [
-   {
-    "name": "Luka Doncic",
-    "team": "LAL",
-    "status": "Questionable"
-   },
    {
     "name": "Isaiah Joe",
     "team": "DET",
@@ -6122,7 +6294,7 @@
     "status": "Questionable"
    }
   ],
-  "picks": 21
+  "picks": 22
  },
  "leans_record": {
   "w": 71,
@@ -6132,7 +6304,7 @@
  },
  "patterns_agent": {
   "day": "2026-12-18",
-  "updated": "2026-12-19T00:01:22Z",
+  "updated": "2026-12-19T00:53:54Z",
   "counts": {
    "Confident": 0,
    "Consider": 2,
@@ -6153,17 +6325,6 @@
     "mech": "regression"
    },
    {
-    "text": "Kevin Huerter over 1.5 TPM",
-    "tier": "Consider",
-    "mkt": "tpm",
-    "label": "Cleared this line in 2 or fewer of his last 10 (fade it)",
-    "score": 87.7,
-    "n": 287,
-    "hit": 0.445993031358885,
-    "live_n": 83,
-    "mech": "regression"
-   },
-   {
     "text": "Dennis Schroder over 1.5 TPM",
     "tier": "Consider",
     "mkt": "tpm",
@@ -6175,7 +6336,18 @@
     "mech": "regression"
    },
    {
-    "text": "UTAH +12.5 vs BOS",
+    "text": "Kevin Huerter over 1.5 TPM",
+    "tier": "Consider",
+    "mkt": "tpm",
+    "label": "Cleared this line in 2 or fewer of his last 10 (fade it)",
+    "score": 83.7,
+    "n": 287,
+    "hit": 0.445993031358885,
+    "live_n": 83,
+    "mech": "regression"
+   },
+   {
+    "text": "PHX -7.5 vs MIL",
     "tier": "Consider",
     "mkt": "side",
     "label": "Team the line moved toward by 1+ point since the open (steam)",
@@ -6186,7 +6358,7 @@
     "mech": "market"
    },
    {
-    "text": "ORL -3.5 vs BKN",
+    "text": "CHI +12.5 vs SA",
     "tier": "Consider",
     "mkt": "side",
     "label": "Team the line moved toward by 1+ point since the open (steam)",
@@ -6197,15 +6369,15 @@
     "mech": "market"
    },
    {
-    "text": "LAC +10.5 vs MIA",
+    "text": "Max Strus over 1.5 TPM",
     "tier": "Consider",
-    "mkt": "side",
-    "label": "Team the line moved toward by 1+ point since the open (steam)",
-    "score": 80.9,
-    "n": 64,
-    "hit": 0.609375,
-    "live_n": 44,
-    "mech": "market"
+    "mkt": "tpm",
+    "label": "Cleared this line in 2 or fewer of his last 10 (fade it)",
+    "score": 77.6,
+    "n": 287,
+    "hit": 0.445993031358885,
+    "live_n": 83,
+    "mech": "regression"
    }
   ],
   "stacks": [
@@ -6214,11 +6386,11 @@
     "kind": "stack"
    },
    {
-    "game": "CLE@DET",
+    "game": "OKC@CHA",
     "kind": "stack"
    },
    {
-    "game": "OKC@CHA",
+    "game": "CLE@DET",
     "kind": "stack"
    },
    {
@@ -6228,5 +6400,5 @@
   ]
  },
  "patterns_n": 11983,
- "updated": "2026-12-19T00:38:48Z"
+ "updated": "2026-12-19T00:54:27Z"
 }
