@@ -1,40 +1,6 @@
 {
- "holds": [
-  {
-   "player": "Naz Reid",
-   "pid": "4396971",
-   "stat": "pts",
-   "kind": "gap",
-   "reason": "His PRA is on the model-gap list (model 21.8% over vs 49.4% market) and the Newsroom found no reason the model is right; DraftKings' points line has sat at 17.5 since open, and the under is -0.3% EV."
-  },
-  {
-   "player": "Norman Powell",
-   "pid": "2595516",
-   "stat": "pts",
-   "kind": "gap",
-   "reason": "His PRA is on the model-gap list, and the Newsroom's finding cuts against the under: he played 34 minutes Monday and only 25 Wednesday in a 131-96 blowout, so the model's 27.6-minute projection may be low; the points line has also already dropped from 20.5 to 19.5."
-  },
-  {
-   "player": "Jalen Suggs",
-   "pid": "4432165",
-   "stat": "pts",
-   "kind": "gap",
-   "reason": "His PRA is on the model-gap list with no Newsroom reason behind it, and DraftKings moved his points line up from 13.5 to 14.5 today, against the under."
-  },
-  {
-   "player": "Brandon Ingram",
-   "pid": "3913176",
-   "stat": "pts",
-   "kind": "other",
-   "reason": "DraftKings moved his points line up two, from 19.5 to 21.5, against the under, while the sim still says 72% under vs 52% at DraftKings; that is a gap-sized disagreement with the market moving the other way, at -0.65% EV."
-  },
-  {
-   "game": "GS @ TOR",
-   "kind": "stale",
-   "reason": "DraftKings went from GS +1.5 at open to GS -2.5, so the number is four points worse than it was, and the sim's 11.3-point GS margin counts on Curry for 27.8 minutes when he is still questionable (RotoWire lineup feed: 50%)."
-  }
- ],
- "notes": "Saved about 23:30Z, before every tip (first 00:00Z). Data as of the 23:17Z run. Open bets, none held. Hyland over 2.5 threes (76556950): bet at 2.25, DraftKings over went from 2.09 to 1.78, so the market moved toward the bet; he was upgraded to available, which makes the Newsroom's 16:14Z shadow hold outdated. Herro over 2.5 threes (f953d732): still questionable (right foot), but he was already questionable on Thursday evening, before the bet, so his status has not changed; bet at 2.00 vs a 1.80 seven-book median and DraftKings still 1.80, and the model (50.7%) claims nothing beyond the market (51.5%). The risk is him playing limited; no minutes limit found. No report later than Friday afternoon was found, so re-check on the late pass. Sensabaugh over 1.5 threes (fec0731e): bet at 1.92 vs a 1.77 eight-book median, DraftKings flat at 1.68; Peterson and Green out support his minutes. These are three different games, so not correlated. Best Bets: all ten are tier Pass with negative EV. Jenkins under 16.5 not held: not on the gap list, and the under price shortened from 1.99 to 1.86, toward it. Utah +12.5 not held because a game hold would also catch the Sensabaugh bet. BKN +3.5, NY -9.5 and OKC -3.5 are weak on price (-3.1% to -3.5% EV) but I have no separate evidence against them. Three Finnish hockey bets (145a65f6, 8e81be3d, 21ef5046, $29.93 staked) started Dec 15-16 and still show open: likely a settlement problem, also flagged by the last pass. Sources: the brief; docs/data/state.json, dk/2026-12-18.json, lineups.json, players.json; https://heavy.com/sports/nba/los-angeles-lakers/lakers-timberwolves-playing-status-changes/ ; https://www.rotowire.com/basketball/headlines/tyler-herro-injury-questionable-for-friday-544235 ; https://www.talkbasket.net/234934-nba-injury-report-curry-doncic-listed-on-friday-december-18 ; https://hoopsnightly.com/games/2026-12-18-uta-at-bos",
- "updated": "2026-12-18T23:26:58Z",
+ "holds": [],
+ "notes": "Late pass, saved about 02:22Z, AFTER every tip (listed starts 00:00Z to 01:00Z; all 12 games in play). No holds: there is nothing left to hold, and one made now would be hindsight. The pre-tip holds (Reid, Powell, Suggs and Ingram points, GS @ TOR) were saved 23:26Z and are in git at 6eec43c13; none covered an open bet. Skeptic tags on all six open bets are already final at 'not held'. Review of those non-holds. Herro over 2.5 threes (f953d732): he was ruled OUT (Confirmed Lineup in players.json, frozen 00:53Z; RotoWire). The 23:26Z pass said to re-check him late, but this pass runs after tip, so it could not act; the Newsroom's 22:16Z hold was the better call on news. There is no closing price for it. Hyland over 2.5 threes (76556950): bet at 2.25, closing fair 51.9%, about +16.8% CLV. Sensabaugh over 1.5 threes (fec0731e): bet at 1.92, closing fair 53.2%, about +2.2% CLV. GS @ TOR hold: Curry was confirmed as a starter, so the questionable-status half of that reason did not hold up; the line-move half stands. Best Bets: all ten are tier Pass with negative EV (-0.1% to -4.1%). Reid, Suggs and Quickley points also have their PRA on the gap list, but their games have started. Three Finnish hockey bets (145a65f6, 8e81be3d, 21ef5046, $29.93 staked) still have no result. VOID_AFTER_D = 4 voids them if no score arrives: from 16:30Z Dec 19 for the KooKoo arb pair and 16:30Z Dec 20 for Pelicans, which would leave them without a real grade. Timing: a 9:15pm ET pass can only act on games starting after that, and tonight had none. Sources: the brief; docs/data/state.json, players.json, lineups.json; agent/config.py, agent/book.py; https://www.rotowire.com/basketball/headlines/tyler-herro-injury-out-against-suns-544330",
+ "updated": "2026-12-19T02:19:27Z",
  "by": "skeptic"
 }
