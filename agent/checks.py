@@ -54,9 +54,12 @@ def run(log=print):
         # least 0.3 of them (Dec 17: a Questionable starter at 0% recent games counted as 0, so PHI read 214 instead of 222)
         pp = p.get("pplay") if p.get("pplay") is not None else 1
         tm[p["team"]] = tm.get(p["team"], 0) + p["minutes"] * min(1.0, max(0.3, pp))
-    # expected minutes (projected minutes × chance he plays) of the players who get projections. The minutes model
-    # shares 240 among every eligible player and leaves a few for the end of the bench (players under 10 minutes aren't
-    # projected), so a healthy team lands about 215-245 here. Well short means minutes went missing (Nov 12: a player
+    # the end of the bench (under 10 minutes) gets no projection but holds part of the 240: research saves it per team
+    for t, v in (pj.get("bench_min") or {}).items():
+        if t in tm:
+            tm[t] += v
+    # expected minutes (projected minutes × chance he plays) of everyone the minutes model shared 240 among, so a
+    # healthy team lands about 215-250 here. Well short means minutes went missing (Nov 12: a player
     # ruled out by RotoWire only kept his minutes in the fit, so Charlotte came up at 204).
     warn_ = {t: round(v) for t, v in tm.items() if not 215 <= v <= 250}
     fail_ = {t: round(v) for t, v in tm.items() if not 200 <= v <= 265}

@@ -129,6 +129,7 @@ def context(log=print, refresh=True):
                 and (day - datetime.fromisoformat(model.by_player[pid][-1]["d"]).date()).days <= 30}
     mins_model = minutes_model(model, games, inj_all, rw, flags, cleared, eligible)
     entries = []
+    bench = defaultdict(float)
     for g in games:
         for team, opp, home, nick in ((g["home"], g["away"], True, g["home_nick"]), (g["away"], g["home"], False, g["away_nick"])):
             for pid in roster.get(team, []):
@@ -140,6 +141,8 @@ def context(log=print, refresh=True):
                 if r and r.get("nick") and r["nick"].lower() != nick.lower():
                     r = None
                 if mins < MIN_MINUTES and not (r and r.get("starter")):
+                    if pid in mins_model:            # end of the bench: no projection, but part of the team's 240
+                        bench[team] += mins * min(1.0, max(0.3, pplay))
                     continue
                 last = model.by_player[pid][-1]["d"]
                 if (day - datetime.fromisoformat(last).date()).days > 30:
@@ -173,7 +176,7 @@ def context(log=print, refresh=True):
     except Exception as e:
         log(f"[research] schedule/referee context failed: {e}")
     return {"day": day, "games": games, "model": model, "inj": inj, "rw_games": rw_games, "rw": rw,
-            "entries": entries, "weights": W, "season": cur, "flags": flags, "slate_cards": cards,
+            "entries": entries, "bench_min": {t: round(v, 1) for t, v in bench.items()}, "weights": W, "season": cur, "flags": flags, "slate_cards": cards,
             "inj_report": inj_time, "inj_official": len(official)}
 
 
@@ -1125,7 +1128,7 @@ def write_all(ctx, log=print):
     stamp = {"updated": store.iso(store.now()), "date": ctx["day"].isoformat()}
     # light index for lists, one detail file per game for player cards (keeps phone downloads small)
     store.save("players.json", {**stamp, "games": cards, "players": {k: _index_row(v) for k, v in players.items()},
-                                "opps": ctx.get("opps", [])[:40], "injury_report": ctx.get("inj_report"),
+                                "bench_min": ctx.get("bench_min", {}), "opps": ctx.get("opps", [])[:40], "injury_report": ctx.get("inj_report"),
                                 "tuning": {k: TUNE.get(k) for k in ("sim_anchor", "stat_factor", "min_delta", "factor_w", "updated")},
                                 "stat_names": {s: nm.STATS[s] for s in ALL_STATS}}, compact=True)
     # what the injury watch compares against between refreshes (ESPN + the official report, not RotoWire)
