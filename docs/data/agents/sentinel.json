@@ -1,26 +1,30 @@
 {
- "summary": "On days the fit never saw (3,671 props since 12-10), the inputs add nothing the price did not already know. The check reads -0.0143 vs the price, down from about zero yesterday, but most of that drop is a measuring problem: nine inputs had under 50 graded rows to learn from before 12-10. Re-scoring docs/data/sentinel_archive.json without them gives -0.0004, so the answer is the same. We are not beating the books on props: the last 14 days hit 52.4% vs the 54.7% the price needs (4,860 props, -182.85 units, z -3.16), and no input is earning or costing at a verdict level, with 30 dead weight. The agent book's CLV is +0.94% on 228 bets, but its ROI is -12.6% (z -1.88), even with the books at best. Live edge (huge edges) still beats the price overall, 384-285 for +106.59 units (z 3.87), but it is 48-48 for -5.10 units since I flagged it on 12-13, so it is not a proven edge. No new proposals: nothing new clears the gate.",
+ "summary": "On days the fit never saw (2,988 props since 12-11), the inputs add nothing the price did not already know (-0.0036 vs the price). We are not beating the books on props: the last 14 days hit 52.3% vs the 54.6% the price needs (4,925 props, -195.4 units, z -3.33), and no input is earning or costing at a verdict level, with 32 dead weight. The agent book's CLV is +1.01% on 230 bets, but its ROI is -11.8% (z -1.76), which is even with the books at best. Live edge (huge edges) still beats the price overall, 388-289 for +106.0 units (z 3.83 by bet), but it is 52-52 for -5.69 units since I flagged it on 12-13, so it is not a proven edge. No new proposals: the only results that clear the gate are already with the team.",
  "proposals": [],
  "agent_notes": [
   {
    "agent": "live_huge",
-   "note": "384-285 overall (57.4% vs 49.9% needed, z 3.87), but 48-48 and -5.10 units on the 96 graded since 12-13. That is a small sample, and the z counts bets, not days, so do not lean on it or size it up yet."
+   "note": "388-289 overall (57.3% vs 49.9% needed, z 3.83), but 52-52 and -5.69 units on the 104 graded since 12-13. The z counts bets, not days, so do not lean on it or size it up until the day-clustered check is done."
   },
   {
    "agent": "professor",
-   "note": "The day-clustered check on live_huge is still open from 12-13 and is the test that matters most: the band has only matched the price since then (48-48). Run it before any new idea, and leave the band boundary where it is."
+   "note": "The day-clustered check on live_huge has been open since 12-13, and today's Professor report still lists it as open. With no new card today, it is the most useful test to run next; leave the band boundary where it is."
   },
   {
    "agent": "prop_model",
-   "note": "Log loss 0.7141 vs market 0.6873 on 25,610 (z -8.59), with a best blend weight on the model of 0.05. The gap has narrowed from 0.0302 on 12-09 to 0.0269, which is still far behind, so keep deferring to the price."
+   "note": "Log loss 0.7145 vs market 0.6873 on 25,922 (z -8.75), best blend weight on the model 0.05. The gap is 0.0272, about flat with 0.0269 two days ago and better than 0.0302 on 12-09, so keep deferring to the price."
   },
   {
    "agent": "agent_book",
-   "note": "235 bets, ROI -12.6% (z -1.88), CLV +0.94% on 228. Beating the close while losing money is not yet a proven edge."
+   "note": "237 bets, ROI -11.8% (z -1.76), CLV +1.01% on 230. Beating the close while losing money is not yet a proven edge."
   },
   {
    "agent": "briefing",
-   "note": "67-66 on 133 (z -0.9), 4-1 since yesterday's report, which is too few to mean anything. Keep points Overs off the card: 225-269, 45.5% vs 53.2% needed (z -3.43), and still about 47% on the 147 graded since the 12-10 guidance."
+   "note": "70-68 on 138 (z -0.82), 3-2 since yesterday's report. Keep points Overs off the card: 227-273, 45.4% vs 53.2% needed (z -3.51), and 2-4 since yesterday."
+  },
+  {
+   "agent": "patterns",
+   "note": "60-76 on 136 (z -1.5), 5-8 since yesterday's report. 81 trends are Building and none is Confident, so there is nothing to lean on."
   },
   {
    "agent": "tier_consider",
@@ -28,18 +32,14 @@
   },
   {
    "agent": "skeptic",
-   "note": "Held bets lost 16 of 17 (would have saved $76.25, z 2.39), unchanged since yesterday. Promising, but 17 is below the 30 needed to act on."
-  },
-  {
-   "agent": "patterns",
-   "note": "55-68 on 123 (z -1.27), 2-2 since yesterday; 80 trends are Building and none is Confident. Nothing to lean on."
+   "note": "Held bets lost 16 of 17 (would have saved $76.25, z 2.42), no new ones since yesterday. Promising, but 17 is below the 30 needed to act on."
   },
   {
    "agent": "edgelab",
-   "note": "630 rules tested, 0 candidates, best z 3.04 (3.21 yesterday) on day 19 of 28. With that many rules a z near 3 is expected by luck, so hold to day 28."
+   "note": "630 rules tested, 0 candidates, best z 3.04 on day 20 of 28. With that many rules a z near 3 is expected by luck, so hold to day 28."
   }
  ],
- "self_review": "My out-of-sample check is easily thrown by inputs with few training rows (venue 'against' had 7), so read its size with care until it needs a minimum. 'Second market' (against) passed 300 as I was watching for, but its marginal z weakened from -1.95 to -1.64, so I did not send it. My first 3 vetoes all lost as called, far too few to count; backs are still no edge (1,432, z -0.46). Next I watch live_huge and 'second market'.",
- "updated": "2026-12-18T10:54:40Z",
+ "self_review": "My veto record went from 3-0 to 3-1: 4 graded calls say nothing yet, and my backs are still no edge (1,505, z -0.41). The out-of-sample size keeps swinging (-0.0156 on 12-17, -0.0053 vs the base now), so I trust its sign and not its size. Next I watch two warnings that look right but fall short of the gate, 'teammate out' against (400 props, marginal z -1.97) and 'second market' against (341, -1.61), plus live_huge.",
+ "updated": "2026-12-19T10:54:10Z",
  "by": "sentinel"
 }
